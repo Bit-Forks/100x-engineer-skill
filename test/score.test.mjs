@@ -99,6 +99,9 @@ test('two sentences say the same thing when a third of the shorter one is in the
   const lamp = ['An idle game about keeping a lighthouse lit over a living coast. Ships pay for safe passage, and the lamp keeps earning while the tab is closed.', 'At dusk the lamp comes on, its beam sweeps across a living bay, and each ship it catches pays out in a shower of light that you can also trigger by tapping the lamp.'];
   assert.equal(sameGround(...lamp), false, 'a pitch and a moment that share three words are two sentences');
   assert.equal(sameGround('It runs in the browser and works with your phone.', 'Tap the card and the one you want flips over, with a sound.'), false, 'two sentences that share only filler words are two sentences');
+  assert.equal(sameGround('Run the app and set the timer.', 'Run the app and set the timer.'), true, 'a short sentence repeated is the moment said twice, even with two content words');
+  const subjectOnly = ['The project security history shows who changed settings after incidents.', 'Project security history matters before each scheduled deployment you run.'];
+  assert.equal(sameGround(...subjectOnly), false, 'a shared subject and three content words are not the same sentence');
   assert.equal(sameGround('', ''), false);
   assert.equal(sameGround(undefined, 'Tap once'), false);
 });

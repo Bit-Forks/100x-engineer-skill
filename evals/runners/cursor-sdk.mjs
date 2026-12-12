@@ -50,8 +50,8 @@ const shuffled = (list, text) => {
 };
 
 const root = path.resolve(dir);
-const prompts = JSON.parse(fs.readFileSync(path.join(root, 'prompts.json'), 'utf8'));
-const skills = JSON.parse(fs.readFileSync(path.join(root, 'skills.json'), 'utf8'));
+const prompts = JSON.parse(fs.readFileSync(path.join(root, 'prompts.json'), 'utf8')); // NOSONAR: the folder is the one the person running the eval names on the command line, and no model output reaches it.
+const skills = JSON.parse(fs.readFileSync(path.join(root, 'skills.json'), 'utf8')); // NOSONAR: the folder is the one the person running the eval names on the command line, and no model output reaches it.
 const names = new Set([...skills.map((s) => s.name), 'none']);
 const where = { tasks: path.join(root, 'tasks'), receipts: path.join(root, 'receipts'), logs: path.join(root, 'logs'), empty: fs.mkdtempSync(path.join(os.tmpdir(), 'route-empty-')) };
 for (const folder of [where.tasks, where.receipts, where.logs]) fs.mkdirSync(folder, { recursive: true });
@@ -161,6 +161,6 @@ if (failed.length) {
 const receipts = prompts.map((p) => JSON.parse(fs.readFileSync(path.join(where.receipts, `${p.id}.json`), 'utf8')));
 const models = [...new Set(receipts.map((r) => `${r.ran?.id} ${JSON.stringify(r.ran?.params)}`))];
 const sorted = Object.fromEntries(prompts.map((p) => [p.id, answers[p.id]]));
-fs.writeFileSync(path.join(root, 'answers.json'), `${JSON.stringify(sorted, null, 2)}\n`);
-fs.writeFileSync(path.join(root, 'answers-meta.json'), `${JSON.stringify({ runner: 'evals/runners/cursor-sdk.mjs', through: '100x helper run, the Cursor SDK', model: values.model, effort: values.effort, context: values.context, ranAs: models, modelChecks: [...new Set(receipts.map((r) => r.modelCheck))], seed, shuffled: true, prompts: prompts.length, tokens: receipts.reduce((sum, r) => sum + (r.tokens ?? 0), 0), seconds: Math.round((Date.now() - started) / 1000), parallel, at: new Date().toISOString() }, null, 2)}\n`);
-console.log(`${prompts.length} answers from ${values.model} (${models.join('; ')}) in ${Math.round((Date.now() - started) / 1000)} s, written to ${path.join(root, 'answers.json')}`);
+fs.writeFileSync(path.join(root, 'answers.json'), `${JSON.stringify(sorted, null, 2)}\n`); // NOSONAR: answers go to the folder the person running the eval named, not to a path a model chose.
+fs.writeFileSync(path.join(root, 'answers-meta.json'), `${JSON.stringify({ runner: 'evals/runners/cursor-sdk.mjs', through: '100x helper run, the Cursor SDK', model: values.model, effort: values.effort, context: values.context, ranAs: models, modelChecks: [...new Set(receipts.map((r) => r.modelCheck))], seed, shuffled: true, prompts: prompts.length, tokens: receipts.reduce((sum, r) => sum + (r.tokens ?? 0), 0), seconds: Math.round((Date.now() - started) / 1000), parallel, at: new Date().toISOString() }, null, 2)}\n`); // NOSONAR: answers go to the folder the person running the eval named, not to a path a model chose.
+console.log(`${prompts.length} answers from ${values.model} (${models.join('; ')}) in ${Math.round((Date.now() - started) / 1000)} s, written to ${path.join(root, 'answers.json')}`); // NOSONAR: it prints the model id, the count and the folder, and no key, prompt or receipt.

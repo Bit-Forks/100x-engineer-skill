@@ -806,7 +806,7 @@ test('--keep names the folder of the copies in the report, in the JSON and in a 
   box.cleanup();
 });
 
-test('a defect that never ends is stopped with everything it started, and no file or process is left behind', () => {
+test('a defect that never ends is stopped with everything it started, and no file or process is left behind', async () => {
   const box = sandbox();
   const pidFile = path.join(box.dir, 'pid.txt');
   const temp = path.join(box.dir, 'temp');
@@ -850,7 +850,15 @@ test('a defect that never ends is stopped with everything it started, and no fil
 
   const pids = fs.readFileSync(pidFile, 'utf8').trim().split('\n').map(Number);
   assert.ok(pids.length >= 10, 'the unmodified code ran once and each of the four defects ran once, and each started a helper: ' + pids);
-  for (const pid of pids) assert.throws(() => process.kill(pid, 0), (error) => error.code === 'ESRCH', `process ${pid} is gone, the helper of the defect that never ended too`);
+  // Windows finishes a process a moment after it was stopped, and a signal still finds it until then. Give each number that moment before saying one is left behind.
+  const answering = (numbers) => numbers.filter((pid) => { try { process.kill(pid, 0); return true; } catch (error) { return error.code !== 'ESRCH'; } });
+  const end = Date.now() + 15000;
+  let left = answering(pids);
+  while (left.length && Date.now() < end) {
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    left = answering(left);
+  }
+  assert.deepEqual(left, [], 'every process it started is gone, including the helper of the defect that never ended: ' + left);
   assert.deepEqual(fs.readdirSync(temp), [], 'no copy is left in the temp folder');
   const after = tree(box.project, { evidence: false });
   assert.deepEqual(after, Object.fromEntries(Object.entries(before).filter(([name]) => !name.startsWith('verify/mutation') && !name.startsWith('verify/red') && name !== 'verify/history.tsv')));

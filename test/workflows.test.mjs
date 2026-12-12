@@ -160,7 +160,7 @@ test('the release workflow builds in one job with read access, and publishes and
 test('planted: a tag that moves, a missing attestation and write access at the top each fail the check', () => {
   const ci = read('ci.yml');
   const release = read('release.yml');
-  assert.match(problemsOf('ci.yml', ci.replace(/actions\/checkout@[0-9a-f]{40} # v4\.4\.0/, 'actions/checkout@v4')).join('\n'), /"actions\/checkout@v4" is not pinned/);
+  assert.match(problemsOf('ci.yml', ci.replace(/actions\/checkout@[0-9a-f]{40} # v[\d.]+/, 'actions/checkout@v4')).join('\n'), /"actions\/checkout@v4" is not pinned/);
   assert.match(problemsOf('ci.yml', ci.replace(/permissions:\n {2}contents: read\n\n/, '')).join('\n'), /no permissions at the top/);
   assert.match(problemsOf('ci.yml', ci.replace('contents: read', 'contents: write')).join('\n'), /grants write/);
   const noAttest = release.replace(/ {6}- id: attest\n {8}uses: actions\/attest-build-provenance@[\s\S]*?dist\/SHA256SUMS\n/, '');

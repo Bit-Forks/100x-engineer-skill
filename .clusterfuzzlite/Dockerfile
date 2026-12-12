@@ -1,5 +1,5 @@
 # The image ClusterFuzzLite builds the fuzz targets in. The base image holds Node and the fuzzing tools. Dependabot keeps the digest current.
-FROM gcr.io/oss-fuzz-base/base-builder-javascript@sha256:b9cc7088448b511aa4bf92604839c40b9863b04ef9562c9f180dcde402f77ccf
+FROM gcr.io/oss-fuzz-base/base-builder-javascript@sha256:89c2f37b55310c38b96c82b67929e2ef616b3b6ffddc0e62a000e6a4c8cf4697
 # Only what the targets load is copied in, named one by one, so nothing else in the repository can end up in the image. If a target starts to read
 # another file, add it here: test/fuzz-targets.test.mjs runs every target from exactly these files and fails on the first one that is missing.
 COPY lib $SRC/100x-engineer-skill/lib

@@ -58,6 +58,34 @@ It is an open-source skill for Claude Code, Cursor, Codex, Pi, OpenCode and Grok
 
 <!-- Benchmark headline goes here: one line and one picture, the same agent with and without 100x, with a link to the method. -->
 
+<p align="center">
+  <a href="#quick-start">Quick start</a> ·
+  <a href="#formal-verification-one-small-block-at-a-time">Verification</a> ·
+  <a href="#send-one-message-and-walk-away">A run</a> ·
+  <a href="#what-you-get">What you get</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#modes">Modes</a> ·
+  <a href="#faq">FAQ</a> ·
+  <a href="#docs">Docs</a>
+</p>
+
+## Quick start
+
+1. **Install** the tool and the skills from the pinned release: [the commands for macOS, Linux and Windows](docs/install.md#install-a-pinned-release). Other routes are under [Install](#install).
+2. **Set up**, once, in your agent. It asks which plan you are on and picks which model builds and which one judges:
+
+   ~~~text
+   /100x-setup
+   ~~~
+
+3. **Give it one job**, then do something else:
+
+   ~~~text
+   /100x Let me compare any stock with the S&P 500 in my stock market research app
+   ~~~
+
+A normal run takes hours. When it is done you get a report page with screenshots, test results, the second model's findings and anything still open. Leaving for the night? `/100x-overnight`. Want a first look in 15 minutes? `/100x-mockup`. What a run costs in time and usage is [below](#what-it-costs).
+
 ## Formal verification, one small block at a time
 
 Nobody formally verifies a whole app in one piece. But almost any well-designed software is made of small blocks, and a small block has things you can state exactly and check completely. 100x writes those down, checks every one, then checks that the blocks work together. It does this by default.
@@ -239,66 +267,56 @@ Each run gets one verdict: **Ready to ship**, **Fine** or **Needs work**. When s
 
 ## Real-life products built with 100x
 
-<table align="left"><tr><td>
+<table>
+<tr>
+<td width="50%" valign="top">
 <a href="https://dollarflow.com/"><img src="docs/img/built/shot-dollarflow.jpg" alt="DollarFlow: Like Bloomberg Terminal but for normal people. Tesla trades 25% above its fair value, shown against its own history, its closest peers and every company." width="380"></a><br>
 <a href="https://dollarflow.com/"><b>DollarFlow</b></a><br>
-A stock screener, built<br>
-with 100x assistance
-</td></tr></table>
-<table align="left"><tr><td>
+A stock screener, built with 100x assistance
+</td>
+<td width="50%" valign="top">
 <a href="https://springtails.wiki/"><img src="docs/img/built/shot-springtails.jpg" alt="Springtails Wiki: Springtails, with the evidence. Species pages, care cards, an idle game and a 3D anatomy explorer." width="380"></a><br>
 <a href="https://springtails.wiki/"><b>Springtails Wiki</b></a><br>
-A springtail wiki, built<br>
-entirely with 100x
-</td></tr></table>
-<br clear="all">
-
-<table align="left"><tr><td>
+A springtail wiki, built entirely with 100x
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <a href="https://bubblewrapapp.com/"><img src="docs/img/built/shot-bubblewrap.jpg" alt="BubbleWrap: a grid of pixel art bubbles that play music when popped, with a track list, effects and a mixer." width="380"></a><br>
 <a href="https://bubblewrapapp.com/"><b>BubbleWrap</b></a><br>
-A pixel art music app,<br>
-built entirely with 100x
-</td></tr></table>
-<table align="left"><tr><td>
+A pixel art music app, built entirely with 100x
+</td>
+<td width="50%" valign="top">
 <a href="https://goldtraderdesk.com/"><img src="docs/img/built/shot-goldtraderdesk.jpg" alt="Gold Trader Desk: a live XAU/USD price chart with upcoming events, and a panel to challenge a trade." width="380"></a><br>
 <a href="https://goldtraderdesk.com/"><b>Gold Trader Desk</b></a><br>
-A gold trading app, built<br>
-entirely with 100x
-</td></tr></table>
-<br clear="all">
-
-<table align="left"><tr><td>
+A gold trading app, built entirely with 100x
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <img src="docs/img/built/shot-phantom.jpg" alt="Phantom: a signature with numbered pen strokes traced over a photo, with a list of pictures on the left and the strokes on the right." width="380"><br>
 <b>Phantom</b><br>
-A Swift Mac app that forensic<br>
-experts use to analyze<br>
-handwriting, built with 100x<br>
-assistance
-</td></tr></table>
-<table align="left"><tr><td>
+A Swift Mac app that forensic experts use to analyze handwriting, built with 100x assistance
+</td>
+<td width="50%" valign="top">
 <img src="docs/img/built/shot-optionsflow.jpg" alt="OptionsFlow: an option chain table of calls and puts by strike next to a profit and loss chart." width="380"><br>
 <b>OptionsFlow</b><br>
-A real-time option chain tool in<br>
-React used by quant firms, built<br>
-with 100x assistance
-</td></tr></table>
-<br clear="all">
-
-<table align="left"><tr><td>
+A real-time option chain tool in React used by quant firms, built with 100x assistance
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 <img src="docs/img/built/shot-skynet.jpg" alt="Skynet: a dark home screen with a list of apps along the top, one item that needs attention, a network graph, and tiles for incidents, machines, commitments and runs." width="380"><br>
 <b>Skynet</b><br>
-A project management tool built on<br>
-Blueprint and Encore, with 100x<br>
-assistance
-</td></tr></table>
-<table align="left"><tr><td>
+A project management tool built on Blueprint and Encore, with 100x assistance
+</td>
+<td width="50%" valign="top">
 <img src="docs/img/built/shot-boneworks.jpg" alt="Boneworks: six steps from a one-sentence brief to a picture, a 3D model, a skeleton with skin, animations and the character in a game." width="380"><br>
 <b>Boneworks</b><br>
-A text-to-3D pipeline that models,<br>
-skins, rigs and animates characters,<br>
-built with 100x assistance
-</td></tr></table>
-<br clear="all">
+A text-to-3D pipeline that models, skins, rigs and animates characters, built with 100x assistance
+</td>
+</tr>
+</table>
 
 <p align="center">
   <a href="mailto:theory@deadinternet.com"><img src="docs/img/banners/built.png" width="760" alt="Projects: built something with 100x? Send it to theory@deadinternet.com"></a>
@@ -316,6 +334,16 @@ built with 100x assistance
 - **For a first look**, `/100x-mockup` takes about 15 minutes. It skips the review and says so.
 - **On a smaller plan**, `100x config preset lite --global` does one polish pass and two review rounds instead of three and five. The proof checks stay.
 - **Not for small things.** For a one-line fix or a question, ask your agent directly. 100x is for a job that deserves a plan, a test and a review.
+
+## What it touches
+
+The short version of [SECURITY.md](SECURITY.md#what-the-tool-does-on-your-machine), which has the full list and names the test that pins each line.
+
+- **Writes** to `.100x/` and `verify/ledger.tsv` in your project, and to `~/.100x`, `~/.local/bin` and one link per skill in `~/.agents/skills`. `100x install --uninstall` removes only what the installer made.
+- **Runs** `git`, `npm`, `gh`, Chromium and your project's own commands, with your permissions. It is not a sandbox. In a project someone sent you, read `verify/ledger.tsv` before you run `100x verify run`.
+- **Downloads** only pinned packages, each checked against a SHA-512 hash, and only when you run `100x browsers` or `100x helper setup`.
+- **Sends nothing to a server of its own**, and has no analytics. Your agent app still talks to its model provider, and so does the second model that reviews the work.
+- **Never** goes live without you asking, registers a service or a cron job, or writes your shell profile. The one thing that restarts work by itself is a watchdog, and it needs an end time.
 
 ## Install
 
@@ -432,6 +460,14 @@ Give it a clock and it keeps working in rounds until the time is up. Each round 
 
 **Does it change my model or settings?** No. It never switches your model, effort level or sign-in. `/100x-setup` only writes 100x's own settings.
 
+**Does my code leave my machine?** Only the way it already does. Your agent app sends your project to its model provider, and the second model that reviews the work gets the code and the screenshots it needs to judge. 100x adds no server of its own. [What it touches](#what-it-touches) lists the rest.
+
+**Can I use it on a project that already exists?** Yes. The common job is adding a feature to an app you have: it reads the code, writes down what "works" means for that feature, then builds and checks it. A small app from scratch works the same way.
+
+**How is this different from asking my agent to write tests?** The agent writes its own tests and then judges its own result. Here the properties are written down before the build, each one has to fail once on a planted bug before it counts, a second model reviews the work, and the report is written by code from saved evidence. `100x finish` refuses when a piece is missing.
+
+**Which agents does it work with?** The install covers Claude Code, Cursor, Codex, Pi, OpenCode and Grok by name, and any app that loads a `SKILL.md` folder should work. [Every app and how it calls a skill](docs/harnesses.md).
+
 **Where do runs live?** In a hidden `.100x/` folder in each project (git ignores it), and a gallery of finished runs in `~/.100x`.
 
 <p align="center">
@@ -450,7 +486,8 @@ Give it a clock and it keeps working in rounds until the time is up. Each round 
 | [Setup and plans](docs/plans-and-setup.md) | recommended Claude Code setup, the lite preset, setups for each plan |
 | [Settings](docs/settings.md) | every config key |
 | [CLI and file layout](docs/cli.md) | every `100x` command, and where files live |
-| [Inside the skills, verifying](docs/contributing.md) | how the repo is laid out, and how to test it |
+| [Worked examples](docs/examples/stock-comparison-prompt.md) | the whole prompt for the stock chart, the [budget app](docs/examples/budget-app-prompt.md) prompt, and [what a reviewer found in this README](docs/examples/readme-review.md) |
+| [Contributing, in depth](docs/contributing.md) | how the repo is laid out, what each CI check proves, and how to test your change |
 | [Design notes](docs/design.md) | why 100x works this way |
 | [Security](SECURITY.md) | how to report a problem, what the tool touches on your machine, how to check a release |
 

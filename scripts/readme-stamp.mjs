@@ -15,7 +15,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export const PICTURE = path.join(ROOT, 'docs', 'img', 'morning-gallery.jpg');
 export const STAMP = path.join(ROOT, 'docs', 'img', 'morning-gallery.stamp');
 
-const sha = (data) => crypto.createHash('sha1').update(data).digest('hex');
+const sha = (data) => crypto.createHash('sha256').update(data).digest('hex');
 
 // Three made-up runs for the README picture: a game, a business app and a phone app, each with a real-looking screenshot from docs/img/readme-art.
 // Their folders are written once under the temporary folder, so the page links files that exist. The runs are made up and say so in the README.

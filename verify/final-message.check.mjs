@@ -72,7 +72,7 @@ function entryOf(s) {
     asks: s.asks ? { closed: 2, total: 3 } : { closed: 0, total: 0 },
     work: s.work ? { minutes: 120, totalMinutes: 180, rounds: 4 } : undefined,
     nextAsks: NEXT.slice(0, s.nextAsks).map(b),
-    path: '/tmp/glow-verify',
+    path: '/srv/glow-verify',
   };
 }
 
@@ -285,7 +285,7 @@ const model = {
       name: 'every-fact-is-kept',
       holds: (s) => {
         const text = summaryOf(s);
-        const must = ['Run: npm start', ...(s.url ? ['Open: http://localhost:5173'] : []), `The moment: ${MOMENT.replace(/\.$/, '')}`, 'Report: file:///tmp/glow-verify/.100x/REPORT.html', 'Review'];
+        const must = ['Run: npm start', ...(s.url ? ['Open: http://localhost:5173'] : []), `The moment: ${MOMENT.replace(/\.$/, '')}`, 'Report: file:///srv/glow-verify/.100x/REPORT.html', 'Review'];
         for (const check of CHECKS.slice(0, s.checks)) must.push(check.summary);
         if (s.review === 'reviewed' && s.rounds !== 'none') {
           must.push('Judge rounds: 2 of 3 done', 'Looked at: the code and how it behaves');
@@ -352,8 +352,8 @@ const model = {
       name: 'no-memory-between-calls',
       holds: (s) => {
         let other = '';
-        try { other = chatSummary({ ...entryOf(s), title: 'Another run', path: '/tmp/another-run', moment: 'Something else happens', tryFirst: ['One', 'Two'], url: 'http://localhost:9999' }); } catch { /* named elsewhere */ }
-        if (other && !(other.startsWith('Another run:') && other.includes('/tmp/another-run/.100x/REPORT.html') && other.includes('Something else happens'))) return 'a call after an earlier run showed pieces of the earlier run';
+        try { other = chatSummary({ ...entryOf(s), title: 'Another run', path: '/srv/another-run', moment: 'Something else happens', tryFirst: ['One', 'Two'], url: 'http://localhost:9999' }); } catch { /* named elsewhere */ }
+        if (other && !(other.startsWith('Another run:') && other.includes('/srv/another-run/.100x/REPORT.html') && other.includes('Something else happens'))) return 'a call after an earlier run showed pieces of the earlier run';
         return buildOf(s) === summaryOf(s) || 'a call for another run left something behind in this one';
       },
     },

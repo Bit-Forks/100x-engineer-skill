@@ -24,7 +24,8 @@
 [![license: MIT](docs/img/badges/license.svg)](LICENSE)
 ![status: beta](docs/img/badges/status.svg)
 [![Stars](https://img.shields.io/github/stars/DeadInternetStudios/100x-engineer-skill?style=social)](https://github.com/DeadInternetStudios/100x-engineer-skill/stargazers)
-![GitHub Sponsors](https://img.shields.io/github/sponsors/DeadInternetStudios)
+[![GitHub Sponsors](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fsponsors.json)](https://github.com/sponsors/DeadInternetStudios)
+[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/DeadInternetStudios)
 
 [![OpenSSF Best Practices](https://img.shields.io/badge/OpenSSF_Best_Practices-Passing_%C2%B7_Baseline_1-brightgreen)](https://www.bestpractices.dev/projects/17870)
 [![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/DeadInternetStudios/100x-engineer-skill/badge)](https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill)

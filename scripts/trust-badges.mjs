@@ -1,12 +1,7 @@
-// The trust badges of the 19 translations. The English badges are checked separately below. Each badge here stands for a gate somebody has seen green on this repository,
-// so a badge is added in the change that shows the gate green, and never before. The copies are written from this list and never by hand,
-// and test/trust-badges.test.mjs fails when one of them differs.
-//
-// Two rows. The `main` row would sit right under the `ci` badge, in the same line of badges, and it is empty: every badge this file writes
-// stands for a security judgement, so they all go in the `security` row, a paragraph of its own under that line, and the row does not wrap into
-// the others. That row holds one badge for the two levels the project earned on bestpractices.dev (the passing level, whose every criterion is
-// answered, and Baseline Level 1, whose 24 criteria are answered on the same project), the gates that watch the code (Scorecard, SonarCloud,
-// CodeRabbit) and two of the audits skills.sh published for the `100x` skill.
+// The English README defines the two responsive rows. Translations use
+// the same targets, pictures and layout, with their own accessible text.
+// The previous Shields catalogue below is retained for checks of report
+// sources and for migrating older copies. Never write it into a new page.
 //
 //   node scripts/trust-badges.mjs            check English and write the translations
 //   node scripts/trust-badges.mjs --check    say which copies differ, and exit 1 when one does
@@ -21,7 +16,7 @@ export const SLUG = 'DeadInternetStudios/100x-engineer-skill';
 
 export const USAGE = `Usage: node scripts/trust-badges.mjs [--check]
 
-Checks the generated English badges and writes the trust badges of every translation in i18n/.
+Checks the English badges and refreshes the generated translations and artwork.
 With --check it changes nothing and prints the files that differ.
 Exit 0: English matches and translations match or were updated. Exit 1: English differs or --check found a stale translation.`;
 
@@ -195,14 +190,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       console.error('The English studio badges differ. Check readme.spec.json and rebuild the README.');
       process.exitCode = 1;
     }
-    const translations = COPIES.filter((file) => file !== 'README.md');
-    const stale = translations.filter((file) => !holds(fs.readFileSync(path.join(ROOT, file), 'utf8')));
-    if (args.includes('--check')) {
-      for (const file of stale) console.log(`${file} has not got the trust badges. Run node scripts/trust-badges.mjs`);
-      if (stale.length) process.exitCode = 1;
-    } else {
-      for (const file of stale) fs.writeFileSync(path.join(ROOT, file), withBadges(fs.readFileSync(path.join(ROOT, file), 'utf8')));
-      console.log(`wrote the trust badges into ${stale.length} of ${translations.length} translations`);
+    if (!process.exitCode) {
+      const { build } = await import('./readme-locales.mjs');
+      const check = args.includes('--check');
+      const changed = build(check);
+      if (check && changed.length) {
+        console.error(changed.join('\n') + '\nRun node scripts/readme-locales.mjs');
+        process.exitCode = 1;
+      } else if (!check) console.log(changed.length + ' translation files refreshed');
     }
   }
 }

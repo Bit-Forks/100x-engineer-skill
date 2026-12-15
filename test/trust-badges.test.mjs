@@ -35,23 +35,12 @@ test('two rows under the English title preserve the reports and both responsive 
   assert.equal(studioHolds('<details>\n\n' + text + '\n\n</details>', reports), false);
 });
 
-test('the 19 translations carry the main badges right under the ci badge, and the security row as a paragraph of its own under that line', () => {
-  assert.ok(COPIES.length >= 20, 'the README and the 19 translations');
-  const main = rowOf('main').map((badge) => badge.markdown);
-  const security = rowOf('security').map((badge) => badge.markdown);
-  assert.equal(COPIES.filter((file) => file !== 'README.md').length, 19);
-  for (const file of COPIES.filter((file) => file !== 'README.md')) {
-    const lines = fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n');
-    const at = lines.findIndex((line) => line.startsWith(ANCHOR));
-    assert.ok(at >= 0, `${file} has the ci badge`);
-    assert.deepEqual(lines.slice(at + 1, at + 1 + main.length), main, `${file} lacks the main badges. Run node scripts/trust-badges.mjs`);
-    const end = lines.indexOf('', at);
-    assert.ok(end > at + main.length, `${file}: the line of badges ends with a blank line`);
-    assert.deepEqual(lines.slice(end + 1, end + 1 + security.length), security, `${file} lacks the security row. Run node scripts/trust-badges.mjs`);
-    assert.equal(lines[end + 1 + security.length], '', `${file}: the security row is a paragraph of its own, with a blank line after it`);
-    assert.ok(!lines.slice(at, end).some((line) => security.includes(line)), `${file}: no security badge sits in the line of the other badges`);
-    assert.ok(!lines.some((line) => line.startsWith('[![Snyk](')), `${file}: the Snyk badge is not in the README`);
-  }
+test('all localized badge links, image sources and row breaks match English', () => {
+  const pins = file => fs.readFileSync(path.join(ROOT, file), 'utf8').split('# 100x ENGINEER SKILL\n\n')[1].split('\n\n')[0]
+    .replace(/((?:href|src)=")\.\.\//g, '$1').replace(/ (?:title|alt)="[^"]+"/g, '');
+  const canonical = pins('README.md');
+  assert.equal(COPIES.length, 20);
+  for (const file of COPIES) assert.equal(pins(file), canonical, file);
 });
 
 test('one OpenSSF badge stands for both levels this project earned, and it sits in the security row', () => {

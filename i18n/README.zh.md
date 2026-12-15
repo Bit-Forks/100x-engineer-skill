@@ -1,150 +1,144 @@
-<div align="center">
+<!-- Built with github-readmes. The pictures are generated files, edit the spec and build again. -->
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../docs/img/brand/mask-dark.png">
-  <img src="../docs/img/brand/mask.png" alt="一张盖伊·福克斯面具" width="220">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../docs/img/readme/zh/100x.lg.still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/zh/100x.sm.still.svg">
+    <source media="(min-width: 760px)" srcset="../docs/img/readme/zh/100x.lg.svg">
+    <img src="../docs/img/readme/zh/100x.sm.svg" alt="100x Engineer Skill · 为编程智能体提供形式化验证 · 在 Cursor/SpaceXSI 研发了 18 个月 · Guy Fawkes 夜晚蓝色城市上空的面具">
+  </picture>
+</p>
+
+<div align="center">
 
 # 100x ENGINEER SKILL
 
 <p align="center">
-  <a href="https://upstar.dev/t/agent-skills/week/2026-11-23"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/award/agent-skills-dark.svg"><img alt="Upstar: #1 Riser Of The Week in Agent skills, November 23 to 29, 2026" src="https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/award/agent-skills.svg" width="250" height="55"></picture></a>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=dark&lang=en">
-    <source media="(prefers-color-scheme: light)" srcset="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=light&lang=en">
-    <img alt="GitNova: Seismic Peak, Mag 8.3" src="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=dark&lang=en" width="384">
-  </picture>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="版本: 0.1.8 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../docs/img/badges/release.svg" alt="版本: 0.1.8 · beta"></picture></a>
+<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../docs/img/badges/node.svg" alt="node: ≥ 22"></picture></a>
+<a href="../LICENSE" title="许可证: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../docs/img/badges/license.svg" alt="许可证: MIT"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="GitHub 星标数"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="GitHub 星标数"></picture></a>
+<br>
+<a href="https://github.com/sponsors/DeadInternetStudios" title="GitHub Sponsors"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=sm" alt="GitHub Sponsors"></picture></a>
+<a href="https://coderabbit.ai" title="CodeRabbit 代码评审次数"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="CodeRabbit 代码评审次数"></picture></a>
+<a href="../readme/checks.md" title="Trust Hub 和 Socket 的安全审核"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="Trust Hub 和 Socket 的安全审核"></picture></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
 </p>
 
-### 告别“差不多能用”的 AI 编程
+*100x 帮你的编程智能体把活干完*
 
-[![ci](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml)
-[![版本：0.1.8](../docs/img/badges/release.svg)](https://github.com/DeadInternetStudios/100x-engineer-skill/releases)
-[![node: ≥ 22](../docs/img/badges/node.svg)](https://nodejs.org/)
-[![许可证：MIT](../docs/img/badges/license.svg)](../LICENSE)
-![状态：测试版](../docs/img/badges/status.svg)
-[![Stars](https://img.shields.io/github/stars/DeadInternetStudios/100x-engineer-skill?style=social)](https://github.com/DeadInternetStudios/100x-engineer-skill/stargazers)
-[![GitHub Sponsors](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fsponsors.json)](https://github.com/sponsors/DeadInternetStudios)
-[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/DeadInternetStudios)
+</div>
 
-[![OpenSSF Best Practices](https://img.shields.io/badge/OpenSSF_Best_Practices-Passing_%C2%B7_Baseline_1-brightgreen)](https://www.bestpractices.dev/projects/17870)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/DeadInternetStudios/100x-engineer-skill/badge)](https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill)
-[![SonarCloud quality gate](https://sonarcloud.io/api/project_badges/measure?project=DeadInternetStudios_100x-engineer-skill&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=DeadInternetStudios_100x-engineer-skill)
-[![CodeRabbit reviews](https://img.shields.io/coderabbit/prs/github/DeadInternetStudios/100x-engineer-skill?labelColor=171717&color=FF570A&label=CodeRabbit+reviews)](https://coderabbit.ai)
-[![Gen Agent Trust Hub](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fath.json)](https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/agent-trust-hub)
-[![Socket Security](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fsocket.json)](https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/socket)
+智能体说做完了。你点了一下新按钮，什么反应都没有。
 
-*100x 是一位前 Cursor 工程师创建的技能，能把提示词变成经过形式化验证、可用于生产的代码。*
+**用自己的话告诉智能体你想要什么。** 有了 100x，它会制订计划、实现功能，再亲自试一遍。按钮没反应，它就接着修。
+
+*100x 从 Lauren Tan 的 [pstack](https://github.com/cursor/plugins/tree/main/pstack) 演进而来*
+
+**[快速上手](#快速上手)** · [安装](#安装) · [工作流程](#你会得到什么) · [文档](#文档)
+
+### 用 100x 做的项目
+
+我用 100x 开发了 [**dollarflow.com**](https://dollarflow.com/)，在这里你可以把股价和估算的公允价值放在一起比较。
 
 <p align="center">
-  <a href="../README.md#sponsors-wanted"><img src="../docs/img/banners/zh/sponsors.png" width="760" alt="寻找赞助商。您公司的横幅将出现在我所有 skill 上。"></a>
+  <img src="../readme/pictures/dollarflow-home.webp" width="398" alt="DollarFlow将Apple的估值与其历史价值、同类公司以及整个市场进行比较">
+  <img src="../readme/pictures/dollarflow-valuation.webp" width="398" alt="DollarFlow 图表展示 Apple 股价和估算公允价值随时间的变化">
+</p>
+
+<details>
+<summary>使用100x构建的更多项目<br>&nbsp;</summary>
+
+| 产品展示 | 用 100x 做的项目 |
+|---|---|
+| [Gold Trader Desk](https://goldtraderdesk.com/)<br>黄金交易应用程序 | 完全地<br>[截图](../readme/pictures/shot-goldtraderdesk.jpg) |
+| Phantom<br>法医笔迹分析 | 部分<br>[截图](../readme/pictures/shot-phantom.jpg) |
+| OptionsFlow<br>实时期权链 | 部分<br>[截图](../readme/pictures/shot-optionsflow.jpg) |
+| Skynet<br>项目管理 | 部分<br>[截图](../readme/pictures/shot-skynet.jpg) |
+| Boneworks<br>从文本生成 3D 字符 | 部分<br>[截图](../readme/pictures/shot-boneworks.jpg) |
+
+</details>
+
+## 快速上手
+
+请为 macOS、Linux 或 Windows [安装指定版本](../docs/install.md#install-a-pinned-release)。这些命令会先校验下载的文件再安装。然后在编程智能体里打开项目，执行一次初始化命令。
+
+```text
+/100x-setup
+```
+
+给代理一项任务，您可以在返回时进行测试。
+
+```text
+/100x 在我的股市研究应用里，让我能把任意股票和标普 500 做对比
+```
+
+Codex → `$100x-setup` · `$100x`<br>Pi → `/skill:100x-setup` · `/skill:100x`<br>OpenCode · Windsurf → `@100x-setup` · `@100x`<br>[查找你的智能体](../docs/harnesses.md)
+
+**一项典型的任务需要几个小时。**要在大约 15 分钟内查看原型，请使用`/100x-mockup`。此模式跳过独立审查。 [费用](#代价是什么) · [文件及权限](#文件和权限)
+
+<div align="center">
+
+<p align="center">
+  <a href="#寻找赞助商"><img src="../docs/img/banners/zh/sponsors.png" width="760" alt="寻找赞助商。您公司的横幅将出现在我所有 skill 上。"></a>
 </p>
 
 <sub><a href="../README.md">English</a> · <a href="README.es.md">Español</a> · <b>中文</b> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ko.md">한국어</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.bn.md">বাংলা</a> · <a href="README.it.md">Italiano</a> · <a href="README.pl.md">Polski</a> · <a href="README.th.md">ไทย</a> · <a href="README.uk.md">Українська</a> · <a href="README.nl.md">Nederlands</a></sub>
 
 </div>
 
-你的智能体说做完了。你打开一看，*好像*能用。看起来总是没问题，可就是差那么一点，没法直接上线。
+## 你会得到什么
 
-**100x 让你的编程智能体搞定开发的最后 10%。**
-
-**它把工作拆成小模块，对每个模块做形式化验证，再检查这些模块能否一起工作。**
-
-它是一个开源技能（skill），支持 Claude Code、Cursor 和 Codex。交给它一件事，比如给你的应用加一个功能，或者从零做一个小应用。它会规划、构建、打磨，并测试最关键的部分。再由第二个 AI 模型来审查。最后你会拿到一份报告，里面有截图、测试结果和所有还没解决的问题。
+复杂项目的最后 10% 通常是需要与代理进行最多交流的部分。股票图表可能看起来正确，但在没有人亏损的一天仍然显示崩盘。
 
 <p align="center">
-  <a href="#安装"><img src="../docs/img/banners/zh/install.png" width="760" alt="安装：/100x-setup · Codex: $100x-setup · Pi: /skill:100x-setup。支持 Claude Code、Cursor、Codex、Grok 或 Pi，需要 Node 22 或更高版本。"></a>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../docs/img/readme/zh/workflow.lg.still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/zh/workflow.sm.still.svg">
+    <source media="(min-width: 760px)" srcset="../docs/img/readme/zh/workflow.lg.svg">
+    <img src="../docs/img/readme/zh/workflow.sm.svg" alt="规划 — 确定测试内容 · 开发 — 先试风险最大的部分 · 评审 — 请另一个模型检查 · 报告 — 展示验证依据">
+  </picture>
 </p>
 
-<!-- Benchmark headline goes here: one line and one picture, the same agent with and without 100x, with a link to the method. -->
-
-## 形式化验证，一次一个小模块
-
-没有人会一次性对整个应用做形式化验证。但几乎所有设计良好的软件都由小模块组成，而小模块有一些可以精确陈述、并能完整检查的东西。100x 会把它们写下来，逐条检查，再检查这些模块能否一起工作。这是默认行为。
-
-### 每个模块的六个问题
-
-| 问题 | 要写下什么 |
-|---|---|
-| 状态 | 可能存在什么 |
-| 转换 | 它能怎样变化 |
-| 前置条件 | 什么时候允许执行某一步 |
-| 后置条件 | 执行某一步之后什么必须成立 |
-| 不变式 | 什么始终成立 |
-| 活性 | 什么最终必须发生，以及它依赖什么假设 |
-
-提示词用平实的句子回答这六个问题。然后 100x 构建一个运行你真实函数的小模型，由检查器遍历模型能到达的每一个状态。出问题时，它会打印出到达问题所需的最短步骤。
-
-### 小模块可以累积成大系统
+代理完成后打开`.100x/REPORT.html`。尝试该功能，检查屏幕截图，查看运行了哪些检查并阅读审阅者的评论。本报告使用示例项目。
 
 <p align="center">
-  <img src="../docs/img/diagrams/verified-blocks.svg" width="520" alt="经过验证的小模块。每个模块陈述六条性质并单独检查：拆分账单、订单、退款。模块之间的衔接处也会检查。真实的模块随后在一个系统模型里一起运行。当下面的代码变化时，台账会把证明标记为过期。">
+  <img src="../readme/pictures/morning-gallery.jpg" width="840" alt="示例报告，包含三个项目的预览、每个项目的结论以及测试说明">
 </p>
 
-每个模块单独检查，所以失败只会指向一个很小的地方。衔接处同样要检查：一个模块交出的东西必须满足下一个模块的规则。然后真实的模块在一个模型里一起运行，检查器遍历整体的每个状态。检查过的模块加上检查过的衔接，合起来就是你可以信任的软件。模块不会白白证明衔接，所以 100x 两者都检查。
+你离开时，智能体会[记录决策](../docs/pipeline.md)，并把检查项保存在 `verify/ledger.tsv` 中。每项检查都必须先抓到一个故意引入的错误才算有效。相关代码改动后，需要重新检查。
 
-### 它会一直保持成立
+<details>
+<summary>形式化验证涵盖哪些内容<br>&nbsp;</summary>
 
-台账是 `verify/ledger.tsv`，放在你的仓库里，所以会跟着每个分支走。每一行保存它所覆盖代码的哈希值。改动这些代码后，这一行就会过期，直到有人读过改动、运行检查并同步。每条性质必须先在一个故意植入的错误上失败一次，才算数。`100x finish` 会拒绝过期、损坏或从未失败过的性质。当智能体要改动没有任何规则覆盖的代码时，`100x verify cover` 会回答 `NO RULE`，这就启动了流程。
+100x 会把你的需求转换成**不变量**，也就是每次修改后都必须成立的规则，再用形式化验证来检查它们。
 
-```text
-$ 100x verify run
-pass  split-keeps-every-cent. invariant, exhaustive, exit 0
+想象一下一个可以分摊餐厅账单的应用程序。一条规则是所有个人付款的总和必须等于账单加上小费，精确到最后一分。另一条规则是任何付款都不能为负数。
 
-# someone swaps Math.floor for Math.round in the split
-$ 100x verify status
-stale   split-keeps-every-cent  the covered code changed after the last sync
+100x 先为程序中一小块代码的[六项性质](../docs/verification.md#the-six-properties)建立模型，拿真实函数的行为与模型对照，再检查[各部分之间传递的数据](../docs/verification.md#blocks-and-the-system)。验证结果仅适用于该模型和实际检查过的输入。
 
-$ 100x verify run
-FAIL  inv:shares-keep-every-cent. a cent was lost or made. Steps: set-bill(1), set-people(2), compute
-```
-
-<sub>来自一个小型小费分账工具，在临时仓库中手动运行</sub>
-
-### 这里的“已验证”是什么意思
-
-- **穷尽**(`exhaustive`)：模型的每个状态都被访问过，所以这条性质在该模型及其范围内成立
-- **有界**(`bounded`)：搜索触到了上限，在已看到的范围内没有发现问题，这不是证明，而且活性绝不会在有界搜索上下结论
-- **抽样**(`sampled`)：挑选或随机的用例，擅长发现错误，对其余部分则无话可说
-
-通过意味着模型和检查所运行的真实函数都没问题。布局和文案没有可陈述的内容，所以它们获得一条带理由的豁免记录，`100x finish` 会列出每条豁免所放过的代码。想跳过全部这些，在需求里写 `no verification`，或运行 `100x config set verify.enabled false`。报告随后会写明没有验证任何东西。[详细说明](../docs/verification.md)。
+</details>
 
 ## 为什么智能体总停在“差不多能用”
 
-出问题的地方有三个，100x 对每个都有解法。下面的例子都用同一个请求：
-
-> 在我的股市研究应用里，让我能把任意股票和标普 500 做对比
+从快速开始考虑股票图表。此示例使用一个虚构的应用程序。
 
 ### 1. 没人写下“能用”到底指什么
 
-请求只有一行。在动手之前，100x 会先写出你在有一小时空闲时才会写的那份提示词。它定下目标、规则、风险最大的部分，以及每项要求怎么检查。在这个例子里，它提前发现了一个坑：如果图表不按拆股做调整，拆股看起来就像亏损。
-
-<p align="center">
-  <img src="../docs/img/diagrams/prompt-step.svg" width="720" alt="你输入“在我的股市研究应用里，让我能把任意股票和标普 500 做对比”，100x 先写出一份约 1000 词的完整提示词。以下为节选。目标：两条线都在第一个共同交易日从 0% 起步。规则：用共同起点算涨跌幅，而不是价格。风险：拆股会显示成虚假的亏损。要求：9 项，其中两项是必须先失败的测试。硬测试：一拆二的拆股显示 0% 变化。禁止：在同一坐标轴上画原始价格。关键时刻：输入股票代码，两条线都从 0% 起步。评审：跨越拆股时，结果和手算一致吗？">
-</p>
-
-<p align="center"><a href="../docs/examples/stock-comparison-prompt.md">阅读完整提示词</a></p>
+经过一拆二的股票分割后，每股价格可以下跌一半，而投资者却不会损失一分钱。未经调整的价格图表显示价格暴跌。在写代码之前，100x用[可测试的规范](../docs/examples/stock-comparison-prompt.md)描述如何处理分割。
 
 ### 2. 智能体自己检查自己的工作
 
-模型检查自己的工作，会漏掉自己的错误。100x 让第二个模型分几轮审查代码和界面。构建者要么修复每条发现，要么写下为什么不同意。在这个例子里，提示词点名了新上市股票这种情况，并要求审查者重点施压，但构建者的测试只用了老股票。审查者试了一只今年上市的股票，发现指数线早了五个月开始。
+审阅者尝试了最近上市的股票。指数线比股票线早几个月开始，这使得比较具有误导性。编码代理使两条线路在它们有共同点的第一天开始，并添加一个测试。
 
-<p align="center">
-  <img src="../docs/img/diagrams/review-catch.svg" width="720" alt="股票对比图表的审查示意。修复前：标普 500 线比股票线早 5 个月开始，两条线没有共同起点。第二个模型指出了这一点。修复后：两条线都在两者都有价格的第一天从 0% 起步。现在只要起始日期不同，就有一项测试会失败，而这项测试通过了。">
-</p>
-
-上面是示意。来个真实的：你正在读的这份 README 就经过了 100x。它的审查者在第一轮指出了 9 个问题，从 20 个失效的语言链接，到在手机上太小的标签。修好了 7 个，另外 2 个留到公开发布时处理。[看看它发现了什么](../docs/examples/readme-review.md)。
+在[审阅之前README](../docs/examples/readme-review.md)的时候，审稿人故意断开了翻译链接，结果发现测试还是通过了。它还检查了手机屏幕上的标签。
 
 ### 3. 总结靠记忆
 
-智能体说“做完了”时，报告的是它记得的东西。100x 边做边保存证据：截图、测试输出、审查者的发现。最后由代码根据这些文件写总结；只要有一项要求没有证据，或者少了一项检查，`100x finish` 就拒绝写。下面是股票图表这次运行结束时的消息。这个研究应用是虚构的，所以这次运行是示意。
-
-<p align="center">
-  <img src="../docs/img/diagrams/final-message.svg" width="560" alt="示意的股票图表运行的最终消息，由 100x finish 根据保存的结果打印。下面附有相同内容的纯文本。">
-</p>
+`100x finish` 根据已保存的证据生成摘要。标为已完成的需求必须有证据。放弃的需求则要写明原因。下面是用模拟运行数据生成的股价图表示例输出。
 
 <details>
-<summary>同一条消息的纯文本</summary>
+<summary>阅读样本报告<br>&nbsp;</summary>
 
 ```text
 Compare with the S&P 500: ready to ship.
@@ -171,155 +165,56 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 
 </details>
 
-- **关键时刻（The moment）：** 让你想要它的那一件事
-- **不能坏（Must not break）：** 硬测试，以及它是否通过
-- **审查（Review）：** 第二个模型指出了什么，构建者又是怎么处理的
-- **要求（Asks）：** 来自提示词的需求，每项都要有证据才能关闭
-- **下一步可能的要求（Next likely asks）：** 你接下来大概会提的需求，已经做好或已列出
+## 测试漏掉了什么
 
-## 发一条消息，然后走开
-
-把同一个请求画成时间线。手动做时，你要不停回来回答问题、抓错误。用 100x，你只发一条消息，回来时看报告就行。蓝色是你，琥珀色是第二个模型。时间是我们编的。
+[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/)从付款示例里删掉了[整数检查](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26)。测试全部通过，因为没有一项测试用到了非整数金额。
 
 <p align="center">
-  <img src="../docs/img/diagrams/by-hand-feature.svg" width="720" alt="添加股票对比图表的运行示意。手动做时，你发了五条消息，还要回来回答一个关于较短价格历史的问题。用 100x，你只发一个请求。智能体测试一拆二的拆股不会显示亏损，第二个模型发现图表起始日期不一致。报告展示修正后的图表和测试结果。">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/zh/payment.still.svg">
+    <img src="../docs/img/readme/zh/payment.svg" width="400" align="top" alt="非整数付款 · 缺少整数检查时， 订单会接受 pay(1.5) · FAIL  guard:pay · 修复 · pay · 恢复整数检查后， 订单会拒绝 pay(1.5)">
+  </picture>
+  <img src="../docs/img/readme/zh/defects.svg" width="400" align="top" alt="检测出的预设缺陷 · 原检查器 77 / 95 · 改进后的检查器 95 / 95 · 同一个订单示例，同一组改动">
 </p>
+
+我们逐一测试了 95 处改动。原检查器检出了 **77/95**。重写检查时，我们已经知道漏掉了哪些错误。新检查器在同一组改动中检出了 **95/95**。这说明我们补上了已知的漏洞。对于没有测试过的错误，这个结果说明不了什么。
+
+[看实验](../docs/verification.md#what-a-pass-can-hide)·[看回归测试](../test/property-checker-strength.test.mjs)
 
 <details>
-<summary>从零做一个小应用也是一样</summary>
+<summary>在存储库的本地副本中重现错误<br>&nbsp;</summary>
 
-<p align="center">
-  <img src="../docs/img/diagrams/by-hand-app.svg" width="720" alt="过夜构建示意。手动做时，你发了五条消息，醒来还要回答一个数据库问题。用 100x，你只发一份需求，报告在凌晨 2:15 就绪，早上你就能试用这个记账应用。">
-</p>
+运行原始示例。
 
-记账应用的提示词，只从四个词写出来：[make me a budget app](../docs/examples/budget-app-prompt.md)。
+```sh
+node skills/100x/assets/property-checker.mjs
+```
 
-</details>
-
-<details>
-<summary>一次运行的全部八个步骤</summary>
-
-| 步骤 | 发生什么 |
-|---|---|
-| 1. 规划 | 你的智能体写一份详细的提示词，写清楚要做什么，以及每项请求怎么检查。 |
-| 2. 核心 | 先尝试风险最大的部分，趁还有时间改计划。 |
-| 3. 构建 | 做出第一个版本，以及你接下来可能会要的附加功能。 |
-| 4. 打磨 | 打磨布局和细节。每一轮之后，第二个模型都会看截图，指出哪里还弱。 |
-| 5. 测试 | 智能体测试那件一旦出错就会毁掉整个成果的事，比如图表把拆股算错。它先证明这个测试确实能抓到错误。 |
-| 6. 审查 | 第二个模型审查代码和界面。构建者修复每个问题，或者写下为什么可以等、为什么不同意。 |
-| 7. 收尾 | `100x finish` 命令在写报告前检查保存的证据。 |
-| 8. 报告 | 你可以看到结果、亲手试用，并阅读审查者的发现。 |
-
-如果你不在，智能体会记下它做的每个决定，然后继续工作。[阅读完整工作流程](../docs/pipeline.md)。
+复制该文件。在该副本中，从 `pay` 的实现中删除 `!Number.isInteger(amount) ||`。保持模型不变。运行副本并查找 `FAIL  guard:pay` 和 `Steps: pay(1.5)`。
 
 </details>
-
-## 你会得到什么
-
-<div align="center">
-
-<img src="../docs/img/morning-gallery.jpg" alt="报告页面：三个完成的原型，每个都有一张图、一句话说明它是什么、一个结论、评审给出否定时的理由、最值得一看的那个关键时刻，以及运行方法" width="900">
-
-<sub>报告页面，取自三次虚构的运行。真实运行会在每张卡片上放自己的截图。</sub>
-
-</div>
-
-- **功能或应用本身**，以及如何亲手试用
-- **多种屏幕尺寸下的截图**，检查文字溢出、按钮过小、图片模糊和浏览器错误
-- **一个报告页面**（`.100x/REPORT.html`），以及 `~/.100x` 里所有已完成运行的图库
-- **验证台账**，放在你的仓库里：每个模块的性质、每条是否成立，以及它覆盖的代码
-- **一份决策日志**：你不在时 100x 做的每个选择，以及原因
-- **最终消息**，就是上面那条
-
-每次运行只给一个结论：**可以上线**、**还行**或**需要改进**。如果有东西挡住了结论，卡片会写明是什么：100x 发现问题时显示红色，缺少检查时显示琥珀色。
-
----
-
-<div align="center">
-
-## 用 100x 做出的真实产品
-
-<table align="left"><tr><td>
-<a href="https://dollarflow.com/"><img src="../docs/img/built/shot-dollarflow.jpg" alt="DollarFlow：像 Bloomberg 终端，但面向普通人。特斯拉的交易价格比其合理价值高 25%，并与它自己的历史、最接近的同行以及所有公司做对比。" width="380"></a><br>
-<a href="https://dollarflow.com/"><b>DollarFlow</b></a><br>
-股票筛选器，<br>
-借助 100x 构建
-</td></tr></table>
-<table align="left"><tr><td>
-<a href="https://springtails.wiki/"><img src="../docs/img/built/shot-springtails.jpg" alt="Springtails Wiki：关于跳虫，有据可查。物种页面、饲养卡片、一个放置类游戏和一个 3D 解剖浏览器。" width="380"></a><br>
-<a href="https://springtails.wiki/"><b>Springtails Wiki</b></a><br>
-跳虫百科，<br>
-完全用 100x 构建
-</td></tr></table>
-<br clear="all">
-<table align="left"><tr><td>
-<a href="https://bubblewrapapp.com/"><img src="../docs/img/built/shot-bubblewrap.jpg" alt="BubbleWrap：一格格像素风泡泡，戳破时会放音乐，带曲目列表、音效和混音器。" width="380"></a><br>
-<a href="https://bubblewrapapp.com/"><b>BubbleWrap</b></a><br>
-像素风音乐应用，<br>
-完全用 100x 构建
-</td></tr></table>
-<table align="left"><tr><td>
-<a href="https://goldtraderdesk.com/"><img src="../docs/img/built/shot-goldtraderdesk.jpg" alt="Gold Trader Desk：XAU/USD 实时价格图表，附即将发生的事件，以及一个用来质疑交易的面板。" width="380"></a><br>
-<a href="https://goldtraderdesk.com/"><b>Gold Trader Desk</b></a><br>
-黄金交易应用，<br>
-完全用 100x 构建
-</td></tr></table>
-<br clear="all">
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-phantom.jpg" alt="Phantom：照片上的一个签名，叠着编号的笔画轨迹，左边是图片列表，右边是笔画。" width="380"><br>
-<b>Phantom</b><br>
-法证专家用来分析<br>
-笔迹的 Swift Mac 应用，<br>
-借助 100x 构建
-</td></tr></table>
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-optionsflow.jpg" alt="OptionsFlow：按行权价排列看涨和看跌期权的期权链表格，旁边是盈亏图。" width="380"><br>
-<b>OptionsFlow</b><br>
-量化公司在用的 React<br>
-实时期权链工具，<br>
-借助 100x 构建
-</td></tr></table>
-<br clear="all">
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-skynet.jpg" alt="Skynet：深色主页，顶部是一排应用，有一项待处理事项、一张网络图，以及事件、机器、承诺和运行的磁贴。" width="380"><br>
-<b>Skynet</b><br>
-基于 Blueprint 和 Encore<br>
-的项目管理工具，<br>
-借助 100x 构建
-</td></tr></table>
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-boneworks.jpg" alt="Boneworks：从一句话需求到图片、3D 模型、带蒙皮的骨架、动画，再到游戏里的角色，共六步。" width="380"><br>
-<b>Boneworks</b><br>
-文字转 3D 流水线，为角色<br>
-建模、蒙皮、绑定骨骼和制作动画，<br>
-借助 100x 构建
-</td></tr></table>
-<br clear="all">
-
-<p align="center">
-  <a href="mailto:theory@deadinternet.com"><img src="../docs/img/banners/zh/built.png" width="760" alt="项目：用 100x 做了东西？发到 theory@deadinternet.com"></a>
-</p>
-
-</div>
-
----
 
 ## 代价是什么
 
-100x 用时间和用量换取证据。
+如果一项功能需要规划、测试和评审，就用标准模式。只改一行代码时，直接告诉智能体就好。每轮打磨和评审都会消耗更多模型额度。
 
-- **一次正常运行要几个小时。** 每一轮打磨、每一轮审查都是又一个模型在干活，所以一次运行会用掉你套餐里不少额度。
-- **想先看一眼**，`/100x-mockup` 大约 15 分钟。它跳过审查，并会明说。
-- **套餐较小时**，`100x config preset lite --global` 只做一轮打磨和两轮审查，而不是三轮和五轮。证据检查保留。
-- **不适合小事。** 一行的修复或一个问题，直接问你的智能体就好。100x 适合值得规划、测试和审查的工作。
+如果你的配额很小，`100x config preset lite --global`减少细化和审查轮次，同时保留验证步骤。 [计划与设置](../docs/plans-and-setup.md)。
+
+## 文件和权限
+
+100x 以你的用户账号权限执行项目命令。在别人的代码仓库里运行检查前，请先阅读 `verify/ledger.tsv`。工作记录保存在 `.100x/` 和 `verify/` 中。安装程序还会在你的主目录下创建文件和链接。
+
+智能体和评审者会把工作内容发送给各自的模型提供商。100x 没有自己的服务器，也不收集使用统计数据。如果项目已配置部署且你已登录平台，预览版可以自动部署。部署到生产环境需要你明确提出要求。 [文件、权限和下载](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## 安装
 
-你需要 Claude Code、Cursor、Codex、Pi、OpenCode 或 Grok，以及 Node.js 22 或更高版本。
+你需要 Node.js 22 或更高版本，还需要支持 `SKILL.md` 技能的智能体，例如 Claude Code、Cursor、Codex、Pi、OpenCode、Grok。
 
 **1. 安装工具和技能**
 
-工具来自固定在某一个版本和某一个 SHA-256 上的发布版。下载、校验校验和、然后才安装的命令，在 [Install a pinned release](../docs/install.md#install-a-pinned-release) 里，涵盖 macOS、Linux 和 Windows。照着运行即可。最后一条 `100x install` 会把技能链接到你的智能体。如果你用 OpenCode，也运行 `100x install --also opencode`。
+在[docs/harnesses.md](../docs/harnesses.md)中找到您的应用程序。如果是`~/.agents/skills`，则`100x install`就足够了。如果它有自己的文件夹，则 `100x install --also <id>` 也链接该文件夹。
+
+版本号和 SHA-256 校验值都是固定的。请按 macOS、Linux 或 Windows 的[安装说明](../docs/install.md#install-a-pinned-release)操作。命令先下载文件，核对校验值后再安装。最后一条命令 `100x install` 把技能链接到 `~/.agents/skills`。有 23 个应用会读取这个目录，其中就包括 OpenCode，所以 `100x install --also opencode` 只是额外链接到它自己的目录。
 
 本页没有自己的安装命令。它是发布文件的一部分，带不了该文件的校验和，在这里放一份命令副本，运行时就不会经过校验。
 
@@ -346,11 +241,10 @@ npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
 /100x 在我的股市研究应用里，让我能把任意股票和标普 500 做对比
 ```
 
-Claude Code 和 Cursor 用 `/` 启动技能。Codex 用 `$`，比如 `$100x-setup` 和 `$100x`，Pi 用 `/skill:`，比如 `/skill:100x-setup` 和 `/skill:100x`。晚上要离开时用 `/100x-overnight`，想先看一眼就用 `/100x-mockup`。在 Pi 上是 `/skill:100x-overnight` 和 `/skill:100x-mockup`。
+Claude Code、Cursor、Grok、Gemini CLI、GitHub Copilot以`/`开始技能。 Codex 使用 `$`，如`$100x-setup`和`$100x`，Pi使用`/skill:`，如`/skill:100x-setup`和`/skill:100x`，OpenCode和Windsurf与`@`一起提及，如`@100x`。每个应用程序的调用表单以及说明它的页面都在[docs/harnesses.md](../docs/harnesses.md)中。晚上离开时使用 `/100x-overnight`，或者初看时使用 `/100x-mockup`。关于Pi、`/skill:100x-overnight`、`/skill:100x-mockup`。
 
-### 其他安装方式
-
-**从克隆的仓库安装**（我们测试这个仓库就用这种方式）
+<details>
+<summary>从克隆安装并检查结果<br>&nbsp;</summary>
 
 ```bash
 ./scripts/install.sh --dry-run   # preview
@@ -360,6 +254,20 @@ Claude Code 和 Cursor 用 `/` 启动技能。Codex 用 `$`，比如 `$100x-setu
 100x 由两部分组成：智能体读取的技能，以及 `100x` 命令行工具。这个工具负责模型自己做不可靠的事：计时、截图、运行评审、检查证据、写报告。截图用的是 Playwright。如果没装，`100x browsers` 会帮你装上。
 
 安装程序只创建快捷方式（符号链接）、几个小文件和它们所在的文件夹。它从不覆盖真实文件。`100x doctor` 检查安装结果，`./scripts/install.sh --uninstall` 把它移除。它涉及的每个文件：[docs/cli.md](../docs/cli.md)。
+
+</details>
+
+<!-- harnesses:start -->
+## 兼容代理
+
+100x 使用标准 `SKILL.md` 格式，并在支持这些技能的地方工作。安装程序可识别 73 个应用程序，包括 Claude Code、Cursor、Codex、Grok、Windsurf、Gemini CLI、GitHub Copilot 和 Qwen Code。 `lib/apps.mjs` 中的表列出了每个应用程序的文件夹和命令语法。
+
+- **23个应用程序读取共享文件夹`~/.agents/skills`**，包括Codex、Cursor、Grok、OpenCode、Pi、Gemini CLI。对所有人运行一次 `100x install`。
+- **其他应用程序有自己的文件夹。** 对于一个应用程序使用`100x install --also <id>`，对于本机上存在文件夹的每个应用程序使用`100x install --also all`。
+- **对于云端或沙箱中的代理**，使用`100x install --project`将技能复制到存储库中的`<dir>/.agents/skills`中。对于读取项目中自己的文件夹的应用程序，请使用 `--project --project-apps <id>`。
+
+[docs/harnesses.md](../docs/harnesses.md)列出各个应用程序、文件夹、命令语法和来源。测试会将页面与表格进行比较，因此添加应用程序还需要更新文档。
+<!-- harnesses:end -->
 
 ## 模式
 
@@ -400,65 +308,62 @@ Claude Code 和 Cursor 用 `/` 启动技能。Codex 用 `$`，比如 `$100x-setu
 
 给它一个时限，它就会一轮一轮地工作，直到时间用完。每一轮都换个角度看项目，有帮助就保留改动，没帮助就回滚。每一轮都由一个全新的第二个模型检查。
 
-<p align="center">
-  <img src="../docs/img/diagrams/overnight.svg" width="720" alt="你输入：/100x-overnight a farming game, for 8 hours。第一次完整运行之后，100x 一轮一轮地工作，直到时间结束：换一双新眼睛、试着弄坏它、硬测试，然后继续。每一轮结束时，都由一个全新的第二个模型检查。时间没到之前，finish 拒绝收尾，之后才出报告。">
-</p>
-
 ## 常见问题
 
-**为什么要第二个模型？** 不同模型有不同的盲点。如果没有可用的第二个模型，运行仍会完成，并标明 UNREVIEWED。如果只有一个套餐，可以由同一家公司的较小模型来评审，但效果不如另一家公司的模型。
+**如果运行停止怎么办？**使用限制重置后，请在同一文件夹中使用`/100x-continue`。你的进步在于`.100x/STATE.md`。
 
-**它会把我的项目发布上线吗？** 不会。只有项目本来就有预览时，它才会生成预览。上线需要你明确同意。
+**我可以使用单一模型吗？** 可以。通过`/100x-solo`，代理人以书面形式批评自己的工作。该报告指出，没有其他人对其进行审查。没有可用审阅者的标准运行被标记为 `UNREVIEWED`。
 
-**运行中途碰到用量上限怎么办？** 100x 会把进度保存在 `.100x/STATE.md`。上限重置后，在同一个文件夹里输入 `/100x-continue`。
+**检查通过就能证明应用完全正确吗？** 不能。穷举检查遍历模型的所有可达状态。有界搜索到达设定的上限就会停止。抽样检查只覆盖实际测试过的案例。[如何解读结果](../docs/verification.md)
 
-**它会改我的模型或设置吗？** 不会。它从不切换你的模型、推理强度或登录方式。`/100x-setup` 只写 100x 自己的设置。
-
-**运行记录放在哪？** 在每个项目里一个隐藏的 `.100x/` 文件夹中（git 会忽略它），已完成运行的图库在 `~/.100x`。
-
-<p align="center">
-  <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new"><img src="../docs/img/banners/zh/issue.png" width="760" alt="问题反馈：运行出问题了？告诉我们你输入了什么、发生了什么。"></a>
-</p>
+**初始化会改动智能体的设置吗？** 初始化会保存 100x 的配置，不会更改智能体的模型、推理强度和登录状态。选择项目内配置时，如果还没有 `.100x/`，`100x init` 会创建项目文件，在需要时初始化 Git，并将 `.100x/` 加入 `.git/info/exclude`。
 
 ## 文档
 
 | 页面 | 内容 |
 |---|---|
 | [完整安装说明](../docs/install.md) | 所有安装选项，以及安装程序涉及的每个文件 |
+| [兼容的应用程序](../docs/harnesses.md) |加载`SKILL.md`的应用程序、其技能文件夹以及如何调用技能 |
 | [使用 100x](../docs/using.md) | 离开一晚、报告页面、辅助技能 |
 | [形式化验证](../docs/verification.md) | 六条性质、台账、“已验证”的含义，以及模块如何累积成系统 |
 | [流程与最终消息](../docs/pipeline.md) | 每个步骤的完整说明，以及 `100x finish` 检查什么 |
 | [设置与套餐](../docs/plans-and-setup.md) | 推荐的 Claude Code 设置、lite 预设、各套餐的配置 |
 | [配置项](../docs/settings.md) | 所有配置键 |
 | [CLI 与文件布局](../docs/cli.md) | 每个 `100x` 命令，以及文件放在哪 |
-| [技能内部与验证](../docs/contributing.md) | 仓库如何组织，以及如何测试 |
+| [范例](../docs/examples/stock-comparison-prompt.md) |完整股价图提示、[预算应用程序](../docs/examples/budget-app-prompt.md)提示以及[本次审核结果README](../docs/examples/readme-review.md) |
+| [投稿指南](../docs/contributing.md) |存储库结构、每个 CI 检查验证的内容以及如何测试更改 |
 | [设计说明](../docs/design.md) | 100x 为什么这样工作 |
+| [安全](../SECURITY.md) |如何报告问题、该工具使用哪些本地文件以及如何验证版本 |
 
 ## 参与贡献
 
-欢迎提交 bug 报告、修复和想法。小修复可以直接提 Pull Request。更大的改动请先开一个 Issue，我们先达成一致。[如何参与贡献](../CONTRIBUTING.md)。
+[报告错误或贡献修复](../CONTRIBUTING.md)。报告漏洞前请先阅读[安全政策](../SECURITY.md)。
 
-<p align="center">
-  <a href="../CONTRIBUTING.md"><img src="../docs/img/banners/zh/contribute.png" width="760" alt="参与贡献：让 100x 变得更好。修复、检查、文档、翻译。"></a>
-</p>
+## 寻找赞助商
+
+100x 免费、开源、一人开发。运行它需要花钱。我正在寻找赞助商来帮助支付这些费用。
+
+赞助可以帮助支付什么费用
+
+- **推理费用。** 每轮评审都要调用第二个高性能模型。盲测也是如此，评审模型会比较同一个编程智能体使用和不使用 100x 时的表现。
+- **测试**我们在macOS、Linux和Windows以及Node.js的两个版本上测试每个拉取请求。我们每周还会对解析器进行模糊测试。
+- **CI/CD.**管道扫描、构建和发布每个版本，以便您可以追溯到原始提交。
+- **维护**保持技能与新模型和新编码代理兼容。
+
+### 赞助商得到什么
+
+只需支付合理的月费，你的公司横幅就会出现在我发布的每个技能的 README 中，包括所有翻译版本。
+
+### 联系方式
+
+请发邮件至[numbers@deadinternet.com](mailto:numbers@deadinternet.com)，我会将详细信息发送给您。
+
+如果100x节省了您的时间，那么这是继续下去的直接方法。谢谢。
 
 ## 致谢
 
-100x 基于 Lauren Tan 的 [pstack](https://github.com/cursor/plugins/tree/main/pstack)（MIT）的工作原则，并针对原型和与智能体的单次对话做了改造。不同之处：
-
-- 每次运行都以一个报告页面结束。
-- `100x finish` 拒绝它无法核实的说法。
-- 第二个模型分几轮审查工作。
-
-参见 [NOTICE.md](../NOTICE.md) 和 [UPSTREAM.md](../UPSTREAM.md)。
-
-MIT 许可。参见 [LICENSE](../LICENSE)。
+我曾经在Cursor担任工程师。 [自pstack以来的变更](../NOTICE.md) · [原始项目](../UPSTREAM.md) · [MIT许可](../LICENSE)
 
 <p align="center">
-  <a href="https://star-history.com/#DeadInternetStudios/100x-engineer-skill&Date">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=deadinternetstudios/100x-engineer-skill&type=Date&theme=dark">
-      <img src="https://api.star-history.com/svg?repos=deadinternetstudios/100x-engineer-skill&type=Date" width="600" alt="Star history">
-    </picture>
-  </a>
+  <img src="../docs/img/readme/zh/star.svg" width="400" alt="给项目加星，方便下次找到">
 </p>

@@ -1,152 +1,144 @@
-<div align="center">
+<!-- Built with github-readmes. The pictures are generated files, edit the spec and build again. -->
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../docs/img/brand/mask-dark.png">
-  <img src="../docs/img/brand/mask.png" alt="قناع غاي فوكس" width="220">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../docs/img/readme/ar/100x.lg.still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/ar/100x.sm.still.svg">
+    <source media="(min-width: 760px)" srcset="../docs/img/readme/ar/100x.lg.svg">
+    <img src="../docs/img/readme/ar/100x.sm.svg" alt="100x Engineer Skill · التحقق الصوري لوكلاء البرمجة · 18 شهرًا من البحث والتطوير في Cursor/SpaceXSI · Guy Fawkes قناع فوق مدينة زرقاء في الليل">
+  </picture>
+</p>
+
+<div align="center">
 
 # 100x ENGINEER SKILL
 
 <p align="center">
-  <a href="https://upstar.dev/t/agent-skills/week/2026-11-23"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/award/agent-skills-dark.svg"><img alt="Upstar: #1 Riser Of The Week in Agent skills, November 23 to 29, 2026" src="https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/award/agent-skills.svg" width="250" height="55"></picture></a>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=dark&lang=en">
-    <source media="(prefers-color-scheme: light)" srcset="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=light&lang=en">
-    <img alt="GitNova: Seismic Peak, Mag 8.3" src="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=dark&lang=en" width="384">
-  </picture>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="الإصدار: 0.1.8 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../docs/img/badges/release.svg" alt="الإصدار: 0.1.8 · beta"></picture></a>
+<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../docs/img/badges/node.svg" alt="node: ≥ 22"></picture></a>
+<a href="../LICENSE" title="الترخيص: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../docs/img/badges/license.svg" alt="الترخيص: MIT"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="النجوم على GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="النجوم على GitHub"></picture></a>
+<br>
+<a href="https://github.com/sponsors/DeadInternetStudios" title="GitHub Sponsors"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=sm" alt="GitHub Sponsors"></picture></a>
+<a href="https://coderabbit.ai" title="مراجعات CodeRabbit"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="مراجعات CodeRabbit"></picture></a>
+<a href="../readme/checks.md" title="عمليات التدقيق الأمني بواسطة Trust Hub وSocket"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="عمليات التدقيق الأمني بواسطة Trust Hub وSocket"></picture></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
 </p>
 
-### وداعًا للبرمجة بالوكلاء التي «تكاد تعمل»
+*100x يساعد وكيل البرمجة على إتمام العمل*
 
-[![ci](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml)
-[![release: 0.1.8](../docs/img/badges/release.svg)](https://github.com/DeadInternetStudios/100x-engineer-skill/releases)
-[![node: ≥ 22](../docs/img/badges/node.svg)](https://nodejs.org/)
-[![license: MIT](../docs/img/badges/license.svg)](../LICENSE)
-![status: beta](../docs/img/badges/status.svg)
-[![Stars](https://img.shields.io/github/stars/DeadInternetStudios/100x-engineer-skill?style=social)](https://github.com/DeadInternetStudios/100x-engineer-skill/stargazers)
-[![GitHub Sponsors](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fsponsors.json)](https://github.com/sponsors/DeadInternetStudios)
-[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/DeadInternetStudios)
+</div>
 
-[![OpenSSF Best Practices](https://img.shields.io/badge/OpenSSF_Best_Practices-Passing_%C2%B7_Baseline_1-brightgreen)](https://www.bestpractices.dev/projects/17870)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/DeadInternetStudios/100x-engineer-skill/badge)](https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill)
-[![SonarCloud quality gate](https://sonarcloud.io/api/project_badges/measure?project=DeadInternetStudios_100x-engineer-skill&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=DeadInternetStudios_100x-engineer-skill)
-[![CodeRabbit reviews](https://img.shields.io/coderabbit/prs/github/DeadInternetStudios/100x-engineer-skill?labelColor=171717&color=FF570A&label=CodeRabbit+reviews)](https://coderabbit.ai)
-[![Gen Agent Trust Hub](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fath.json)](https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/agent-trust-hub)
-[![Socket Security](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fsocket.json)](https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/socket)
+يقول الوكيل إنه انتهى. تضغط على الزر الجديد. لا يحدث شيء.
 
-*100x مهارة من مهندس سابق في Cursor تحوّل الأوامر النصية إلى كود جاهز للإنتاج ومتحقَّق منه تحققًا رسميًا.*
+**اشرح للوكيل ما تريده بكلماتك المعتادة.** مع 100x يضع الوكيل خطة وينفذ الميزة ويجربها بنفسه. إذا لم يعمل الزر، يواصل العمل على إصلاحه.
+
+*تطوّر 100x من مشروع [pstack](https://github.com/cursor/plugins/tree/main/pstack) الذي أنشأته لورين تان*
+
+**[البدء السريع](#البدء-السريع)** · [التثبيت](#التثبيت) · [سير العمل](#ما-تحصل-عليه) · [التوثيق](#التوثيق)
+
+### مشاريع بُنيت باستخدام 100x
+
+استخدمت 100x في تطوير موقع [**dollarflow.com**](https://dollarflow.com/) حيث يمكنك مقارنة سعر السهم بقيمته العادلة المقدّرة.
 
 <p align="center">
-  <a href="../README.md#sponsors-wanted"><img src="../docs/img/banners/ar/sponsors.png" width="760" alt="نبحث عن رعاة. بانر شركتك على جميع skills الخاصة بي."></a>
+  <img src="../readme/pictures/dollarflow-home.webp" width="398" alt="DollarFlow يقارن تقييم Apple بقيمه التاريخية والشركات المماثلة والسوق بأكمله">
+  <img src="../readme/pictures/dollarflow-valuation.webp" width="398" alt="DollarFlow مخطط لسعر السهم والقيمة العادلة المقدرة لـ Apple مع مرور الوقت">
+</p>
+
+<details>
+<summary>المزيد من المشاريع بنيت مع 100x<br>&nbsp;</summary>
+
+| المنتج | مشاريع بُنيت باستخدام 100x |
+|---|---|
+| [Gold Trader Desk](https://goldtraderdesk.com/)<br>تطبيق تداول الذهب | تماما<br>[لقطة الشاشة](../readme/pictures/shot-goldtraderdesk.jpg) |
+| Phantom<br>تحليل خط اليد الشرعي | جزئيا<br>[لقطة الشاشة](../readme/pictures/shot-phantom.jpg) |
+| OptionsFlow<br>سلسلة الخيارات في الوقت الحقيقي | جزئيا<br>[لقطة الشاشة](../readme/pictures/shot-optionsflow.jpg) |
+| Skynet<br>إدارة المشروع | جزئيا<br>[لقطة الشاشة](../readme/pictures/shot-skynet.jpg) |
+| Boneworks<br>توليد أحرف ثلاثية الأبعاد من النص | جزئيا<br>[لقطة الشاشة](../readme/pictures/shot-boneworks.jpg) |
+
+</details>
+
+## البدء السريع
+
+[ثبّت الإصدار المحدد](../docs/install.md#install-a-pinned-release) لنظام macOS أو Linux أو Windows. تتحقق الأوامر من الملف بعد تنزيله وقبل تثبيته. افتح المشروع في وكيل البرمجة وشغّل أمر الإعداد مرة واحدة.
+
+```text
+/100x-setup
+```
+
+أعط الوكيل مهمة يمكنك اختبارها عند عودتك.
+
+```text
+/100x أريد أن أقارن أي سهم بمؤشر S&P 500 في تطبيقي لأبحاث سوق الأسهم
+```
+
+Codex → `$100x-setup` · `$100x`<br>Pi → `/skill:100x-setup` · `/skill:100x`<br>OpenCode · Windsurf → `@100x-setup` · `@100x`<br>[ابحث عن وكيلك](../docs/harnesses.md)
+
+**تستغرق المهمة النموذجية ساعات.** لرؤية نموذج أولي في حوالي 15 دقيقة، استخدم `/100x-mockup`. يتخطى هذا الوضع المراجعة المستقلة. [التكلفة](#كم-يكلّف) · [الملفات والأذونات](#الملفات-والأذونات)
+
+<div align="center">
+
+<p align="center">
+  <a href="#أبحث-عن-رعاة"><img src="../docs/img/banners/ar/sponsors.png" width="760" alt="نبحث عن رعاة. بانر شركتك على جميع skills الخاصة بي."></a>
 </p>
 
 <sub><a href="../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">中文</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <b>العربية</b> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ko.md">한국어</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.bn.md">বাংলা</a> · <a href="README.it.md">Italiano</a> · <a href="README.pl.md">Polski</a> · <a href="README.th.md">ไทย</a> · <a href="README.uk.md">Українська</a> · <a href="README.nl.md">Nederlands</a></sub>
 
 </div>
 
-<div dir="rtl">
+## ما تحصل عليه
 
-يقول لك الوكيل إنه انتهى. تفتح العمل فتجده يعمل *نوعًا ما*. يبدو دائمًا جيدًا، لكنه لا يصل أبدًا إلى أن يكون جاهزًا للإطلاق.
-
-**100x يجعل وكيل البرمجة لديك يُنهي آخر 10% من التطوير.**
-
-**تقسّم العمل إلى كتل صغيرة، وتتحقق من كل كتلة تحققًا رسميًا، ثم تفحص أن الكتل تعمل معًا.**
-
-إنه مهارة مفتوحة المصدر لـ Claude Code وCursor وCodex. أعطه مهمة واحدة، مثل إضافة ميزة إلى تطبيقك أو بناء تطبيق صغير من الصفر. يخطط للعمل ويبنيه ويصقله ويختبر الجزء الأهم فيه. ويراجعه نموذج ذكاء اصطناعي ثانٍ. وتحصل في النهاية على تقرير فيه لقطات شاشة ونتائج الاختبارات وكل ما بقي مفتوحًا.
+غالبًا ما تكون نسبة الـ 10% الأخيرة من المشروع المعقد هي ما يتطلب معظم التبادلات مع وكيلك. يمكن أن يبدو مخطط الأسهم صحيحًا ولا يزال يظهر انهيارًا في يوم لم يخسر فيه أحد المال.
 
 <p align="center">
-  <a href="#التثبيت"><img src="../docs/img/banners/ar/install.png" width="760" alt="التثبيت: /100x-setup · Codex: $100x-setup · Pi: /skill:100x-setup. Claude Code أو Cursor أو Codex أو Grok أو Pi، وNode 22 أو أحدث."></a>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../docs/img/readme/ar/workflow.lg.still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/ar/workflow.sm.still.svg">
+    <source media="(min-width: 760px)" srcset="../docs/img/readme/ar/workflow.lg.svg">
+    <img src="../docs/img/readme/ar/workflow.sm.svg" alt="الخطة — تحديد الاختبارات · التنفيذ — تجربة الجزء الأصعب · المراجعة — الاستعانة بنموذج ثانٍ · التقرير — عرض الأدلة">
+  </picture>
 </p>
 
-<!-- Benchmark headline goes here: one line and one picture, the same agent with and without 100x, with a link to the method. -->
-
-## التحقق الرسمي، كتلة صغيرة في كل مرة
-
-لا أحد يتحقق رسميًا من تطبيق كامل دفعة واحدة. لكن تقريبًا كل برنامج جيد التصميم يتكوّن من كتل صغيرة، وللكتلة الصغيرة أشياء يمكن صياغتها بدقة وفحصها بالكامل. يكتبها 100x ويفحص كل واحدة منها، ثم يفحص أن الكتل تعمل معًا. يفعل ذلك افتراضيًا.
-
-### ستة أسئلة لكل كتلة
-
-| السؤال | ما الذي يُكتب |
-|---|---|
-| الحالة | ما الذي يمكن أن يوجد |
-| الانتقالات | كيف يمكن أن تتغير |
-| الشروط المسبقة | متى تُسمح الخطوة |
-| الشروط اللاحقة | ما الصحيح بعد الخطوة |
-| الثوابت | ما يصح دائمًا |
-| الحيوية | ما يجب أن يحدث في النهاية، وما الذي يفترضه ذلك |
-
-يجيب الأمر النصي عن الأسئلة الستة بجمل بسيطة. ثم يبني 100x نموذجًا صغيرًا يشغّل دوالّك الحقيقية، ويزور المدقّق كل حالة يمكن للنموذج بلوغها. وعندما ينكسر شيء، يطبع أقصر قائمة خطوات تؤدي إليه.
-
-### الكتل الصغيرة تجتمع في نظام كبير
+افتح`.100x/REPORT.html`عندما ينتهي الوكيل. جرب الميزة، وافحص لقطات الشاشة، وتعرف على عمليات التحقق التي تم إجراؤها، واقرأ تعليقات المراجع. يستخدم هذا التقرير نماذج من المشاريع.
 
 <p align="center">
-  <img src="../docs/img/diagrams/verified-blocks.svg" width="520" alt="كتل صغيرة متحقَّق منها. تصوغ كل كتلة ست خصائص وتُفحص وحدها: تقسيم فاتورة، طلب، استرداد. تُفحص الوصلات بين الكتل. ثم تعمل الكتل الحقيقية معًا في نموذج نظام واحد. يعلّم السجل أي إثبات بأنه قديم عندما يتغير الكود تحته.">
+  <img src="../readme/pictures/morning-gallery.jpg" width="840" alt="نموذج تقرير يتضمن معاينة لثلاثة مشاريع، والحكم على كل منها وتعليمات اختبارها">
 </p>
 
-تُفحص كل كتلة وحدها، فيشير أي فشل إلى شيء صغير واحد. وتُفحص الوصلات أيضًا: ما تسلّمه كتلة يجب أن يستوفي قواعد الكتلة التالية. ثم تعمل الكتل الحقيقية معًا في نموذج واحد، ويزور المدقّق كل حالة في المجموع. كتل مفحوصة مع وصلات مفحوصة تساوي برنامجًا يمكنك الوثوق به. الكتل لا تثبت الوصلات مجانًا، لذلك يفحص 100x الاثنين.
+أثناء غيابك، [يسجّل الوكيل قراراته](../docs/pipeline.md) ويحفظ الاختبارات في `verify/ledger.tsv`. يجب أن يكتشف كل اختبار خطأً مقصودًا قبل اعتماده. إذا تغيّرت الشيفرة التي يغطيها، وجب تكراره.
 
-### يبقى صحيحًا
+<details>
+<summary>ما يشمله التحقق الصوري<br>&nbsp;</summary>
 
-السجل هو `verify/ledger.tsv` في مستودعك، ولهذا ينتقل مع كل فرع. يحتفظ كل صف بتجزئة (hash) للكود الذي يغطيه. غيّر هذا الكود فيصبح الصف قديمًا إلى أن يقرأ أحدهم التغيير ويشغّل الفحص ويزامنه. يجب أن تفشل كل خاصية مرة واحدة أمام خلل مزروع قبل أن تُحتسب. يرفض `100x finish` أي خاصية قديمة أو معطوبة أو لم تفشل قط. وعندما يوشك وكيل على لمس كود لا تغطيه أي قاعدة، يجيب `100x verify cover` بـ `NO RULE`، وهذا يبدأ الإجراء.
+يحوّل 100x متطلباتك إلى **ثوابت**، وهي قواعد يجب أن تظل صحيحة بعد كل تغيير، ويختبرها بالتحقق الصوري.
 
-```text
-$ 100x verify run
-pass  split-keeps-every-cent. invariant, exhaustive, exit 0
+تخيل تطبيقًا يقوم بتقسيم فاتورة المطعم. إحدى القواعد هي أن مجموع جميع المدفوعات الفردية يجب أن يساوي الفاتورة بالإضافة إلى الإكرامية، حتى آخر سنت. قاعدة أخرى هي أنه لا يمكن أن تكون أي دفعة سلبية.
 
-# someone swaps Math.floor for Math.round in the split
-$ 100x verify status
-stale   split-keeps-every-cent  the covered code changed after the last sync
+يضع 100x نموذجًا يصف [ست خصائص](../docs/verification.md#the-six-properties) لجزء صغير من برنامجك. يقارن سلوك الدوال الفعلية بالنموذج، ثم يتحقق من [البيانات التي تتبادلها الأجزاء](../docs/verification.md#blocks-and-the-system). تنطبق النتيجة على النموذج والمدخلات التي فُحصت فقط.
 
-$ 100x verify run
-FAIL  inv:shares-keep-every-cent. a cent was lost or made. Steps: set-bill(1), set-people(2), compute
-```
-
-<sub>من مقسّم إكراميات صغير، شُغّل يدويًا في مستودع تجريبي</sub>
-
-### ماذا يعني «متحقَّق منه» هنا
-
-- **شامل** (`exhaustive`): زُورت كل حالة في النموذج، فالخاصية صحيحة لهذا النموذج وحدوده
-- **محدود** (`bounded`): بلغ البحث حدًّا ولم يجد شيئًا فيما رآه، وهذا ليس إثباتًا، ولا تُحسم الحيوية بناءً عليه أبدًا
-- **عيّنات** (`sampled`): حالات مختارة أو عشوائية، جيدة في كشف الأخطاء وصامتة عن الباقي
-
-النجاح يغطي النموذج والدوال الحقيقية التي تشغّلها الفحوص. التخطيط والنصوص ليس فيها ما يُصاغ، فتحصل على إعفاء مسجّل مع سببه، ويذكر `100x finish` الكود الذي يعفيه كل إعفاء. لتخطي كل ذلك، اكتب `no verification` في رسالتك أو شغّل `100x config set verify.enabled false`. وسيقول التقرير حينها إنه لم يُتحقَّق من شيء. [التفاصيل](../docs/verification.md).
+</details>
 
 ## لماذا يتوقف الوكلاء عند «تكاد تعمل»
 
-ثلاثة أشياء تسوء، ولدى 100x حل لكل منها. كل الأمثلة أدناه تستخدم الطلب نفسه:
-
-> أريد أن أقارن أي سهم بمؤشر S&P 500 في تطبيقي لأبحاث سوق الأسهم
+النظر في الرسم البياني للسهم من البداية السريعة. يستخدم هذا المثال تطبيقًا خياليًا.
 
 ### 1. لم يكتب أحد ما معنى «تعمل» فعلًا
 
-الطلب سطر واحد. قبل أن يبني 100x أي شيء، يكتب البرومبت الذي كنت ستكتبه لو كان لديك ساعة فراغ. يحدد الهدف والقواعد والجزء الأخطر وطريقة التحقق من كل مطلب. وهنا يكتشف الفخ مبكرًا: تجزئة السهم تبدو خسارةً ما لم يأخذها الرسم البياني في الحسبان.
-
-<p align="center">
-  <img src="../docs/img/diagrams/prompt-step.svg" width="720" alt="تكتب &quot;أريد أن أقارن أي سهم بمؤشر S&P 500 في تطبيقي لأبحاث سوق الأسهم&quot;، فيكتب 100x أولًا برومبت كاملًا من نحو 1000 كلمة. مقتطف منه. الهدف: يبدأ الخطّان من 0% في أول يوم مشترك. القاعدة: نسبة التغيّر من بداية مشتركة، لا الأسعار. الخطر: تظهر تجزئة السهم كخسارة وهمية. المطالب: 9، اثنان منها اختباران يجب أن يفشلا أولًا. الاختبار الصعب: تجزئة السهم الواحد إلى اثنين تُظهر تغيّرًا قدره 0%. ممنوع: رسم الأسعار الخام على محور مشترك. اللحظة: تكتب رمز السهم فيبدأ الخطّان من 0%. الحَكَم: هل يطابق العدّ اليدوي النتيجة عبر التجزئة؟">
-</p>
-
-<p align="center"><a href="../docs/examples/stock-comparison-prompt.md">اقرأ البرومبت كاملًا</a></p>
+بعد تقسيم السهم إلى سهمين مقابل واحد، يمكن أن ينخفض سعر كل سهم بمقدار النصف دون أن يخسر المستثمر سنتًا واحدًا. يظهر الرسم البياني للأسعار غير المعدلة انهيارًا. قبل كتابة التعليمات البرمجية، يصف 100x كيفية التعامل مع الانقسام في [مواصفات قابلة للاختبار](../docs/examples/stock-comparison-prompt.md).
 
 ### 2. الوكيل يراجع عمله بنفسه
 
-النموذج الذي يراجع عمله بنفسه لا يرى أخطاءه. لذلك يكلّف 100x نموذجًا ثانيًا بمراجعة الكود والشاشات على جولات. يصلح النموذج الباني كل ملاحظة أو يكتب سبب اعتراضه عليها. في هذا المثال ذكر البرومبت حالة سهم أُدرج حديثًا وطلب من المراجع التركيز عليها، لكن اختبارات الباني لم تستخدم إلا أسهمًا قديمة. جرّب المراجع سهمًا أُدرج هذا العام فوجد خط المؤشر يبدأ قبل خمسة أشهر.
+يقوم المراجع بتجربة الأسهم التي تم طرحها للاكتتاب العام مؤخرًا. يبدأ خط المؤشر قبل أشهر من خط السهم، مما يجعل المقارنة مضللة. يجعل وكيل الترميز كلا الخطين يبدأان في اليوم الأول المشترك بينهما ويضيف اختبارًا.
 
-<p align="center">
-  <img src="../docs/img/diagrams/review-catch.svg" width="720" alt="مراجعة توضيحية لرسم مقارنة الأسهم. قبل: يبدأ خط S&P 500 قبل خط السهم بخمسة أشهر، فلا تجمعهما نقطة بداية واحدة. النموذج الثاني ينبّه إلى ذلك. بعد: يبدأ الخطّان من 0% في أول يوم توجد فيه أسعار لكليهما. هناك الآن اختبار يفشل إذا اختلف تاريخا البداية، وهو ينجح.">
-</p>
-
-هذا المثال توضيحي. وإليك مثالًا حقيقيًا: مرّ ملف README هذا عبر 100x قبل أن تقرأه. نبّه مراجعه إلى 9 مشكلات في الجولة الأولى، من 20 رابط لغة معطّلًا إلى تسميات أصغر من أن تُقرأ على الهاتف. أُصلحت 7 منها، وأُجّلت 2 إلى الإطلاق العام. [اقرأ ما وجده](../docs/examples/readme-review.md).
+أثناء [مراجعة README](../docs/examples/readme-review.md) السابقة، قام المراجع عمدًا بكسر الروابط إلى الترجمات ووجد أن الاختبار لا يزال ناجحًا. كما قامت بفحص الملصقات الموجودة على شاشة الهاتف.
 
 ### 3. الملخص يُكتب من الذاكرة
 
-حين يقول الوكيل «انتهيت»، فهو ينقل ما يتذكره. أما 100x فيحفظ الأدلة أولًا بأول: لقطات الشاشة ومخرجات الاختبارات وملاحظات المراجع. وفي النهاية يكتب الكود الملخص من تلك الملفات، ويرفض `100x finish` كتابته ما دام هناك مطلب بلا دليل أو فحص ناقص. هذه هي الرسالة في نهاية تشغيل رسم الأسهم. تطبيق الأبحاث متخيَّل، لذا فالتشغيل توضيحي.
-
-<p align="center">
-  <img src="../docs/img/diagrams/final-message.svg" width="560" alt="الرسالة الأخيرة لتشغيل رسم الأسهم التوضيحي، يطبعها 100x finish من النتائج المحفوظة. النص نفسه موجود أدناه كنص عادي.">
-</p>
+ينشئ `100x finish` الملخص من الأدلة المحفوظة. يتطلب كل طلب مكتمل دليلًا. أما الطلب المستبعد فيكفي تسجيل سبب استبعاده. هذه الرسالة ناتجة عن محاكاة لتشغيل مثال الرسم البياني.
 
 <details>
-<summary>الرسالة نفسها كنص عادي</summary>
+<summary>اقرأ نموذج التقرير<br>&nbsp;</summary>
 
 ```text
 Compare with the S&P 500: ready to ship.
@@ -173,159 +165,56 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 
 </details>
 
-- **اللحظة:** الشيء الوحيد الذي يجب أن يجعلك تريده
-- **ما يجب ألا ينكسر:** الاختبار الصعب، وهل نجح
-- **المراجعة:** ما نبّه إليه النموذج الثاني، وما فعله الباني به
-- **المطالب:** متطلبات البرومبت، ولا يُغلق أيٌّ منها إلا بدليل
-- **المطالب المتوقعة تاليًا:** ما ستطلبه على الأرجح بعد ذلك، وقد بُني أو أُدرج في القائمة مسبقًا
+## ما فات الاختبارات من أخطاء
 
-## أرسل رسالة واحدة وانصرف
-
-الطلب نفسه على خط زمني. حين تعمل يدويًا، تظل تعود لتجيب عن الأسئلة وتلتقط الأخطاء. مع 100x، ترسل رسالة واحدة وتقرأ التقرير حين تعود. الأزرق أنت والكهرماني النموذج الثاني. الأوقات من تأليفنا.
+[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) أزالت [التحقق من العدد الصحيح](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) من مثال الدفع الخاص بنا. نجحت جميع الاختبارات لأنه لم يجرب أي منها كمية كسرية.
 
 <p align="center">
-  <img src="../docs/img/diagrams/by-hand-feature.svg" width="720" alt="تشغيل توضيحي يضيف رسمًا لمقارنة الأسهم. يدويًا ترسل خمس رسائل وتعود لتجد سؤالًا عن سجلات أسعار أقصر. مع 100x ترسل طلبًا واحدًا. يختبر الوكيل أن تجزئة السهم الواحد إلى اثنين لا تُظهر خسارة، ويلتقط نموذج ثانٍ عدم تطابق في تواريخ بداية الرسم. يعرض التقرير الرسم المصحَّح ونتائج الاختبارات.">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/ar/payment.still.svg">
+    <img src="../docs/img/readme/ar/payment.svg" width="400" align="top" alt="دفعة بمبلغ كسري · بدون التحقق من أن المبلغ عدد صحيح يقبل الطلب pay(1.5) · FAIL  guard:pay · الإصلاح · pay · بعد إعادة التحقق يرفض الطلب pay(1.5)">
+  </picture>
+  <img src="../docs/img/readme/ar/defects.svg" width="400" align="top" alt="الأخطاء المزروعة التي اكتُشفت · الفاحص الأصلي 77 / 95 · الفاحص المعدّل 95 / 95 · الطلب نفسه والتغييرات نفسها">
 </p>
+
+جرّبنا 95 تعديلًا كلًّا على حدة. اكتشف الفاحص الأصلي **77 من 95**. كنّا نعرف الأخطاء التي فاتته حين أعدنا كتابة الاختبارات. اكتشف الفاحص المعدّل **95 من 95** في المجموعة نفسها. يؤكد هذا سدّ تلك الثغرات، ولا يخبرنا بشيء عن الأخطاء التي لم نختبرها.
+
+[اقرأ التجربة](../docs/verification.md#what-a-pass-can-hide) · [اطلع على اختبار الانحدار](../test/property-checker-strength.test.mjs)
 
 <details>
-<summary>الأمر نفسه مع تطبيق صغير يُبنى من الصفر</summary>
+<summary>قم بإعادة إنشاء الخطأ في نسخة محلية من المستودع<br>&nbsp;</summary>
 
-<p align="center">
-  <img src="../docs/img/diagrams/by-hand-app.svg" width="720" alt="بناء توضيحي خلال الليل. يدويًا ترسل خمس رسائل وتستيقظ على سؤال عن قاعدة البيانات. مع 100x ترسل موجزًا واحدًا، ويجهز التقرير في 2:15 صباحًا، وتجرّب تطبيق الميزانية في الصباح.">
-</p>
+قم بتشغيل المثال الأصلي.
 
-برومبت تطبيق الميزانية، مكتوب من أربع كلمات: [اصنع لي تطبيق ميزانية](../docs/examples/budget-app-prompt.md).
+```sh
+node skills/100x/assets/property-checker.mjs
+```
 
-</details>
-
-<details>
-<summary>خطوات التشغيل الثماني كلها</summary>
-
-| الخطوة | ما يحدث |
-|---|---|
-| 1. التخطيط | يكتب وكيلك برومبت مفصّلًا. يوضّح فيه ما سيُبنى وكيف يُتحقق من كل طلب. |
-| 2. الجوهر | يجرّب الجزء الأخطر أولًا، ما دام هناك وقت لتغيير الخطة. |
-| 3. البناء | يبني النسخة الأولى والإضافات التي يُرجَّح أن تطلبها تاليًا. |
-| 4. الصقل | يعمل على التصميم والتفاصيل. ينظر نموذج ثانٍ إلى لقطات الشاشة بعد كل جولة ويشير إلى مواضع الضعف. |
-| 5. الاختبار | يختبر الوكيل الشيء الوحيد الذي يُفسد العمل لو انكسر، مثل رسم بياني يخطئ في حساب التجزئة. ويُثبت أولًا أن الاختبار قادر على اكتشاف الخطأ. |
-| 6. المراجعة | يراجع النموذج الثاني الكود والشاشات. يصلح الباني كل مشكلة أو يكتب لماذا يمكن تأجيلها أو لماذا يعترض عليها. |
-| 7. الإنهاء | يتحقق الأمر `100x finish` من الأدلة المحفوظة قبل أن يكتب التقرير. |
-| 8. التقرير | ترى النتيجة وتجرّبها بنفسك وتقرأ ما وجده المراجع. |
-
-إن كنت غائبًا، يدوّن الوكيل كل قرار يتخذه ويواصل العمل. [اقرأ سير العمل كاملًا](../docs/pipeline.md).
+قم بعمل نسخة من الملف. في تلك النسخة، قم بإزالة`!Number.isInteger(amount) ||`من تطبيق`pay`. اترك النموذج دون تغيير. قم بتشغيل النسخة وابحث عن `FAIL  guard:pay` و`Steps: pay(1.5)`.
 
 </details>
-
-## ما تحصل عليه
-
-<div align="center">
-
-<img src="../docs/img/morning-gallery.jpg" alt="صفحة التقرير: ثلاثة نماذج أولية مكتملة، لكل منها صورة، وجملة واحدة عمّا هو، وحكم، وأسباب الحَكَم حين رفض، واللحظة الوحيدة التي تجعله يستحق النظر، وطريقة لتشغيله" width="900">
-
-<sub>صفحة التقرير، مرسومة من ثلاثة تشغيلات متخيَّلة. التشغيل الحقيقي يضع لقطات شاشته على كل بطاقة.</sub>
-
-</div>
-
-- **الميزة أو التطبيق**، وطريقة تجربته بنفسك
-- **لقطات شاشة بمقاسات شاشات كثيرة**، تُفحص بحثًا عن نص يخرج عن مكانه وأزرار صغيرة جدًا وصور ضبابية وأخطاء المتصفح
-- **صفحة تقرير** (`.100x/REPORT.html`) ومعرض لكل تشغيل مكتمل في `~/.100x`
-- **سجل تحقق** في مستودعك: خصائص كل كتلة، وهل تصح كل واحدة منها، والكود الذي تغطيه
-- **سجل قرارات**: كل خيار اتخذه 100x أثناء غيابك، وسببه
-- **الرسالة الأخيرة** المعروضة أعلاه
-
-لكل تشغيل حكم واحد: **جاهز للإطلاق** أو **مقبول** أو **يحتاج إلى عمل**. وحين يمنع شيءٌ الحكم، تذكر البطاقة ما هو، بالأحمر حين يجد 100x مشكلة وبالكهرماني حين يكون هناك فحص ناقص.
-
----
-
-<div align="center">
-
-## منتجات حقيقية بُنيت باستخدام 100x
-
-<table align="left"><tr><td>
-<a href="https://dollarflow.com/"><img src="../docs/img/built/shot-dollarflow.jpg" alt="DollarFlow: مثل Bloomberg Terminal لكن للناس العاديين. سهم Tesla يُتداول بأعلى من قيمته العادلة بنسبة 25%، معروضًا مقابل تاريخه وأقرب نظرائه وكل الشركات." width="380"></a><br>
-<a href="https://dollarflow.com/"><b>DollarFlow</b></a><br>
-أداة لفرز الأسهم، بُنيت<br>
-بمساعدة 100x
-</td></tr></table>
-<table align="left"><tr><td>
-<a href="https://springtails.wiki/"><img src="../docs/img/built/shot-springtails.jpg" alt="Springtails Wiki: ذيليات القفز، بالأدلة. صفحات للأنواع، وبطاقات للعناية، ولعبة خاملة، ومستكشف تشريح ثلاثي الأبعاد." width="380"></a><br>
-<a href="https://springtails.wiki/"><b>Springtails Wiki</b></a><br>
-موسوعة عن ذيليات القفز،<br>
-بُنيت بالكامل باستخدام 100x
-</td></tr></table>
-<br clear="all">
-
-<table align="left"><tr><td>
-<a href="https://bubblewrapapp.com/"><img src="../docs/img/built/shot-bubblewrap.jpg" alt="BubbleWrap: شبكة من فقاعات بفن البكسل تعزف الموسيقى حين تُفقأ، مع قائمة مقاطع ومؤثرات ومازج صوت." width="380"></a><br>
-<a href="https://bubblewrapapp.com/"><b>BubbleWrap</b></a><br>
-تطبيق موسيقى بفن البكسل،<br>
-بُني بالكامل باستخدام 100x
-</td></tr></table>
-<table align="left"><tr><td>
-<a href="https://goldtraderdesk.com/"><img src="../docs/img/built/shot-goldtraderdesk.jpg" alt="Gold Trader Desk: رسم بياني حي لسعر XAU/USD مع الأحداث القادمة، ولوحة لمساءلة صفقة." width="380"></a><br>
-<a href="https://goldtraderdesk.com/"><b>Gold Trader Desk</b></a><br>
-تطبيق لتداول الذهب، بُني<br>
-بالكامل باستخدام 100x
-</td></tr></table>
-<br clear="all">
-
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-phantom.jpg" alt="Phantom: توقيع مرسوم فوق صورة بضربات قلم مرقّمة، مع قائمة صور على اليسار والضربات على اليمين." width="380"><br>
-<b>Phantom</b><br>
-تطبيق Mac بلغة Swift يستخدمه<br>
-خبراء الأدلة الجنائية لتحليل<br>
-خط اليد، بُني بمساعدة<br>
-100x
-</td></tr></table>
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-optionsflow.jpg" alt="OptionsFlow: جدول سلسلة خيارات لعقود الشراء والبيع حسب سعر التنفيذ، بجانب رسم للربح والخسارة." width="380"><br>
-<b>OptionsFlow</b><br>
-أداة لسلسلة الخيارات لحظيًا<br>
-بـ React تستخدمها شركات التداول<br>
-الكمي، بُنيت بمساعدة 100x
-</td></tr></table>
-<br clear="all">
-
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-skynet.jpg" alt="Skynet: شاشة رئيسية داكنة فيها قائمة تطبيقات في الأعلى، وعنصر واحد يحتاج إلى انتباه، ورسم لشبكة، ومربعات للحوادث والأجهزة والالتزامات والتشغيلات." width="380"><br>
-<b>Skynet</b><br>
-أداة لإدارة المشاريع مبنية على<br>
-Blueprint وEncore، بمساعدة<br>
-100x
-</td></tr></table>
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-boneworks.jpg" alt="Boneworks: ست خطوات من وصف بجملة واحدة إلى صورة، ثم نموذج ثلاثي الأبعاد، ثم هيكل عظمي مكسوّ، ثم حركات، ثم الشخصية داخل لعبة." width="380"><br>
-<b>Boneworks</b><br>
-خط إنتاج من النص إلى 3D يصمم<br>
-الشخصيات ويكسوها ويركّب هياكلها ويحرّكها،<br>
-بُني بمساعدة 100x
-</td></tr></table>
-<br clear="all">
-
-<p align="center">
-  <a href="mailto:theory@deadinternet.com"><img src="../docs/img/banners/ar/built.png" width="760" alt="المشاريع: بنيت شيئًا باستخدام 100x؟ أرسله إلى theory@deadinternet.com"></a>
-</p>
-
-</div>
-
----
 
 ## كم يكلّف
 
-يدفع 100x الوقت والاستهلاك ثمنًا للإثبات.
+استخدم الوضع القياسي لميزة تحتاج إلى خطة واختبارات ومراجعة. لتغيير سطر واحد، اطلب من الوكيل مباشرة. تستهلك كل جولة من التحسين أو المراجعة المزيد من حصة استخدام النموذج لديك.
 
-- **التشغيل العادي يستغرق ساعات.** كل جولة صقل وكل جولة مراجعة تعني نموذجًا آخر يعمل، لذا يستهلك التشغيل جزءًا كبيرًا من خطة اشتراكك.
-- **لنظرة أولى**، يستغرق `/100x-mockup` نحو 15 دقيقة. يتخطى المراجعة ويقول ذلك صراحة.
-- **مع خطة أصغر**، ينفّذ `100x config preset lite --global` جولة صقل واحدة وجولتَي مراجعة بدلًا من ثلاث وخمس. وتبقى فحوص الإثبات كما هي.
-- **ليس للأشياء الصغيرة.** لإصلاح سطر واحد أو لسؤال، اسأل وكيلك مباشرة. 100x لمهمة تستحق خطة واختبارًا ومراجعة.
+إذا كانت حصتك صغيرة، `100x config preset lite --global` يقلل عدد جولات التحسين والمراجعة مع الاحتفاظ بخطوات التحقق. [الخطط والإعدادات](../docs/plans-and-setup.md).
+
+## الملفات والأذونات
+
+يشغّل 100x أوامر المشروع بصلاحيات حسابك على الجهاز. اقرأ `verify/ledger.tsv` قبل تشغيل الاختبارات في مستودع شخص آخر. يُحفَظ العمل في `.100x/` و `verify/`. ينشئ برنامج التثبيت أيضًا ملفات وروابط في مجلدك الشخصي.
+
+يرسل الوكيل والمراجع العمل إلى مزوّدي النماذج التي يستخدمانها. ليس لدى 100x خادم خاص أو نظام لتحليل الاستخدام. يمكن نشر معاينة تلقائيًا إذا كان المشروع مهيأً للنشر وسجّلت دخولك إلى المنصة. يتطلب النشر في بيئة الإنتاج طلبًا صريحًا منك. [الملفات والأذونات والتنزيلات](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## التثبيت
 
-تحتاج إلى Claude Code أو Cursor أو Codex أو Pi أو OpenCode أو Grok، وإلى Node.js 22 أو أحدث.
+تحتاج إلى Node.js بالإصدار 22 أو أحدث ووكيل يقرأ المهارات بصيغة `SKILL.md` مثل Claude Code، Cursor، Codex، Pi، OpenCode، Grok.
 
 **1. ثبّت الأداة والمهارات**
 
-تأتي الأداة من إصدار مثبّت على نسخة واحدة وعلى SHA-256 واحد. الأوامر التي تنزّلها وتتحقق من المجموع الاختباري ثم تثبّتها فقط بعد ذلك موجودة في [Install a pinned release](../docs/install.md#install-a-pinned-release) لأنظمة macOS وLinux وWindows. شغّلها. آخر أمر فيها، `100x install`، يربط المهارات بوكيلك. إن كنت تستخدم OpenCode، شغّل أيضًا `100x install --also opencode`.
+ابحث عن تطبيقك في [docs/harnesses.md](../docs/harnesses.md). إذا كان يقرأ `~/.agents/skills`، `100x install` يكفي. إذا كان يحتوي على مجلد خاص به، `100x install --also <id>` يربط هذا المجلد أيضًا.
+
+للإصدار رقم ثابت وبصمة SHA-256 محددة. اتبع [تعليمات التثبيت](../docs/install.md#install-a-pinned-release) على macOS أو Linux أو Windows. تنزّل الأوامر الملف وتتحقق من بصمته قبل تثبيته. ينشئ الأمر الأخير `100x install` روابط للمهارات في `~/.agents/skills`، وهو مجلد يقرؤه 23 تطبيقًا. يقرؤه OpenCode بالفعل، لذلك لا يضيف الأمر `100x install --also opencode` إلا الروابط في مجلده الخاص.
 
 لا تحتوي هذه الصفحة على أوامر تثبيت خاصة بها. فهي جزء من ملف الإصدار، لذلك لا تستطيع حمل المجموع الاختباري لذلك الملف، وأي نسخة من الأوامر هنا ستعمل دون هذا الفحص.
 
@@ -352,11 +241,10 @@ npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
 /100x أريد أن أقارن أي سهم بمؤشر S&P 500 في تطبيقي لأبحاث سوق الأسهم
 ```
 
-في Claude Code وCursor تبدأ المهارة بـ `/`. أما Codex فيستخدم `$`، كما في `$100x-setup` و`$100x`، ويستخدم Pi الصيغة `/skill:`، كما في `/skill:100x-setup` و`/skill:100x`. استخدم `/100x-overnight` حين تغادر لليلة، أو `/100x-mockup` لنظرة أولى. في Pi: `/skill:100x-overnight` و`/skill:100x-mockup`.
+Claude Code، Cursor، Grok، Gemini CLI و GitHub Copilot ابدأ مهارة بـ `/`. Codex يستخدم `$`، كما في `$100x-setup` و`$100x`، Pi يستخدم `/skill:`، كما في `/skill:100x-setup` و`/skill:100x`، وOpenCode وWindsurf اذكره بـ `@`، كما في `@100x`. نموذج الاتصال الخاص بكل تطبيق، والصفحة التي تشير إليه، موجودة في [docs/harnesses.md](../docs/harnesses.md). استخدم `/100x-overnight` عندما تغادر ليلاً، أو `/100x-mockup` لإلقاء نظرة أولى. على Pi و`/skill:100x-overnight` و`/skill:100x-mockup`.
 
-### طرق أخرى للتثبيت
-
-**من نسخة مستنسخة** (الطريقة التي نختبر بها هذا المستودع)
+<details>
+<summary>التثبيت من نسخة وتحقق من النتيجة<br>&nbsp;</summary>
 
 ```bash
 ./scripts/install.sh --dry-run   # preview
@@ -366,6 +254,20 @@ npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
 يتكوّن 100x من جزأين: مهارات يقرؤها وكيلك، وأداة سطر الأوامر `100x`. تقوم الأداة بما لا يستطيع النموذج فعله وحده بشكل موثوق. تضبط الوقت، وتلتقط لقطات الشاشة، وتشغّل الحَكَم، وتتحقق من الإثبات، وتكتب التقرير. تعتمد لقطات الشاشة على Playwright. إن لم يكن مثبّتًا، فإن `100x browsers` يثبّته.
 
 لا يُنشئ المثبّت إلا اختصارات (روابط رمزية)، وبضعة ملفات صغيرة ومجلداتها. ولا يكتب أبدًا فوق ملف حقيقي. يتحقق `100x doctor` من النتيجة، ويزيله `./scripts/install.sh --uninstall`. كل ملف يلمسه: [docs/cli.md](../docs/cli.md).
+
+</details>
+
+<!-- harnesses:start -->
+## وكلاء متوافقون
+
+100x يستخدم التنسيق القياسي `SKILL.md` ويعمل حيثما يتم دعم هذه المهارات. يتعرف برنامج التثبيت على 73 تطبيقًا، بما في ذلك Claude Code، Cursor، Codex، Grok، Windsurf، Gemini CLI، GitHub Copilot وQwen Code. يسرد الجدول الموجود في `lib/apps.mjs` صيغة المجلد والأوامر لكل تطبيق.
+
+- **23 تطبيقًا يقرأ المجلد المشترك `~/.agents/skills`**، بما في ذلك Codex، Cursor، Grok، OpenCode، Pi وGemini CLI. قم بتشغيل `100x install` مرة واحدة لكل منهم.
+- **التطبيقات الأخرى لها مجلد خاص بها.** استخدم `100x install --also <id>` لتطبيق واحد أو `100x install --also all` لكل تطبيق يوجد مجلده على هذا الجهاز.
+- **بالنسبة إلى الوكيل في السحابة أو صندوق الحماية**، استخدم `100x install --project` لنسخ المهارات إلى `<dir>/.agents/skills` في المستودع. بالنسبة للتطبيق الذي يقرأ المجلد الخاص به في المشروع، استخدم`--project --project-apps <id>`.
+
+[docs/harnesses.md](../docs/harnesses.md) يسرد كل تطبيق ومجلد وبناء جملة الأوامر والمصدر. يقوم الاختبار بمقارنة الصفحة بالجدول بحيث تتطلب إضافة تطبيق أيضًا تحديث الوثائق.
+<!-- harnesses:end -->
 
 ## الأوضاع
 
@@ -406,67 +308,62 @@ npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
 
 أعطه مدة محددة وسيواصل العمل على جولات حتى ينتهي الوقت. كل جولة تنظر إلى المشروع بطريقة جديدة، وتُبقي التغيير إن أفاد وتتراجع عنه إن لم يُفد. ويتحقق نموذج ثانٍ جديد من كل جولة.
 
-<p align="center">
-  <img src="../docs/img/diagrams/overnight.svg" width="720" alt="تكتب: /100x-overnight a farming game, for 8 hours. بعد التشغيل الكامل الأول، يعمل 100x على جولات حتى ينتهي الوقت: عين جديدة، ثم محاولة كسره، ثم اختبار صعب، ثم المزيد. تنتهي كل جولة بنموذج ثانٍ جديد يتحقق منها. يرفض الإنهاء حتى ينقضي الوقت، ثم يأتي التقرير.">
-</p>
-
 ## الأسئلة الشائعة
 
-**لماذا نموذج ثانٍ؟** لكل نموذج نقاط عمياء مختلفة. إن لم يتوفر نموذج ثانٍ، يكتمل التشغيل مع ذلك ويقول UNREVIEWED. وإن كانت لديك خطة واحدة، يمكن لنموذج أصغر من الشركة نفسها أن يحكم، لكن فائدته أقل من نموذج شركة أخرى.
+**ماذا لو توقف التشغيل؟**استخدم`/100x-continue`في نفس المجلد بعد إعادة تعيين حد الاستخدام. تقدمك يعيش في `.100x/STATE.md`.
 
-**هل سينشر مشروعي على الإنترنت؟** لا. لا يُنشئ معاينة إلا إن كانت للمشروع معاينة أصلًا. والنشر الفعلي لا يتم إلا إذا طلبته.
+**هل يمكنني استخدام نموذج واحد؟** نعم. مع `/100x-solo` ينتقد الوكيل عمله كتابيًا. يشير التقرير إلى أنه لم يقم أحد بمراجعته. يتم وضع علامة `UNREVIEWED` على التشغيل القياسي بدون مراجع متاح.
 
-**ماذا لو بلغت حد الاستخدام في منتصف التشغيل؟** يحفظ 100x التقدم في `.100x/STATE.md`. حين يُعاد ضبط الحد، اكتب `/100x-continue` في المجلد نفسه.
+**هل يثبت الفحص الناجح أن التطبيق صحيح؟** لا. يقوم فحص شامل بزيارة كل حالة يمكن الوصول إليها في النموذج. يتوقف البحث المحدود عند حد ما. يغطي فحص العينة الحالات التي تم اختبارها فقط. [كيفية تفسير النتائج](../docs/verification.md).
 
-**هل يغيّر نموذجي أو إعداداتي؟** لا. لا يبدّل أبدًا نموذجك أو مستوى الجهد أو تسجيل دخولك. لا يكتب `/100x-setup` إلا إعدادات 100x الخاصة.
-
-**أين تُحفظ التشغيلات؟** في مجلد مخفي `.100x/` داخل كل مشروع (يتجاهله git)، ومعرض للتشغيلات المكتملة في `~/.100x`.
-
-<p align="center">
-  <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new"><img src="../docs/img/banners/ar/issue.png" width="760" alt="المشكلات: هل ساء تشغيلٌ ما؟ أخبرنا بما كتبته وبما حدث."></a>
-</p>
+**هل سيغير الإعداد إعدادات الوكيل الخاصة بي؟** يحفظ الإعداد تفضيلات 100x دون تغيير نموذج الوكيل أو مستوى الجهد أو حالة تسجيل الدخول. عند الإعداد المحلي، إذا لم يكن المجلد `.100x/` موجودًا، ينشئ الأمر `100x init` ملفات المشروع ويهيّئ Git عند الحاجة ويضيف `.100x/` إلى `.git/info/exclude`.
 
 ## التوثيق
 
 | الصفحة | ما فيها |
 |---|---|
 | [التثبيت بالتفصيل](../docs/install.md) | كل خيارات التثبيت، وكل ملف يلمسه المثبّت |
+| [التطبيقات المتوافقة](../docs/harnesses.md) | التطبيقات التي تقوم بتحميل`SKILL.md`، ومجلدات مهاراتها وكيفية استدعاء إحدى المهارات |
 | [استخدام 100x](../docs/using.md) | ليلة غياب، وصفحة التقرير، والمهارة المساعدة |
-| [التحقق الرسمي](../docs/verification.md) | الخصائص الست، والسجل، ومعنى «متحقَّق منه»، وكيف تجتمع الكتل في نظام |
+| [التحقق الصوري](../docs/verification.md) | الخصائص الست، والسجل، ومعنى «متحقَّق منه»، وكيف تجتمع الكتل في نظام |
 | [خط العمل والرسالة الأخيرة](../docs/pipeline.md) | كل خطوة بالتفصيل، وما يتحقق منه `100x finish` |
 | [الإعداد والخطط](../docs/plans-and-setup.md) | إعداد Claude Code الموصى به، والإعداد المسبق lite، وإعدادات لكل خطة |
 | [الإعدادات](../docs/settings.md) | كل مفاتيح الإعداد |
 | [سطر الأوامر وتنظيم الملفات](../docs/cli.md) | كل أوامر `100x`، وأين توجد الملفات |
-| [داخل المهارات، والتحقق](../docs/contributing.md) | كيف نُظّم المستودع، وكيف تختبره |
+| [أمثلة](../docs/examples/stock-comparison-prompt.md) | نص طلب رسم أسعار الأسهم وطلب [تطبيق الميزانية](../docs/examples/budget-app-prompt.md) و[نتائج مراجعة ملف README هذا](../docs/examples/readme-review.md) |
+| [دليل المساهم](../docs/contributing.md) | بنية المستودع، وما يتحقق منه كل فحص من CI وكيفية اختبار التغييرات |
 | [ملاحظات التصميم](../docs/design.md) | لماذا يعمل 100x بهذه الطريقة |
+| [الأمن](../SECURITY.md) | كيفية الإبلاغ عن مشكلة، والملفات المحلية التي تستخدمها الأداة، وكيفية التحقق من الإصدار |
 
 ## المساهمة
 
-نرحّب بتقارير الأخطاء والإصلاحات والأفكار. يمكن أن تذهب الإصلاحات الصغيرة مباشرة في طلب سحب (pull request). لأي شيء أكبر، افتح issue أولًا لنتفق عليه. [كيف تساهم](../CONTRIBUTING.md).
+[أبلغ عن خطأ أو ساهم في إصلاحه](../CONTRIBUTING.md). اقرأ [سياسة الأمان](../SECURITY.md) قبل الإبلاغ عن ثغرة.
 
-<p align="center">
-  <a href="../CONTRIBUTING.md"><img src="../docs/img/banners/ar/contribute.png" width="760" alt="المساهمة: ساعدنا في تحسين 100x. إصلاحات، وفحوص، وتوثيق، وترجمات."></a>
-</p>
+## أبحث عن رعاة
+
+100x مجاني ومفتوح المصدر وتم تطويره بواسطة شخص واحد. تشغيله يكلف المال. أنا أبحث عن رعاة للمساعدة في تغطية هذه التكاليف.
+
+ما هي الرعاية التي تساعد على دفع ثمنها
+
+- **تشغيل النماذج.** تتطلب كل جولة مراجعة نموذجًا متقدمًا ثانيًا. وينطبق ذلك أيضًا على كل اختبار مُعمّى يقارن أداء وكيل البرمجة نفسه مع 100x وبدونه.
+- **الاختبارات.** نختبر كل طلب دمج على macOS وLinux وWindows وعلى إصدارين من Node.js. ونختبر محللات الصياغة أسبوعيًا بمدخلات عشوائية (fuzz testing).
+- **CI/CD.** تقوم المسارات بفحص كل إصدار وإنشائه ونشره حتى تتمكن من تتبعه مرة أخرى إلى الالتزام الأصلي.
+- **الصيانة.** الحفاظ على توافق المهارات مع النماذج الجديدة ووكلاء الترميز الجدد.
+
+### ما يحصل عليه الرعاة
+
+مقابل رسم شهري معقول، يظهر إعلان شركتك في ملف README لكل مهارة أنشرها، بما في ذلك كل الترجمات.
+
+### الاتصال
+
+راسلني عبر البريد الإلكتروني على [numbers@deadinternet.com](mailto:numbers@deadinternet.com) وسأرسل لك التفاصيل.
+
+إذا 100x قد وفر لك الوقت، فهذه طريقة مباشرة للاستمرار. شكرًا لك.
 
 ## الشكر
 
-يقوم 100x على مبادئ العمل في [pstack](https://github.com/cursor/plugins/tree/main/pstack) من Lauren Tan (MIT)، بعد إعادة صياغتها للنماذج الأولية ولمحادثة واحدة مع وكيلك. ما الذي يختلف:
-
-- ينتهي كل تشغيل بصفحة تقرير.
-- يرفض `100x finish` الادعاءات التي لا يستطيع التحقق منها.
-- يراجع نموذج ثانٍ العمل على جولات.
-
-راجع [NOTICE.md](../NOTICE.md) و[UPSTREAM.md](../UPSTREAM.md).
-
-MIT. راجع [LICENSE](../LICENSE).
+كنت أعمل كمهندس في Cursor. [التغييرات منذ pstack](../NOTICE.md) · [المشروع الأصلي](../UPSTREAM.md) · [MIT الترخيص](../LICENSE)
 
 <p align="center">
-  <a href="https://star-history.com/#DeadInternetStudios/100x-engineer-skill&Date">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=deadinternetstudios/100x-engineer-skill&type=Date&theme=dark">
-      <img src="https://api.star-history.com/svg?repos=deadinternetstudios/100x-engineer-skill&type=Date" width="600" alt="Star history">
-    </picture>
-  </a>
+  <img src="../docs/img/readme/ar/star.svg" width="400" alt="أضف نجمة لتجد المشروع لاحقًا">
 </p>
-
-</div>

@@ -1,150 +1,144 @@
-<div align="center">
+<!-- Built with github-readmes. The pictures are generated files, edit the spec and build again. -->
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../docs/img/brand/mask-dark.png">
-  <img src="../docs/img/brand/mask.png" alt="Un masque de Guy Fawkes" width="220">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../docs/img/readme/fr/100x.lg.still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/fr/100x.sm.still.svg">
+    <source media="(min-width: 760px)" srcset="../docs/img/readme/fr/100x.lg.svg">
+    <img src="../docs/img/readme/fr/100x.sm.svg" alt="100x Engineer Skill · Vérification formelle pour agents de code · 18 mois de R&amp;D chez Cursor/SpaceXSI · Guy Fawkes masque au-dessus d'une ville bleue la nuit">
+  </picture>
+</p>
+
+<div align="center">
 
 # 100x ENGINEER SKILL
 
 <p align="center">
-  <a href="https://upstar.dev/t/agent-skills/week/2026-11-23"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/award/agent-skills-dark.svg"><img alt="Upstar: #1 Riser Of The Week in Agent skills, November 23 to 29, 2026" src="https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/award/agent-skills.svg" width="250" height="55"></picture></a>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=dark&lang=en">
-    <source media="(prefers-color-scheme: light)" srcset="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=light&lang=en">
-    <img alt="GitNova: Seismic Peak, Mag 8.3" src="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=dark&lang=en" width="384">
-  </picture>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="Version: 0.1.8 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../docs/img/badges/release.svg" alt="Version: 0.1.8 · beta"></picture></a>
+<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../docs/img/badges/node.svg" alt="node: ≥ 22"></picture></a>
+<a href="../LICENSE" title="Licence: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../docs/img/badges/license.svg" alt="Licence: MIT"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="Étoiles sur GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="Étoiles sur GitHub"></picture></a>
+<br>
+<a href="https://github.com/sponsors/DeadInternetStudios" title="GitHub Sponsors"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=sm" alt="GitHub Sponsors"></picture></a>
+<a href="https://coderabbit.ai" title="Revues de code par CodeRabbit"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="Revues de code par CodeRabbit"></picture></a>
+<a href="../readme/checks.md" title="Audits de sécurité par Trust Hub et Socket"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="Audits de sécurité par Trust Hub et Socket"></picture></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
 </p>
 
-### Fini le code agentique qui « marche presque »
+*100x aide votre agent de programmation à finir le travail*
 
-[![ci](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml)
-[![release: 0.1.8](../docs/img/badges/release.svg)](https://github.com/DeadInternetStudios/100x-engineer-skill/releases)
-[![node: ≥ 22](../docs/img/badges/node.svg)](https://nodejs.org/)
-[![license: MIT](../docs/img/badges/license.svg)](../LICENSE)
-![status: beta](../docs/img/badges/status.svg)
-[![Stars](https://img.shields.io/github/stars/DeadInternetStudios/100x-engineer-skill?style=social)](https://github.com/DeadInternetStudios/100x-engineer-skill/stargazers)
-[![GitHub Sponsors](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fsponsors.json)](https://github.com/sponsors/DeadInternetStudios)
-[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/DeadInternetStudios)
+</div>
 
-[![OpenSSF Best Practices](https://img.shields.io/badge/OpenSSF_Best_Practices-Passing_%C2%B7_Baseline_1-brightgreen)](https://www.bestpractices.dev/projects/17870)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/DeadInternetStudios/100x-engineer-skill/badge)](https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill)
-[![SonarCloud quality gate](https://sonarcloud.io/api/project_badges/measure?project=DeadInternetStudios_100x-engineer-skill&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=DeadInternetStudios_100x-engineer-skill)
-[![CodeRabbit reviews](https://img.shields.io/coderabbit/prs/github/DeadInternetStudios/100x-engineer-skill?labelColor=171717&color=FF570A&label=CodeRabbit+reviews)](https://coderabbit.ai)
-[![Gen Agent Trust Hub](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fath.json)](https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/agent-trust-hub)
-[![Socket Security](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fsocket.json)](https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/socket)
+Votre agent dit avoir terminé. Vous cliquez sur le nouveau bouton. Rien ne se passe.
 
-*100x est un skill d'un ancien ingénieur de Cursor qui transforme des prompts en code vérifié formellement et prêt pour la production.*
+**Décrivez ce que vous voulez avec vos mots.** Avec 100x, l’agent prépare un plan, développe la fonctionnalité et la teste. Si le bouton ne marche pas, il poursuit le travail.
+
+*100x est une évolution de [pstack](https://github.com/cursor/plugins/tree/main/pstack) de Lauren Tan*
+
+**[Démarrage rapide](#démarrage-rapide)** · [Installation](#installation) · [Flux de travail](#ce-que-vous-obtenez) · [Documentation](#documentation)
+
+### Réalisé avec 100x
+
+J’ai utilisé 100x pour créer [**dollarflow.com**](https://dollarflow.com/), où vous pouvez comparer le prix d’une action à sa juste valeur estimée.
 
 <p align="center">
-  <a href="../README.md#sponsors-wanted"><img src="../docs/img/banners/fr/sponsors.png" width="760" alt="Nous cherchons des sponsors. Votre bannière sur toutes mes skills."></a>
+  <img src="../readme/pictures/dollarflow-home.webp" width="398" alt="DollarFlow compare la valorisation de Apple avec ses valeurs historiques, des sociétés similaires et l'ensemble du marché">
+  <img src="../readme/pictures/dollarflow-valuation.webp" width="398" alt="DollarFlow graphique du cours de l'action et de la juste valeur estimée de Apple au fil du temps">
+</p>
+
+<details>
+<summary>Plus de projets construits avec 100x<br>&nbsp;</summary>
+
+| Produit | Réalisé avec 100x |
+|---|---|
+| [Gold Trader Desk](https://goldtraderdesk.com/)<br>Application de trading d'or | Entièrement<br>[Capture d'écran](../readme/pictures/shot-goldtraderdesk.jpg) |
+| Phantom<br>Analyse médico-légale de l'écriture manuscrite | En partie<br>[Capture d'écran](../readme/pictures/shot-phantom.jpg) |
+| OptionsFlow<br>Chaîne d'options en temps réel | En partie<br>[Capture d'écran](../readme/pictures/shot-optionsflow.jpg) |
+| Skynet<br>Gestion de projet | En partie<br>[Capture d'écran](../readme/pictures/shot-skynet.jpg) |
+| Boneworks<br>Générer des personnages 3D à partir de texte | En partie<br>[Capture d'écran](../readme/pictures/shot-boneworks.jpg) |
+
+</details>
+
+## Démarrage rapide
+
+[Installez la version indiquée](../docs/install.md#install-a-pinned-release) pour macOS, Linux ou Windows. Les commandes vérifient le téléchargement avant l’installation. Ouvrez ensuite le projet dans votre agent et lancez la configuration une seule fois.
+
+```text
+/100x-setup
+```
+
+Donnez à l'agent une tâche que vous pourrez tester à votre retour.
+
+```text
+/100x Permets-moi de comparer n'importe quelle action avec le S&P 500 dans mon app d'analyse boursière
+```
+
+Codex → `$100x-setup` · `$100x`<br>Pi → `/skill:100x-setup` · `/skill:100x`<br>OpenCode · Windsurf → `@100x-setup` · `@100x`<br>[Trouvez votre agent](../docs/harnesses.md)
+
+**Une tâche typique prend des heures.** Pour voir un prototype en 15 minutes environ, utilisez `/100x-mockup`. Ce mode ignore l’examen indépendant. [Coût](#ce-que-ça-coûte) · [Fichiers et autorisations](#fichiers-et-autorisations)
+
+<div align="center">
+
+<p align="center">
+  <a href="#je-cherche-des-sponsors"><img src="../docs/img/banners/fr/sponsors.png" width="760" alt="Nous cherchons des sponsors. Votre bannière sur toutes mes skills."></a>
 </p>
 
 <sub><a href="../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">中文</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a> · <b>Français</b> · <a href="README.de.md">Deutsch</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ko.md">한국어</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.bn.md">বাংলা</a> · <a href="README.it.md">Italiano</a> · <a href="README.pl.md">Polski</a> · <a href="README.th.md">ไทย</a> · <a href="README.uk.md">Українська</a> · <a href="README.nl.md">Nederlands</a></sub>
 
 </div>
 
-Votre agent dit qu'il a terminé. Vous ouvrez le résultat et ça marche *à peu près*. Tout a l'air correct, mais ce n'est jamais vraiment prêt à livrer.
+## Ce que vous obtenez
 
-**100x fait résoudre à votre agent de code les derniers 10 % du développement.**
-
-**Il découpe le travail en petits blocs, vérifie formellement chacun d'eux, puis contrôle que les blocs fonctionnent ensemble.**
-
-C'est un skill open source pour Claude Code, Cursor et Codex. Donnez-lui une tâche, comme ajouter une fonctionnalité à votre app ou créer une petite app de zéro. Il planifie le travail, le réalise, le peaufine et teste la partie qui compte le plus. Un second modèle d'IA le relit. Vous recevez un rapport avec des captures d'écran, les résultats des tests et tout ce qui reste en suspens.
+Les 10% restants d’un projet complexe sont souvent ceux qui nécessitent le plus d’échanges avec votre agent. Un graphique boursier peut sembler correct tout en montrant un krach un jour où personne n’a perdu d’argent.
 
 <p align="center">
-  <a href="#installation"><img src="../docs/img/banners/fr/install.png" width="760" alt="Installation : /100x-setup · Codex: $100x-setup · Pi: /skill:100x-setup. Claude Code, Cursor, Codex, Grok ou Pi, Node 22 ou plus récent."></a>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../docs/img/readme/fr/workflow.lg.still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/fr/workflow.sm.still.svg">
+    <source media="(min-width: 760px)" srcset="../docs/img/readme/fr/workflow.lg.svg">
+    <img src="../docs/img/readme/fr/workflow.sm.svg" alt="Plan — Choisir les tests · Code — Tester le point délicat · Relecture — Un autre modèle relit · Rapport — Montrer les preuves">
+  </picture>
 </p>
 
-<!-- Benchmark headline goes here: one line and one picture, the same agent with and without 100x, with a link to the method. -->
-
-## Vérification formelle, un petit bloc à la fois
-
-Personne ne vérifie formellement une application entière d'un seul bloc. Mais presque tout logiciel bien conçu est fait de petits blocs, et un petit bloc a des choses qu'on peut énoncer exactement et contrôler complètement. 100x les écrit, contrôle chacune, puis contrôle que les blocs fonctionnent ensemble. C'est le comportement par défaut.
-
-### Six questions pour chaque bloc
-
-| Question | Ce qu'on écrit |
-|---|---|
-| État | ce qui peut exister |
-| Transitions | comment cela peut changer |
-| Préconditions | quand une étape est permise |
-| Postconditions | ce qui est vrai après une étape |
-| Invariants | ce qui reste toujours vrai |
-| Vivacité | ce qui doit finir par arriver, et ce que cela suppose |
-
-Le prompt répond aux six en phrases simples. Ensuite, 100x construit un petit modèle qui exécute vos vraies fonctions, et un vérificateur parcourt tous les états que le modèle peut atteindre. Quand quelque chose casse, il affiche la liste la plus courte d'étapes qui y mène.
-
-### Les petits blocs forment un grand système
+Ouvrez `.100x/REPORT.html` lorsque l'agent a terminé. Essayez la fonctionnalité, inspectez les captures d'écran, voyez quelles vérifications ont été effectuées et lisez les commentaires du réviseur. Ce rapport utilise des exemples de projets.
 
 <p align="center">
-  <img src="../docs/img/diagrams/verified-blocks.svg" width="520" alt="Petits blocs vérifiés. Chaque bloc énonce six propriétés et se contrôle seul : partager une addition, commande, remboursement. Les jonctions entre les blocs sont contrôlées. Les vrais blocs s'exécutent ensuite ensemble dans un modèle du système. Le registre marque une preuve comme périmée quand le code en dessous change.">
+  <img src="../readme/pictures/morning-gallery.jpg" width="840" alt="Exemple de rapport avec des aperçus de trois projets, le verdict sur chacun et des instructions pour les tester">
 </p>
 
-Chaque bloc se contrôle seul, donc un échec pointe vers une petite chose. Les jonctions sont contrôlées aussi : ce qu'un bloc transmet doit respecter les règles du suivant. Puis les vrais blocs s'exécutent ensemble dans un modèle, et le vérificateur parcourt tous les états de l'ensemble. Des blocs contrôlés plus des jonctions contrôlées forment un logiciel auquel on peut se fier. Les blocs ne prouvent pas les jonctions gratuitement, donc 100x contrôle les deux.
+En votre absence, l’agent [consigne ses décisions](../docs/pipeline.md) et enregistre ses vérifications dans `verify/ledger.tsv`. Pour être valable, chaque vérification doit détecter un bug introduit exprès. Relancez-la si vous modifiez le code concerné.
 
-### Ça reste vrai
+<details>
+<summary>Ce que couvre la vérification formelle<br>&nbsp;</summary>
 
-Le registre est `verify/ledger.tsv`, dans votre dépôt, donc il suit chaque branche. Chaque ligne garde un hash du code qu'elle couvre. Changez ce code et la ligne devient périmée tant que personne n'a lu le changement, lancé le contrôle et synchronisé. Chaque propriété doit échouer une fois sur un bug planté avant de compter. `100x finish` refuse une propriété périmée, cassée ou qui n'a jamais échoué. Quand un agent s'apprête à toucher du code qu'aucune règle ne couvre, `100x verify cover` répond `NO RULE`, et cela lance la procédure.
+100x transforme vos exigences en **invariants**, des règles qui doivent rester vraies après chaque changement. Il utilise une vérification formelle pour les vérifier.
 
-```text
-$ 100x verify run
-pass  split-keeps-every-cent. invariant, exhaustive, exit 0
+Imaginez une application qui divise une facture de restaurant. Une règle est que la somme de tous les paiements individuels doit être égale à la facture plus le pourboire, jusqu'au dernier centime. Une autre règle est qu’aucun paiement ne peut être négatif.
 
-# someone swaps Math.floor for Math.round in the split
-$ 100x verify status
-stale   split-keeps-every-cent  the covered code changed after the last sync
+100x modélise [six propriétés](../docs/verification.md#the-six-properties) d’une petite partie du programme, compare les fonctions réelles à ce modèle puis vérifie [les échanges entre les composants](../docs/verification.md#blocks-and-the-system). Le résultat ne couvre que ce modèle et les entrées examinées.
 
-$ 100x verify run
-FAIL  inv:shares-keep-every-cent. a cent was lost or made. Steps: set-bill(1), set-people(2), compute
-```
-
-<sub>D'un petit calculateur de pourboire, lancé à la main dans un dépôt de test</sub>
-
-### Ce que « vérifié » veut dire ici
-
-- **Exhaustif** (`exhaustive`) : chaque état du modèle a été visité, donc la propriété tient pour ce modèle et ses bornes
-- **Borné** (`bounded`) : la recherche a atteint une limite et n'a rien trouvé dans ce qu'elle a vu, ce qui n'est pas une preuve, et la vivacité n'est jamais tranchée dans ce cas
-- **Échantillonné** (`sampled`) : des cas choisis ou aléatoires, bons pour trouver des bugs et muets sur le reste
-
-Une réussite couvre le modèle et les vraies fonctions que les contrôles exécutent. La mise en page et les textes n'ont rien à énoncer, ils reçoivent donc une dispense enregistrée avec son motif, et `100x finish` nomme le code que chaque dispense excuse. Pour tout sauter, écrivez `no verification` dans votre message ou lancez `100x config set verify.enabled false`. Le rapport dit alors que rien n'a été vérifié. [Les détails](../docs/verification.md).
+</details>
 
 ## Pourquoi les agents s'arrêtent à « ça marche presque »
 
-Trois choses tournent mal, et 100x a une réponse pour chacune. Tous les exemples ci-dessous partent de la même demande :
-
-> Permets-moi de comparer n'importe quelle action avec le S&P 500 dans mon app d'analyse boursière
+Considérez le graphique boursier depuis le démarrage rapide. Cet exemple utilise une application fictive.
 
 ### 1. Personne n'a écrit ce que « ça marche » veut vraiment dire
 
-La demande tient en une ligne. Avant de construire quoi que ce soit, 100x écrit le prompt que vous auriez écrit avec une heure devant vous. Il fixe l'objectif, les règles, la partie la plus risquée et la façon de vérifier chaque exigence. Ici, il repère le piège tout de suite : une division d'actions ressemble à une perte si le graphique ne la corrige pas.
-
-<p align="center">
-  <img src="../docs/img/diagrams/prompt-step.svg" width="720" alt="Vous tapez &quot;Permets-moi de comparer n'importe quelle action avec le S&P 500 dans mon app d'analyse boursière&quot;, et 100x écrit d'abord un prompt complet d'environ 1000 mots. Un extrait. Objectif : les deux courbes partent de 0 % le premier jour commun. Règle : variation en pourcentage depuis un départ commun, pas les prix. Risque : une division d'actions apparaît comme une fausse perte. Exigences : 9, dont deux tests qui doivent d'abord échouer. Test difficile : une division deux pour un affiche 0 % de variation. À ne pas faire : tracer les prix bruts sur un axe commun. Moment : on tape un ticker et les deux courbes partent de 0 %. Juge : un calcul à la main à travers une division tombe-t-il juste ?">
-</p>
-
-<p align="center"><a href="../docs/examples/stock-comparison-prompt.md">Lire le prompt complet</a></p>
+Après un fractionnement d'actions à raison de deux pour une, le prix de chaque action peut baisser de moitié sans que l'investisseur ne perde un centime. Un graphique des prix non ajustés montre un krach. Avant d'écrire du code, 100x décrit comment gérer la division dans une [spécification testable](../docs/examples/stock-comparison-prompt.md).
 
 ### 2. L'agent vérifie son propre travail
 
-Un modèle qui vérifie son propre travail ne voit pas ses propres erreurs. 100x fait relire le code et les écrans par un second modèle, en plusieurs tours. Celui qui construit corrige chaque remarque ou note pourquoi il n'est pas d'accord. Ici, le prompt citait le cas d'une action tout juste cotée et demandait au relecteur d'insister dessus, mais les tests du constructeur n'utilisaient que des actions plus anciennes. Le relecteur a essayé une action cotée cette année et a vu que la courbe de l'indice commençait cinq mois trop tôt.
+L'examinateur essaie un titre récemment devenu public. La ligne d'indice commence des mois avant la ligne de stock, ce qui rend la comparaison trompeuse. L'agent de codage fait démarrer les deux lignes le premier jour qu'elles ont en commun et ajoute un test.
 
-<p align="center">
-  <img src="../docs/img/diagrams/review-catch.svg" width="720" alt="Relecture illustrée du graphique de comparaison d'actions. Avant : la courbe du S&P 500 commence 5 mois avant celle de l'action, donc les deux n'ont pas le même point de départ. Le second modèle le signale. Après : les deux courbes partent de 0 % le premier jour où les deux ont des prix. Un test échoue désormais si les dates de départ diffèrent, et il passe.">
-</p>
-
-Cet exemple est illustré. Un vrai : ce README est passé par 100x avant que vous le lisiez. Son relecteur a relevé 9 problèmes au premier tour, de 20 liens de langue cassés à des libellés trop petits pour un téléphone. 7 ont été corrigés et 2 attendent le lancement public. [Voir ce qu'il a trouvé](../docs/examples/readme-review.md).
+Lors d'une [révision d'un précédent README](../docs/examples/readme-review.md), l'examinateur a délibérément rompu les liens vers les traductions et a constaté que le test était toujours réussi. Il a également vérifié les étiquettes sur l’écran d’un téléphone.
 
 ### 3. Le résumé vient de la mémoire
 
-Quand un agent dit « terminé », il rapporte ce dont il se souvient. 100x garde les preuves au fur et à mesure : captures d'écran, sortie des tests, remarques du relecteur. À la fin, c'est du code qui écrit le résumé à partir de ces fichiers, et `100x finish` refuse de l'écrire tant qu'une exigence n'a pas de preuve ou qu'une vérification manque. Voici le message de fin du run du graphique d'actions. L'app d'analyse est inventée, donc le run est illustré.
-
-<p align="center">
-  <img src="../docs/img/diagrams/final-message.svg" width="560" alt="Le message final du run illustré du graphique d'actions, affiché par 100x finish à partir des résultats enregistrés. Le même texte suit en texte brut.">
-</p>
+`100x finish` rédige le résumé à partir des preuves enregistrées. Toute demande terminée exige une preuve. Pour une demande abandonnée, il faut en préciser la raison. Voici le message produit pour une simulation de l’exemple du graphique.
 
 <details>
-<summary>Le même message en texte brut</summary>
+<summary>Lire l'exemple de rapport<br>&nbsp;</summary>
 
 ```text
 Compare with the S&P 500: ready to ship.
@@ -171,159 +165,56 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 
 </details>
 
-- **The moment :** la chose qui devrait vous donner envie de l'avoir
-- **Must not break :** le test difficile, et s'il est passé
-- **Review :** ce que le second modèle a relevé, et ce que le constructeur en a fait
-- **Asks :** les exigences du prompt, chacune close uniquement avec une preuve
-- **Next likely asks :** ce que vous demanderiez sans doute ensuite, déjà construit ou listé
+## Ce que les tests n’ont pas détecté
 
-## Envoyez un message et partez
-
-La même demande sous forme de chronologie. À la main, vous revenez sans cesse pour répondre à des questions et repérer des erreurs. Avec 100x, vous envoyez un message et lisez le rapport à votre retour. Le bleu, c'est vous, et l'ambre, c'est le second modèle. Les horaires sont inventés.
+[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) a retiré le [contrôle des nombres entiers](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) de notre exemple de paiement. Tous les tests ont réussi car aucun ne portait sur un montant fractionnaire.
 
 <p align="center">
-  <img src="../docs/img/diagrams/by-hand-feature.svg" width="720" alt="Run illustré qui ajoute un graphique de comparaison d'actions. À la main, vous envoyez cinq messages et revenez face à une question sur les historiques de prix plus courts. Avec 100x, vous envoyez une seule demande. L'agent vérifie qu'une division deux pour un n'affiche aucune perte, et un second modèle repère un décalage dans les dates de départ du graphique. Le rapport montre le graphique corrigé et les résultats des tests.">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/fr/payment.still.svg">
+    <img src="../docs/img/readme/fr/payment.svg" width="400" align="top" alt="Paiement fractionnaire · Sans contrôle des entiers, la commande accepte pay(1.5) · FAIL  guard:pay · Correctif · pay · Une fois le contrôle rétabli, la commande refuse pay(1.5)">
+  </picture>
+  <img src="../docs/img/readme/fr/defects.svg" width="400" align="top" alt="Défauts introduits puis détectés · Vérification initiale 77 / 95 · Après révision 95 / 95 · Même commande et mêmes modifications">
 </p>
+
+Nous avons testé 95 modifications une par une. Le vérificateur initial en a détecté **77 sur 95**. Nous savions lesquelles lui avaient échappé quand nous avons réécrit les vérifications. La nouvelle version en a détecté **95 sur 95** sur le même jeu de données. Ces lacunes ont été corrigées. Les autres bugs restent à tester.
+
+[Lire l'expérience](../docs/verification.md#what-a-pass-can-hide) · [Voir le test de régression](../test/property-checker-strength.test.mjs)
 
 <details>
-<summary>La même chose sur une petite app créée de zéro</summary>
+<summary>Reproduire l'erreur dans une copie locale du référentiel<br>&nbsp;</summary>
 
-<p align="center">
-  <img src="../docs/img/diagrams/by-hand-app.svg" width="720" alt="Construction de nuit illustrée. À la main, vous envoyez cinq messages et vous vous réveillez face à une question sur la base de données. Avec 100x, vous envoyez un seul brief, le rapport est prêt à 2 h 15 du matin et vous essayez l'app de budget le matin.">
-</p>
+Exécutez l’exemple d’origine.
 
-Le prompt de l'app de budget, écrit à partir de quatre mots : [make me a budget app](../docs/examples/budget-app-prompt.md).
+```sh
+node skills/100x/assets/property-checker.mjs
+```
 
-</details>
-
-<details>
-<summary>Les huit étapes d'un run</summary>
-
-| Étape | Ce qui se passe |
-|---|---|
-| 1. Plan | Votre agent écrit un prompt détaillé. Il précise quoi construire et comment vérifier chaque demande. |
-| 2. Cœur | Il s'attaque d'abord à la partie la plus risquée, tant qu'il est encore temps de changer de plan. |
-| 3. Construction | Il construit la première version et les extras que vous demanderez sans doute ensuite. |
-| 4. Finitions | Il travaille la mise en page et les détails. Un second modèle regarde des captures après chaque passe et signale ce qui est faible. |
-| 5. Test | L'agent teste la seule chose qui ruinerait le travail si elle cassait, comme un graphique qui se trompe sur une division d'actions. Il montre d'abord que le test sait attraper une erreur. |
-| 6. Relecture | Le second modèle relit le code et les écrans. Le constructeur corrige chaque problème ou note pourquoi il peut attendre ou pourquoi il n'est pas d'accord. |
-| 7. Clôture | La commande `100x finish` vérifie les preuves enregistrées avant d'écrire le rapport. |
-| 8. Rapport | Vous voyez le résultat, l'essayez vous-même et lisez ce que le relecteur a trouvé. |
-
-Si vous êtes absent, l'agent note chaque décision qu'il prend et continue à travailler. [Lire le déroulé complet](../docs/pipeline.md).
+Faites une copie du fichier. Dans cette copie, supprimez `!Number.isInteger(amount) ||` de l'implémentation de `pay`. Laissez le modèle inchangé. Exécutez la copie et recherchez `FAIL  guard:pay` et `Steps: pay(1.5)`.
 
 </details>
-
-## Ce que vous obtenez
-
-<div align="center">
-
-<img src="../docs/img/morning-gallery.jpg" alt="La page de rapport : trois prototypes terminés, chacun avec une image, une phrase sur ce que c'est, un verdict, les raisons du juge quand il a dit non, le moment qui vaut le coup d'œil et une façon de le lancer" width="900">
-
-<sub>La page de rapport, générée à partir de trois runs inventés. Un vrai run met ses propres captures sur chaque carte.</sub>
-
-</div>
-
-- **La fonctionnalité ou l'app**, et comment l'essayer vous-même
-- **Des captures à de nombreuses tailles d'écran**, vérifiées pour le texte qui déborde, les boutons minuscules, les images floues et les erreurs du navigateur
-- **Une page de rapport** (`.100x/REPORT.html`) et une galerie de tous les runs terminés dans `~/.100x`
-- **Un registre de vérification** dans votre dépôt : les propriétés de chaque bloc, si chacune tient, et le code qu'elle couvre
-- **Un journal des décisions** : chaque choix fait par 100x pendant votre absence, et pourquoi
-- **Le message final** montré plus haut
-
-Chaque run reçoit un verdict : **Prêt à livrer**, **Correct** ou **À retravailler**. Quand quelque chose bloque un verdict, la carte dit quoi, en rouge quand 100x a trouvé un problème et en ambre quand une vérification manque.
-
----
-
-<div align="center">
-
-## De vrais produits faits avec 100x
-
-<table align="left"><tr><td>
-<a href="https://dollarflow.com/"><img src="../docs/img/built/shot-dollarflow.jpg" alt="DollarFlow : comme Bloomberg Terminal, mais pour les gens normaux. Tesla s'échange 25 % au-dessus de sa juste valeur, comparée à son propre historique, à ses concurrents les plus proches et à toutes les entreprises." width="380"></a><br>
-<a href="https://dollarflow.com/"><b>DollarFlow</b></a><br>
-Un screener d'actions, fait<br>
-avec l'aide de 100x
-</td></tr></table>
-<table align="left"><tr><td>
-<a href="https://springtails.wiki/"><img src="../docs/img/built/shot-springtails.jpg" alt="Springtails Wiki : les collemboles, preuves à l'appui. Des pages d'espèces, des fiches d'élevage, un jeu idle et un explorateur d'anatomie en 3D." width="380"></a><br>
-<a href="https://springtails.wiki/"><b>Springtails Wiki</b></a><br>
-Un wiki sur les collemboles, fait<br>
-entièrement avec 100x
-</td></tr></table>
-<br clear="all">
-
-<table align="left"><tr><td>
-<a href="https://bubblewrapapp.com/"><img src="../docs/img/built/shot-bubblewrap.jpg" alt="BubbleWrap : une grille de bulles en pixel art qui jouent de la musique quand on les éclate, avec une liste de morceaux, des effets et une table de mixage." width="380"></a><br>
-<a href="https://bubblewrapapp.com/"><b>BubbleWrap</b></a><br>
-Une app musicale en pixel art,<br>
-faite entièrement avec 100x
-</td></tr></table>
-<table align="left"><tr><td>
-<a href="https://goldtraderdesk.com/"><img src="../docs/img/built/shot-goldtraderdesk.jpg" alt="Gold Trader Desk : un graphique en direct du cours XAU/USD avec les événements à venir, et un panneau pour challenger un trade." width="380"></a><br>
-<a href="https://goldtraderdesk.com/"><b>Gold Trader Desk</b></a><br>
-Une app de trading de l'or, faite<br>
-entièrement avec 100x
-</td></tr></table>
-<br clear="all">
-
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-phantom.jpg" alt="Phantom : une signature dont les traits de stylo numérotés sont tracés sur une photo, avec une liste d'images à gauche et les traits à droite." width="380"><br>
-<b>Phantom</b><br>
-Une app Mac en Swift que des experts<br>
-en écritures utilisent pour analyser<br>
-l'écriture manuscrite, faite avec<br>
-l'aide de 100x
-</td></tr></table>
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-optionsflow.jpg" alt="OptionsFlow : un tableau de chaîne d'options avec les calls et les puts par strike, à côté d'un graphique de profits et pertes." width="380"><br>
-<b>OptionsFlow</b><br>
-Un outil de chaîne d'options en<br>
-temps réel en React utilisé par des<br>
-sociétés quant, fait avec l'aide de 100x
-</td></tr></table>
-<br clear="all">
-
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-skynet.jpg" alt="Skynet : un écran d'accueil sombre avec une liste d'apps en haut, un élément qui demande de l'attention, un graphe réseau et des tuiles pour les incidents, les machines, les engagements et les runs." width="380"><br>
-<b>Skynet</b><br>
-Un outil de gestion de projet construit<br>
-sur Blueprint et Encore, avec l'aide<br>
-de 100x
-</td></tr></table>
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-boneworks.jpg" alt="Boneworks : six étapes qui mènent d'un brief d'une phrase à une image, un modèle 3D, un squelette avec sa peau, des animations et le personnage dans un jeu." width="380"><br>
-<b>Boneworks</b><br>
-Un pipeline texte vers 3D qui modélise,<br>
-habille, rigge et anime des personnages,<br>
-fait avec l'aide de 100x
-</td></tr></table>
-<br clear="all">
-
-<p align="center">
-  <a href="mailto:theory@deadinternet.com"><img src="../docs/img/banners/fr/built.png" width="760" alt="Projets : un projet fait avec 100x ? Envoyez-le à theory@deadinternet.com"></a>
-</p>
-
-</div>
-
----
 
 ## Ce que ça coûte
 
-100x échange du temps et de l'usage contre des preuves.
+Utilisez le mode standard pour une fonctionnalité qui nécessite un plan, des tests et une révision. Pour un changement d’une seule ligne, demandez directement à l’agent. Chaque cycle d'affinement ou de révision consomme une plus grande partie de votre quota d'utilisation de modèle.
 
-- **Un run normal prend des heures.** Chaque passe de finitions et chaque tour de relecture fait travailler un modèle de plus, donc un run consomme une bonne partie de votre forfait.
-- **Pour un premier aperçu**, `/100x-mockup` prend environ 15 minutes. Il saute la relecture et le dit.
-- **Avec un petit forfait**, `100x config preset lite --global` fait une passe de finitions et deux tours de relecture au lieu de trois et cinq. Les vérifications des preuves restent.
-- **Pas pour les petites choses.** Pour une correction d'une ligne ou une question, demandez directement à votre agent. 100x est fait pour une tâche qui mérite un plan, un test et une relecture.
+Si votre quota est petit, `100x config preset lite --global` réduit le nombre de cycles d'affinement et de révision tout en conservant les étapes de vérification. [Plans et configuration](../docs/plans-and-setup.md).
+
+## Fichiers et autorisations
+
+100x exécute les commandes du projet avec les droits de votre compte. Lisez `verify/ledger.tsv` avant de lancer les vérifications dans le dépôt de quelqu’un d’autre. Le travail est enregistré dans `.100x/` et `verify/`. Le programme d’installation crée aussi des fichiers et des liens dans votre dossier personnel.
+
+L’agent et le modèle chargé de la revue transmettent le travail à leurs fournisseurs respectifs. 100x n’a ni serveur ni système d’analyse d’usage. Si le projet est configuré et que vous êtes connecté à la plateforme, un aperçu peut être déployé automatiquement. La mise en production exige une demande explicite de votre part. [Fichiers, autorisations et téléchargements](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Installation
 
-Il vous faut Claude Code, Cursor, Codex, Pi, OpenCode ou Grok, et Node.js 22 ou plus récent.
+Il vous faut Node.js 22 ou une version ultérieure et un agent qui charge les skills au format `SKILL.md`, comme Claude Code, Cursor, Codex, Pi, OpenCode, Grok.
 
 **1. Installez l'outil et les skills**
 
-L'outil vient d'une release figée sur une version et un SHA-256. Les commandes qui le téléchargent, vérifient la somme de contrôle et ne l'installent qu'ensuite se trouvent dans [Install a pinned release](../docs/install.md#install-a-pinned-release), pour macOS, Linux et Windows. Exécutez-les. La dernière, `100x install`, relie les skills à votre agent. Si vous utilisez OpenCode, lancez aussi `100x install --also opencode`.
+Trouvez votre application dans [docs/harnesses.md](../docs/harnesses.md). S'il lit `~/.agents/skills`, `100x install` suffit. S'il possède son propre dossier, `100x install --also <id>` lie également ce dossier.
+
+La version et son empreinte SHA-256 sont fixes. Suivez [les instructions d’installation](../docs/install.md#install-a-pinned-release) pour macOS, Linux ou Windows. Les commandes téléchargent le fichier, puis vérifient son empreinte avant de l’installer. La dernière, `100x install`, crée les liens dans `~/.agents/skills`, dossier lu par 23 applications. OpenCode le lit déjà. La commande `100x install --also opencode` ajoute les liens dans son propre dossier.
 
 Cette page n'a pas de commandes d'installation qui lui soient propres. Elle fait partie du fichier de la release, elle ne peut donc pas porter la somme de contrôle de ce fichier, et une copie des commandes ici s'exécuterait sans la vérification.
 
@@ -350,11 +241,10 @@ Il vous demande votre forfait (Claude Pro, Max ou Ultra, ou OpenAI Go, Plus ou P
 /100x Permets-moi de comparer n'importe quelle action avec le S&P 500 dans mon app d'analyse boursière
 ```
 
-Claude Code et Cursor lancent un skill avec `/`. Codex utilise `$`, comme dans `$100x-setup` et `$100x`, et Pi utilise `/skill:`, comme dans `/skill:100x-setup` et `/skill:100x`. Utilisez `/100x-overnight` quand vous partez pour la nuit, ou `/100x-mockup` pour un premier aperçu. Sur Pi, `/skill:100x-overnight` et `/skill:100x-mockup`.
+Claude Code, Cursor, Grok, Gemini CLI et GitHub Copilot démarrent une compétence avec `/`. Codex utilise `$`, comme dans `$100x-setup` et `$100x`, Pi utilise `/skill:`, comme dans `/skill:100x-setup` et `/skill:100x`, et OpenCode et Windsurf le mentionnent avec `@`, comme dans `@100x`. Le formulaire d'appel de chaque application et la page qui l'indique se trouvent dans [docs/harnesses.md](../docs/harnesses.md). Utilisez `/100x-overnight` lorsque vous partez pour la nuit, ou `/100x-mockup` pour un premier aperçu. Sur Pi, `/skill:100x-overnight` et `/skill:100x-mockup`.
 
-### Autres façons d'installer
-
-**Depuis un clone** (c'est comme ça que nous testons ce repo)
+<details>
+<summary>Installez à partir d'un clone et vérifiez le résultat<br>&nbsp;</summary>
 
 ```bash
 ./scripts/install.sh --dry-run   # preview
@@ -364,6 +254,20 @@ Claude Code et Cursor lancent un skill avec `/`. Codex utilise `$`, comme dans `
 100x se compose de deux parties : les skills que lit votre agent, et l'outil en ligne de commande `100x`. L'outil fait ce qu'un modèle ne sait pas faire de façon fiable tout seul. Il tient l'horloge, prend les captures, lance le juge, vérifie les preuves et écrit le rapport. Les captures passent par Playwright. S'il manque, `100x browsers` l'installe.
 
 L'installeur ne crée que des raccourcis (liens symboliques), quelques petits fichiers et leurs dossiers. Il n'écrase jamais un vrai fichier. `100x doctor` vérifie le résultat, et `./scripts/install.sh --uninstall` le supprime. Tous les fichiers qu'il touche : [docs/cli.md](../docs/cli.md).
+
+</details>
+
+<!-- harnesses:start -->
+## Agents compatibles
+
+100x utilise le format standard `SKILL.md` et fonctionne partout où ces compétences sont prises en charge. Le programme d'installation reconnaît 73 applications, dont Claude Code, Cursor, Codex, Grok, Windsurf, Gemini CLI, GitHub Copilot et Qwen Code. Le tableau en `lib/apps.mjs` répertorie la syntaxe des dossiers et des commandes pour chaque application.
+
+- **23 applications lisent le dossier partagé `~/.agents/skills`**, dont Codex, Cursor, Grok, OpenCode, Pi et Gemini CLI. Exécutez `100x install` une fois pour chacun d’eux.
+- **Les autres applications ont leur propre dossier.** Utilisez `100x install --also <id>` pour une application ou `100x install --also all` pour chaque application dont le dossier existe sur cette machine.
+- **Pour un agent dans le cloud ou un sandbox**, utilisez `100x install --project` pour copier les compétences dans `<dir>/.agents/skills` dans le référentiel. Pour une application qui lit son propre dossier dans le projet, utilisez `--project --project-apps <id>`.
+
+[docs/harnesses.md](../docs/harnesses.md) répertorie chaque application, dossier, syntaxe de commande et source. Un test compare la page avec le tableau afin que l'ajout d'une application nécessite également la mise à jour de la documentation.
+<!-- harnesses:end -->
 
 ## Modes
 
@@ -404,65 +308,62 @@ Chaque run commence par lister les phrases qu'il a comprises, pour que vous rep�
 
 Donnez-lui une horloge et il continue à travailler par tours jusqu'à la fin du temps imparti. Chaque tour regarde le projet sous un nouvel angle, garde le changement s'il a aidé et l'annule sinon. Un nouveau second modèle vérifie chaque tour.
 
-<p align="center">
-  <img src="../docs/img/diagrams/overnight.svg" width="720" alt="Vous tapez : /100x-overnight a farming game, for 8 hours. Après le premier run complet, 100x travaille par tours jusqu'à la fin de l'horloge : regard neuf, essayer de le casser, test difficile, puis d'autres. Chaque tour se termine par la vérification d'un nouveau second modèle. Finish refuse tant que l'horloge n'est pas écoulée, puis vient le rapport.">
-</p>
-
 ## FAQ
 
-**Pourquoi un second modèle ?** Des modèles différents ont des angles morts différents. Si aucun n'est disponible, le run se termine quand même et affiche UNREVIEWED. Avec un seul forfait, un modèle plus petit de la même entreprise peut juger, avec moins d'intérêt qu'un modèle d'une autre entreprise.
+**Et si l'exécution s'arrête ?** Utilisez `/100x-continue` dans le même dossier après la réinitialisation de votre limite d'utilisation. Votre progression réside en `.100x/STATE.md`.
 
-**Est-ce qu'il va mettre mon projet en ligne ?** Non. Il ne crée une préversion que si le projet en a déjà une. La mise en ligne attend votre accord.
+**Puis-je utiliser un seul modèle ?** Oui. Avec `/100x-solo`, l'agent critique son propre travail par écrit. Le rapport indique que personne d’autre ne l’a examiné. Une exécution standard sans réviseur disponible est marquée `UNREVIEWED`.
 
-**Et si j'atteins une limite d'usage en plein run ?** 100x enregistre la progression dans `.100x/STATE.md`. Quand la limite se réinitialise, tapez `/100x-continue` dans le même dossier.
+**Une vérification réussie prouve-t-elle que l’application est correcte ?** Non. Une vérification exhaustive parcourt tous les états accessibles du modèle. Une recherche bornée s’arrête à une limite définie. Une vérification par échantillonnage ne couvre que les cas testés. [Interpréter les résultats](../docs/verification.md).
 
-**Est-ce qu'il change mon modèle ou mes réglages ?** Non. Il ne change jamais votre modèle, votre niveau d'effort ni votre connexion. `/100x-setup` n'écrit que les réglages propres à 100x.
-
-**Où sont stockés les runs ?** Dans un dossier caché `.100x/` dans chaque projet (git l'ignore), et dans une galerie des runs terminés dans `~/.100x`.
-
-<p align="center">
-  <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new"><img src="../docs/img/banners/fr/issue.png" width="760" alt="Issues : un run a mal tourné ? Ce que vous avez tapé, ce qui s'est passé."></a>
-</p>
+**La configuration initiale modifie-t-elle les réglages de mon agent ?** La configuration enregistre les réglages de 100x sans changer le modèle, le niveau d’effort ni la connexion de votre agent. En mode local, si `.100x/` est absent, `100x init` crée les fichiers du projet, initialise Git si nécessaire et ajoute `.100x/` à `.git/info/exclude`.
 
 ## Documentation
 
 | Page | Ce qu'elle contient |
 |---|---|
 | [Installation en détail](../docs/install.md) | toutes les options d'installation, et tous les fichiers que l'installeur touche |
+| [Applications compatibles](../docs/harnesses.md) | les applications qui chargent `SKILL.md`, leurs dossiers de compétences et comment invoquer une compétence |
 | [Utiliser 100x](../docs/using.md) | une nuit d'absence, la page de rapport, le skill d'aide |
 | [Vérification formelle](../docs/verification.md) | les six propriétés, le registre, ce que « vérifié » veut dire, et comment les blocs forment un système |
 | [Pipeline et message final](../docs/pipeline.md) | chaque étape en détail, et ce que vérifie `100x finish` |
 | [Configuration et forfaits](../docs/plans-and-setup.md) | la configuration recommandée de Claude Code, le preset lite, une configuration pour chaque forfait |
 | [Réglages](../docs/settings.md) | toutes les clés de configuration |
 | [CLI et organisation des fichiers](../docs/cli.md) | toutes les commandes `100x`, et où vivent les fichiers |
-| [Dans les skills, vérification](../docs/contributing.md) | comment le repo est organisé, et comment le tester |
+| [Exemples](../docs/examples/stock-comparison-prompt.md) | la demande pour le graphique boursier, celle pour [l’application de budget](../docs/examples/budget-app-prompt.md) et les [résultats de la relecture du README](../docs/examples/readme-review.md) |
+| [Guide du contributeur](../docs/contributing.md) | structure du référentiel, ce que chaque vérification CI vérifie et comment tester les modifications |
 | [Notes de conception](../docs/design.md) | pourquoi 100x fonctionne ainsi |
+| [Sécurité](../SECURITY.md) | comment signaler un problème, quels fichiers locaux l'outil utilise et comment vérifier une version |
 
 ## Contribuer
 
-Les rapports de bugs, les corrections et les idées sont les bienvenus. Les petites corrections peuvent aller directement dans une pull request. Pour quelque chose de plus gros, ouvrez d'abord une issue pour qu'on se mette d'accord. [Comment contribuer](../CONTRIBUTING.md).
+[Signaler un bug ou contribuer à un correctif](../CONTRIBUTING.md). Veuillez lire la [politique de sécurité](../SECURITY.md) avant de signaler une vulnérabilité.
 
-<p align="center">
-  <a href="../CONTRIBUTING.md"><img src="../docs/img/banners/fr/contribute.png" width="760" alt="Contribuer : aidez à améliorer 100x. Corrections, vérifications, documentation, traductions."></a>
-</p>
+## Je cherche des sponsors
+
+100x est gratuit, open source et développé par une seule personne. Le faire fonctionner coûte de l’argent. Je recherche des sponsors pour m'aider à couvrir ces frais.
+
+Ce que le parrainage aide à payer
+
+- **Inférence.** Un deuxième modèle avancé intervient à chaque relecture et à chaque test à l’aveugle comparant le même agent avec et sans 100x.
+- **Test.** Nous testons chaque pull request sur macOS, Linux et Windows et sur deux versions de Node.js. Nous effectuons également des tests de fuzz sur les analyseurs chaque semaine.
+- **CI/CD.** Les pipelines analysent, construisent et publient chaque version afin que vous puissiez la retracer jusqu'à la validation d'origine.
+- **Maintenance.** Garder les compétences compatibles avec les nouveaux modèles et les nouveaux agents de codage.
+
+### Ce que les sponsors obtiennent
+
+Moyennant des frais mensuels raisonnables, la bannière de votre entreprise apparaît dans le README de chaque compétence que je publie, y compris toutes les traductions.
+
+### Contacter
+
+Envoyez-moi un e-mail à [numbers@deadinternet.com](mailto:numbers@deadinternet.com) et je vous enverrai les détails.
+
+Si 100x vous a fait gagner du temps, c'est un moyen direct de continuer. Merci.
 
 ## Crédits
 
-100x s'appuie sur les principes de travail de [pstack](https://github.com/cursor/plugins/tree/main/pstack) de Lauren Tan (MIT), retravaillés pour les prototypes et pour une seule conversation avec votre agent. Ce qui change :
-
-- Chaque run se termine par une page de rapport.
-- `100x finish` refuse les affirmations qu'il ne peut pas vérifier.
-- Un second modèle relit le travail en plusieurs tours.
-
-Voir [NOTICE.md](../NOTICE.md) et [UPSTREAM.md](../UPSTREAM.md).
-
-MIT. Voir [LICENSE](../LICENSE).
+J'ai travaillé comme ingénieur chez Cursor. [Changements depuis pstack](../NOTICE.md) · [Projet original](../UPSTREAM.md) · [MIT licence](../LICENSE)
 
 <p align="center">
-  <a href="https://star-history.com/#DeadInternetStudios/100x-engineer-skill&Date">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=deadinternetstudios/100x-engineer-skill&type=Date&theme=dark">
-      <img src="https://api.star-history.com/svg?repos=deadinternetstudios/100x-engineer-skill&type=Date" width="600" alt="Star history">
-    </picture>
-  </a>
+  <img src="../docs/img/readme/fr/star.svg" width="400" alt="Ajoutez une étoile pour retrouver ce dépôt">
 </p>

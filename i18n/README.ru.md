@@ -1,150 +1,144 @@
-<div align="center">
+<!-- Built with github-readmes. The pictures are generated files, edit the spec and build again. -->
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../docs/img/brand/mask-dark.png">
-  <img src="../docs/img/brand/mask.png" alt="A Guy Fawkes mask" width="220">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../docs/img/readme/ru/100x.lg.still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/ru/100x.sm.still.svg">
+    <source media="(min-width: 760px)" srcset="../docs/img/readme/ru/100x.lg.svg">
+    <img src="../docs/img/readme/ru/100x.sm.svg" alt="100x Engineer Skill · Формальная верификация для ИИ-агентов · 18 месяцев НИОКР в Cursor/SpaceXSI · Guy Fawkes маска над синим городом ночью">
+  </picture>
+</p>
+
+<div align="center">
 
 # 100x ENGINEER SKILL
 
 <p align="center">
-  <a href="https://upstar.dev/t/agent-skills/week/2026-11-23"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/award/agent-skills-dark.svg"><img alt="Upstar: #1 Riser Of The Week in Agent skills, November 23 to 29, 2026" src="https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/award/agent-skills.svg" width="250" height="55"></picture></a>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=dark&lang=en">
-    <source media="(prefers-color-scheme: light)" srcset="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=light&lang=en">
-    <img alt="GitNova: Seismic Peak, Mag 8.3" src="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=dark&lang=en" width="384">
-  </picture>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="Версия: 0.1.8 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../docs/img/badges/release.svg" alt="Версия: 0.1.8 · beta"></picture></a>
+<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../docs/img/badges/node.svg" alt="node: ≥ 22"></picture></a>
+<a href="../LICENSE" title="Лицензия: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../docs/img/badges/license.svg" alt="Лицензия: MIT"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="Звёзды на GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="Звёзды на GitHub"></picture></a>
+<br>
+<a href="https://github.com/sponsors/DeadInternetStudios" title="GitHub Sponsors"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=sm" alt="GitHub Sponsors"></picture></a>
+<a href="https://coderabbit.ai" title="Ревью от CodeRabbit"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="Ревью от CodeRabbit"></picture></a>
+<a href="../readme/checks.md" title="Аудит безопасности со стороны Trust Hub и Socket"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="Аудит безопасности со стороны Trust Hub и Socket"></picture></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
 </p>
 
-### Хватит агентного кода, который «почти работает»
+*100x помогает вашему ИИ-агенту довести работу до конца*
 
-[![ci](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml)
-[![release: 0.1.8](../docs/img/badges/release.svg)](https://github.com/DeadInternetStudios/100x-engineer-skill/releases)
-[![node: ≥ 22](../docs/img/badges/node.svg)](https://nodejs.org/)
-[![license: MIT](../docs/img/badges/license.svg)](../LICENSE)
-![status: beta](../docs/img/badges/status.svg)
-[![Stars](https://img.shields.io/github/stars/DeadInternetStudios/100x-engineer-skill?style=social)](https://github.com/DeadInternetStudios/100x-engineer-skill/stargazers)
-[![GitHub Sponsors](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fsponsors.json)](https://github.com/sponsors/DeadInternetStudios)
-[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/DeadInternetStudios)
+</div>
 
-[![OpenSSF Best Practices](https://img.shields.io/badge/OpenSSF_Best_Practices-Passing_%C2%B7_Baseline_1-brightgreen)](https://www.bestpractices.dev/projects/17870)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/DeadInternetStudios/100x-engineer-skill/badge)](https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill)
-[![SonarCloud quality gate](https://sonarcloud.io/api/project_badges/measure?project=DeadInternetStudios_100x-engineer-skill&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=DeadInternetStudios_100x-engineer-skill)
-[![CodeRabbit reviews](https://img.shields.io/coderabbit/prs/github/DeadInternetStudios/100x-engineer-skill?labelColor=171717&color=FF570A&label=CodeRabbit+reviews)](https://coderabbit.ai)
-[![Gen Agent Trust Hub](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fath.json)](https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/agent-trust-hub)
-[![Socket Security](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fsocket.json)](https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/socket)
+Агент говорит, что всё готово. Вы нажимаете новую кнопку. Ничего не происходит.
 
-*100x — это скилл от бывшего инженера Cursor, который превращает промпты в формально верифицированный, готовый к продакшену код.*
+**Расскажите агенту своими словами, что вам нужно.** С 100x агент составляет план, пишет код и проверяет результат. Если кнопка не работает, он продолжает искать решение.
+
+*100x развивает идеи проекта [pstack](https://github.com/cursor/plugins/tree/main/pstack), который создала Лорен Тан*
+
+**[Быстрый старт](#быстрый-старт)** · [Установка](#установка) · [Рабочий процесс](#что-вы-получаете) · [Документация](#документация)
+
+### Сделано с 100x
+
+С помощью 100x я создал [**dollarflow.com**](https://dollarflow.com/), где можно сравнить цену акции с оценкой её справедливой стоимости.
 
 <p align="center">
-  <a href="../README.md#sponsors-wanted"><img src="../docs/img/banners/ru/sponsors.png" width="760" alt="Ищем спонсоров. Баннер вашей компании на всех моих skills."></a>
+  <img src="../readme/pictures/dollarflow-home.webp" width="398" alt="DollarFlow сравнивает оценку Apple с его исторической стоимостью, аналогичными компаниями и всем рынком">
+  <img src="../readme/pictures/dollarflow-valuation.webp" width="398" alt="DollarFlow график цены акций и расчетной справедливой стоимости Apple с течением времени">
+</p>
+
+<details>
+<summary>Больше проектов, построенных с 100x<br>&nbsp;</summary>
+
+| Продукт | Сделано с 100x |
+|---|---|
+| [Gold Trader Desk](https://goldtraderdesk.com/)<br>Приложение для торговли золотом | Полностью<br>[Скриншот](../readme/pictures/shot-goldtraderdesk.jpg) |
+| Phantom<br>Судебно-почерковедческий анализ | Частично<br>[Скриншот](../readme/pictures/shot-phantom.jpg) |
+| OptionsFlow<br>Цепочка опционов в реальном времени | Частично<br>[Скриншот](../readme/pictures/shot-optionsflow.jpg) |
+| Skynet<br>Управление проектом | Частично<br>[Скриншот](../readme/pictures/shot-skynet.jpg) |
+| Boneworks<br>Генерация 3D-персонажей из текста | Частично<br>[Скриншот](../readme/pictures/shot-boneworks.jpg) |
+
+</details>
+
+## Быстрый старт
+
+[Установите указанную версию](../docs/install.md#install-a-pinned-release) для macOS, Linux или Windows. Команды проверят загруженный файл перед установкой. Затем откройте проект в агенте и один раз запустите настройку.
+
+```text
+/100x-setup
+```
+
+Дайте агенту задание, которое вы сможете проверить, когда вернетесь.
+
+```text
+/100x Хочу сравнивать любую акцию с S&P 500 в моём приложении для анализа фондового рынка
+```
+
+Codex → `$100x-setup` · `$100x`<br>Pi → `/skill:100x-setup` · `/skill:100x`<br>OpenCode · Windsurf → `@100x-setup` · `@100x`<br>[Найти своего агента](../docs/harnesses.md)
+
+**Типичная задача занимает несколько часов.** Чтобы увидеть прототип примерно за 15 минут, используйте `/100x-mockup`. Этот режим пропускает независимую проверку. [Стоимость](#сколько-это-стоит) · [Файлы и разрешения](#файлы-и-разрешения)
+
+<div align="center">
+
+<p align="center">
+  <a href="#ищу-спонсоров"><img src="../docs/img/banners/ru/sponsors.png" width="760" alt="Ищем спонсоров. Баннер вашей компании на всех моих skills."></a>
 </p>
 
 <sub><a href="../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">中文</a> · <a href="README.pt.md">Português</a> · <b>Русский</b> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ko.md">한국어</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.bn.md">বাংলা</a> · <a href="README.it.md">Italiano</a> · <a href="README.pl.md">Polski</a> · <a href="README.th.md">ไทย</a> · <a href="README.uk.md">Українська</a> · <a href="README.nl.md">Nederlands</a></sub>
 
 </div>
 
-Агент говорит, что всё готово. Вы открываете, и оно *вроде как* работает. Выглядит всегда нормально, но до релиза всё время чуть-чуть не дотягивает.
+## Что вы получаете
 
-**100x заставляет вашего агента довести до конца последние 10% разработки.**
-
-**Он делит работу на небольшие блоки, формально верифицирует каждый и проверяет, что блоки работают вместе.**
-
-Это скилл с открытым исходным кодом для Claude Code, Cursor и Codex. Дайте ему одну задачу, например добавить фичу в приложение или собрать небольшое приложение с нуля. Он планирует работу, делает её, доводит до ума и тестирует то, что важнее всего. Вторая ИИ-модель проверяет результат. Вы получаете отчёт со скриншотами, результатами тестов и всем, что ещё осталось открытым.
+Последние 10% сложного проекта часто требуют наибольшего обмена информацией с вашим агентом. Биржевой график может выглядеть правильно и при этом показывать крах в тот день, когда никто не терял деньги.
 
 <p align="center">
-  <a href="#установка"><img src="../docs/img/banners/ru/install.png" width="760" alt="Установка: /100x-setup · Codex: $100x-setup · Pi: /skill:100x-setup. Claude Code, Cursor, Codex, Grok или Pi, Node 22 или новее."></a>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../docs/img/readme/ru/workflow.lg.still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/ru/workflow.sm.still.svg">
+    <source media="(min-width: 760px)" srcset="../docs/img/readme/ru/workflow.lg.svg">
+    <img src="../docs/img/readme/ru/workflow.sm.svg" alt="План — Выбрать проверки · Код — Проверить риски · Ревью — Вторая модель · Отчёт — Показать результат">
+  </picture>
 </p>
 
-<!-- Benchmark headline goes here: one line and one picture, the same agent with and without 100x, with a link to the method. -->
-
-## Формальная верификация, по одному небольшому блоку
-
-Целое приложение целиком формально не верифицирует никто. Но почти любой хорошо спроектированный софт состоит из небольших блоков, а у небольшого блока есть то, что можно точно сформулировать и проверить полностью. 100x записывает это, проверяет каждый пункт, а затем проверяет, что блоки работают вместе. Делает он это по умолчанию.
-
-### Шесть вопросов к каждому блоку
-
-| Вопрос | Что записывается |
-|---|---|
-| Состояние | что может существовать |
-| Переходы | как оно может меняться |
-| Предусловия | когда шаг разрешён |
-| Постусловия | что верно после шага |
-| Инварианты | что выполняется всегда |
-| Живость | что должно в итоге произойти и какие допущения для этого нужны |
-
-Промпт отвечает на все шесть простыми предложениями. Затем 100x строит небольшую модель, которая запускает ваши настоящие функции, а проверяющий обходит каждое состояние, до которого модель может дойти. Когда что-то ломается, он печатает самый короткий список шагов, который к этому ведёт.
-
-### Небольшие блоки складываются в большую систему
+Откройте `.100x/REPORT.html`, когда агент закончит работу. Попробуйте эту функцию, просмотрите снимки экрана, посмотрите, какие проверки были выполнены, и прочитайте комментарии рецензента. В этом отчете используются примеры проектов.
 
 <p align="center">
-  <img src="../docs/img/diagrams/verified-blocks.svg" width="520" alt="Небольшие верифицированные блоки. Каждый блок формулирует шесть свойств и проверяется отдельно: разделить счёт, заказ, возврат. Стыки между блоками проверяются. Затем настоящие блоки запускаются вместе в модели системы. Реестр помечает доказательство как устаревшее, когда меняется код под ним.">
+  <img src="../readme/pictures/morning-gallery.jpg" width="840" alt="Пример отчета с превью трех проектов, вердиктом по каждому и инструкциями по их тестированию">
 </p>
 
-Каждый блок проверяется отдельно, поэтому сбой указывает на одну небольшую вещь. Стыки тоже проверяются: то, что один блок передаёт, должно соответствовать правилам следующего. Затем настоящие блоки запускаются вместе в одной модели, а проверяющий обходит каждое состояние целого. Проверенные блоки плюс проверенные стыки складываются в софт, которому можно доверять. Стыки сами собой не доказываются, поэтому 100x проверяет и то и другое.
+Пока вас нет, агент [записывает свои решения](../docs/pipeline.md) и сохраняет проверки в `verify/ledger.tsv`. Каждая проверка должна сначала обнаружить намеренно внесённую ошибку. Если изменится проверяемый код, проверку нужно повторить.
 
-### Это остаётся верным
+<details>
+<summary>Что охватывает формальная верификация<br>&nbsp;</summary>
 
-Реестр — это `verify/ledger.tsv` в вашем репозитории, поэтому он путешествует с каждой веткой. Каждая строка хранит хеш кода, который она покрывает. Измените этот код, и строка устареет, пока кто-то не прочтёт изменение, не запустит проверку и не синхронизирует её. Каждое свойство должно один раз упасть на специально внесённой ошибке, прежде чем оно засчитается. `100x finish` отклоняет свойство, которое устарело, сломано или ни разу не падало. Когда агент собирается трогать код, который не покрыт ни одним правилом, `100x verify cover` отвечает `NO RULE`, и это запускает процедуру.
+100x превращает требования в **инварианты** — правила, которые должны оставаться истинными после каждого изменения. Для проверки используется формальная верификация.
 
-```text
-$ 100x verify run
-pass  split-keeps-every-cent. invariant, exhaustive, exit 0
+Представьте себе приложение, которое делит счет в ресторане. Одно из правил заключается в том, что сумма всех индивидуальных платежей должна равняться счету плюс чаевые, вплоть до последнего цента. Еще одно правило: ни один платеж не может быть отрицательным.
 
-# someone swaps Math.floor for Math.round in the split
-$ 100x verify status
-stale   split-keeps-every-cent  the covered code changed after the last sync
+100x моделирует [шесть свойств](../docs/verification.md#the-six-properties) небольшой части вашей программы. Он сравнивает поведение ваших реальных функций с этой моделью, затем проверяет [данные, которыми обмениваются части](../docs/verification.md#blocks-and-the-system). Результат применим только к модели и фактически проверенным входным данным.
 
-$ 100x verify run
-FAIL  inv:shares-keep-every-cent. a cent was lost or made. Steps: set-bill(1), set-people(2), compute
-```
-
-<sub>Из небольшого калькулятора чаевых, запущенного вручную в тестовом репозитории</sub>
-
-### Что здесь значит «верифицировано»
-
-- **Исчерпывающе** (`exhaustive`): посещено каждое состояние модели, поэтому свойство выполняется для этой модели и её границ
-- **С ограничением** (`bounded`): поиск упёрся в предел и ничего не нашёл в увиденном, а это не доказательство, и живость на нём никогда не решается
-- **Выборочно** (`sampled`): выбранные или случайные случаи: хороши для поиска ошибок и молчат обо всём остальном
-
-Успешный результат покрывает модель и настоящие функции, которые запускают проверки. Вёрстке и текстам нечего формулировать, поэтому они получают записанное освобождение с причиной, а `100x finish` называет код, который каждое освобождение пропускает. Чтобы пропустить всё это, напишите `no verification` в сообщении или запустите `100x config set verify.enabled false`. Тогда в отчёте будет сказано, что ничего не верифицировалось. [Подробности](../docs/verification.md).
+</details>
 
 ## Почему агенты останавливаются на «почти работает»
 
-Ломаются три вещи, и на каждую у 100x есть ответ. Во всех примерах ниже один и тот же запрос:
-
-> Хочу сравнивать любую акцию с S&P 500 в моём приложении для анализа фондового рынка
+Рассмотрим биржевой график с самого начала. В этом примере используется вымышленное приложение.
 
 ### 1. Никто не записал, что на самом деле значит «работает»
 
-Запрос занимает одну строку. Прежде чем что-то строить, 100x пишет промпт, который вы написали бы сами, будь у вас свободный час. В нём цель, правила, самая рискованная часть и способ проверить каждое требование. Здесь он заранее замечает ловушку: сплит акций выглядит как убыток, если график его не учитывает.
-
-<p align="center">
-  <img src="../docs/img/diagrams/prompt-step.svg" width="720" alt="Вы вводите «Хочу сравнивать любую акцию с S&amp;P 500 в моём приложении для анализа фондового рынка», и 100x сначала пишет полный промпт примерно на 1000 слов. Фрагмент. Цель: обе линии начинаются с 0% в первый общий день. Правило: процентное изменение от общей точки старта, а не цены. Риск: сплит акций выглядит как ложный убыток. Требования: 9, из них два теста, которые сначала должны упасть. Жёсткий тест: сплит два к одному показывает изменение 0%. Нельзя: рисовать сырые цены на общей оси. Момент: вводишь тикер, и обе линии начинаются с 0%. Судья: совпадает ли ручной подсчёт через сплит?">
-</p>
-
-<p align="center"><a href="../docs/examples/stock-comparison-prompt.md">Прочитать промпт целиком</a></p>
+При дроблении акции на две цена каждой из них может упасть вдвое, хотя инвестор не потеряет ни копейки. График без поправки покажет обвал. До начала работы 100x описывает этот случай в [проверяемом задании](../docs/examples/stock-comparison-prompt.md).
 
 ### 2. Агент сам проверяет свою работу
 
-Модель, которая проверяет собственную работу, не замечает собственных ошибок. В 100x код и экраны раундами проверяет вторая модель. Исполнитель исправляет каждое замечание или записывает, почему он не согласен. Здесь промпт упоминал случай с акцией, которая недавно вышла на биржу, и просил ревьюера проверить его как следует, но тесты исполнителя брали только старые акции. Ревьюер попробовал акцию, вышедшую на биржу в этом году, и увидел, что линия индекса начинается на пять месяцев раньше.
+Рецензент пробует акции, которые недавно стали публичными. Линия индекса начинается на несколько месяцев раньше линии акций, что делает сравнение ошибочным. Агент кодирования заставляет обе строки начинаться с первого общего дня и добавляет тест.
 
-<p align="center">
-  <img src="../docs/img/diagrams/review-catch.svg" width="720" alt="Иллюстрация ревью графика сравнения акций. До: линия S&amp;P 500 начинается на 5 месяцев раньше линии акции, поэтому у них нет общей точки старта. Вторая модель это отмечает. После: обе линии начинаются с 0% в первый день, когда цены есть у обеих. Теперь тест падает, если даты старта различаются, и он проходит.">
-</p>
-
-Этот пример нарисован. А вот настоящий: этот README прошёл через 100x, прежде чем вы его прочитали. В первом раунде ревьюер нашёл 9 проблем, от 20 битых ссылок на языки до подписей, слишком мелких для телефона. 7 исправили, а 2 отложили до публичного запуска. [Что он нашёл](../docs/examples/readme-review.md).
+Во время [обзора предыдущего README](../docs/examples/readme-review.md) рецензент намеренно сломал ссылки на переводы и обнаружил, что тест все равно пройден. Он также проверил метки на экране телефона.
 
 ### 3. Итог пишется по памяти
 
-Когда агент говорит «готово», он пересказывает то, что помнит. 100x сохраняет доказательства по ходу работы: скриншоты, вывод тестов, замечания ревьюера. В конце итог пишет код по этим файлам, и `100x finish` отказывается его писать, пока у какого-то требования нет доказательств или не хватает проверки. Вот сообщение в конце запуска с графиком акций. Приложение для анализа выдуманное, поэтому и запуск нарисован.
-
-<p align="center">
-  <img src="../docs/img/diagrams/final-message.svg" width="560" alt="Итоговое сообщение нарисованного запуска с графиком акций, которое 100x finish напечатал по сохранённым результатам. Ниже тот же текст обычным текстом.">
-</p>
+`100x finish` составляет отчёт по сохранённым доказательствам. Для выполненного требования нужно подтверждение. Если требование сняли, достаточно указать причину. Вот что она выводит для смоделированного запуска примера с графиком.
 
 <details>
-<summary>То же сообщение обычным текстом</summary>
+<summary>Прочитать образец отчета<br>&nbsp;</summary>
 
 ```text
 Compare with the S&P 500: ready to ship.
@@ -171,159 +165,56 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 
 </details>
 
-- **The moment:** то единственное, из-за чего вам захочется это получить
-- **Must not break:** жёсткий тест и прошёл ли он
-- **Review:** что отметила вторая модель и что исполнитель с этим сделал
-- **Asks:** требования из промпта, каждое закрывается только с доказательствами
-- **Next likely asks:** что вы, скорее всего, попросите дальше, уже сделанное или записанное
+## Чего не заметили тесты
 
-## Отправьте одно сообщение и занимайтесь своими делами
-
-Тот же запрос на временной шкале. Вручную вы то и дело возвращаетесь, чтобы отвечать на вопросы и ловить ошибки. С 100x вы отправляете одно сообщение и читаете отчёт, когда вернётесь. Синий цвет — это вы, янтарный — вторая модель. Время мы выдумали.
+[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) удалил [целочисленную проверку](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) из нашего примера оплаты. Все тесты прошли успешно, потому что никто не пробовал дробное количество.
 
 <p align="center">
-  <img src="../docs/img/diagrams/by-hand-feature.svg" width="720" alt="Нарисованный запуск, который добавляет график сравнения акций. Вручную вы отправляете пять сообщений и возвращаетесь к вопросу о более коротких историях цен. С 100x вы отправляете один запрос. Агент проверяет, что сплит два к одному не показывает убытка, а вторая модель ловит расхождение в датах начала графика. В отчёте исправленный график и результаты тестов.">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/ru/payment.still.svg">
+    <img src="../docs/img/readme/ru/payment.svg" width="400" align="top" alt="Дробная сумма · Без проверки на целое число заказ принимает pay(1.5) · FAIL  guard:pay · Правка · pay · После возврата проверки заказ отклоняет pay(1.5)">
+  </picture>
+  <img src="../docs/img/readme/ru/defects.svg" width="400" align="top" alt="Найдено внесённых ошибок · Исходная проверка 77 / 95 · Новая проверка 95 / 95 · Тот же заказ и те же изменения">
 </p>
+
+Мы по очереди внесли 95 изменений. Исходная проверка выявила **77 из 95**. Когда мы переписывали проверки, мы уже знали, какие ошибки они пропустили. На том же наборе новая версия выявила **95 из 95**. Эти пробелы устранены. О других ошибках результат ничего не говорит.
+
+[Читать эксперимент](../docs/verification.md#what-a-pass-can-hide) · [Смотреть регрессионный тест](../test/property-checker-strength.test.mjs)
 
 <details>
-<summary>То же самое на небольшом приложении с нуля</summary>
+<summary>Воспроизведите ошибку в локальной копии репозитория<br>&nbsp;</summary>
 
-<p align="center">
-  <img src="../docs/img/diagrams/by-hand-app.svg" width="720" alt="Нарисованная ночная сборка. Вручную вы отправляете пять сообщений, а утром вас ждёт вопрос про базу данных. С 100x вы отправляете одно задание, отчёт готов в 2:15 ночи, и утром вы пробуете приложение для бюджета.">
-</p>
+Запустите исходный пример.
 
-Промпт приложения для бюджета, написанный по четырём словам: [make me a budget app](../docs/examples/budget-app-prompt.md).
+```sh
+node skills/100x/assets/property-checker.mjs
+```
 
-</details>
-
-<details>
-<summary>Все восемь шагов запуска</summary>
-
-| Шаг | Что происходит |
-|---|---|
-| 1. План | Агент пишет подробный промпт. В нём расписано, что строить и как проверить каждое требование. |
-| 2. Ядро | Сначала он пробует самую рискованную часть, пока ещё есть время поменять план. |
-| 3. Сборка | Он делает первую версию и то, что вы, скорее всего, попросите следующим. |
-| 4. Полировка | Он работает над вёрсткой и деталями. После каждого прохода вторая модель смотрит скриншоты и указывает на слабые места. |
-| 5. Тест | Агент тестирует то единственное, что погубит всю работу, если сломается, например график, который неправильно учитывает сплит. Сначала он показывает, что тест способен поймать ошибку. |
-| 6. Ревью | Вторая модель проверяет код и экраны. Исполнитель исправляет каждую проблему или записывает, почему она может подождать или почему он не согласен. |
-| 7. Завершение | Команда `100x finish` проверяет сохранённые доказательства, прежде чем написать отчёт. |
-| 8. Отчёт | Вы видите результат, можете сами его попробовать и прочитать, что нашёл ревьюер. |
-
-Пока вас нет, агент записывает каждое принятое решение и продолжает работать. [Весь процесс подробно](../docs/pipeline.md).
+Сделайте копию файла. В этой копии удалите `!Number.isInteger(amount) ||` из реализации `pay`. Оставьте модель без изменений. Запустите копию и найдите `FAIL  guard:pay` и `Steps: pay(1.5)`.
 
 </details>
-
-## Что вы получаете
-
-<div align="center">
-
-<img src="../docs/img/morning-gallery.jpg" alt="Страница отчёта: три готовых прототипа, у каждого картинка, одно предложение о том, что это, вердикт, причины судьи, если он сказал нет, тот самый момент, ради которого стоит посмотреть, и способ запустить" width="900">
-
-<sub>Страница отчёта, собранная из трёх выдуманных запусков. Настоящий запуск кладёт на каждую карточку свои скриншоты.</sub>
-
-</div>
-
-- **Фича или приложение** и как попробовать их самому
-- **Скриншоты на множестве размеров экрана** с проверкой на вылезающий текст, крошечные кнопки, размытые картинки и ошибки браузера
-- **Страница отчёта** (`.100x/REPORT.html`) и галерея всех завершённых запусков в `~/.100x`
-- **Реестр верификации** в вашем репозитории: свойства каждого блока, выполняется ли каждое из них, и код, который оно покрывает
-- **Журнал решений**: каждый выбор, который 100x сделал без вас, и почему
-- **Итоговое сообщение**, показанное выше
-
-У каждого запуска один вердикт: **Готово к релизу**, **Нормально** или **Нужна доработка**. Если что-то мешает вердикту, на карточке написано что: красным, когда 100x нашёл проблему, и янтарным, когда не хватает проверки.
-
----
-
-<div align="center">
-
-## Реальные продукты, сделанные с 100x
-
-<table align="left"><tr><td>
-<a href="https://dollarflow.com/"><img src="../docs/img/built/shot-dollarflow.jpg" alt="DollarFlow: как Bloomberg Terminal, только для обычных людей. Tesla торгуется на 25% выше справедливой стоимости, на фоне собственной истории, ближайших конкурентов и всех компаний." width="380"></a><br>
-<a href="https://dollarflow.com/"><b>DollarFlow</b></a><br>
-Скринер акций, сделанный<br>
-с помощью 100x
-</td></tr></table>
-<table align="left"><tr><td>
-<a href="https://springtails.wiki/"><img src="../docs/img/built/shot-springtails.jpg" alt="Springtails Wiki: ногохвостки, с доказательствами. Страницы видов, карточки по уходу, idle-игра и 3D-атлас анатомии." width="380"></a><br>
-<a href="https://springtails.wiki/"><b>Springtails Wiki</b></a><br>
-Вики о ногохвостках, целиком<br>
-сделанная на 100x
-</td></tr></table>
-<br clear="all">
-
-<table align="left"><tr><td>
-<a href="https://bubblewrapapp.com/"><img src="../docs/img/built/shot-bubblewrap.jpg" alt="BubbleWrap: сетка пиксельных пузырьков, которые играют музыку, когда их лопаешь, со списком треков, эффектами и микшером." width="380"></a><br>
-<a href="https://bubblewrapapp.com/"><b>BubbleWrap</b></a><br>
-Музыкальное приложение в пиксель-арте,<br>
-целиком сделанное на 100x
-</td></tr></table>
-<table align="left"><tr><td>
-<a href="https://goldtraderdesk.com/"><img src="../docs/img/built/shot-goldtraderdesk.jpg" alt="Gold Trader Desk: живой график цены XAU/USD с ближайшими событиями и панелью, где можно оспорить сделку." width="380"></a><br>
-<a href="https://goldtraderdesk.com/"><b>Gold Trader Desk</b></a><br>
-Приложение для торговли золотом,<br>
-целиком сделанное на 100x
-</td></tr></table>
-<br clear="all">
-
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-phantom.jpg" alt="Phantom: подпись с пронумерованными штрихами пера поверх фотографии, слева список снимков, справа штрихи." width="380"><br>
-<b>Phantom</b><br>
-Приложение для Mac на Swift,<br>
-которым эксперты-криминалисты<br>
-анализируют почерк, сделанное<br>
-с помощью 100x
-</td></tr></table>
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-optionsflow.jpg" alt="OptionsFlow: таблица опционной цепочки с коллами и путами по страйкам рядом с графиком прибыли и убытков." width="380"><br>
-<b>OptionsFlow</b><br>
-Опционная цепочка в реальном<br>
-времени на React для квант-фирм,<br>
-сделанная с помощью 100x
-</td></tr></table>
-<br clear="all">
-
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-skynet.jpg" alt="Skynet: тёмный главный экран со списком приложений сверху, одним пунктом, который требует внимания, графом сети и плитками инцидентов, машин, обязательств и запусков." width="380"><br>
-<b>Skynet</b><br>
-Инструмент управления проектами<br>
-на Blueprint и Encore, сделанный<br>
-с помощью 100x
-</td></tr></table>
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-boneworks.jpg" alt="Boneworks: шесть шагов от задания в одно предложение до картинки, 3D-модели, скелета со скином, анимаций и персонажа в игре." width="380"><br>
-<b>Boneworks</b><br>
-Пайплайн text-to-3D, который моделирует,<br>
-скинит, ригает и анимирует персонажей,<br>
-сделанный с помощью 100x
-</td></tr></table>
-<br clear="all">
-
-<p align="center">
-  <a href="mailto:theory@deadinternet.com"><img src="../docs/img/banners/ru/built.png" width="760" alt="Проекты: сделали что-то с 100x? Пришлите на theory@deadinternet.com"></a>
-</p>
-
-</div>
-
----
 
 ## Сколько это стоит
 
-100x платит временем и лимитами за доказательства.
+Используйте стандартный режим для функции, требующей планирования, тестирования и проверки. Для изменения в одну строку обратитесь к агенту напрямую. Каждый раунд уточнения или проверки потребляет больше квоты использования вашей модели.
 
-- **Обычный запуск занимает часы.** Каждый проход полировки и каждый раунд ревью — это ещё одна модель за работой, так что запуск съедает заметную часть вашего тарифа.
-- **Для первого взгляда** есть `/100x-mockup`, это около 15 минут. Он пропускает ревью и прямо об этом говорит.
-- **На тарифе поменьше** `100x config preset lite --global` делает один проход полировки и два раунда ревью вместо трёх и пяти. Проверки доказательств остаются.
-- **Не для мелочей.** С правкой в одну строку или вопросом идите прямо к агенту. 100x нужен для задачи, которая заслуживает плана, теста и ревью.
+Если ваша квота мала, `100x config preset lite --global` сокращает количество раундов уточнения и проверки, сохраняя при этом этапы проверки. [Планы и настройка](../docs/plans-and-setup.md).
+
+## Файлы и разрешения
+
+100x выполняет команды проекта с правами вашей учётной записи. Прежде чем запускать проверки в чужом репозитории, прочитайте `verify/ledger.tsv`. Результаты хранятся в `.100x/` и `verify/`. Установщик также создаёт файлы и ссылки в домашнем каталоге.
+
+Агент и рецензент отправляют материалы поставщикам своих моделей. У 100x нет собственного сервера и сбора статистики использования. Если проект настроен и вы вошли в систему на платформе, предварительная версия может быть опубликована автоматически. Для развёртывания в рабочей среде нужна ваша явная просьба. [Файлы, разрешения и загрузки](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Установка
 
-Нужны Claude Code, Cursor, Codex, Pi, OpenCode или Grok и Node.js 22 или новее.
+Нужны Node.js версии 22 или новее и агент, который загружает навыки в формате `SKILL.md`, например Claude Code, Cursor, Codex, Pi, OpenCode, Grok.
 
 **1. Установите инструмент и скиллы**
 
-Инструмент ставится из релиза, закреплённого за одной версией и одним SHA-256. Команды, которые скачивают его, проверяют контрольную сумму и только потом устанавливают, есть в [Install a pinned release](../docs/install.md#install-a-pinned-release) для macOS, Linux и Windows. Выполните их. Последняя, `100x install`, подключает скиллы к вашему агенту. Если вы пользуетесь OpenCode, выполните ещё `100x install --also opencode`.
+Найдите свое приложение в [docs/harnesses.md](../docs/harnesses.md). Если написано `~/.agents/skills`, `100x install` достаточно. Если у него есть собственная папка, `100x install --also <id>` также связывает эту папку.
+
+Релиз имеет фиксированную версию и SHA-256 контрольную сумму. Следуйте [инструкциям по установке](../docs/install.md#install-a-pinned-release) для macOS, Linux или Windows. Команды скачивают релиз и проверяют контрольную сумму перед установкой. Последняя команда `100x install` связывает навыки с `~/.agents/skills`, папкой, которую читают 23 приложения. OpenCode уже читает это. Команда `100x install --also opencode` просто связывает и свою собственную папку.
 
 На этой странице нет собственных команд установки. Она входит в файл релиза, поэтому не может содержать контрольную сумму этого файла, а копия команд здесь выполнялась бы без проверки.
 
@@ -350,11 +241,10 @@ npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
 /100x Хочу сравнивать любую акцию с S&P 500 в моём приложении для анализа фондового рынка
 ```
 
-В Claude Code и Cursor скилл запускается через `/`. В Codex используется `$`, например `$100x-setup` и `$100x`, а в Pi — `/skill:`, например `/skill:100x-setup` и `/skill:100x`. Если уходите на ночь, берите `/100x-overnight`, а для первого взгляда `/100x-mockup`. В Pi это `/skill:100x-overnight` и `/skill:100x-mockup`.
+Claude Code, Cursor, Grok, Gemini CLI и GitHub Copilot запускают навык с помощью `/`. Codex использует `$`, как в `$100x-setup` и `$100x`, Pi использует `/skill:`, как в `/skill:100x-setup` и `/skill:100x`, а OpenCode и Windsurf упоминают его с `@`, как в `@100x`. Форма вызова каждого приложения и страница, на которой она указана, находятся в [docs/harnesses.md](../docs/harnesses.md). Используйте `/100x-overnight`, когда уходите на ночь, или `/100x-mockup`, чтобы первый раз взглянуть. На Pi, `/skill:100x-overnight` и `/skill:100x-mockup`.
 
-### Другие способы установки
-
-**Из клона** (так мы тестируем этот репозиторий)
+<details>
+<summary>Установите из клона и проверьте результат<br>&nbsp;</summary>
 
 ```bash
 ./scripts/install.sh --dry-run   # preview
@@ -364,6 +254,20 @@ npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
 100x состоит из двух частей: скиллов, которые читает агент, и инструмента командной строки `100x`. Инструмент делает то, что модель сама надёжно сделать не может. Он следит за временем, делает скриншоты, запускает судью, проверяет доказательства и пишет отчёт. Скриншоты делаются через Playwright. Если его нет, `100x browsers` его установит.
 
 Установщик создаёт только ярлыки (символические ссылки), несколько небольших файлов и папки для них. Он никогда не перезаписывает настоящий файл. `100x doctor` проверяет результат, а `./scripts/install.sh --uninstall` всё удаляет. Все файлы, которые он трогает: [docs/cli.md](../docs/cli.md).
+
+</details>
+
+<!-- harnesses:start -->
+## Совместимые агенты
+
+100x использует стандартный формат `SKILL.md` и работает везде, где поддерживаются эти навыки. Установщик распознает 73 приложения, включая Claude Code, Cursor, Codex, Grok, Windsurf, Gemini CLI, GitHub Copilot и Qwen Code. В таблице `lib/apps.mjs` перечислены папки и синтаксис команд для каждого приложения.
+
+- **23 приложения читают общую папку `~/.agents/skills`**, включая Codex, Cursor, Grok, OpenCode, Pi и Gemini CLI. Запустите `100x install` один раз для всех из них.
+- **Другие приложения имеют свою собственную папку.** Используйте `100x install --also <id>` для одного приложения или `100x install --also all` для каждого приложения, папка которого существует на этом компьютере.
+- **Для агента в облаке или песочнице** используйте `100x install --project`, чтобы скопировать навыки в `<dir>/.agents/skills` в репозитории. Для приложения, которое читает свою собственную папку в проекте, используйте `--project --project-apps <id>`.
+
+[docs/harnesses.md](../docs/harnesses.md) перечисляет каждое приложение, папку, синтаксис команд и источник. Тест сравнивает страницу с таблицей, поэтому добавление приложения также требует обновления документации.
+<!-- harnesses:end -->
 
 ## Режимы
 
@@ -404,65 +308,62 @@ npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
 
 Дайте ему время, и он будет работать раундами, пока оно не кончится. Каждый раунд смотрит на проект по-новому, оставляет изменение, если оно помогло, и откатывает, если нет. Каждый раунд проверяет свежая вторая модель.
 
-<p align="center">
-  <img src="../docs/img/diagrams/overnight.svg" width="720" alt="Вы вводите: /100x-overnight a farming game, for 8 hours. После первого полного запуска 100x работает раундами, пока не выйдет время: свежий взгляд, попытка сломать, жёсткий тест и так далее. Каждый раунд заканчивается проверкой свежей второй моделью. Finish отказывается завершать, пока время не вышло, а потом идёт отчёт.">
-</p>
-
 ## Частые вопросы
 
-**Зачем вторая модель?** У разных моделей разные слепые пятна. Если другой модели нет, запуск всё равно завершается и пишет UNREVIEWED. Если у вас тариф только одной компании, судить может модель поменьше от той же компании, но пользы от этого меньше, чем от модели другой компании.
+**Что, если прогон остановится?** Используйте `/100x-continue` в той же папке после сброса лимита использования. Ваш прогресс сохраняется в `.100x/STATE.md`.
 
-**Он выложит мой проект в сеть?** Нет. Он делает превью, только если в проекте оно уже есть. Чтобы выкатить проект, нужно ваше прямое слово.
+**Могу ли я использовать одну модель?** Да. С помощью `/100x-solo` агент критикует свою работу в письменной форме. В отчете говорится, что его больше никто не проверял. Стандартный запуск без присутствия рецензента отмечен `UNREVIEWED`.
 
-**Что, если посреди запуска я упрусь в лимит?** 100x сохраняет прогресс в `.100x/STATE.md`. Когда лимит сбросится, введите `/100x-continue` в той же папке.
+**Подтверждает ли успешная проверка правильность приложения?** Нет. Исчерпывающая проверка проверяет все достижимые состояния модели. Ограниченный поиск останавливается на пределе. Выборочная проверка охватывает только проверенные случаи. [Как интерпретировать результаты](../docs/verification.md).
 
-**Он меняет мою модель или настройки?** Нет. Он никогда не переключает модель, уровень effort или аккаунт. `/100x-setup` записывает только собственные настройки 100x.
-
-**Где хранятся запуски?** В скрытой папке `.100x/` в каждом проекте (git её игнорирует) и в галерее завершённых запусков в `~/.100x`.
-
-<p align="center">
-  <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new"><img src="../docs/img/banners/ru/issue.png" width="760" alt="Проблемы: запуск пошёл не так? Расскажите, что вы ввели и что случилось."></a>
-</p>
+**Изменятся ли параметры моего агента после настройки?** Сохраняются настройки 100x. Модель, уровень усилий и сеанс входа агента не меняются. При локальной настройке проекта без `.100x/` команда `100x init` создаёт файлы проекта, при необходимости инициализирует Git и добавляет `.100x/` в `.git/info/exclude`.
 
 ## Документация
 
 | Страница | Что в ней |
 |---|---|
 | [Установка целиком](../docs/install.md) | все варианты установки и все файлы, которые трогает установщик |
+| [Совместимые приложения](../docs/harnesses.md) | приложения, которые загружают `SKILL.md`, их папки навыков и способы вызова навыков |
 | [Как пользоваться 100x](../docs/using.md) | ночь без вас, страница отчёта, вспомогательный скилл |
 | [Формальная верификация](../docs/verification.md) | шесть свойств, реестр, что значит «верифицировано» и как блоки складываются в систему |
 | [Пайплайн и итоговое сообщение](../docs/pipeline.md) | каждый шаг подробно и что проверяет `100x finish` |
 | [Настройка и тарифы](../docs/plans-and-setup.md) | рекомендуемая настройка Claude Code, пресет lite, настройки для каждого тарифа |
 | [Настройки](../docs/settings.md) | все ключи конфигурации |
 | [CLI и расположение файлов](../docs/cli.md) | все команды `100x` и где лежат файлы |
-| [Устройство скиллов, проверка](../docs/contributing.md) | как устроен репозиторий и как его тестировать |
+| [Примеры](../docs/examples/stock-comparison-prompt.md) | подсказка с полным графиком акций, подсказка [приложения для бюджета](../docs/examples/budget-app-prompt.md) и [результаты проверки этого README](../docs/examples/readme-review.md) |
+| [Руководство для авторов](../docs/contributing.md) | структура репозитория, что проверяет каждая проверка CI и как тестировать изменения |
 | [Заметки о дизайне](../docs/design.md) | почему 100x работает именно так |
+| [Безопасность](../SECURITY.md) | как сообщить о проблеме, какие локальные файлы использует инструмент и как проверить выпуск |
 
 ## Участие
 
-Сообщения об ошибках, исправления и идеи приветствуются. Небольшие исправления можно сразу присылать пул-реквестом. Если что-то крупнее, сначала откройте issue, чтобы мы договорились. [Как поучаствовать](../CONTRIBUTING.md).
+[Сообщить об ошибке или внести исправление](../CONTRIBUTING.md). Пожалуйста, прочтите [политику безопасности](../SECURITY.md), прежде чем сообщать об уязвимости.
 
-<p align="center">
-  <a href="../CONTRIBUTING.md"><img src="../docs/img/banners/ru/contribute.png" width="760" alt="Участие: помогите улучшить 100x. Исправления, проверки, документация, переводы."></a>
-</p>
+## Ищу спонсоров
+
+100x бесплатен, имеет открытый исходный код и разработан одним человеком. Его содержание стоит денег. Ищу спонсоров, которые помогут покрыть эти расходы.
+
+За что помогает спонсорство
+
+- **Вывод.** В каждом раунде проверки используется вторая усовершенствованная модель. То же самое происходит с каждым слепым тестом, в котором сравнивается один и тот же агент с 100x и без него.
+- **Тестирование.** Каждый пул-реквест проходит тесты в macOS, Linux и Windows на двух версиях Node.js. Каждую неделю мы проводим фаззинг парсеров.
+- **CI/CD.** Конвейеры сканируют, собирают и публикуют каждый выпуск, чтобы вы могли отследить его до исходного коммита.
+- **Обслуживание.** Поддержание совместимости навыков с новыми моделями и новыми агентами кодирования.
+
+### Что получают спонсоры
+
+За разумную ежемесячную плату баннер вашей компании появится в README каждого навыка, который я публикую, включая все переводы.
+
+### Контакт
+
+Напишите мне по адресу [numbers@deadinternet.com](mailto:numbers@deadinternet.com), и я пришлю вам подробную информацию.
+
+Если 100x сэкономило вам время, это прямой способ продолжить работу. Спасибо.
 
 ## Благодарности
 
-100x построен на принципах работы [pstack](https://github.com/cursor/plugins/tree/main/pstack) Лорен Тан (MIT), переработанных под прототипы и под один разговор с агентом. Чем он отличается:
-
-- Каждый запуск заканчивается страницей отчёта.
-- `100x finish` отклоняет утверждения, которые не может проверить.
-- Вторая модель проверяет работу раундами.
-
-См. [NOTICE.md](../NOTICE.md) и [UPSTREAM.md](../UPSTREAM.md).
-
-MIT. См. [LICENSE](../LICENSE).
+Раньше я работал инженером в Cursor. [Изменения с pstack](../NOTICE.md) · [Оригинальный проект](../UPSTREAM.md) · [MIT лицензия](../LICENSE)
 
 <p align="center">
-  <a href="https://star-history.com/#DeadInternetStudios/100x-engineer-skill&Date">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=deadinternetstudios/100x-engineer-skill&type=Date&theme=dark">
-      <img src="https://api.star-history.com/svg?repos=deadinternetstudios/100x-engineer-skill&type=Date" width="600" alt="Star history">
-    </picture>
-  </a>
+  <img src="../docs/img/readme/ru/star.svg" width="400" alt="Поставьте звезду, чтобы найти проект снова">
 </p>

@@ -1,150 +1,144 @@
-<div align="center">
+<!-- Built with github-readmes. The pictures are generated files, edit the spec and build again. -->
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../docs/img/brand/mask-dark.png">
-  <img src="../docs/img/brand/mask.png" alt="หน้ากากกาย ฟอกส์" width="220">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../docs/img/readme/th/100x.lg.still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/th/100x.sm.still.svg">
+    <source media="(min-width: 760px)" srcset="../docs/img/readme/th/100x.lg.svg">
+    <img src="../docs/img/readme/th/100x.sm.svg" alt="100x Engineer Skill · การตรวจสอบเชิงรูปนัยสำหรับเอเจนต์เขียนโค้ด · วิจัยและพัฒนา 18 เดือนที่ Cursor/SpaceXSI · Guy Fawkes หน้ากากเหนือเมืองสีฟ้าในเวลากลางคืน">
+  </picture>
+</p>
+
+<div align="center">
 
 # 100x ENGINEER SKILL
 
 <p align="center">
-  <a href="https://upstar.dev/t/agent-skills/week/2026-11-23"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/award/agent-skills-dark.svg"><img alt="Upstar: #1 Riser Of The Week in Agent skills, November 23 to 29, 2026" src="https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/award/agent-skills.svg" width="250" height="55"></picture></a>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=dark&lang=en">
-    <source media="(prefers-color-scheme: light)" srcset="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=light&lang=en">
-    <img alt="GitNova: Seismic Peak, Mag 8.3" src="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=dark&lang=en" width="384">
-  </picture>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="เวอร์ชัน: 0.1.8 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../docs/img/badges/release.svg" alt="เวอร์ชัน: 0.1.8 · beta"></picture></a>
+<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../docs/img/badges/node.svg" alt="node: ≥ 22"></picture></a>
+<a href="../LICENSE" title="ใบอนุญาต: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../docs/img/badges/license.svg" alt="ใบอนุญาต: MIT"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="ดาวบน GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="ดาวบน GitHub"></picture></a>
+<br>
+<a href="https://github.com/sponsors/DeadInternetStudios" title="GitHub Sponsors"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=sm" alt="GitHub Sponsors"></picture></a>
+<a href="https://coderabbit.ai" title="การตรวจโค้ดโดย CodeRabbit"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="การตรวจโค้ดโดย CodeRabbit"></picture></a>
+<a href="../readme/checks.md" title="การตรวจสอบความปลอดภัยโดย Trust Hub และ Socket"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="การตรวจสอบความปลอดภัยโดย Trust Hub และ Socket"></picture></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
 </p>
 
-### เลิกเขียนโค้ดกับเอเจนต์แบบ “เกือบใช้ได้”
+*100x ช่วยให้เอเจนต์เขียนโค้ดของคุณทำงานจนเสร็จ*
 
-[![ci](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml)
-[![รุ่น: 0.1.8](../docs/img/badges/release.svg)](https://github.com/DeadInternetStudios/100x-engineer-skill/releases)
-[![node: ≥ 22](../docs/img/badges/node.svg)](https://nodejs.org/)
-[![สัญญาอนุญาต: MIT](../docs/img/badges/license.svg)](../LICENSE)
-![สถานะ: เบต้า](../docs/img/badges/status.svg)
-[![Stars](https://img.shields.io/github/stars/DeadInternetStudios/100x-engineer-skill?style=social)](https://github.com/DeadInternetStudios/100x-engineer-skill/stargazers)
-[![GitHub Sponsors](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fsponsors.json)](https://github.com/sponsors/DeadInternetStudios)
-[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/DeadInternetStudios)
+</div>
 
-[![OpenSSF Best Practices](https://img.shields.io/badge/OpenSSF_Best_Practices-Passing_%C2%B7_Baseline_1-brightgreen)](https://www.bestpractices.dev/projects/17870)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/DeadInternetStudios/100x-engineer-skill/badge)](https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill)
-[![SonarCloud quality gate](https://sonarcloud.io/api/project_badges/measure?project=DeadInternetStudios_100x-engineer-skill&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=DeadInternetStudios_100x-engineer-skill)
-[![CodeRabbit reviews](https://img.shields.io/coderabbit/prs/github/DeadInternetStudios/100x-engineer-skill?labelColor=171717&color=FF570A&label=CodeRabbit+reviews)](https://coderabbit.ai)
-[![Gen Agent Trust Hub](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fath.json)](https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/agent-trust-hub)
-[![Socket Security](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fsocket.json)](https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/socket)
+เอเจนต์บอกว่าเสร็จแล้ว คุณกดปุ่มใหม่ แต่ไม่มีอะไรเกิดขึ้น
 
-*100x คือสกิลจากอดีตวิศวกรของ Cursor ที่เปลี่ยนพรอมต์ให้เป็นโค้ดพร้อมใช้งานจริงที่ผ่านการตรวจสอบเชิงรูปนัย*
+**บอกเอเจนต์ด้วยคำพูดของคุณเองว่าต้องการอะไร** เมื่อใช้ 100x เอเจนต์จะวางแผน สร้างฟีเจอร์ และลองใช้เอง ถ้าปุ่มยังใช้ไม่ได้ก็จะทำต่อ
+
+*100x พัฒนาต่อจาก [pstack](https://github.com/cursor/plugins/tree/main/pstack) ของ Lauren Tan*
+
+**[เริ่มต้นใช้งาน](#เริ่มต้นใช้งาน)** · [ติดตั้ง](#ติดตั้ง) · [ขั้นตอนการทำงาน](#สิ่งที่คุณจะได้) · [เอกสาร](#เอกสาร)
+
+### สร้างด้วย 100x
+
+ผมใช้ 100x ช่วยสร้าง [**dollarflow.com**](https://dollarflow.com/) ซึ่งให้คุณเปรียบเทียบราคาหุ้นกับมูลค่ายุติธรรมโดยประมาณได้
 
 <p align="center">
-  <a href="../README.md#sponsors-wanted"><img src="../docs/img/banners/th/sponsors.png" width="760" alt="ต้องการผู้สนับสนุน. แบนเนอร์บริษัทของคุณบน skill ทั้งหมดของฉัน."></a>
+  <img src="../readme/pictures/dollarflow-home.webp" width="398" alt="DollarFlow เปรียบเทียบการประเมินมูลค่าของ Apple กับมูลค่าในอดีต บริษัทที่คล้ายกัน และตลาดทั้งหมด">
+  <img src="../readme/pictures/dollarflow-valuation.webp" width="398" alt="DollarFlow กราฟราคาหุ้นและมูลค่ายุติธรรมโดยประมาณ Apple ในช่วงเวลาหนึ่ง">
+</p>
+
+<details>
+<summary>โครงการเพิ่มเติมที่สร้างด้วย 100x<br>&nbsp;</summary>
+
+| สินค้า | สร้างด้วย 100x |
+|---|---|
+| [Gold Trader Desk](https://goldtraderdesk.com/)<br>แอพซื้อขายทองคำ | ทั้งหมด<br>[ภาพหน้าจอ](../readme/pictures/shot-goldtraderdesk.jpg) |
+| Phantom<br>การวิเคราะห์ลายมือทางนิติวิทยาศาสตร์ | ในบางส่วน<br>[ภาพหน้าจอ](../readme/pictures/shot-phantom.jpg) |
+| OptionsFlow<br>ห่วงโซ่ตัวเลือกแบบเรียลไทม์ | ในบางส่วน<br>[ภาพหน้าจอ](../readme/pictures/shot-optionsflow.jpg) |
+| Skynet<br>การจัดการโครงการ | ในบางส่วน<br>[ภาพหน้าจอ](../readme/pictures/shot-skynet.jpg) |
+| Boneworks<br>การสร้างตัวละคร 3 มิติจากข้อความ | ในบางส่วน<br>[ภาพหน้าจอ](../readme/pictures/shot-boneworks.jpg) |
+
+</details>
+
+## เริ่มต้นใช้งาน
+
+[ติดตั้งเวอร์ชันที่ระบุ](../docs/install.md#install-a-pinned-release)สำหรับ macOS, Linux หรือ Windows คำสั่งจะตรวจสอบไฟล์ที่ดาวน์โหลดก่อนติดตั้ง จากนั้นเปิดโปรเจกต์ในเอเจนต์แล้วเรียกคำสั่งตั้งค่าเพียงครั้งเดียว
+
+```text
+/100x-setup
+```
+
+มอบหมายงานให้เอเจนต์ทดสอบได้เมื่อคุณกลับมา
+
+```text
+/100x ให้ฉันเทียบหุ้นตัวไหนก็ได้กับ S&P 500 ในแอปวิจัยตลาดหุ้นของฉัน
+```
+
+Codex → `$100x-setup` · `$100x`<br>Pi → `/skill:100x-setup` · `/skill:100x`<br>OpenCode · Windsurf → `@100x-setup` · `@100x`<br>[ค้นหาเอเจนต์ของคุณ](../docs/harnesses.md)
+
+**งานทั่วไปใช้เวลาหลายชั่วโมง** หากต้องการดูต้นแบบในเวลาประมาณ 15 นาที ให้ใช้ `/100x-mockup` โหมดนี้จะข้ามการตรวจสอบโดยอิสระ [ค่าใช้จ่าย](#ต้องจ่ายอะไรบ้าง) · [ไฟล์และการอนุญาต](#ไฟล์และการอนุญาต)
+
+<div align="center">
+
+<p align="center">
+  <a href="#กำลังมองหาผู้สนับสนุน"><img src="../docs/img/banners/th/sponsors.png" width="760" alt="ต้องการผู้สนับสนุน. แบนเนอร์บริษัทของคุณบน skill ทั้งหมดของฉัน."></a>
 </p>
 
 <sub><a href="../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">中文</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ko.md">한국어</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.bn.md">বাংলা</a> · <a href="README.it.md">Italiano</a> · <a href="README.pl.md">Polski</a> · <b>ไทย</b> · <a href="README.uk.md">Українська</a> · <a href="README.nl.md">Nederlands</a></sub>
 
 </div>
 
-เอเจนต์บอกว่าเสร็จแล้ว คุณเปิดดูก็พบว่ามัน*ก็พอ*ใช้ได้ ดูเผินๆ ไม่มีปัญหาทุกครั้ง แต่ก็ไม่เคยพร้อมปล่อยจริงสักที
+## สิ่งที่คุณจะได้
 
-**100x ทำให้เอเจนต์เขียนโค้ดของคุณจัดการ 10% สุดท้ายของงานพัฒนาได้**
-
-**แบ่งงานเป็นบล็อกเล็กๆ ตรวจสอบเชิงรูปนัยทีละบล็อก แล้วเช็กว่าบล็อกทั้งหมดทำงานร่วมกันได้**
-
-เป็นสกิลโอเพนซอร์สสำหรับ Claude Code, Cursor และ Codex มอบงานให้มันหนึ่งอย่าง เช่น เพิ่มฟีเจอร์ในแอปของคุณ หรือสร้างแอปเล็กๆ ขึ้นมาใหม่ตั้งแต่ต้น มันจะวางแผน ลงมือสร้าง เก็บรายละเอียด และทดสอบส่วนที่สำคัญที่สุด จากนั้นโมเดล AI ตัวที่สองจะรีวิวงาน คุณจะได้รายงานที่มีภาพหน้าจอ ผลเทสต์ และทุกเรื่องที่ยังค้างอยู่
+10% สุดท้ายของโปรเจ็กต์ที่ซับซ้อนมักเป็นสิ่งที่ต้องมีการแลกเปลี่ยนกับเอเจนต์ของคุณมากที่สุด แผนภูมิหุ้นสามารถดูถูกต้องและยังคงแสดงการล่มสลายในวันที่ไม่มีใครสูญเสียเงิน
 
 <p align="center">
-  <a href="#ติดตั้ง"><img src="../docs/img/banners/th/install.png" width="760" alt="ติดตั้ง: /100x-setup · Codex: $100x-setup · Pi: /skill:100x-setup ใช้กับ Claude Code, Cursor, Codex, Grok หรือ Pi และ Node 22 ขึ้นไป"></a>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../docs/img/readme/th/workflow.lg.still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/th/workflow.sm.still.svg">
+    <source media="(min-width: 760px)" srcset="../docs/img/readme/th/workflow.lg.svg">
+    <img src="../docs/img/readme/th/workflow.sm.svg" alt="วางแผน — เลือกสิ่งที่จะทดสอบ · พัฒนา — ลองส่วนที่เสี่ยง · ตรวจทาน — ถามโมเดลที่สอง · รายงาน — แสดงหลักฐาน">
+  </picture>
 </p>
 
-<!-- Benchmark headline goes here: one line and one picture, the same agent with and without 100x, with a link to the method. -->
-
-## การตรวจสอบเชิงรูปนัย ทีละบล็อกเล็ก
-
-ไม่มีใครตรวจสอบแอปทั้งตัวเชิงรูปนัยในครั้งเดียว แต่ซอฟต์แวร์ที่ออกแบบมาดีเกือบทุกตัวประกอบจากบล็อกเล็กๆ และบล็อกเล็กมีสิ่งที่ระบุได้ตรงๆ และตรวจได้ครบ 100x จดสิ่งเหล่านั้นไว้ ตรวจทีละข้อ แล้วเช็กว่าบล็อกทำงานร่วมกันได้ ทั้งหมดนี้เปิดไว้เป็นค่าเริ่มต้น
-
-### หกคำถามสำหรับทุกบล็อก
-
-| คำถาม | สิ่งที่เขียนไว้ |
-|---|---|
-| สถานะ | อะไรบ้างที่มีได้ |
-| การเปลี่ยนสถานะ | เปลี่ยนได้อย่างไร |
-| เงื่อนไขก่อน | ขั้นตอนหนึ่งทำได้เมื่อไหร่ |
-| เงื่อนไขหลัง | หลังขั้นตอนหนึ่งอะไรเป็นจริง |
-| ตัวคงที่ | อะไรเป็นจริงเสมอ |
-| ความมีชีวิต | อะไรต้องเกิดขึ้นในที่สุด และมันสมมติอะไรไว้ |
-
-พรอมต์ตอบทั้งหกข้อด้วยประโยคง่ายๆ จากนั้น 100x สร้างโมเดลเล็กที่รันฟังก์ชันจริงของคุณ และตัวตรวจจะไปเยือนทุกสถานะที่โมเดลไปถึงได้ เมื่อมีอะไรพัง มันจะพิมพ์รายการขั้นตอนที่สั้นที่สุดที่พาไปถึงจุดนั้น
-
-### บล็อกเล็กรวมกันเป็นระบบใหญ่
+เปิด `.100x/REPORT.html` เมื่อเอเจนต์เสร็จสิ้น ลองใช้คุณสมบัตินี้ ตรวจสอบภาพหน้าจอ ดูว่าการตรวจสอบใดที่ดำเนินการ และอ่านความคิดเห็นจากผู้ตรวจสอบ รายงานนี้ใช้โปรเจ็กต์ตัวอย่าง
 
 <p align="center">
-  <img src="../docs/img/diagrams/verified-blocks.svg" width="520" alt="บล็อกเล็กที่ตรวจสอบแล้ว แต่ละบล็อกระบุคุณสมบัติหกข้อและถูกตรวจแยกกัน เช่น หารบิล คำสั่งซื้อ คืนเงิน รอยต่อระหว่างบล็อกก็ถูกตรวจด้วย จากนั้นบล็อกจริงรันร่วมกันในโมเดลระบบเดียว สมุดบัญชีจะติดป้ายว่าหลักฐานเก่าเมื่อโค้ดข้างใต้เปลี่ยน">
+  <img src="../readme/pictures/morning-gallery.jpg" width="840" alt="รายงานตัวอย่างพร้อมตัวอย่างโครงการ 3 โครงการ คำตัดสินของแต่ละโครงการ และคำแนะนำในการทดสอบ">
 </p>
 
-แต่ละบล็อกถูกตรวจแยกกัน ความผิดพลาดจึงชี้ไปที่จุดเล็กๆ จุดเดียว รอยต่อก็ถูกตรวจด้วย สิ่งที่บล็อกหนึ่งส่งต่อต้องผ่านกฎของบล็อกถัดไป จากนั้นบล็อกจริงรันร่วมกันในโมเดลเดียว และตัวตรวจไปเยือนทุกสถานะของทั้งระบบ บล็อกที่ตรวจแล้วรวมกับรอยต่อที่ตรวจแล้วเป็นซอฟต์แวร์ที่ไว้ใจได้ บล็อกพิสูจน์รอยต่อให้ฟรีไม่ได้ 100x จึงตรวจทั้งสองอย่าง
+เมื่อคุณไม่อยู่ เอเจนต์จะ[บันทึกการตัดสินใจ](../docs/pipeline.md)และเก็บรายการตรวจสอบใน `verify/ledger.tsv` แต่ละรายการต้องตรวจพบข้อผิดพลาดที่จงใจใส่ไว้ก่อนจึงจะนับผล หากโค้ดส่วนนั้นเปลี่ยนไปต้องตรวจใหม่
 
-### ยังคงเป็นจริงอยู่เสมอ
+<details>
+<summary>การตรวจสอบเชิงรูปนัยครอบคลุมอะไรบ้าง<br>&nbsp;</summary>
 
-สมุดบัญชีคือ `verify/ledger.tsv` อยู่ในรีโปของคุณ จึงไปกับทุกแบรนช์ แต่ละแถวเก็บแฮชของโค้ดที่มันครอบคลุม ถ้าโค้ดนั้นเปลี่ยน แถวจะเก่าไปจนกว่าจะมีคนอ่านการเปลี่ยนแปลง รันการตรวจ และซิงก์ คุณสมบัติทุกข้อต้องล้มเหลวหนึ่งครั้งกับบั๊กที่จงใจใส่ไว้ก่อนจึงจะนับ `100x finish` ปฏิเสธคุณสมบัติที่เก่า พัง หรือไม่เคยล้มเหลว เมื่อเอเจนต์กำลังจะแตะโค้ดที่ไม่มีกฎไหนครอบคลุม `100x verify cover` จะตอบ `NO RULE` และนั่นคือจุดเริ่มของขั้นตอน
+100x แปลงข้อกำหนดของคุณเป็น**เงื่อนไขที่ต้องเป็นจริงเสมอ**หลังการเปลี่ยนแปลงทุกครั้ง แล้วตรวจด้วยวิธีเชิงรูปนัย
 
-```text
-$ 100x verify run
-pass  split-keeps-every-cent. invariant, exhaustive, exit 0
+ลองนึกถึงแอปหารค่าอาหาร ผลรวมของเงินที่ทุกคนจ่ายต้องเท่ากับค่าอาหารบวกทิปอย่างถูกต้องถึงหน่วยเซนต์ และต้องไม่มีใครต้องจ่ายเงินจำนวนติดลบ
 
-# someone swaps Math.floor for Math.round in the split
-$ 100x verify status
-stale   split-keeps-every-cent  the covered code changed after the last sync
+100x โมเดล [คุณสมบัติ 6 ประการ](../docs/verification.md#the-six-properties) ของส่วนเล็กๆ ของโปรแกรมของคุณ โดยจะเปรียบเทียบพฤติกรรมของฟังก์ชันจริงของคุณกับโมเดลนี้ จากนั้นตรวจสอบ [ข้อมูลที่แลกเปลี่ยนระหว่างส่วนต่างๆ](../docs/verification.md#blocks-and-the-system) ผลลัพธ์จะใช้กับแบบจำลองและอินพุตที่ตรวจสอบจริงเท่านั้น
 
-$ 100x verify run
-FAIL  inv:shares-keep-every-cent. a cent was lost or made. Steps: set-bill(1), set-people(2), compute
-```
-
-<sub>จากตัวหารทิปเล็กๆ รันด้วยมือในรีโปทดลอง</sub>
-
-### ที่นี่ตรวจสอบแล้วหมายถึงอะไร
-
-- **ครบถ้วน** (`exhaustive`): ไปเยือนทุกสถานะของโมเดลแล้ว คุณสมบัตินั้นจึงเป็นจริงสำหรับโมเดลนั้นและขอบเขตของมัน
-- **มีขอบเขต** (`bounded`): การค้นหาชนขีดจำกัดและไม่พบอะไรในส่วนที่เห็น ซึ่งไม่ใช่การพิสูจน์ และไม่เคยตัดสินความมีชีวิตจากสิ่งนี้
-- **สุ่มตัวอย่าง** (`sampled`): กรณีที่เลือกหรือสุ่ม เก่งในการหาบั๊กและเงียบเรื่องที่เหลือ
-
-การผ่านครอบคลุมโมเดลและฟังก์ชันจริงที่การตรวจรัน เลย์เอาต์และข้อความไม่มีอะไรให้ระบุ จึงได้การยกเว้นที่บันทึกพร้อมเหตุผล และ `100x finish` ระบุชื่อโค้ดที่แต่ละการยกเว้นปล่อยผ่าน ถ้าจะข้ามทั้งหมดนี้ ให้เขียน `no verification` ในข้อความ หรือรัน `100x config set verify.enabled false` รายงานจะบอกว่าไม่ได้ตรวจสอบอะไรเลย [รายละเอียด](../docs/verification.md)
+</details>
 
 ## ทำไมเอเจนต์ถึงหยุดอยู่ที่ “เกือบใช้ได้”
 
-มีสามเรื่องที่พลาด และ 100x มีคำตอบให้ทุกเรื่อง ตัวอย่างทั้งหมดด้านล่างใช้คำขอเดียวกัน:
-
-> ให้ฉันเทียบหุ้นตัวไหนก็ได้กับ S&P 500 ในแอปวิจัยตลาดหุ้นของฉัน
+พิจารณาแผนภูมิหุ้นตั้งแต่เริ่มต้นอย่างรวดเร็ว ตัวอย่างนี้ใช้แอปสมมติ
 
 ### 1. ไม่มีใครเขียนไว้ว่า “ใช้ได้” หมายถึงอะไรกันแน่
 
-คำขอมีแค่บรรทัดเดียว ก่อนจะสร้างอะไร 100x จะเขียนพรอมต์แบบที่คุณคงเขียนเองถ้ามีเวลาว่างสักชั่วโมง โดยกำหนดเป้าหมาย กฎ ส่วนที่เสี่ยงที่สุด และวิธีตรวจแต่ละข้อที่ขอ ในตัวอย่างนี้มันเห็นกับดักตั้งแต่แรก: การแตกหุ้นจะดูเหมือนขาดทุน ถ้ากราฟไม่ปรับค่าให้
-
-<p align="center">
-  <img src="../docs/img/diagrams/prompt-step.svg" width="720" alt="คุณพิมพ์ “ให้ฉันเทียบหุ้นตัวไหนก็ได้กับ S&P 500 ในแอปวิจัยตลาดหุ้นของฉัน” แล้ว 100x จะเขียนพรอมต์ฉบับเต็มราว 1000 คำก่อน ตัดตอนมา เป้าหมาย: ทั้งสองเส้นเริ่มที่ 0% ในวันแรกที่มีข้อมูลร่วมกัน กฎ: ใช้เปอร์เซ็นต์การเปลี่ยนแปลงจากจุดเริ่มร่วมกัน ไม่ใช่ราคา ความเสี่ยง: การแตกหุ้นแสดงเป็นการขาดทุนปลอม ข้อที่ขอ: 9 ข้อ สองข้อเป็นเทสต์ที่ต้องล้มก่อน เทสต์ยาก: การแตกหุ้นหนึ่งเป็นสองแสดงการเปลี่ยนแปลง 0% ห้าม: วาดราคาดิบบนแกนเดียวกัน ช่วงเวลาสำคัญ: พิมพ์ชื่อย่อหุ้น แล้วทั้งสองเส้นเริ่มที่ 0% ผู้ตัดสิน: ผลที่นับด้วยมือข้ามวันแตกหุ้นตรงกันไหม">
-</p>
-
-<p align="center"><a href="../docs/examples/stock-comparison-prompt.md">อ่านพรอมต์ฉบับเต็ม</a></p>
+เมื่อบริษัทแตกหุ้นหนึ่งหุ้นเป็นสองหุ้น ราคาต่อหุ้นอาจลดลงครึ่งหนึ่งโดยที่ผู้ลงทุนไม่เสียเงินแม้แต่เซนต์เดียว กราฟที่ใช้ราคาก่อนปรับจะดูเหมือนหุ้นตกหนัก ก่อนเขียนโค้ด 100x ระบุวิธีจัดการการแตกหุ้นใน[ข้อกำหนดที่ทดสอบได้](../docs/examples/stock-comparison-prompt.md)
 
 ### 2. เอเจนต์ตรวจงานตัวเอง
 
-โมเดลที่ตรวจงานตัวเองจะมองไม่เห็นความผิดพลาดของตัวเอง 100x ให้โมเดลตัวที่สองรีวิวโค้ดและหน้าจอเป็นรอบๆ ฝั่งที่สร้างจะแก้ทุกข้อที่ถูกชี้ หรือเขียนไว้ว่าทำไมถึงไม่เห็นด้วย ในตัวอย่างนี้ พรอมต์ระบุกรณีหุ้นที่เพิ่งเข้าตลาดและสั่งให้ผู้รีวิวเจาะจุดนี้ แต่เทสต์ของฝั่งที่สร้างใช้แต่หุ้นเก่า ผู้รีวิวลองหุ้นที่เข้าตลาดปีนี้ แล้วพบว่าเส้นดัชนีเริ่มเร็วไปห้าเดือน
+ผู้ตรวจสอบลองใช้หุ้นที่เพิ่งออกสู่สาธารณะ เส้นดัชนีเริ่มต้นหลายเดือนก่อนเส้นหุ้น ทำให้การเปรียบเทียบเข้าใจผิด เอเจนต์การเขียนโค้ดทำให้ทั้งสองบรรทัดเริ่มต้นในวันแรกที่มีเหมือนกันและเพิ่มการทดสอบ
 
-<p align="center">
-  <img src="../docs/img/diagrams/review-catch.svg" width="720" alt="ภาพประกอบการรีวิวกราฟเปรียบเทียบหุ้น ก่อน: เส้น S&P 500 เริ่มก่อนเส้นหุ้น 5 เดือน ทั้งสองเส้นจึงไม่มีจุดเริ่มร่วมกัน โมเดลตัวที่สองชี้ปัญหานี้ หลัง: ทั้งสองเส้นเริ่มที่ 0% ในวันแรกที่ทั้งคู่มีราคา ตอนนี้มีเทสต์ที่จะล้มถ้าวันเริ่มต่างกัน และเทสต์นั้นผ่าน">
-</p>
-
-อันนั้นเป็นภาพประกอบ ส่วนของจริงคือ README นี้ผ่าน 100x มาก่อนที่คุณจะได้อ่าน ผู้รีวิวชี้ปัญหา 9 ข้อในรอบแรก ตั้งแต่ลิงก์ภาษาที่เสีย 20 ลิงก์ ไปจนถึงป้ายที่เล็กเกินไปบนมือถือ แก้ไปแล้ว 7 ข้อ อีก 2 ข้อรอไว้ตอนเปิดตัวสาธารณะ [อ่านสิ่งที่มันเจอ](../docs/examples/readme-review.md)
+ระหว่าง[การตรวจ README ฉบับก่อน](../docs/examples/readme-review.md) ผู้ตรวจจงใจทำให้ลิงก์ไปยังคำแปลเสีย แต่การทดสอบยังผ่าน และยังตรวจป้ายกำกับบนหน้าจอโทรศัพท์ด้วย
 
 ### 3. สรุปผลมาจากความจำ
 
-เมื่อเอเจนต์บอกว่า “เสร็จแล้ว” มันรายงานสิ่งที่มันจำได้ 100x เก็บหลักฐานไว้ระหว่างทาง: ภาพหน้าจอ ผลลัพธ์ของเทสต์ และสิ่งที่ผู้รีวิวพบ ตอนจบ โค้ดจะเขียนสรุปจากไฟล์เหล่านั้น และ `100x finish` จะไม่ยอมเขียนถ้ายังมีข้อที่ขอซึ่งไม่มีหลักฐาน หรือยังขาดการตรวจ นี่คือข้อความตอนจบของการรันกราฟหุ้น แอปวิจัยนี้เป็นของสมมติ การรันนี้จึงเป็นภาพประกอบ
-
-<p align="center">
-  <img src="../docs/img/diagrams/final-message.svg" width="560" alt="ข้อความสุดท้ายของการรันกราฟหุ้นที่เป็นภาพประกอบ พิมพ์โดย 100x finish จากผลที่บันทึกไว้ ข้อความเดียวกันแบบข้อความธรรมดาอยู่ถัดไป">
-</p>
+`100x finish` สร้างสรุปจากหลักฐานที่บันทึกไว้ คำขอที่ทำเสร็จแล้วต้องมีหลักฐาน ส่วนคำขอที่ยกเลิกต้องระบุเหตุผล ข้อความด้านล่างเป็นผลจากการจำลองการทำงานของตัวอย่างกราฟหุ้น
 
 <details>
-<summary>ข้อความเดียวกันแบบข้อความธรรมดา</summary>
+<summary>อ่านรายงานตัวอย่าง<br>&nbsp;</summary>
 
 ```text
 Compare with the S&P 500: ready to ship.
@@ -171,156 +165,56 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 
 </details>
 
-- **ช่วงเวลาสำคัญ (The moment):** สิ่งเดียวที่ควรทำให้คุณอยากได้มัน
-- **ห้ามพัง (Must not break):** เทสต์ยาก และผลว่าผ่านหรือไม่
-- **รีวิว (Review):** สิ่งที่โมเดลตัวที่สองชี้ และสิ่งที่ฝั่งที่สร้างทำกับมัน
-- **ข้อที่ขอ (Asks):** ความต้องการจากพรอมต์ แต่ละข้อปิดได้ก็ต่อเมื่อมีหลักฐาน
-- **สิ่งที่น่าจะขอต่อ (Next likely asks):** สิ่งที่คุณน่าจะขอต่อไป ซึ่งสร้างไว้แล้วหรือจดไว้แล้ว
+## ข้อผิดพลาดที่การทดสอบพลาด
 
-## ส่งข้อความเดียว แล้วไปทำอย่างอื่นได้เลย
-
-คำขอเดียวกันในรูปไทม์ไลน์ ถ้าทำเอง คุณต้องกลับมาตอบคำถามและจับข้อผิดพลาดอยู่เรื่อยๆ ถ้าใช้ 100x คุณส่งข้อความเดียว แล้วกลับมาอ่านรายงาน สีน้ำเงินคือคุณ สีอำพันคือโมเดลตัวที่สอง เวลาในภาพเราสมมติขึ้น
+[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) ลบ [การตรวจสอบจำนวนเต็ม](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) ออกจากตัวอย่างการชำระเงินของเรา การทดสอบทั้งหมดผ่านเนื่องจากไม่มีใครพยายามเป็นเศษส่วนเลย
 
 <p align="center">
-  <img src="../docs/img/diagrams/by-hand-feature.svg" width="720" alt="ภาพประกอบการรันเพื่อเพิ่มกราฟเปรียบเทียบหุ้น ถ้าทำเอง คุณส่งห้าข้อความ และต้องกลับมาตอบคำถามเรื่องประวัติราคาที่สั้นกว่า ถ้าใช้ 100x คุณส่งคำขอเดียว เอเจนต์ทดสอบว่าการแตกหุ้นหนึ่งเป็นสองไม่แสดงเป็นขาดทุน และโมเดลตัวที่สองจับได้ว่าวันเริ่มของกราฟไม่ตรงกัน รายงานแสดงกราฟที่แก้แล้วและผลเทสต์">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/th/payment.still.svg">
+    <img src="../docs/img/readme/th/payment.svg" width="400" align="top" alt="ยอดเงินที่มีเศษ · เมื่อไม่ตรวจจำนวนเต็ม คำสั่งซื้อยอมรับ pay(1.5) · FAIL  guard:pay · วิธีแก้ · pay · เมื่อกลับมาตรวจอีกครั้ง คำสั่งซื้อปฏิเสธ pay(1.5)">
+  </picture>
+  <img src="../docs/img/readme/th/defects.svg" width="400" align="top" alt="ข้อผิดพลาดที่ใส่ไว้และตรวจพบ · ตัวตรวจเดิม 77 / 95 · ตัวตรวจที่ปรับปรุง 95 / 95 · คำสั่งซื้อเดิมและการแก้ไขชุดเดิม">
 </p>
+
+เราลองเปลี่ยนตัวอย่างทีละจุดรวม 95 ครั้ง ตัวตรวจเดิมพบ **77 จาก 95** เรารู้แล้วว่าพลาดข้อไหนเมื่อเขียนการตรวจสอบใหม่ ตัวตรวจที่ปรับปรุงแล้วพบ **95 จาก 95** ในชุดเดิม จึงยืนยันได้ว่าแก้จุดที่พลาดแล้ว แต่ยังบอกอะไรไม่ได้เกี่ยวกับข้อผิดพลาดที่ไม่ได้ทดสอบ
+
+[อ่านการทดลอง](../docs/verification.md#what-a-pass-can-hide) · [ดูการทดสอบการถดถอย](../test/property-checker-strength.test.mjs)
 
 <details>
-<summary>แบบเดียวกันกับแอปเล็กๆ ที่สร้างตั้งแต่ต้น</summary>
+<summary>สร้างข้อผิดพลาดซ้ำในสำเนาภายในเครื่องของที่เก็บ<br>&nbsp;</summary>
 
-<p align="center">
-  <img src="../docs/img/diagrams/by-hand-app.svg" width="720" alt="ภาพประกอบการสร้างข้ามคืน ถ้าทำเอง คุณส่งห้าข้อความ และตื่นมาเจอคำถามเรื่องฐานข้อมูล ถ้าใช้ 100x คุณส่งบรีฟเดียว รายงานพร้อมตอนตี 2:15 และตอนเช้าคุณก็ลองแอปจัดงบประมาณได้">
-</p>
+รันตัวอย่างต้นฉบับ
 
-พรอมต์ของแอปจัดงบประมาณ ที่เขียนขึ้นจากสี่คำ: [make me a budget app](../docs/examples/budget-app-prompt.md)
+```sh
+node skills/100x/assets/property-checker.mjs
+```
 
-</details>
-
-<details>
-<summary>ทั้งแปดขั้นตอนของการรัน</summary>
-
-| ขั้นตอน | เกิดอะไรขึ้น |
-|---|---|
-| 1. วางแผน | เอเจนต์ของคุณเขียนพรอมต์อย่างละเอียด ระบุชัดว่าจะสร้างอะไร และจะตรวจแต่ละคำขออย่างไร |
-| 2. แกนหลัก | ลองส่วนที่เสี่ยงที่สุดก่อน ตอนที่ยังมีเวลาเปลี่ยนแผน |
-| 3. สร้าง | สร้างเวอร์ชันแรก และส่วนเสริมที่คุณน่าจะขอต่อ |
-| 4. เก็บงาน | ปรับเลย์เอาต์และรายละเอียด หลังแต่ละรอบ โมเดลตัวที่สองจะดูภาพหน้าจอและชี้จุดที่ยังอ่อน |
-| 5. ทดสอบ | เอเจนต์ทดสอบสิ่งเดียวที่ถ้าพังจะทำให้งานทั้งหมดเสีย เช่น กราฟคำนวณการแตกหุ้นผิด ก่อนอื่นมันจะแสดงให้เห็นว่าเทสต์นั้นจับความผิดพลาดได้จริง |
-| 6. รีวิว | โมเดลตัวที่สองรีวิวโค้ดและหน้าจอ ฝั่งที่สร้างจะแก้แต่ละปัญหา หรือเขียนไว้ว่าทำไมรอได้หรือทำไมไม่เห็นด้วย |
-| 7. ปิดงาน | คำสั่ง `100x finish` ตรวจหลักฐานที่บันทึกไว้ก่อนเขียนรายงาน |
-| 8. รายงาน | คุณดูผลลัพธ์ ลองใช้เอง และอ่านสิ่งที่ผู้รีวิวพบได้ |
-
-ถ้าคุณไม่อยู่ เอเจนต์จะจดทุกการตัดสินใจไว้และทำงานต่อไป [อ่านเวิร์กโฟลว์ฉบับเต็ม](../docs/pipeline.md)
+ทำสำเนาของไฟล์ ในสำเนานั้น ให้ลบ `!Number.isInteger(amount) ||` ออกจากการใช้งาน `pay` ปล่อยให้โมเดลไม่เปลี่ยนแปลง เรียกใช้สำเนาและค้นหา `FAIL  guard:pay` และ `Steps: pay(1.5)`
 
 </details>
-
-## สิ่งที่คุณจะได้
-
-<div align="center">
-
-<img src="../docs/img/morning-gallery.jpg" alt="หน้ารายงาน: ต้นแบบที่เสร็จแล้วสามชิ้น แต่ละชิ้นมีรูป ประโยคเดียวบอกว่าคืออะไร ผลตัดสิน เหตุผลของผู้ตัดสินเมื่อไม่ผ่าน ช่วงเวลาสำคัญที่ทำให้น่าดู และวิธีรัน" width="900">
-
-<sub>หน้ารายงาน วาดจากการรันสมมติสามครั้ง การรันจริงจะใส่ภาพหน้าจอของตัวเองในแต่ละการ์ด</sub>
-
-</div>
-
-- **ฟีเจอร์หรือแอป** และวิธีลองใช้เอง
-- **ภาพหน้าจอหลายขนาดจอ** ตรวจหาข้อความล้น ปุ่มเล็กเกินไป ภาพเบลอ และข้อผิดพลาดของเบราว์เซอร์
-- **หน้ารายงาน** (`.100x/REPORT.html`) และแกลเลอรีของทุกการรันที่เสร็จแล้วใน `~/.100x`
-- **สมุดบัญชีการตรวจสอบ** ในรีโปของคุณ: คุณสมบัติของแต่ละบล็อก ข้อไหนเป็นจริง และโค้ดที่มันครอบคลุม
-- **บันทึกการตัดสินใจ**: ทุกการตัดสินใจที่ 100x ทำตอนคุณไม่อยู่ พร้อมเหตุผล
-- **ข้อความสุดท้าย** ที่แสดงไว้ด้านบน
-
-แต่ละการรันได้ผลตัดสินเดียว: **พร้อมปล่อย** **พอใช้** หรือ **ต้องแก้อีก** ถ้ามีอะไรขวางผลตัดสินอยู่ การ์ดจะบอกว่าคืออะไร เป็นสีแดงเมื่อ 100x เจอปัญหา และสีอำพันเมื่อยังขาดการตรวจ
-
----
-
-<div align="center">
-
-## ผลงานจริงที่สร้างด้วย 100x
-
-<table align="left"><tr><td>
-<a href="https://dollarflow.com/"><img src="../docs/img/built/shot-dollarflow.jpg" alt="DollarFlow: เหมือน Bloomberg Terminal แต่สำหรับคนทั่วไป หุ้น Tesla ซื้อขายสูงกว่ามูลค่าที่เหมาะสม 25% แสดงเทียบกับประวัติของตัวเอง คู่แข่งที่ใกล้ที่สุด และทุกบริษัท" width="380"></a><br>
-<a href="https://dollarflow.com/"><b>DollarFlow</b></a><br>
-เครื่องมือคัดกรองหุ้น<br>
-สร้างโดยมี 100x ช่วย
-</td></tr></table>
-<table align="left"><tr><td>
-<a href="https://springtails.wiki/"><img src="../docs/img/built/shot-springtails.jpg" alt="Springtails Wiki: เรื่องของแมลงหางดีด พร้อมหลักฐาน หน้าข้อมูลสายพันธุ์ การ์ดวิธีเลี้ยง เกมแนว idle และตัวสำรวจกายวิภาคแบบ 3D" width="380"></a><br>
-<a href="https://springtails.wiki/"><b>Springtails Wiki</b></a><br>
-วิกิแมลงหางดีด<br>
-สร้างด้วย 100x ทั้งหมด
-</td></tr></table>
-<br clear="all">
-<table align="left"><tr><td>
-<a href="https://bubblewrapapp.com/"><img src="../docs/img/built/shot-bubblewrap.jpg" alt="BubbleWrap: ตารางฟองพิกเซลอาร์ตที่เล่นเพลงเมื่อกดให้แตก พร้อมรายการเพลง เอฟเฟกต์ และมิกเซอร์" width="380"></a><br>
-<a href="https://bubblewrapapp.com/"><b>BubbleWrap</b></a><br>
-แอปดนตรีพิกเซลอาร์ต<br>
-สร้างด้วย 100x ทั้งหมด
-</td></tr></table>
-<table align="left"><tr><td>
-<a href="https://goldtraderdesk.com/"><img src="../docs/img/built/shot-goldtraderdesk.jpg" alt="Gold Trader Desk: กราฟราคา XAU/USD แบบเรียลไทม์ พร้อมเหตุการณ์ที่กำลังจะมาถึง และแผงสำหรับโต้แย้งการเทรด" width="380"></a><br>
-<a href="https://goldtraderdesk.com/"><b>Gold Trader Desk</b></a><br>
-แอปเทรดทองคำ<br>
-สร้างด้วย 100x ทั้งหมด
-</td></tr></table>
-<br clear="all">
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-phantom.jpg" alt="Phantom: ลายเซ็นที่มีเส้นปากกาลำดับหมายเลขลากทับบนรูปถ่าย มีรายการรูปทางซ้ายและเส้นทางขวา" width="380"><br>
-<b>Phantom</b><br>
-แอป Mac ที่เขียนด้วย Swift<br>
-ซึ่งผู้เชี่ยวชาญนิติวิทยาศาสตร์<br>
-ใช้วิเคราะห์ลายมือ สร้างโดย<br>
-มี 100x ช่วย
-</td></tr></table>
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-optionsflow.jpg" alt="OptionsFlow: ตาราง option chain ของคอลและพุตตามราคาใช้สิทธิ อยู่ข้างกราฟกำไรขาดทุน" width="380"><br>
-<b>OptionsFlow</b><br>
-เครื่องมือ option chain แบบเรียลไทม์<br>
-เขียนด้วย React ที่บริษัทควอนต์ใช้<br>
-สร้างโดยมี 100x ช่วย
-</td></tr></table>
-<br clear="all">
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-skynet.jpg" alt="Skynet: หน้าหลักโทนมืด มีรายการแอปเรียงด้านบน รายการหนึ่งที่ต้องจัดการ กราฟเครือข่าย และไทล์สำหรับเหตุขัดข้อง เครื่อง ข้อผูกมัด และการรัน" width="380"><br>
-<b>Skynet</b><br>
-เครื่องมือจัดการโปรเจกต์ที่สร้างบน<br>
-Blueprint และ Encore โดยมี<br>
-100x ช่วย
-</td></tr></table>
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-boneworks.jpg" alt="Boneworks: หกขั้นตอนจากบรีฟประโยคเดียว ไปสู่รูปภาพ โมเดล 3D โครงกระดูกพร้อมสกิน แอนิเมชัน และตัวละครในเกม" width="380"><br>
-<b>Boneworks</b><br>
-ไปป์ไลน์ข้อความเป็น 3D ที่ขึ้นโมเดล<br>
-ทำสกิน ริก และแอนิเมชันให้ตัวละคร<br>
-สร้างโดยมี 100x ช่วย
-</td></tr></table>
-<br clear="all">
-
-<p align="center">
-  <a href="mailto:theory@deadinternet.com"><img src="../docs/img/banners/th/built.png" width="760" alt="โปรเจกต์: สร้างอะไรด้วย 100x หรือเปล่า? ส่งมาที่ theory@deadinternet.com"></a>
-</p>
-
-</div>
-
----
 
 ## ต้องจ่ายอะไรบ้าง
 
-100x แลกเวลาและโควตาการใช้งานกับหลักฐาน
+ใช้โหมดมาตรฐานสำหรับฟีเจอร์ที่ต้องการแผน การทดสอบ และการตรวจสอบ หากต้องการเปลี่ยนแปลงบรรทัดเดียว โปรดสอบถามเอเจนต์โดยตรง การปรับแต่งหรือการตรวจสอบแต่ละรอบจะใช้โควต้าการใช้งานโมเดลของคุณมากขึ้น
 
-- **การรันปกติใช้เวลาหลายชั่วโมง** ทุกรอบเก็บงานและทุกรอบรีวิวคือโมเดลอีกตัวที่ต้องทำงาน การรันหนึ่งครั้งจึงใช้แพ็กเกจของคุณไปพอสมควร
-- **ถ้าอยากดูเร็วๆ ก่อน** `/100x-mockup` ใช้เวลาราว 15 นาที มันข้ามการรีวิวและบอกไว้ชัดเจน
-- **ถ้าใช้แพ็กเกจเล็ก** `100x config preset lite --global` จะเก็บงานหนึ่งรอบและรีวิวสองรอบ แทนที่จะเป็นสามรอบและห้ารอบ การตรวจหลักฐานยังอยู่ครบ
-- **ไม่เหมาะกับงานเล็ก** ถ้าเป็นการแก้บรรทัดเดียวหรือคำถาม ถามเอเจนต์ของคุณตรงๆ ได้เลย 100x มีไว้สำหรับงานที่คุ้มกับการวางแผน การทดสอบ และการรีวิว
+หากโควต้าของคุณมีน้อย `100x config preset lite --global` จะลดจำนวนรอบการปรับแต่งและการตรวจสอบลงโดยที่ยังคงขั้นตอนการยืนยันไว้ [แผนและการตั้งค่า](../docs/plans-and-setup.md)
+
+## ไฟล์และการอนุญาต
+
+100x รันคำสั่งของโปรเจกต์ด้วยสิทธิ์บัญชีผู้ใช้ของคุณ โปรดอ่าน `verify/ledger.tsv` ก่อนรันการตรวจสอบในคลังโค้ดของผู้อื่น งานจะถูกเก็บไว้ใน `.100x/` และ `verify/` ตัวติดตั้งยังสร้างไฟล์และลิงก์ในโฮมไดเรกทอรีของคุณด้วย
+
+เอเจนต์และผู้ตรวจจะส่งงานไปยังผู้ให้บริการโมเดลของตน 100x ไม่มีเซิร์ฟเวอร์หรือระบบวิเคราะห์การใช้งานของตัวเอง หากโปรเจกต์ตั้งค่าการนำขึ้นระบบไว้แล้วและคุณเข้าสู่ระบบแพลตฟอร์มอยู่ ระบบอาจเผยแพร่ตัวอย่างโดยอัตโนมัติ แต่การนำขึ้นใช้งานจริงต้องมีคำขอที่ชัดเจนจากคุณ [ไฟล์ การอนุญาต และการดาวน์โหลด](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## ติดตั้ง
 
-คุณต้องมี Claude Code, Cursor, Codex, Pi, OpenCode หรือ Grok และ Node.js 22 ขึ้นไป
+คุณต้องใช้ Node.js เวอร์ชัน 22 ขึ้นไป และเอเจนต์ที่โหลดทักษะรูปแบบ `SKILL.md` ได้ เช่น Claude Code, Cursor, Codex, Pi, OpenCode, Grok
 
 **1. ติดตั้งเครื่องมือและสกิล**
 
-เครื่องมือมาจากรีลีสที่ปักหมุดไว้กับเวอร์ชันเดียวและ SHA-256 เดียว คำสั่งที่ดาวน์โหลด ตรวจ checksum แล้วค่อยติดตั้ง อยู่ใน [Install a pinned release](../docs/install.md#install-a-pinned-release) สำหรับ macOS, Linux และ Windows ให้รันคำสั่งเหล่านั้น คำสั่งสุดท้าย `100x install` จะลิงก์สกิลเข้ากับเอเจนต์ของคุณ ถ้าใช้ OpenCode ให้รัน `100x install --also opencode` ด้วย
+ค้นหาแอปของคุณใน [docs/harnesses.md](../docs/harnesses.md) ถ้ามันอ่านว่า `~/.agents/skills`, `100x install` ก็เพียงพอแล้ว หากมีโฟลเดอร์ของตัวเอง `100x install --also <id>` จะเชื่อมโยงโฟลเดอร์นั้นด้วย
+
+รุ่นนี้มีเวอร์ชันที่แก้ไขแล้วและ SHA-256 การตรวจสอบ ปฏิบัติตาม [คำแนะนำในการติดตั้ง](../docs/install.md#install-a-pinned-release) สำหรับ macOS, Linux หรือ Windows คำสั่งดาวน์โหลดรีลีสและตรวจสอบเช็คซัมก่อนการติดตั้ง คำสั่งสุดท้าย `100x install` เชื่อมโยงทักษะกับ `~/.agents/skills` ซึ่งเป็นโฟลเดอร์ที่แอป 23 แอปอ่าน OpenCode อ่านมันแล้ว คำสั่ง `100x install --also opencode` เพียงเชื่อมโยงโฟลเดอร์ของตัวเองด้วย
 
 หน้านี้ไม่มีคำสั่งติดตั้งของตัวเอง เพราะเป็นส่วนหนึ่งของไฟล์รีลีส จึงใส่ checksum ของไฟล์นั้นไม่ได้ และถ้ามีคำสั่งสำเนาอยู่ที่นี่ ก็จะรันโดยไม่ผ่านการตรวจ
 
@@ -347,11 +241,10 @@ npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
 /100x ให้ฉันเทียบหุ้นตัวไหนก็ได้กับ S&P 500 ในแอปวิจัยตลาดหุ้นของฉัน
 ```
 
-Claude Code และ Cursor เริ่มสกิลด้วย `/` ส่วน Codex ใช้ `$` เช่น `$100x-setup` และ `$100x` ส่วน Pi ใช้ `/skill:` เช่น `/skill:100x-setup` และ `/skill:100x` ใช้ `/100x-overnight` ตอนที่คุณจะไม่อยู่ทั้งคืน หรือ `/100x-mockup` ถ้าอยากดูเร็วๆ ก่อน บน Pi ใช้ `/skill:100x-overnight` และ `/skill:100x-mockup`
+Claude Code, Cursor, Grok, Gemini CLI และ GitHub Copilot เริ่มทักษะด้วย `/` Codex ใช้ `$` เช่นเดียวกับใน `$100x-setup` และ `$100x`, Pi ใช้ `/skill:` เช่นเดียวกับใน `/skill:100x-setup` และ `/skill:100x` และ OpenCode และ Windsurf กล่าวถึงด้วย `@` เช่นเดียวกับใน `@100x` แบบฟอร์มการโทรของทุกแอปและหน้าที่ระบุอยู่ใน [docs/harnesses.md](../docs/harnesses.md) ใช้ `/100x-overnight` เมื่อคุณจะออกเดินทางตอนกลางคืน หรือใช้ `/100x-mockup` เพื่อดูก่อนใคร บน Pi, `/skill:100x-overnight` และ `/skill:100x-mockup`
 
-### วิธีติดตั้งแบบอื่น
-
-**จากโคลน** (วิธีที่เราใช้ทดสอบรีโปนี้)
+<details>
+<summary>ติดตั้งจากโคลนและตรวจสอบผลลัพธ์<br>&nbsp;</summary>
 
 ```bash
 ./scripts/install.sh --dry-run   # preview
@@ -361,6 +254,20 @@ Claude Code และ Cursor เริ่มสกิลด้วย `/` ส่�
 100x มีสองส่วน: สกิลที่เอเจนต์อ่าน และเครื่องมือบรรทัดคำสั่ง `100x` เครื่องมือนี้ทำสิ่งที่โมเดลทำเองได้ไม่แน่นอน มันจับเวลา ถ่ายภาพหน้าจอ รันผู้ตัดสิน ตรวจหลักฐาน และเขียนรายงาน ภาพหน้าจอใช้ Playwright ถ้ายังไม่มี `100x browsers` จะติดตั้งให้
 
 ตัวติดตั้งสร้างแค่ทางลัด (symbolic link) ไฟล์เล็กๆ ไม่กี่ไฟล์ และโฟลเดอร์ของไฟล์เหล่านั้น มันไม่เขียนทับไฟล์จริงเลย `100x doctor` ตรวจผลลัพธ์ และ `./scripts/install.sh --uninstall` ถอนออก ทุกไฟล์ที่มันแตะ: [docs/cli.md](../docs/cli.md)
+
+</details>
+
+<!-- harnesses:start -->
+## เอเจนต์ที่เข้ากันได้
+
+100x ใช้รูปแบบมาตรฐาน `SKILL.md` และทำงานได้ทุกที่ที่รองรับทักษะเหล่านี้ โปรแกรมติดตั้งรู้จักแอป 73 รายการ รวมถึง Claude Code, Cursor, Codex, Grok, Windsurf, Gemini CLI, GitHub Copilot และ Qwen Code ตารางใน `lib/apps.mjs` แสดงรายการโฟลเดอร์และไวยากรณ์คำสั่งสำหรับแต่ละแอป
+
+- **23 แอปอ่านโฟลเดอร์ที่แชร์ `~/.agents/skills`** รวมถึง Codex, Cursor, Grok, OpenCode, Pi และ Gemini CLI เรียกใช้ `100x install` หนึ่งครั้งสำหรับทั้งหมด
+- **แอปอื่นๆ มีโฟลเดอร์ของตัวเอง** ใช้ `100x install --also <id>` สำหรับแอปเดียวหรือ `100x install --also all` สำหรับทุกแอปที่มีโฟลเดอร์อยู่ในเครื่องนี้
+- **สำหรับเอเจนต์ในระบบคลาวด์หรือแซนด์บ็อกซ์** ให้ใช้ `100x install --project` เพื่อคัดลอกทักษะลงใน `<dir>/.agents/skills` ในพื้นที่เก็บข้อมูล สำหรับแอปที่อ่านโฟลเดอร์ของตัวเองในโปรเจ็กต์ ให้ใช้ `--project --project-apps <id>`
+
+[docs/harnesses.md](../docs/harnesses.md) แสดงรายการแต่ละแอป โฟลเดอร์ ไวยากรณ์คำสั่ง และแหล่งที่มา การทดสอบจะเปรียบเทียบหน้ากับตารางเพื่อให้การเพิ่มแอปจำเป็นต้องอัปเดตเอกสารประกอบด้วย
+<!-- harnesses:end -->
 
 ## โหมด
 
@@ -401,65 +308,62 @@ Claude Code และ Cursor เริ่มสกิลด้วย `/` ส่�
 
 ให้เวลามัน แล้วมันจะทำงานเป็นรอบๆ จนหมดเวลา แต่ละรอบมองโปรเจกต์ในมุมใหม่ เก็บการเปลี่ยนแปลงไว้ถ้าช่วยได้ และย้อนกลับถ้าไม่ช่วย ทุกรอบมีโมเดลตัวที่สองตัวใหม่คอยตรวจ
 
-<p align="center">
-  <img src="../docs/img/diagrams/overnight.svg" width="720" alt="คุณพิมพ์: /100x-overnight a farming game, for 8 hours หลังการรันเต็มครั้งแรก 100x ทำงานเป็นรอบๆ จนหมดเวลา: มองด้วยสายตาใหม่ ลองทำให้พัง เทสต์ยาก แล้วต่อไปอีก แต่ละรอบจบด้วยโมเดลตัวที่สองตัวใหม่ที่ตรวจมัน finish จะไม่ยอมปิดงานจนกว่าจะหมดเวลา แล้วจึงออกรายงาน">
-</p>
-
 ## คำถามที่พบบ่อย
 
-**ทำไมต้องมีโมเดลตัวที่สอง?** โมเดลต่างกันก็มีจุดบอดต่างกัน ถ้าไม่มีตัวไหนให้ใช้ การรันก็ยังจบ และแจ้งว่า UNREVIEWED ถ้ามีแพ็กเกจเดียว โมเดลที่เล็กกว่าจากบริษัทเดียวกันก็ตัดสินได้ แต่ได้ประโยชน์น้อยกว่าโมเดลจากอีกบริษัท
+**จะเกิดอะไรขึ้นหากการรันหยุดลง?** ใช้ `/100x-continue` ในโฟลเดอร์เดียวกันหลังจากรีเซ็ตขีดจำกัดการใช้งานของคุณแล้ว ความก้าวหน้าของคุณอยู่ใน `.100x/STATE.md`
 
-**มันจะเอาโปรเจกต์ของฉันขึ้นออนไลน์ไหม?** ไม่ มันทำพรีวิวเฉพาะเมื่อโปรเจกต์มีพรีวิวอยู่แล้ว การขึ้นจริงต้องให้คุณสั่งเอง
+**ฉันสามารถใช้รุ่นเดียวได้หรือไม่?** ได้ กรณีที่ `/100x-solo` เอเจนต์วิจารณ์งานของตนเองเป็นลายลักษณ์อักษร รายงานระบุว่าไม่มีใครตรวจสอบเรื่องนี้อีก การวิ่งแบบมาตรฐานโดยไม่มีผู้ตรวจสอบจะถูกทำเครื่องหมายที่ `UNREVIEWED`
 
-**ถ้าชนโควตาการใช้งานกลางการรันล่ะ?** 100x บันทึกความคืบหน้าไว้ใน `.100x/STATE.md` เมื่อโควตารีเซ็ต พิมพ์ `/100x-continue` ในโฟลเดอร์เดิม
+**การผ่านการตรวจหมายความว่าแอปถูกต้องทั้งหมดไหม** ไม่ การตรวจแบบครบถ้วนจะดูทุกสถานะที่เข้าถึงได้ในแบบจำลอง การค้นหาแบบจำกัดขอบเขตจะหยุดที่ขีดจำกัด ส่วนการสุ่มตรวจครอบคลุมเฉพาะกรณีที่ได้ทดสอบ [วิธีอ่านผล](../docs/verification.md)
 
-**มันจะเปลี่ยนโมเดลหรือการตั้งค่าของฉันไหม?** ไม่ มันไม่เคยเปลี่ยนโมเดล ระดับ effort หรือการลงชื่อเข้าใช้ของคุณ `/100x-setup` เขียนแค่การตั้งค่าของ 100x เอง
-
-**การรันเก็บไว้ที่ไหน?** ในโฟลเดอร์ `.100x/` ที่ซ่อนอยู่ในแต่ละโปรเจกต์ (git ไม่สนใจโฟลเดอร์นี้) และแกลเลอรีของการรันที่เสร็จแล้วใน `~/.100x`
-
-<p align="center">
-  <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new"><img src="../docs/img/banners/th/issue.png" width="760" alt="แจ้งปัญหา: การรันผิดพลาดหรือเปล่า? บอกเราว่าคุณพิมพ์อะไรและเกิดอะไรขึ้น"></a>
-</p>
+**การตั้งค่าจะเปลี่ยนการตั้งค่าเอเจนต์ของฉันหรือไม่** การตั้งค่าจะบันทึกค่าของ 100x โดยไม่เปลี่ยนโมเดล ระดับการใช้เหตุผล หรือสถานะการเข้าสู่ระบบของเอเจนต์ หากตั้งค่าในโปรเจกต์ที่ยังไม่มี `.100x/` คำสั่ง `100x init` จะสร้างไฟล์โปรเจกต์ เริ่มต้น Git หากจำเป็น และเพิ่ม `.100x/` ลงใน `.git/info/exclude`
 
 ## เอกสาร
 
 | หน้า | มีอะไรอยู่ข้างใน |
 |---|---|
 | [การติดตั้งแบบละเอียด](../docs/install.md) | ทุกตัวเลือกการติดตั้ง และทุกไฟล์ที่ตัวติดตั้งแตะ |
+| [แอพที่รองรับ](../docs/harnesses.md) | แอปที่โหลด `SKILL.md` โฟลเดอร์ทักษะ และวิธีการเรียกใช้ทักษะ |
 | [การใช้ 100x](../docs/using.md) | คืนที่คุณไม่อยู่ หน้ารายงาน สกิลผู้ช่วย |
 | [การตรวจสอบเชิงรูปนัย](../docs/verification.md) | คุณสมบัติหกข้อ สมุดบัญชี ความหมายของตรวจสอบแล้ว และวิธีที่บล็อกรวมกันเป็นระบบ |
 | [ไปป์ไลน์และข้อความสุดท้าย](../docs/pipeline.md) | ทุกขั้นตอนแบบละเอียด และสิ่งที่ `100x finish` ตรวจ |
 | [การตั้งค่าและแพ็กเกจ](../docs/plans-and-setup.md) | การตั้งค่า Claude Code ที่แนะนำ พรีเซ็ต lite การตั้งค่าสำหรับแต่ละแพ็กเกจ |
 | [ค่าตั้ง](../docs/settings.md) | ทุกคีย์การตั้งค่า |
 | [CLI และโครงสร้างไฟล์](../docs/cli.md) | ทุกคำสั่ง `100x` และไฟล์อยู่ที่ไหน |
-| [เบื้องหลังสกิลและการตรวจสอบ](../docs/contributing.md) | รีโปจัดวางอย่างไร และทดสอบอย่างไร |
+| [ตัวอย่าง](../docs/examples/stock-comparison-prompt.md) | คำสั่งสำหรับกราฟหุ้น คำสั่งสำหรับ[แอปงบประมาณ](../docs/examples/budget-app-prompt.md) และ[ผลการตรวจ README นี้](../docs/examples/readme-review.md) |
+| [คู่มือผู้ร่วมให้ข้อมูล](../docs/contributing.md) | โครงสร้างพื้นที่เก็บข้อมูล สิ่งที่การตรวจสอบ CI แต่ละรายการตรวจสอบ และวิธีทดสอบการเปลี่ยนแปลง |
 | [บันทึกการออกแบบ](../docs/design.md) | ทำไม 100x ถึงทำงานแบบนี้ |
+| [ความปลอดภัย](../SECURITY.md) | วิธีรายงานปัญหา ไฟล์ในเครื่องที่เครื่องมือใช้ และวิธีการตรวจสอบการเผยแพร่ |
 
 ## ร่วมพัฒนา
 
-ยินดีรับรายงานบั๊ก การแก้ไข และไอเดีย การแก้เล็กๆ ส่งเป็น pull request ได้เลย ถ้าเป็นเรื่องใหญ่กว่านั้น เปิด issue ก่อนเพื่อตกลงกัน [วิธีร่วมพัฒนา](../CONTRIBUTING.md)
+[รายงานข้อผิดพลาดหรือสนับสนุนการแก้ไข](../CONTRIBUTING.md) โปรดอ่าน [นโยบายความปลอดภัย](../SECURITY.md) ก่อนที่จะรายงานช่องโหว่
 
-<p align="center">
-  <a href="../CONTRIBUTING.md"><img src="../docs/img/banners/th/contribute.png" width="760" alt="ร่วมพัฒนา: ช่วยทำให้ 100x ดีขึ้น การแก้ไข การตรวจ เอกสาร คำแปล"></a>
-</p>
+## กำลังมองหาผู้สนับสนุน
+
+100x เป็นโอเพ่นซอร์สฟรีและพัฒนาโดยบุคคลเพียงคนเดียว การรันมันต้องเสียเงิน ฉันกำลังมองหาผู้สนับสนุนเพื่อช่วยครอบคลุมค่าใช้จ่ายเหล่านี้
+
+สปอนเซอร์อะไรช่วยจ่ายให้
+
+- **การอนุมาน** ทุกรอบการตรวจสอบจะใช้แบบจำลองขั้นสูงตัวที่สอง การทดสอบแบบ blind test แต่ละครั้งจะเปรียบเทียบเอเจนต์เดียวกันกับและไม่มี 100x เช่นกัน
+- **การทดสอบ** เราทดสอบทุก pull request บน macOS, Linux และ Windows ด้วย Node.js สองเวอร์ชัน และทำ fuzz test กับตัวแยกวิเคราะห์ทุกสัปดาห์
+- **CI/CD.** ไปป์ไลน์จะสแกน สร้าง และเผยแพร่แต่ละรีลีส เพื่อให้คุณสามารถติดตามกลับไปยังคอมมิตดั้งเดิมได้
+- **การบำรุงรักษา** การรักษาทักษะที่เข้ากันได้กับโมเดลใหม่และเอเจนต์การเขียนโค้ดใหม่
+
+### สิ่งที่สปอนเซอร์ได้รับ
+
+ด้วยค่าบริการรายเดือนที่สมเหตุสมผล แบนเนอร์บริษัทของคุณจะปรากฏใน README ทักษะทั้งหมดที่ฉันเผยแพร่ รวมถึงคำแปลทั้งหมดด้วย
+
+### ติดต่อ
+
+ส่งอีเมลถึงฉันที่ [numbers@deadinternet.com](mailto:numbers@deadinternet.com) แล้วฉันจะส่งรายละเอียดให้คุณ
+
+หาก 100x ช่วยคุณประหยัดเวลาได้ นี่เป็นวิธีโดยตรงในการดำเนินการต่อ ขอบคุณ
 
 ## เครดิต
 
-100x ต่อยอดจากหลักการทำงานของ [pstack](https://github.com/cursor/plugins/tree/main/pstack) โดย Lauren Tan (MIT) โดยปรับใหม่ให้เหมาะกับงานต้นแบบ และการคุยกับเอเจนต์ในบทสนทนาเดียว สิ่งที่ต่างออกไป:
-
-- ทุกการรันจบด้วยหน้ารายงาน
-- `100x finish` ปฏิเสธข้ออ้างที่มันตรวจไม่ได้
-- โมเดลตัวที่สองรีวิวงานเป็นรอบๆ
-
-ดู [NOTICE.md](../NOTICE.md) และ [UPSTREAM.md](../UPSTREAM.md)
-
-MIT ดู [LICENSE](../LICENSE)
+ฉันเคยทำงานเป็นวิศวกรที่ Cursor [การเปลี่ยนแปลงตั้งแต่ pstack](../NOTICE.md) · [โครงการดั้งเดิม](../UPSTREAM.md) · [ใบอนุญาต MIT](../LICENSE)
 
 <p align="center">
-  <a href="https://star-history.com/#DeadInternetStudios/100x-engineer-skill&Date">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=deadinternetstudios/100x-engineer-skill&type=Date&theme=dark">
-      <img src="https://api.star-history.com/svg?repos=deadinternetstudios/100x-engineer-skill&type=Date" width="600" alt="Star history">
-    </picture>
-  </a>
+  <img src="../docs/img/readme/th/star.svg" width="400" alt="ติดดาวไว้เพื่อกลับมาดูภายหลัง">
 </p>

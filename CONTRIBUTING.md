@@ -86,7 +86,7 @@ By contributing, you agree that your work is released under the [MIT license](LI
 
 ## Change the English README
 
-Edit [readme.spec.json](readme.spec.json). The English README, three local fallback badges and the SVGs in `docs/img/readme` are generated. Both sizes of all eight badges come from deadinternet.com. Readers without picture support see the checked-in release, Node and license badges. The other language editions are independent. Use a separate local checkout of the studio's `github-readmes-system` project beside this repository. The generator is not distributed through a package registry.
+Edit [readme.spec.json](readme.spec.json). The English README, three local fallback badges and the SVGs in `docs/img/readme` are generated. All three sizes of the eight badges come from deadinternet.com. Readers without picture support see the checked-in release, Node and license badges. Use a separate local checkout of the studio's `github-readmes-system` project beside this repository. The generator is not distributed through a package registry.
 
 ```sh
 node ../github-readmes-system/scripts/studio-build.mjs .
@@ -95,3 +95,13 @@ node --test test/readme*.test.mjs
 ```
 
 Check the small and wide pictures, including reduced motion. Leave final periods off display lines. Keep evidence, commands and direct quotes verbatim. Keep the sponsor banner together with the language links. Sponsorship inquiries go to [numbers@deadinternet.com](mailto:numbers@deadinternet.com), the address checked in `test/sponsors.test.mjs`.
+
+## Translate the README
+
+Edit the matching JSON file in [readme/locales](readme/locales). Run `node scripts/readme-locales.mjs --source` to see the English text and revision. After reviewing changes, translate the affected entries and update the source hash. Keep command names, inline code and link targets intact. Use repository-relative links and English anchors in the JSON. The build adjusts both for the destination page. The translated pages use the English SVG layouts and localize the lettering, including the still frames.
+
+    node scripts/readme-locales.mjs
+    node scripts/trust-badges.mjs --check
+    node --test test/readme*.test.mjs
+
+Check the rendered text in both banner sizes. Commit the locale file, its generated README and the matching artwork together. The translation build runs locally with Node.js. It never calls a translation service.

@@ -108,7 +108,7 @@ export const STUDIO_ROWS = [
     pin('node: ' + pkg.engines.node.replace(/^>=\s*/, '≥ '), 'https://nodejs.org/',
       'https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm', 'https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=xs', 'docs/img/badges/node.svg'),
     pin('license: ' + pkg.license, 'LICENSE', 'https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm', 'https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=xs', 'docs/img/badges/license.svg'),
-    pin('GitHub stars', 'https://github.com/DeadInternetStudios/100x-engineer-skill/stargazers',
+    pin('GitHub stars', 'https://github.com/DeadInternetStudios/100x-engineer-skill',
       'https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm', 'https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=xs'),
   ],
   [

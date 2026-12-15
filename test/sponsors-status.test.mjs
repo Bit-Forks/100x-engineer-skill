@@ -65,7 +65,7 @@ test('one English sponsor count leads to the sponsors page below Stars', () => {
   const first = text.split('<br>')[0].trimEnd().split('\n');
   const stars = first.at(-1);
   const sponsors = text.split('<br>')[1].trimStart().split('\n')[0];
-  assert.ok(stars.includes('/stargazers"') && stars.includes('/stars.svg?row=sm"'));
+  assert.ok(stars.includes('href="https://github.com/DeadInternetStudios/100x-engineer-skill"') && stars.includes('/stars.svg?row=sm"'));
   assert.ok(sponsors.startsWith('<a href="' + SPONSORS + '"'));
   assert.ok(sponsors.includes('/sponsors.svg?row=lg"') && sponsors.includes('/sponsors.svg?row=sm"'));
   assert.equal(text.split('alt="GitHub Sponsors"').length, 2);

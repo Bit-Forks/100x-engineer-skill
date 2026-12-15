@@ -73,7 +73,7 @@ Berikan agen tersebut tugas yang dapat Anda uji saat Anda kembali.
 /100x Aku mau bisa membandingkan saham apa saja dengan S&P 500 di aplikasi riset pasar sahamku
 ```
 
-Codex menggunakan `$100x-setup` dan `$100x`. Pi menggunakan `/skill:100x-setup` dan `/skill:100x`. [Temukan agen Anda](../docs/harnesses.md).
+Codex → `$100x-setup` · `$100x`<br>Pi → `/skill:100x-setup` · `/skill:100x`<br>OpenCode · Windsurf → `@100x-setup` · `@100x`<br>[Temukan agen Anda](../docs/harnesses.md)
 
 **Tugas biasa membutuhkan waktu berjam-jam.** Untuk melihat prototipe dalam waktu sekitar 15 menit, gunakan `/100x-mockup`. Mode ini melewati tinjauan independen. [Biaya](#berapa-biayanya) · [File dan izin](#file-dan-izin)
 
@@ -135,7 +135,7 @@ Dalam [tinjauan README sebelumnya](../docs/examples/readme-review.md), peninjau 
 
 ### 3. Ringkasannya ditulis dari ingatan
 
-`100x finish` menghasilkan ringkasan dari bukti yang disimpan. Jika ada permintaan yang tidak memiliki bukti, perintah menolak untuk menyelesaikan. Berikut adalah keluaran aktual untuk contoh bagan.
+`100x finish` menyusun ringkasan berdasarkan bukti yang tersimpan. Jika ada permintaan tanpa bukti, perintah ini menolak menyelesaikan tugas. Berikut hasil simulasi untuk contoh grafik.
 
 <details>
 <summary>Baca contoh laporan<br>&nbsp;</summary>
@@ -167,7 +167,7 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 
 ## Bug yang luput dari pengujian
 
-[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) menghapus [cek bilangan bulat](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) dari contoh pembayaran kami. Semua tes lulus karena tidak ada yang mencoba jumlah yang sedikit.
+[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) menghapus [pemeriksaan bilangan bulat](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) dari contoh pembayaran kami. Semua tes lulus karena tidak ada yang mencoba nominal pecahan.
 
 <p align="center">
   <picture>
@@ -177,7 +177,7 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
   <img src="../docs/img/readme/id/defects.svg" width="400" align="top" alt="Kesalahan sisipan yang terdeteksi · Pemeriksa awal 77 / 95 · Pemeriksa baru 95 / 95 · Pesanan dan perubahan yang sama">
 </p>
 
-Kami membuat 95 perubahan pada contoh, satu per satu. Pemeriksa asli mendeteksi **77 dari 95**. Kami mengetahui bug mana yang terlewat saat kami menulis ulang ceknya. Pemeriksa yang direvisi mendeteksi **95 dari 95** pada set yang sama. Hal ini menegaskan bahwa kami telah memperbaiki kesenjangan tersebut. Ini tidak memberi tahu kita apa pun tentang bug yang belum teruji.
+Kami mencoba 95 perubahan satu per satu. Pemeriksa awal mendeteksi **77 dari 95**. Saat menulis ulang pemeriksaan, kami sudah tahu bug mana yang terlewat. Versi baru mendeteksi **95 dari 95** pada kumpulan yang sama. Kekurangan itu sudah diperbaiki. Hasil ini tidak menjelaskan bug lain yang belum diuji.
 
 [Baca eksperimennya](../docs/verification.md#what-a-pass-can-hide) · [Lihat uji regresinya](../test/property-checker-strength.test.mjs)
 
@@ -202,13 +202,13 @@ Jika kuota Anda kecil, `100x config preset lite --global` kurangi jumlah putaran
 
 ## File dan izin
 
-100x menjalankan perintah proyek Anda dengan izin Anda. Baca `verify/ledger.tsv` sebelum menjalankan pemeriksaan di repositori orang lain. Pekerjaan tinggal di `.100x/` dan `verify/`. Penginstal juga membuat file dan tautan di bawah direktori home Anda.
+100x menjalankan perintah proyek dengan hak akses akun Anda. Baca `verify/ledger.tsv` sebelum menjalankan pemeriksaan di repositori orang lain. Hasilnya tersimpan di `.100x/` dan `verify/`. Penginstal juga membuat berkas dan tautan di direktori utama Anda.
 
-Agen dan peninjau mengirimkan karya ke penyedia model mereka. 100x tidak memiliki analitik atau server sendiri. Penerapan memerlukan permintaan eksplisit. [File, izin, dan unduhan](../SECURITY.md#what-the-tool-does-on-your-machine).
+Agen dan peninjau mengirimkan pekerjaan ke penyedia model masing-masing. 100x tidak memiliki server atau sistem analitik sendiri. Anda harus meminta penerapan ke lingkungan produksi secara eksplisit. [File, izin, dan unduhan](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Instalasi
 
-Anda memerlukan agen yang memuat keterampilan `SKILL.md`, seperti Claude Code, Cursor, Codex, Pi, OpenCode atau Grok, dan Node.js 22 atau lebih baru.
+Anda memerlukan Node.js versi 22 atau lebih baru dan agen yang memuat skill berformat `SKILL.md`, seperti Claude Code, Cursor, Codex, Pi, OpenCode, Grok.
 
 **1. Instal tool dan skill-nya**
 

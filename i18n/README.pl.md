@@ -73,7 +73,7 @@ Daj agentowi zadanie, które będziesz mógł przetestować po powrocie.
 /100x Chcę w mojej aplikacji do analizy giełdowej porównać dowolną spółkę z S&P 500
 ```
 
-Codex używa `$100x-setup` i `$100x`. Pi używa `/skill:100x-setup` i `/skill:100x`. [Znajdź swojego agenta](../docs/harnesses.md).
+Codex → `$100x-setup` · `$100x`<br>Pi → `/skill:100x-setup` · `/skill:100x`<br>OpenCode · Windsurf → `@100x-setup` · `@100x`<br>[Znajdź swojego agenta](../docs/harnesses.md)
 
 **Typowe zadanie zajmuje wiele godzin.** Aby zobaczyć prototyp w około 15 minut, użyj `/100x-mockup`. W tym trybie pomijany jest niezależny przegląd. [Koszt](#ile-to-kosztuje) · [Pliki i uprawnienia](#pliki-i-uprawnienia)
 
@@ -135,7 +135,7 @@ Podczas [recenzji poprzedniego README](../docs/examples/readme-review.md) recenz
 
 ### 3. Podsumowanie powstaje z pamięci
 
-`100x finish` generuje podsumowanie zapisanego materiału dowodowego. Jeśli na żądanie brakuje dowodów, polecenie odmawia zakończenia. Oto rzeczywisty wynik przykładowego wykresu.
+`100x finish` tworzy podsumowanie na podstawie zapisanych dowodów. Jeśli brakuje dowodów dla któregoś z wymagań, polecenie odmawia zakończenia pracy. Tak wygląda komunikat z symulacji przykładu z wykresem.
 
 <details>
 <summary>Przeczytaj przykładowy raport<br>&nbsp;</summary>
@@ -177,7 +177,7 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
   <img src="../docs/img/readme/pl/defects.svg" width="400" align="top" alt="Wykryte celowo dodane błędy · Pierwsza wersja 77 / 95 · Poprawiona wersja 95 / 95 · To samo zamówienie, te same zmiany">
 </p>
 
-Wprowadziliśmy 95 zmian w przykładzie, pojedynczo. Oryginalny moduł sprawdzający wykrył **77 z 95**. Wiedzieliśmy, jakie błędy pominął, gdy przepisaliśmy kontrole. Poprawiony moduł sprawdzający wykrył **95 z 95** w tym samym zestawie. Potwierdza to, że naprawiliśmy te luki. Nie mówi nam nic o nieprzetestowanych błędach.
+Sprawdziliśmy osobno 95 zmian. Pierwsza wersja wykryła **77 z 95**. Pisząc reguły od nowa, wiedzieliśmy, które błędy przeoczyliśmy. Nowa wersja wykryła **95 z 95** w tym samym zestawie. Te braki zostały usunięte. Wynik nie mówi nic o innych błędach.
 
 [Przeczytaj eksperyment](../docs/verification.md#what-a-pass-can-hide) · [Zobacz test regresji](../test/property-checker-strength.test.mjs)
 
@@ -202,13 +202,13 @@ Jeśli Twój limit jest niewielki, `100x config preset lite --global` zmniejsza 
 
 ## Pliki i uprawnienia
 
-100x uruchamia polecenia projektu za pomocą Twoich uprawnień. Przeczytaj `verify/ledger.tsv` przed sprawdzeniem cudzego repozytorium. Praca mieszka w `.100x/` i `verify/`. Instalator tworzy także pliki i łącza w katalogu domowym.
+100x uruchamia polecenia projektu z uprawnieniami Twojego konta. Przeczytaj `verify/ledger.tsv` przed uruchomieniem testów w cudzym repozytorium. Wyniki trafiają do `.100x/` i `verify/`. Instalator tworzy też pliki i dowiązania w katalogu domowym.
 
-Agent i recenzent wysyłają pracę do swoich dostawców modeli. 100x nie ma własnych analiz ani serwerów. Wdrożenie wymaga wyraźnego żądania. [Pliki, uprawnienia i pliki do pobrania](../SECURITY.md#what-the-tool-does-on-your-machine).
+Agent i recenzent wysyłają materiały do dostawców swoich modeli. 100x nie ma własnego serwera ani systemu analitycznego. Wdrożenie wymaga wyraźnej prośby użytkownika. [Pliki, uprawnienia i pliki do pobrania](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Instalacja
 
-Potrzebujesz agenta, który ładuje `SKILL.md` umiejętności, takie jak Claude Code, Cursor, Codex, Pi, OpenCode lub Grok oraz Node.js 22 lub nowsze.
+Potrzebujesz Node.js w wersji 22 lub nowszej oraz agenta obsługującego umiejętności w formacie `SKILL.md`, np. Claude Code, Cursor, Codex, Pi, OpenCode, Grok.
 
 **1. Zainstaluj narzędzie i skille**
 
@@ -316,7 +316,7 @@ Daj mu czas, a będzie pracował w rundach, aż czas minie. Każda runda patrzy 
 
 **Czy pomyślne sprawdzenie dowodzi, że aplikacja jest poprawna?** Nie. Wyczerpująca kontrola sprawdza każdy osiągalny stan modelu. Wyszukiwanie ograniczone kończy się na granicy. Kontrola wyrywkowa obejmuje tylko sprawdzone przypadki. [Jak interpretować wyniki](../docs/verification.md).
 
-**Czy instalator zmieni ustawienia mojego agenta?** Instalator zapisuje ustawienia tylko dla 100x. Twój agent zachowuje ten sam model, poziom wysiłku i login.
+**Czy konfiguracja zmieni ustawienia mojego agenta?** Zapisywane są tylko ustawienia 100x. Model, poziom wysiłku i stan logowania agenta pozostają bez zmian.
 
 ## Dokumentacja
 

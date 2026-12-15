@@ -73,7 +73,7 @@ Temsilciye geri döndüğünüzde test edebileceğiniz bir görev verin.
 /100x Borsa araştırma uygulamamda herhangi bir hisseyi S&P 500 ile karşılaştırabileyim
 ```
 
-Codex, `$100x-setup` ve `$100x`'yi kullanır. Pi, `/skill:100x-setup` ve `/skill:100x`'yi kullanır. [Acentenizi bulun](../docs/harnesses.md).
+Codex → `$100x-setup` · `$100x`<br>Pi → `/skill:100x-setup` · `/skill:100x`<br>OpenCode · Windsurf → `@100x-setup` · `@100x`<br>[Ajanınızı bulun](../docs/harnesses.md)
 
 **Tipik bir görev saatler sürer.** Bir prototipi yaklaşık 15 dakikada görmek için `/100x-mockup` tuşunu kullanın. Bu mod bağımsız incelemeyi atlar. [Maliyet](#maliyeti-ne) · [Dosyalar ve izinler](#dosyalar-ve-izinler)
 
@@ -135,7 +135,7 @@ Hızlı başlangıçtan itibaren hisse senedi grafiğini düşünün. Bu örnekt
 
 ### 3. Özet hafızadan yazılıyor
 
-`100x finish` kaydedilen kanıtlardan özeti oluşturur. Herhangi bir talebin delili yoksa komut bitirmeyi reddeder. İşte grafik örneğinin gerçek çıktısı.
+`100x finish` özeti kayıtlı kanıtlardan oluşturur. Bir isteğin kanıtı eksikse işi bitirmeyi reddeder. Grafik örneği için yapılan simülasyonun çıktısı aşağıdadır.
 
 <details>
 <summary>Örnek raporu okuyun<br>&nbsp;</summary>
@@ -177,7 +177,7 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
   <img src="../docs/img/readme/tr/defects.svg" width="400" align="top" alt="Bulunan kasıtlı hatalar · İlk denetleyici 77 / 95 · Yeni denetleyici 95 / 95 · Aynı sipariş, aynı değişiklikler">
 </p>
 
-Örnekte teker teker 95 değişiklik yaptık. Orijinal denetleyici **77/95** tespit etti. Kontrolleri yeniden yazdığımızda hangi hataları gözden kaçırdığını biliyorduk. Revize edilen denetleyici aynı sette **95/95** tespit etti. Bu, bu boşlukları düzelttiğimizi doğruluyor. Bize test edilmemiş hatalar hakkında hiçbir şey söylemez.
+95 değişikliği tek tek denedik. İlk denetleyici **95 değişikliğin 77’sini** yakaladı. Kontrolleri yeniden yazarken hangi hataların gözden kaçtığını biliyorduk. Yeni sürüm aynı kümede **95 değişikliğin 95’ini** yakaladı. Bu eksikler giderildi. Sonuç, denemediğimiz hatalar hakkında bilgi vermez.
 
 [Deneyi okuyun](../docs/verification.md#what-a-pass-can-hide) · [Regresyon testine bakın](../test/property-checker-strength.test.mjs)
 
@@ -202,13 +202,13 @@ Kotanız küçükse, `100x config preset lite --global` doğrulama adımlarını
 
 ## Dosyalar ve izinler
 
-100x projenizin komutlarını izinlerinizle çalıştırır. Başka birinin deposunda kontrol yapmadan önce `verify/ledger.tsv`'yi okuyun. İş `.100x/` ve `verify/`'de yaşıyor. Yükleyici ayrıca ana dizininizin altında dosyalar ve bağlantılar oluşturur.
+100x proje komutlarını kullanıcı hesabınızın yetkileriyle çalıştırır. Başkasının deposunda kontrol yapmadan önce `verify/ledger.tsv` dosyasını okuyun. Çalışmalar `.100x/` ve `verify/` altında saklanır. Yükleyici ana dizininizde de dosya ve bağlantılar oluşturur.
 
-Temsilci ve inceleyen, çalışmayı model sağlayıcılarına gönderir. 100x kendine ait bir analitik veya sunucuya sahip değildir. Dağıtım açık bir istek gerektirir. [Dosyalar, izinler ve indirmeler](../SECURITY.md#what-the-tool-does-on-your-machine).
+Ajan ve inceleyici yaptıkları işi model sağlayıcılarına gönderir. 100x kendi sunucusunu çalıştırmaz ve kullanım verisi toplamaz. Projeyi yayına almak için açıkça istemeniz gerekir. [Dosyalar, izinler ve indirmeler](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Kurulum
 
-Claude Code, Cursor, Codex, Pi, OpenCode veya Grok ve Node.js 22 veya daha yeni gibi `SKILL.md` becerilerini yükleyen bir temsilciye ihtiyacınız var.
+Node.js 22 veya daha yeni bir sürüm ve `SKILL.md` biçiminde beceri yükleyebilen bir ajan gerekir. Örneğin Claude Code, Cursor, Codex, Pi, OpenCode, Grok.
 
 **1. Aracı ve skill'leri kurun**
 
@@ -316,7 +316,7 @@ Ona bir süre verin, süre dolana kadar turlar halinde çalışmaya devam eder. 
 
 **Başarılı bir kontrol uygulamanın doğru olduğunu kanıtlar mı?** Hayır. Kapsamlı bir kontrol, modelin ulaşılabilir her durumunu ziyaret eder. Sınırlı bir arama bir sınırda durur. Örneklenmiş bir kontrol yalnızca test edilen durumları kapsar. [Sonuçların nasıl yorumlanacağı](../docs/verification.md).
 
-**Kur, aracı ayarlarımı değiştirecek mi?** Kurulum, ayarları yalnızca 100x için yazar. Temsilciniz aynı modeli, çaba düzeyini ve oturum açma bilgilerini korur.
+**İlk yapılandırma ajanımın ayarlarını değiştirir mi?** Sadece 100x ayarları kaydedilir. Ajanınızın modeli, akıl yürütme düzeyi ve oturumu değişmez.
 
 ## Belgeler
 

@@ -73,7 +73,7 @@ Give it a job you can try when you come back.
 /100x Let me compare any stock with the S&P 500 in my stock market research app
 ```
 
-Codex uses `$100x-setup` and `$100x`. Pi uses `/skill:100x-setup` and `/skill:100x`. [Find your agent](docs/harnesses.md).
+Codex uses `$100x-setup` and `$100x`. Pi uses `/skill:100x-setup` and `/skill:100x`. OpenCode and Windsurf use `@100x-setup` and `@100x`. [Find your agent](docs/harnesses.md).
 
 **A normal run takes hours.** For a first look in about 15 minutes, use `/100x-mockup`. It skips independent review. [What it costs](#what-it-costs) · [What it touches](#what-it-touches)
 
@@ -135,7 +135,7 @@ In a [review of an earlier README](docs/examples/readme-review.md), the reviewer
 
 ### 3. The summary comes from memory
 
-`100x finish` writes the summary from the saved evidence. If a request has no evidence, it refuses to finish. Here’s the message the code prints for the chart example.
+`100x finish` writes the summary from the saved evidence. If a request has no evidence, it refuses to finish. Here’s the message the code prints for a simulated run of the chart example.
 
 <details>
 <summary>Read the sample report<br>&nbsp;</summary>

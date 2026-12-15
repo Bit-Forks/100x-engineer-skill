@@ -73,7 +73,7 @@ Giao cho người đại diện một nhiệm vụ mà bạn có thể kiểm tr
 /100x Cho tôi so sánh bất kỳ cổ phiếu nào với S&P 500 trong ứng dụng nghiên cứu chứng khoán của tôi
 ```
 
-Codex sử dụng `$100x-setup` và `$100x`. Pi sử dụng `/skill:100x-setup` và `/skill:100x`. [Tìm tác nhân của bạn](../docs/harnesses.md)
+Codex → `$100x-setup` · `$100x`<br>Pi → `/skill:100x-setup` · `/skill:100x`<br>OpenCode · Windsurf → `@100x-setup` · `@100x`<br>[Tìm tác nhân của bạn](../docs/harnesses.md)
 
 **Một công việc thông thường sẽ mất hàng giờ.** Để xem nguyên mẫu trong khoảng 15 phút, hãy sử dụng `/100x-mockup`. Chế độ này bỏ qua đánh giá độc lập. [Chi phí](#chi-phí-ra-sao) · [Tệp và quyền](#tập-tin-và-quyền)
 
@@ -125,17 +125,17 @@ Hãy xem xét biểu đồ chứng khoán ngay từ đầu. Ví dụ này sử d
 
 ### 1. Không ai viết ra "chạy được" thực sự nghĩa là gì
 
-Sau khi chia cổ phiếu 2 tặng 1, giá mỗi cổ phiếu có thể giảm một nửa mà nhà đầu tư không mất một xu nào. Biểu đồ giá chưa được điều chỉnh cho thấy sự sụp đổ. Trước khi viết mã, 100x mô tả cách xử lý việc phân tách trong một [thông số kỹ thuật có thể kiểm tra được](../docs/examples/stock-comparison-prompt.md).
+Khi một cổ phiếu tách thành hai, giá mỗi cổ phiếu có thể giảm một nửa mà nhà đầu tư không mất một xu. Nếu dùng giá chưa điều chỉnh, biểu đồ sẽ cho thấy giá sụt mạnh. Trước khi viết mã, 100x nêu cách xử lý việc tách cổ phiếu trong [bản yêu cầu có thể kiểm thử](../docs/examples/stock-comparison-prompt.md).
 
 ### 2. Agent tự kiểm tra công việc của chính nó
 
-Người đánh giá thử một cổ phiếu gần đây đã được công khai. Đường chỉ số bắt đầu nhiều tháng trước đường cổ phiếu, khiến việc so sánh trở nên sai lệch. Tác nhân mã hóa làm cho cả hai dòng bắt đầu vào ngày đầu tiên chúng có điểm chung và thêm một bài kiểm tra.
+Người đánh giá thử một cổ phiếu gần đây đã được công khai. Đường chỉ số bắt đầu nhiều tháng trước đường cổ phiếu, khiến việc so sánh trở nên sai lệch. Tác nhân lập trình làm cho cả hai dòng bắt đầu vào ngày đầu tiên chúng có điểm chung và thêm một bài kiểm tra.
 
 Trong quá trình [đánh giá về README](../docs/examples/readme-review.md) trước đó, người đánh giá đã cố tình phá vỡ các liên kết đến bản dịch và nhận thấy rằng bài kiểm tra vẫn đạt. Nó cũng kiểm tra nhãn trên màn hình điện thoại.
 
 ### 3. Bản tóm tắt được viết theo trí nhớ
 
-`100x finish` tạo ra bản tóm tắt từ các bằng chứng đã lưu. Nếu yêu cầu nào thiếu bằng chứng thì lệnh từ chối kết thúc. Đây là đầu ra thực tế cho ví dụ về biểu đồ.
+`100x finish` tạo bản tóm tắt từ bằng chứng đã lưu. Nếu bất kỳ yêu cầu nào thiếu bằng chứng, lệnh sẽ từ chối kết thúc. Đây là kết quả mô phỏng một lần chạy với ví dụ biểu đồ.
 
 <details>
 <summary>Đọc báo cáo mẫu<br>&nbsp;</summary>
@@ -167,7 +167,7 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 
 ## Lỗi mà các bài kiểm thử bỏ sót
 
-[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) đã xóa [kiểm tra số nguyên](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) khỏi ví dụ thanh toán của chúng tôi. Tất cả các bài kiểm tra đều vượt qua vì không có bài kiểm tra nào thử một lượng nhỏ.
+[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) đã bỏ [phép kiểm tra số nguyên](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) trong ví dụ thanh toán của chúng tôi. Tất cả bài kiểm thử đều đạt vì chưa bài nào thử số tiền không nguyên.
 
 <p align="center">
   <picture>
@@ -177,7 +177,7 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
   <img src="../docs/img/readme/vi/defects.svg" width="400" align="top" alt="Lỗi cố ý tạo được phát hiện · Bộ kiểm tra cũ 77 / 95 · Bộ kiểm tra mới 95 / 95 · Cùng đơn hàng, cùng các thay đổi">
 </p>
 
-Chúng tôi đã thực hiện 95 thay đổi đối với ví dụ, mỗi lần một thay đổi. Trình kiểm tra ban đầu đã phát hiện **77 trên 95**. Chúng tôi biết nó đã bỏ qua những lỗi nào khi chúng tôi viết lại các tờ séc. Bộ kiểm tra sửa đổi đã phát hiện **95 trên 95** trên cùng một bộ. Điều này xác nhận rằng chúng tôi đã khắc phục những khoảng trống đó. Nó không cho chúng ta biết gì về các lỗi chưa được kiểm tra.
+Chúng tôi thử lần lượt 95 thay đổi. Bộ kiểm tra ban đầu phát hiện **77 trên 95**. Khi viết lại các phép kiểm tra, chúng tôi đã biết những lỗi nào bị bỏ sót. Phiên bản mới phát hiện **95 trên 95** trong cùng tập đó. Kết quả xác nhận đã khắc phục các thiếu sót này, nhưng không cho biết gì về những lỗi chưa thử.
 
 [Đọc thử nghiệm](../docs/verification.md#what-a-pass-can-hide) · [Xem thử nghiệm hồi quy](../test/property-checker-strength.test.mjs)
 
@@ -196,19 +196,19 @@ Tạo một bản sao của tập tin. Trong bản sao đó, hãy xóa `!Number.
 
 ## Chi phí ra sao
 
-Sử dụng chế độ tiêu chuẩn cho một tính năng cần lập kế hoạch, kiểm tra và đánh giá. Để thay đổi một dòng, hãy hỏi trực tiếp nhân viên. Mỗi vòng sàng lọc hoặc đánh giá sẽ tiêu tốn nhiều hạn ngạch sử dụng mô hình của bạn hơn.
+Hãy dùng chế độ tiêu chuẩn cho tính năng cần lập kế hoạch, kiểm thử và đánh giá. Nếu chỉ cần sửa một dòng, hãy yêu cầu trực tiếp tác nhân lập trình. Mỗi vòng chỉnh sửa và đánh giá đều tiêu tốn thêm hạn mức sử dụng mô hình.
 
 Nếu hạn ngạch của bạn nhỏ, `100x config preset lite --global` giảm số vòng sàng lọc và đánh giá trong khi vẫn giữ nguyên các bước xác minh. [Kế hoạch và thiết lập](../docs/plans-and-setup.md)
 
 ## Tập tin và quyền
 
-100x chạy các lệnh của dự án với sự cho phép của bạn. Đọc `verify/ledger.tsv` trước khi chạy kiểm tra trong kho lưu trữ của người khác. Công việc sống ở `.100x/` và `verify/`. Trình cài đặt cũng tạo các tập tin và liên kết trong thư mục chính của bạn.
+100x chạy các lệnh của dự án với quyền của tài khoản người dùng của bạn. Hãy đọc `verify/ledger.tsv` trước khi chạy kiểm tra trong kho mã của người khác. Kết quả được lưu trong `.100x/` và `verify/`. Trình cài đặt cũng tạo tệp và liên kết trong thư mục cá nhân.
 
-Tác nhân và người đánh giá gửi công việc cho các nhà cung cấp mô hình của họ. 100x không có phân tích hoặc máy chủ riêng. Triển khai yêu cầu một yêu cầu rõ ràng. [Tệp, quyền và nội dung tải xuống](../SECURITY.md#what-the-tool-does-on-your-machine)
+Tác nhân và bên đánh giá gửi nội dung công việc đến nhà cung cấp mô hình tương ứng. 100x không có máy chủ hay hệ thống phân tích riêng. Bạn phải yêu cầu rõ ràng thì tác nhân mới triển khai dự án. [Tệp, quyền và nội dung tải xuống](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Cài đặt
 
-Bạn cần một tác nhân tải `SKILL.md` kỹ năng, chẳng hạn như Claude Code, Cursor, Codex, Pi, OpenCode hoặc Grok và Node.js 22 hoặc mới hơn.
+Bạn cần Node.js phiên bản 22 trở lên và một tác nhân đọc được kỹ năng dạng `SKILL.md`, chẳng hạn như Claude Code, Cursor, Codex, Pi, OpenCode, Grok.
 
 **1. Cài công cụ và các skill**
 
@@ -348,7 +348,7 @@ Tài trợ giúp chi trả những gì
 - **Suy luận.** Mỗi vòng đánh giá đều sử dụng mô hình nâng cao thứ hai. Mỗi bài kiểm tra mù so sánh cùng một tác nhân có và không có 100x cũng vậy.
 - **Thử nghiệm.** Chúng tôi kiểm tra mọi yêu cầu kéo trên macOS, Linux và Windows và trên hai phiên bản của Node.js. Chúng tôi cũng chạy thử nghiệm fuzz trên các trình phân tích cú pháp hàng tuần.
 - **CI/CD.** Các quy trình quét, xây dựng và xuất bản từng bản phát hành để bạn có thể theo dõi nó về cam kết ban đầu.
-- **Bảo trì.** Giữ các kỹ năng tương thích với các mô hình mới và tác nhân mã hóa mới.
+- **Bảo trì.** Giữ các kỹ năng tương thích với các mô hình mới và tác nhân lập trình mới.
 
 ### Nhà tài trợ nhận được gì
 

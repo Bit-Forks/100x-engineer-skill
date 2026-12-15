@@ -73,7 +73,7 @@ Dê ao agente uma tarefa que você poderá testar quando retornar.
 /100x Quero comparar qualquer ação com o S&P 500 no meu app de pesquisa do mercado de ações
 ```
 
-Codex usa `$100x-setup` e `$100x`. Pi usa `/skill:100x-setup` e `/skill:100x`. [Encontre seu agente](../docs/harnesses.md).
+Codex → `$100x-setup` · `$100x`<br>Pi → `/skill:100x-setup` · `/skill:100x`<br>OpenCode · Windsurf → `@100x-setup` · `@100x`<br>[Encontre seu agente](../docs/harnesses.md)
 
 **Uma tarefa típica leva horas.** Para ver um protótipo em cerca de 15 minutos, use `/100x-mockup`. Este modo ignora a revisão independente. [Custo](#quanto-custa) · [Arquivos e permissões](#arquivos-e-permissões)
 
@@ -135,7 +135,7 @@ Durante uma [revisão de um README](../docs/examples/readme-review.md) anterior,
 
 ### 3. O resumo vem da memória
 
-`100x finish` gera o resumo das evidências salvas. Se alguma solicitação carecer de evidências, o comando se recusa a finalizar. Aqui está a saída real do exemplo de gráfico.
+`100x finish` gera o resumo com base nas evidências salvas. Se faltar evidência para algum pedido, o comando se recusa a concluir. Esta é a mensagem gerada para uma execução simulada do exemplo do gráfico.
 
 <details>
 <summary>Leia o exemplo de relatório<br>&nbsp;</summary>
@@ -177,7 +177,7 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
   <img src="../docs/img/readme/pt/defects.svg" width="400" align="top" alt="Falhas inseridas e detectadas · Verificação original 77 / 95 · Verificação revisada 95 / 95 · Mesmo pedido, mesmas alterações">
 </p>
 
-Fizemos 95 alterações no exemplo, uma de cada vez. O verificador original detectou **77 de 95**. Sabíamos quais bugs haviam sido perdidos quando reescrevemos as verificações. O verificador revisado detectou **95 de 95** no mesmo conjunto. Isso confirma que corrigimos essas lacunas. Não nos diz nada sobre bugs não testados.
+Testamos 95 alterações, uma por vez. O verificador original detectou **77 de 95**. Quando reescrevemos as verificações, já sabíamos quais falhas tinham passado despercebidas. A nova versão detectou **95 de 95** no mesmo conjunto. Isso confirma a correção dessas lacunas. Não diz nada sobre falhas que não testamos.
 
 [Leia o experimento](../docs/verification.md#what-a-pass-can-hide) · [Veja o teste de regressão](../test/property-checker-strength.test.mjs)
 
@@ -202,13 +202,13 @@ Se sua cota for pequena, `100x config preset lite --global` reduz o número de r
 
 ## Arquivos e permissões
 
-100x executa os comandos do seu projeto com suas permissões. Leia `verify/ledger.tsv` antes de executar verificações no repositório de outra pessoa. O trabalho mora em `.100x/` e `verify/`. O instalador também cria arquivos e links em seu diretório inicial.
+O 100x executa os comandos do projeto com as permissões da sua conta. Leia `verify/ledger.tsv` antes de executar verificações no repositório de outra pessoa. O trabalho fica em `.100x/` e `verify/`. O instalador também cria arquivos e links na sua pasta pessoal.
 
-O agente e o revisor enviam o trabalho aos seus fornecedores de modelos. 100x não possui análises ou servidor próprio. A implantação requer uma solicitação explícita. [Arquivos, permissões e downloads](../SECURITY.md#what-the-tool-does-on-your-machine).
+O agente e o revisor enviam o trabalho aos respectivos provedores de modelos. O 100x não tem servidor próprio nem coleta dados de uso. Você precisa pedir explicitamente para colocar o projeto em produção. [Arquivos, permissões e downloads](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Instalação
 
-Você precisa de um agente que carregue `SKILL.md` habilidades, como Claude Code, Cursor, Codex, Pi, OpenCode ou Grok, e Node.js 22 ou mais recente.
+Você precisa do Node.js 22 ou superior e de um agente que carregue skills no formato `SKILL.md`, como Claude Code, Cursor, Codex, Pi, OpenCode, Grok.
 
 **1. Instale a ferramenta e as skills**
 

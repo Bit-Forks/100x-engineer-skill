@@ -73,7 +73,7 @@ Donnez à l'agent une tâche que vous pourrez tester à votre retour.
 /100x Permets-moi de comparer n'importe quelle action avec le S&P 500 dans mon app d'analyse boursière
 ```
 
-Avec Codex, utilisez `$100x-setup` et `$100x`. Avec Pi, utilisez `/skill:100x-setup` et `/skill:100x`. [Trouvez votre agent](../docs/harnesses.md).
+Codex → `$100x-setup` · `$100x`<br>Pi → `/skill:100x-setup` · `/skill:100x`<br>OpenCode · Windsurf → `@100x-setup` · `@100x`<br>[Trouvez votre agent](../docs/harnesses.md)
 
 **Une tâche typique prend des heures.** Pour voir un prototype en 15 minutes environ, utilisez `/100x-mockup`. Ce mode ignore l’examen indépendant. [Coût](#ce-que-ça-coûte) · [Fichiers et autorisations](#fichiers-et-autorisations)
 
@@ -135,7 +135,7 @@ Lors d'une [révision d'un précédent README](../docs/examples/readme-review.md
 
 ### 3. Le résumé vient de la mémoire
 
-`100x finish` génère le résumé à partir des preuves enregistrées. Si une demande manque de preuves, la commande refuse de la terminer. Voici le résultat réel de l'exemple de graphique.
+`100x finish` rédige le résumé à partir des preuves enregistrées. Si une demande reste sans preuve, la commande refuse de conclure. Voici le message produit pour une simulation de l’exemple du graphique.
 
 <details>
 <summary>Lire l'exemple de rapport<br>&nbsp;</summary>
@@ -177,7 +177,7 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
   <img src="../docs/img/readme/fr/defects.svg" width="400" align="top" alt="Défauts introduits puis détectés · Vérification initiale 77 / 95 · Après révision 95 / 95 · Même commande et mêmes modifications">
 </p>
 
-Nous avons apporté 95 modifications à l'exemple, une à la fois. Le vérificateur d'origine a détecté **77 sur 95**. Nous savions quels bugs il avait manqué lorsque nous avons réécrit les chèques. Le vérificateur révisé a détecté **95 sur 95** sur le même plateau. Cela confirme que nous avons corrigé ces lacunes. Cela ne nous dit rien sur les bugs non testés.
+Nous avons testé 95 modifications une par une. Le vérificateur initial en a détecté **77 sur 95**. Nous savions lesquelles lui avaient échappé quand nous avons réécrit les vérifications. La nouvelle version en a détecté **95 sur 95** sur le même jeu de données. Ces lacunes ont été corrigées. Les autres bugs restent à tester.
 
 [Lire l'expérience](../docs/verification.md#what-a-pass-can-hide) · [Voir le test de régression](../test/property-checker-strength.test.mjs)
 
@@ -202,13 +202,13 @@ Si votre quota est petit, `100x config preset lite --global` réduit le nombre d
 
 ## Fichiers et autorisations
 
-100x exécute les commandes de votre projet avec vos autorisations. Lisez `verify/ledger.tsv` avant d'effectuer des vérifications dans le référentiel de quelqu'un d'autre. Le travail vit en `.100x/` et `verify/`. Le programme d'installation crée également des fichiers et des liens sous votre répertoire personnel.
+100x exécute les commandes du projet avec les droits de votre compte. Lisez `verify/ledger.tsv` avant de lancer les vérifications dans le dépôt de quelqu’un d’autre. Le travail est enregistré dans `.100x/` et `verify/`. Le programme d’installation crée aussi des fichiers et des liens dans votre dossier personnel.
 
-L'agent et le réviseur envoient le travail à leurs fournisseurs de modèles. 100x n'a pas d'analyse ni de serveur propre. Le déploiement nécessite une demande explicite. [Fichiers, autorisations et téléchargements](../SECURITY.md#what-the-tool-does-on-your-machine).
+L’agent et le modèle chargé de la revue transmettent le travail à leurs fournisseurs respectifs. 100x n’a ni serveur ni système d’analyse d’usage. Le déploiement nécessite une demande explicite. [Fichiers, autorisations et téléchargements](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Installation
 
-Vous avez besoin d'un agent qui charge les compétences `SKILL.md`, telles que Claude Code, Cursor, Codex, Pi, OpenCode ou Grok et Node.js 22 ou plus récent.
+Il vous faut Node.js 22 ou une version ultérieure et un agent qui charge les skills au format `SKILL.md`, comme Claude Code, Cursor, Codex, Pi, OpenCode, Grok.
 
 **1. Installez l'outil et les skills**
 
@@ -314,9 +314,9 @@ Donnez-lui une horloge et il continue à travailler par tours jusqu'à la fin du
 
 **Puis-je utiliser un seul modèle ?** Oui. Avec `/100x-solo`, l'agent critique son propre travail par écrit. Le rapport indique que personne d’autre ne l’a examiné. Une exécution standard sans réviseur disponible est marquée `UNREVIEWED`.
 
-**Une vérification réussie prouve-t-elle que l'application est correcte ?** Non. Une vérification exhaustive visite tous les états accessibles du modèle. Une recherche limitée s'arrête à une limite. Un chèque échantillonné ne couvre que les cas testés. [Comment interpréter les résultats](../docs/verification.md).
+**Une vérification réussie prouve-t-elle que l’application est correcte ?** Non. Une vérification exhaustive parcourt tous les états accessibles du modèle. Une recherche bornée s’arrête à une limite définie. Une vérification par échantillonnage ne couvre que les cas testés. [Interpréter les résultats](../docs/verification.md).
 
-**Le programme d'installation modifiera-t-il les paramètres de mon agent ?** Le programme d'installation écrit les paramètres pour 100x uniquement. Votre agent conserve le même modèle, niveau d'effort et connexion.
+**La configuration initiale modifie-t-elle les réglages de mon agent ?** Elle enregistre uniquement les réglages de 100x. Le modèle, le niveau d’effort et la connexion de votre agent restent inchangés.
 
 ## Documentation
 
@@ -345,7 +345,7 @@ Donnez-lui une horloge et il continue à travailler par tours jusqu'à la fin du
 
 Ce que le parrainage aide à payer
 
-- **Inférence.** Chaque cycle d'examen utilise un deuxième modèle avancé. Il en va de même pour chaque test aveugle comparant le même agent avec et sans 100x.
+- **Inférence.** Un deuxième modèle avancé intervient à chaque relecture et à chaque test à l’aveugle comparant le même agent avec et sans 100x.
 - **Test.** Nous testons chaque pull request sur macOS, Linux et Windows et sur deux versions de Node.js. Nous effectuons également des tests de fuzz sur les analyseurs chaque semaine.
 - **CI/CD.** Les pipelines analysent, construisent et publient chaque version afin que vous puissiez la retracer jusqu'à la validation d'origine.
 - **Maintenance.** Garder les compétences compatibles avec les nouveaux modèles et les nouveaux agents de codage.

@@ -73,7 +73,7 @@ Geef de agent een taak die je kunt testen als je terugkomt.
 /100x Laat me in mijn app voor aandelenonderzoek elk aandeel vergelijken met de S&P 500
 ```
 
-Codex gebruikt `$100x-setup` en `$100x`. Pi gebruikt `/skill:100x-setup` en `/skill:100x`. [Vind uw agent](../docs/harnesses.md).
+Codex → `$100x-setup` · `$100x`<br>Pi → `/skill:100x-setup` · `/skill:100x`<br>OpenCode · Windsurf → `@100x-setup` · `@100x`<br>[Zoek je agent](../docs/harnesses.md)
 
 **Een typische taak duurt uren.** Gebruik `/100x-mockup` om binnen ongeveer 15 minuten een prototype te zien. Deze modus slaat onafhankelijke beoordeling over. [Kosten](#wat-het-kost) · [Bestanden en machtigingen](#bestanden-en-machtigingen)
 
@@ -135,7 +135,7 @@ Tijdens een [recensie van een eerdere README](../docs/examples/readme-review.md)
 
 ### 3. De samenvatting komt uit het geheugen
 
-`100x finish` genereert de samenvatting van het opgeslagen bewijsmateriaal. Als bij een verzoek geen bewijs aanwezig is, weigert het commando het af te ronden. Hier is de daadwerkelijke uitvoer voor het diagramvoorbeeld.
+`100x finish` maakt een samenvatting op basis van het opgeslagen bewijs. Ontbreekt het bewijs voor een verzoek, dan weigert de opdracht af te ronden. Dit is de uitvoer voor een simulatie van het grafiekvoorbeeld.
 
 <details>
 <summary>Lees het voorbeeldrapport<br>&nbsp;</summary>
@@ -202,13 +202,13 @@ Als uw quotum klein is, `100x config preset lite --global` vermindert u het aant
 
 ## Bestanden en machtigingen
 
-100x voert de opdrachten van uw project uit met uw machtigingen. Lees `verify/ledger.tsv` voordat u controles uitvoert in de repository van iemand anders. Werk woont in `.100x/` en `verify/`. Het installatieprogramma maakt ook bestanden en koppelingen onder uw thuismap.
+100x voert de opdrachten van je project uit met de rechten van je gebruikersaccount. Lees `verify/ledger.tsv` voordat je controles uitvoert in de repository van iemand anders. Het werk staat in `.100x/` en `verify/`. Het installatieprogramma maakt ook bestanden en koppelingen aan in je persoonlijke map.
 
-De agent en de recensent sturen werk naar hun modelaanbieders. 100x heeft geen eigen analyses of server. Voor implementatie is een expliciet verzoek vereist. [Bestanden, machtigingen en downloads](../SECURITY.md#what-the-tool-does-on-your-machine).
+De agent en de beoordelaar sturen werk naar hun modelaanbieders. 100x heeft geen eigen server en verzamelt geen gebruiksstatistieken. Je moet uitdrukkelijk vragen om het project live te zetten. [Bestanden, machtigingen en downloads](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Installeren
 
-Je hebt een agent nodig die `SKILL.md` vaardigheden laadt, zoals Claude Code, Cursor, Codex, Pi, OpenCode of Grok, en Node.js 22 of nieuwer.
+Je hebt Node.js 22 of hoger nodig en een agent die skills in het formaat `SKILL.md` laadt, zoals Claude Code, Cursor, Codex, Pi, OpenCode, Grok.
 
 **1. Installeer de tool en de skills**
 
@@ -314,9 +314,9 @@ Geef hem een tijd en hij blijft in rondes werken tot de tijd om is. Elke ronde b
 
 **Kan ik één model gebruiken?** Ja. Met `/100x-solo` bekritiseert de agent schriftelijk zijn eigen werk. In het rapport staat dat niemand anders het heeft beoordeeld. Een standaardrun zonder beschikbare reviewer is gemarkeerd met `UNREVIEWED`.
 
-**Bewijst een succesvolle controle dat de app correct is?** Nee. Een uitgebreide controle bezoekt elke bereikbare staat van het model. Een begrensde zoekopdracht stopt bij een limiet. Een steekproefcheque heeft alleen betrekking op de geteste gevallen. [Hoe de resultaten interpreteren](../docs/verification.md).
+**Bewijst een geslaagde controle dat de app klopt?** Nee. Een uitputtende controle bezoekt alle bereikbare toestanden van het model. Een begrensde zoekopdracht stopt bij de ingestelde limiet. Een steekproef dekt alleen de onderzochte gevallen. [Resultaten lezen](../docs/verification.md).
 
-**Zal setup mijn agentinstellingen wijzigen?** Setup schrijft alleen de instellingen voor 100x. Uw agent behoudt hetzelfde model, inspanningsniveau en login.
+**Verandert de configuratie de instellingen van mijn agent?** Alleen de instellingen voor 100x worden opgeslagen. Je agent behoudt hetzelfde model, inspanningsniveau en account.
 
 ## Documentatie
 

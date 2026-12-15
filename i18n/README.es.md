@@ -73,7 +73,7 @@ Dale una tarea que puedas comprobar a tu vuelta.
 /100x Déjame comparar cualquier acción con el S&P 500 en mi app de análisis bursátil
 ```
 
-Codex usa `$100x-setup` y `$100x`. Pi usa `/skill:100x-setup` y `/skill:100x`. [Busca tu agente](../docs/harnesses.md).
+Codex → `$100x-setup` · `$100x`<br>Pi → `/skill:100x-setup` · `/skill:100x`<br>OpenCode · Windsurf → `@100x-setup` · `@100x`<br>[Busca tu agente](../docs/harnesses.md)
 
 **Una ejecución normal lleva horas.** Para ver un prototipo en unos 15 minutos, usa `/100x-mockup`. Este modo omite la revisión independiente. [Coste](#lo-que-cuesta) · [Archivos y permisos](#archivos-y-permisos)
 
@@ -135,7 +135,7 @@ Durante una [revisión de un README](../docs/examples/readme-review.md) anterior
 
 ### 3. El resumen sale de memoria
 
-`100x finish` genera el resumen a partir de la evidencia guardada. Si alguna petición carece de pruebas, el comando se niega a finalizar. Aquí está el resultado real del ejemplo del gráfico.
+`100x finish` genera el resumen a partir de las pruebas guardadas. Si falta evidencia para alguna petición, se niega a terminar. Este es el mensaje que genera para una ejecución simulada del ejemplo del gráfico.
 
 <details>
 <summary>Lea el informe de muestra<br>&nbsp;</summary>
@@ -177,7 +177,7 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
   <img src="../docs/img/readme/es/defects.svg" width="400" align="top" alt="Fallos introducidos y detectados · Versión original 77 / 95 · Versión revisada 95 / 95 · Mismo pedido y mismos cambios">
 </p>
 
-Hicimos 95 cambios en el ejemplo, uno a la vez. El verificador original detectó **77 de 95**. Sabíamos qué errores se habían perdido cuando reescribimos los cheques. El verificador revisado detectó **95 de 95** en el mismo conjunto. Esto confirma que solucionamos esas brechas. No nos dice nada sobre errores no probados.
+Probamos 95 cambios por separado. El verificador original detectó **77 de 95**. Al reescribir las comprobaciones ya sabíamos qué fallos se nos habían escapado. La nueva versión detectó **95 de 95** en el mismo conjunto. Eso confirma que corregimos esas carencias. No nos dice nada sobre otros fallos.
 
 [Leer el experimento](../docs/verification.md#what-a-pass-can-hide) · [Ver la prueba de regresión](../test/property-checker-strength.test.mjs)
 
@@ -202,13 +202,13 @@ Si tienes poca cuota, `100x config preset lite --global` reduce las rondas de me
 
 ## Archivos y permisos
 
-100x ejecuta los comandos de tu proyecto con tus permisos. Lee `verify/ledger.tsv` antes de ejecutar pruebas en un repositorio ajeno. El trabajo se guarda en `.100x/` y `verify/`. El instalador también crea archivos y enlaces en tu carpeta personal.
+100x ejecuta los comandos de tu proyecto con los permisos de tu cuenta. Antes de ejecutar comprobaciones en un repositorio ajeno, lee `verify/ledger.tsv`. El trabajo se guarda en `.100x/` y `verify/`. El instalador también crea archivos y enlaces en tu carpeta personal.
 
-El agente y el revisor envían el trabajo a sus proveedores de modelos. 100x no tiene análisis ni servidor propio. La implementación requiere una solicitud explícita. [Archivos, permisos y descargas](../SECURITY.md#what-the-tool-does-on-your-machine).
+El agente y el revisor envían el trabajo a sus respectivos proveedores de modelos. 100x no tiene servidor propio ni recopila datos de uso. Para desplegar el proyecto, tienes que pedirlo expresamente. [Archivos, permisos y descargas](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Instalación
 
-Necesitas un agente que cargue skills en formato `SKILL.md`, como Claude Code, Cursor, Codex, Pi, OpenCode o Grok, y Node.js 22 o posterior.
+Necesitas Node.js 22 o posterior y un agente que lea skills en formato `SKILL.md`, como Claude Code, Cursor, Codex, Pi, OpenCode, Grok.
 
 **1. Instala la herramienta y las skills**
 
@@ -337,7 +337,7 @@ Dale un reloj y seguirá trabajando por rondas hasta que se acabe el tiempo. Cad
 
 ## Contribuir
 
-[Reportar un error o contribuir con una solución](../CONTRIBUTING.md). Lea la [política de seguridad](../SECURITY.md) antes de informar una vulnerabilidad.
+[Informa de un error o propón una solución](../CONTRIBUTING.md). Antes de comunicar una vulnerabilidad, lee la [política de seguridad](../SECURITY.md).
 
 ## Busco patrocinadores
 
@@ -345,14 +345,14 @@ Dale un reloj y seguirá trabajando por rondas hasta que se acabe el tiempo. Cad
 
 ¿Qué ayuda a pagar el patrocinio?
 
-- **Inferencia**. Cada ronda de revisión utiliza un segundo modelo avanzado. Lo mismo ocurre con cada prueba ciega que compara el mismo agente con y sin 100x.
+- **Inferencia.** Cada ronda de revisión requiere un segundo modelo avanzado. También lo requiere cada prueba a ciegas que compara al mismo agente con y sin 100x.
 - **Pruebas.** Probamos cada solicitud de extracción en macOS, Linux y Windows y en dos versiones de Node.js. También realizamos pruebas de fuzz en los analizadores cada semana.
 - **CI/CD.** Las canalizaciones escanean, crean y publican cada versión para que puedas rastrearla hasta la confirmación original.
 - **Mantenimiento.** Mantener las habilidades compatibles con nuevos modelos y nuevos agentes de codificación.
 
 ### ¿Qué obtienen los patrocinadores?
 
-Por una tarifa mensual razonable, el banner de su empresa aparece en el README de cada habilidad que publico, incluidas todas las traducciones.
+Por una cuota mensual razonable, el banner de tu empresa aparecerá en el README de cada skill que publique, incluidas todas las traducciones.
 
 ### Contacto
 
@@ -362,7 +362,7 @@ Si 100x le ha ahorrado tiempo, esta es una forma directa de seguir adelante. Gra
 
 ## Créditos
 
-Solía trabajar como ingeniero en Cursor. [Cambios desde pstack](../NOTICE.md) · [Proyecto original](../UPSTREAM.md) · [MIT licencia](../LICENSE)
+Trabajé como ingeniero en Cursor. [Qué cambió respecto a pstack](../NOTICE.md) · [Proyecto original](../UPSTREAM.md) · [Licencia MIT](../LICENSE)
 
 <p align="center">
   <img src="../docs/img/readme/es/star.svg" width="400" alt="Guarda este repo con una estrella">

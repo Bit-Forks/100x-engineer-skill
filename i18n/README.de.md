@@ -73,7 +73,7 @@ Geben Sie dem Agenten eine Aufgabe, die Sie bei Ihrer Rückkehr testen können.
 /100x Ich möchte in meiner Aktienrecherche-App jede beliebige Aktie mit dem S&P 500 vergleichen können
 ```
 
-Codex verwendet `$100x-setup` und `$100x`. Pi verwendet `/skill:100x-setup` und `/skill:100x`. [Finden Sie Ihren Agenten](../docs/harnesses.md).
+Codex → `$100x-setup` · `$100x`<br>Pi → `/skill:100x-setup` · `/skill:100x`<br>OpenCode · Windsurf → `@100x-setup` · `@100x`<br>[Deinen Agenten finden](../docs/harnesses.md)
 
 **Ein normaler Durchlauf dauert Stunden.** Mit `/100x-mockup` siehst du nach etwa 15 Minuten einen Prototyp. Die unabhängige Prüfung entfällt. [Kosten](#was-es-kostet) · [Dateien und Berechtigungen](#dateien-und-berechtigungen)
 
@@ -135,7 +135,7 @@ Während einer [Überprüfung eines früheren README](../docs/examples/readme-re
 
 ### 3. Die Zusammenfassung kommt aus dem Gedächtnis
 
-`100x finish` generiert die Zusammenfassung aus den gespeicherten Beweisen. Wenn es einer Anfrage an Beweisen mangelt, lehnt das Kommando die Bearbeitung ab. Hier ist die tatsächliche Ausgabe für das Diagrammbeispiel.
+`100x finish` erstellt die Zusammenfassung aus den gespeicherten Belegen. Fehlt für eine Anforderung ein Beleg, verweigert der Befehl den Abschluss. So sieht die Ausgabe für einen simulierten Durchlauf des Diagrammbeispiels aus.
 
 <details>
 <summary>Lesen Sie den Beispielbericht<br>&nbsp;</summary>
@@ -177,7 +177,7 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
   <img src="../docs/img/readme/de/defects.svg" width="400" align="top" alt="Erkannte eingebaute Fehler · Ursprüngliche Prüfung 77 / 95 · Überarbeitete Prüfung 95 / 95 · Gleiche Bestellung, gleiche Änderungen">
 </p>
 
-Wir haben nacheinander 95 Änderungen am Beispiel vorgenommen. Der ursprüngliche Prüfer hat **77 von 95** erkannt. Wir wussten, welche Fehler übersehen wurden, als wir die Prüfungen umschrieben. Der überarbeitete Checker erkannte **95 von 95** im selben Satz. Dies bestätigt, dass wir diese Lücken behoben haben. Es sagt uns nichts über ungetestete Fehler.
+Wir haben 95 Änderungen einzeln getestet. Die erste Prüfung erkannte **77 von 95**. Beim Überarbeiten wussten wir bereits, welche Fehler übersehen worden waren. Die neue Prüfung erkannte in derselben Testreihe **95 von 95**. Damit sind diese Lücken geschlossen. Über andere Fehler sagt das nichts aus.
 
 [Lesen Sie das Experiment](../docs/verification.md#what-a-pass-can-hide) · [Sehen Sie sich den Regressionstest an](../test/property-checker-strength.test.mjs)
 
@@ -196,19 +196,19 @@ Erstellen Sie eine Kopie der Datei. Entfernen Sie in dieser Kopie `!Number.isInt
 
 ## Was es kostet
 
-Verwenden Sie den Standardmodus für eine Funktion, die geplant, getestet und überprüft werden muss. Für eine einzeilige Änderung wenden Sie sich direkt an den Agenten. Jede Verfeinerungs- oder Überprüfungsrunde verbraucht mehr von Ihrem Modellnutzungskontingent.
+Nutze den normalen Modus für eine Funktion, die Planung, Tests und eine Prüfung verdient. Für eine Änderung an einer Zeile frag deinen Agenten direkt. Jede weitere Überarbeitung und Prüfung kostet einen Teil deines Modellkontingents.
 
 Wenn Ihr Kontingent klein ist, reduziert `100x config preset lite --global` die Anzahl der Verfeinerungs- und Überprüfungsrunden, während die Verifizierungsschritte beibehalten werden. [Pläne und Einrichtung](../docs/plans-and-setup.md).
 
 ## Dateien und Berechtigungen
 
-100x führt die Befehle Ihres Projekts mit Ihren Berechtigungen aus. Lesen Sie `verify/ledger.tsv`, bevor Sie Prüfungen im Repository einer anderen Person durchführen. Arbeit lebt in `.100x/` und `verify/`. Das Installationsprogramm erstellt außerdem Dateien und Links in Ihrem Home-Verzeichnis.
+100x führt Projektbefehle mit den Rechten deines Benutzerkontos aus. Lies `verify/ledger.tsv`, bevor du Prüfungen in einem fremden Repository startest. Die Arbeit liegt in `.100x/` und `verify/`. Das Installationsprogramm legt außerdem Dateien und Verknüpfungen in deinem Benutzerverzeichnis an.
 
-Der Agent und der Gutachter senden Arbeiten an ihre Modellanbieter. 100x verfügt über keine eigene Analyse oder einen eigenen Server. Für die Bereitstellung ist eine explizite Anfrage erforderlich. [Dateien, Berechtigungen und Downloads](../SECURITY.md#what-the-tool-does-on-your-machine).
+Agent und Prüfer senden ihre Arbeit an die jeweiligen Modellanbieter. 100x hat weder einen eigenen Server noch eine Nutzungsanalyse. Ein Deployment musst du ausdrücklich anfordern. [Dateien, Berechtigungen und Downloads](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Installation
 
-Sie benötigen einen Agenten, der `SKILL.md` Fähigkeiten wie Claude Code, Cursor, Codex, Pi, OpenCode oder Grok und Node.js 22 oder neuer lädt.
+Du brauchst Node.js ab Version 22 und einen Agenten, der Skills im Format `SKILL.md` lädt, etwa Claude Code, Cursor, Codex, Pi, OpenCode, Grok.
 
 **1. Das Tool und die Skills installieren**
 
@@ -345,7 +345,7 @@ Gib ihm eine Zeitvorgabe, und er arbeitet in Runden weiter, bis die Zeit um ist.
 
 Wofür Sponsoring hilft, zu finanzieren
 
-- **Inferenz.** Jede Überprüfungsrunde verwendet ein zweites erweitertes Modell. Dies gilt auch für jeden Blindtest, der denselben Wirkstoff mit und ohne 100x vergleicht.
+- **Inferenz.** Jede Prüfrunde ruft ein zweites leistungsfähiges Modell auf. Das gilt auch für jeden Blindtest, der denselben Coding-Agenten mit und ohne 100x vergleicht.
 - **Testen**. Wir testen jede Pull-Anfrage auf macOS, Linux und Windows sowie auf zwei Versionen von Node.js. Außerdem führen wir jede Woche Fuzz-Tests auf den Parsern durch.
 - **CI/CD.** Die Pipelines scannen, erstellen und veröffentlichen jede Version, sodass Sie sie bis zum ursprünglichen Commit zurückverfolgen können.
 - **Wartung**. Kompatibilität der Fähigkeiten mit neuen Modellen und neuen Codierungsagenten gewährleisten.

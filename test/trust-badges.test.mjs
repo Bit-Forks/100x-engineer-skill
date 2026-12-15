@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { ANCHOR, AUDITS, BADGES, BADGES_RAW, COPIES, OPENSSF_PROJECT, REPORT_PAGES, REPORTS, RETIRED_BADGES, ROWS, SLUG, SONAR_KEY, holds, rowOf, withBadges } from '../scripts/trust-badges.mjs';
+import { ANCHOR, AUDITS, BADGES, BADGES_RAW, COPIES, OPENSSF_PROJECT, REPORT_PAGES, REPORTS, RETIRED_BADGES, ROWS, SLUG, SONAR_KEY, STUDIO_ROWS, REPORT_LINKS, studioHolds, holds, rowOf, withBadges } from '../scripts/trust-badges.mjs';
 import { ROOT } from './helpers.mjs';
 
 const CI = `${ANCHOR}https://github.com/${SLUG}/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/${SLUG}/actions/workflows/ci.yml)`;
@@ -12,11 +12,35 @@ const MAIN = { alt: 'Main one', row: 'main', markdown: '[![Main one](https://exa
 const SIDE = { alt: 'Side one', row: 'security', markdown: '[![Side one](https://example.com/s.svg)](https://example.com/s)' };
 const TWO = [MAIN, SIDE];
 
-test('the README and each of its 19 translations carry the main badges right under the ci badge, and the security row as a paragraph of its own under that line', () => {
+test('two rows under the English title preserve the reports and both responsive sizes', () => {
+  const text = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  const reports = fs.readFileSync(path.join(ROOT, 'readme/checks.md'), 'utf8');
+  assert.ok(studioHolds(text, reports), 'check the studio sources, links and layout in readme.spec.json');
+  assert.deepEqual(STUDIO_ROWS.map((row) => row.length), [4, 4]);
+  for (const { markdown } of rowOf('security')) {
+    const href = markdown.slice(markdown.lastIndexOf('](') + 2, -1);
+    assert.ok(text.includes('href="' + href + '"') || REPORT_LINKS.includes(href), href);
+  }
+  for (const badge of STUDIO_ROWS.flat()) {
+    assert.ok(text.includes(badge));
+    for (const [attribute] of badge.matchAll(/(?:href|src|srcset|alt)="[^"]+"/g)) {
+      assert.equal(studioHolds(text.replace(badge, badge.replace(attribute, attribute.replace('="', '="wrong-'))), reports), false, attribute);
+    }
+    assert.equal(studioHolds(text + '\n<!--' + badge + '-->', reports), false);
+  }
+  for (const href of REPORT_LINKS) assert.equal(studioHolds(text, reports.replace(href, 'https://example.com')), false);
+  assert.equal(studioHolds(text.replace('<br>', ''), reports), false);
+  assert.equal(studioHolds(text.replace('1100px', '720px'), reports), false);
+  assert.equal(studioHolds(text.replace('# 100x ENGINEER SKILL', '$&\n\nOther text'), reports), false);
+  assert.equal(studioHolds('<details>\n\n' + text + '\n\n</details>', reports), false);
+});
+
+test('the 19 translations carry the main badges right under the ci badge, and the security row as a paragraph of its own under that line', () => {
   assert.ok(COPIES.length >= 20, 'the README and the 19 translations');
   const main = rowOf('main').map((badge) => badge.markdown);
   const security = rowOf('security').map((badge) => badge.markdown);
-  for (const file of COPIES) {
+  assert.equal(COPIES.filter((file) => file !== 'README.md').length, 19);
+  for (const file of COPIES.filter((file) => file !== 'README.md')) {
     const lines = fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n');
     const at = lines.findIndex((line) => line.startsWith(ANCHOR));
     assert.ok(at >= 0, `${file} has the ci badge`);

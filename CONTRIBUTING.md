@@ -73,7 +73,7 @@ More detail: [inside the skills, and verifying the repo](docs/contributing.md), 
 
 Two rules no test checks:
 
-- **Square corners.** Nothing 100x draws has a border radius: reports, gallery, badges, diagrams.
+- **Square corners.** Use square corners in 100x reports, galleries and diagrams. README artwork follows the shared studio theme.
 - **Plain words.** Short sentences, no hype. Write for someone who codes with an agent and knows some things.
 
 ## Be decent
@@ -83,3 +83,15 @@ Be kind, stay on the work, and assume good intent. Maintainers may close issues 
 ## License
 
 By contributing, you agree that your work is released under the [MIT license](LICENSE), like the rest of the project.
+
+## Change the English README
+
+Edit [readme.spec.json](readme.spec.json). The English README, three local fallback badges and the SVGs in `docs/img/readme` are generated. Both sizes of all eight badges come from deadinternet.com. Readers without picture support see the checked-in release, Node and license badges. The other language editions are independent. Use a separate local checkout of the studio's `github-readmes-system` project beside this repository. The generator is not distributed through a package registry.
+
+```sh
+node ../github-readmes-system/scripts/studio-build.mjs .
+node ../github-readmes-system/bin/github-readmes.mjs claims readme.spec.json
+node --test test/readme*.test.mjs
+```
+
+Check the small and wide pictures, including reduced motion. Leave final periods off display lines. Keep evidence, commands and direct quotes verbatim. Keep the sponsor banner together with the language links. Sponsorship inquiries go to [numbers@deadinternet.com](mailto:numbers@deadinternet.com), the address checked in `test/sponsors.test.mjs`.

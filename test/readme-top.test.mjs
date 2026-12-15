@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { ROOT } from './helpers.mjs';
 
-// The top of the README and of each of its 19 translations: the title, then the two awards side by side, then the line of badges.
+// The top of each translation: the title, then the two awards side by side, then the line of badges.
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const FILES = ['README.md', ...fs.readdirSync(path.join(ROOT, 'i18n')).filter((name) => /^README\.[a-z]{2}\.md$/.test(name)).sort().map((name) => `i18n/${name}`)];
 const SLUG = 'DeadInternetStudios/100x-engineer-skill';
@@ -18,8 +18,14 @@ test('the title is written with a plain x, in the README and in each translation
   }
 });
 
-test('the awards are one paragraph under the title: Upstar Riser Of The Week and GitNova Seismic Peak, side by side', () => {
-  for (const file of FILES) {
+test('English shows Security without historical awards', () => {
+  const text = read('README.md');
+  assert.doesNotMatch(text, /upstar|gitnova/i);
+  assert.match(text, /alt="Security audits by Trust Hub and Socket"/);
+});
+
+test('the translated awards are one paragraph under the title: Upstar Riser Of The Week and GitNova Seismic Peak, side by side', () => {
+  for (const file of FILES.slice(1)) {
     const text = read(file);
     const title = text.indexOf('# 100x ENGINEER SKILL');
     const tagline = text.indexOf('\n### ', title);

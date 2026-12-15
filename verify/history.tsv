@@ -1541,3 +1541,6 @@ ts	id	event	commit	hash	note	result
 2026-12-15T22:40:34Z	readme-locales	mutate	717cabd	778b0a466bbb8cc1	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/readme-locales.txt	killed 4 of 4
 2026-12-15T22:41:14Z	readme-locales	run	717cabd	4c3269b362fe80ee	exit 0, 0.4 s	holds
 2026-12-15T22:41:14Z	readme-locales	sync	717cabd	4c3269b362fe80ee	Reviewed the final renderer after removing a trailing blank line. The four targeted mutations cover stale translations, altered commands and links, icon overlap and the narrow Security badge.	holds
+2026-12-15T22:43:52Z	readme-locales	run	dd5e5c4	0e33ebad05393849	exit 0, 0.5 s	holds
+2026-12-15T22:43:53Z	readme-locales	sync	dd5e5c4	0e33ebad05393849	Reviewed key-set comparison and separate line-ending checks. The committed locale files and rendered output reproduce byte for byte.	holds
+2026-12-15T22:43:56Z	readme-locales	mutate	dd5e5c4	0e33ebad05393849	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/readme-locales.txt	killed 4 of 4

@@ -57,11 +57,11 @@ const artFiles = [...new Set([...english.matchAll(/(?:srcset|src)="docs\/img\/re
 const templates = new Map(artFiles.map(file => [file, read('docs/img/readme/' + file)]));
 const descriptions = [...templates.values()].map(svg => svg.match(/<desc id="d">([^<]+)<\/desc>/)[1]);
 export const revision = createHash('sha256').update(JSON.stringify([source, descriptions])).digest('hex');
-const tokens = s => (s.match(/\x60[^\x60]+\x60|\]\([^)]+\)/g) || []).sort();
+const tokens = s => (s.match(/\x60[^\x60]+\x60|\]\([^)]+\)/g) || []).sort((a,b) => a.localeCompare(b, 'en'));
 
 function validate(code, locale) {
   assert.equal(locale.source, revision, code + ' is stale. Review node scripts/readme-locales.mjs --source');
-  assert.deepEqual(Object.keys(locale.text).sort(), [...keys].sort(), code + ' translation keys');
+  assert.deepEqual(new Set(Object.keys(locale.text)), new Set(keys), code + ' translation keys');
   for (const [key, en] of Object.entries(source)) {
     const value = locale.text[key];
     assert.ok(typeof value === 'string' && value.trim() && !/[\r\n]/.test(value), code + ' ' + key);
@@ -72,7 +72,7 @@ function validate(code, locale) {
   assert.equal(locale.text.example, locale.text.repeatExample);
   for (const name of artKeys) {
     const value = locale.artwork[name];
-    assert.ok(typeof value === 'string' && value.trim() && !/[\r\n]|[.。।]$/u.test(value), code + ' artwork ' + name);
+    assert.ok(typeof value === 'string' && value.trim() && !/[\r\n]/.test(value) && !/[.。।]$/u.test(value.trimEnd()), code + ' artwork ' + name);
   }
   for (const key of ['release','license','stars','security','reviews']) assert.ok(locale.badges[key]?.trim(), code + ' ' + key);
   assert.ok(locale.artwork.credit.includes('18') && locale.artwork.credit.includes('Cursor/SpaceXSI'));

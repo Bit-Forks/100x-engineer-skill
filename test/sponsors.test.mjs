@@ -6,7 +6,7 @@ import { SPONSOR } from '../scripts/readme-banners.mjs';
 import { ROOT } from './helpers.mjs';
 
 // The sponsor banner sits above the row of language links in the README and in each of its 19 translations. A click goes to the section
-// "Sponsors wanted" of the English README, which says what the money pays for, what a sponsor gets, and where to write.
+// "Sponsors wanted" in the same language, which says what the money pays for, what a sponsor gets, and where to write.
 const EMAIL = 'numbers@deadinternet.com';
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const TRANSLATIONS = fs.readdirSync(path.join(ROOT, 'i18n')).filter((name) => /^README\.[a-z]{2}\.md$/.test(name)).sort();
@@ -45,7 +45,7 @@ test('the section the banner jumps to says what the money pays for, what a spons
   assert.equal(readme.split(EMAIL).length - 1, 2, 'the address is there once as text and once in the link, and nowhere else');
 });
 
-test('each translation shows its own sponsor banner above its language links, and the click opens the English section', () => {
+test('each translation shows its own sponsor banner above its language links, and the click opens the localized section', () => {
   assert.equal(TRANSLATIONS.length, 19);
   for (const name of TRANSLATIONS) {
     const code = name.split('.')[1];
@@ -54,7 +54,10 @@ test('each translation shows its own sponsor banner above its language links, an
     assert.equal(at, links - 3, `${name}: the banner is the paragraph just above the language links`);
     assert.equal(lines[at - 1], '<p align="center">', name);
     assert.equal(lines[at + 1], '</p>', name);
-    assert.match(lines[at], new RegExp(`^ {2}<a href="\\.\\./README\\.md#sponsors-wanted"><img src="\\.\\./docs/img/banners/${code}/sponsors\\.png" width="760" alt="[^"]+"></a>$`), name);
+    assert.match(lines[at], new RegExp(`^ {2}<a href="#[^"]+"><img src="\\.\\./docs/img/banners/${code}/sponsors\\.png" width="760" alt="[^"]+"></a>$`), name);
+    const heading = lines.filter(line => line.startsWith('## ')).at(-2);
+    const slug = heading.slice(3).toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
+    assert.ok(lines[at].includes('href="#' + slug + '"'), name);
     assert.deepEqual(pngSize(`docs/img/banners/${code}/sponsors.png`), [1520, 480], name);
   }
 });

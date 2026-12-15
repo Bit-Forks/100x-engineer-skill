@@ -1536,3 +1536,8 @@ ts	id	event	commit	hash	note	result
 2026-12-15T21:45:31Z	skill-frontmatter-keys-own	sync	no-commit	fda55812fc531bd8	Only the stars badge assertion changed in test/skill-spec.test.mjs. The front matter parser and duplicate-key test are unchanged.	holds
 2026-12-15T21:55:14Z	skill-frontmatter-keys-own	run	e6f880f	5d4d3a77028afab5	exit 0, 0.5 s	holds
 2026-12-15T21:55:15Z	skill-frontmatter-keys-own	sync	e6f880f	5d4d3a77028afab5	Stars now opens the public repo. Only the badge expectation changed, the front matter check stayed intact.	holds
+2026-12-15T22:40:19Z	readme-locales	add	717cabd	778b0a466bbb8cc1	Each language keeps the English badge targets, commands, sample output and links, and regenerates the reviewed localized text and artwork	unchecked
+2026-12-15T22:40:19Z	readme-locales	run	717cabd	778b0a466bbb8cc1	exit 0, 0.7 s	holds
+2026-12-15T22:40:34Z	readme-locales	mutate	717cabd	778b0a466bbb8cc1	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/readme-locales.txt	killed 4 of 4
+2026-12-15T22:41:14Z	readme-locales	run	717cabd	4c3269b362fe80ee	exit 0, 0.4 s	holds
+2026-12-15T22:41:14Z	readme-locales	sync	717cabd	4c3269b362fe80ee	Reviewed the final renderer after removing a trailing blank line. The four targeted mutations cover stale translations, altered commands and links, icon overlap and the narrow Security badge.	holds

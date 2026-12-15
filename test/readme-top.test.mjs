@@ -4,10 +4,8 @@ import path from 'node:path';
 import test from 'node:test';
 import { ROOT } from './helpers.mjs';
 
-// The top of each translation: the title, then the two awards side by side, then the line of badges.
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
 const FILES = ['README.md', ...fs.readdirSync(path.join(ROOT, 'i18n')).filter((name) => /^README\.[a-z]{2}\.md$/.test(name)).sort().map((name) => `i18n/${name}`)];
-const SLUG = 'DeadInternetStudios/100x-engineer-skill';
 
 test('the title is written with a plain x, in the README and in each translation', () => {
   assert.equal(FILES.length, 20, 'the README and the 19 translations');
@@ -18,28 +16,15 @@ test('the title is written with a plain x, in the README and in each translation
   }
 });
 
-test('English shows Security without historical awards', () => {
-  const text = read('README.md');
-  assert.doesNotMatch(text, /upstar|gitnova/i);
-  assert.match(text, /alt="Security audits by Trust Hub and Socket"/);
-});
-
-test('the translated awards are one paragraph under the title: Upstar Riser Of The Week and GitNova Seismic Peak, side by side', () => {
-  for (const file of FILES.slice(1)) {
+test('every language uses the two studio badge rows and drops historical awards', () => {
+  for (const file of FILES) {
     const text = read(file);
-    const title = text.indexOf('# 100x ENGINEER SKILL');
-    const tagline = text.indexOf('\n### ', title);
-    const top = text.slice(title, tagline);
-    assert.equal((top.match(/<p align="center">/g) || []).length, 1, `${file}: the awards are one centred paragraph, so they sit next to each other`);
-    assert.ok(top.includes('href="https://upstar.dev/t/agent-skills/week/2026-11-23"'), `${file}: the Upstar award links to its week`);
-    assert.ok(top.includes(`https://upstar.dev/badge/${SLUG}/award/agent-skills.svg`) && top.includes(`https://upstar.dev/badge/${SLUG}/award/agent-skills-dark.svg`), `${file}: the Upstar badge has a light and a dark image`);
-    assert.ok(top.includes('Riser Of The Week in Agent skills, November 23 to 29, 2026'), `${file}: the Upstar alt text`);
-    for (const theme of ['dark', 'light']) {
-      assert.ok(top.includes(`https://gitnova.dev/badge/award/${SLUG}.svg?award=seismic-peak&theme=${theme}&lang=en`), `${file}: the GitNova badge in the ${theme} theme`);
-    }
-    assert.ok(top.includes('alt="GitNova: Seismic Peak, Mag 8.3"'), `${file}: the GitNova alt text`);
-    assert.ok(top.indexOf('upstar.dev/t/') < top.indexOf('gitnova.dev'), `${file}: Upstar first, GitNova next to it`);
-    assert.ok(!/Trending Agent Skill|Agent_Skill_%7C_Nov_2026|Riser Of The Day|\/day\/agent-skills/.test(text), `${file}: the old Upstar badges are gone`);
+    assert.doesNotMatch(text, /upstar|gitnova|img\.shields\.io/i);
+    const top = text.split('# 100x ENGINEER SKILL\n\n')[1].split('\n\n')[0];
+    const rows = top.split('<br>').map(row => [...row.matchAll(/\/([a-z]+)\.svg\?row=lg/g)].map(m => m[1]));
+    assert.deepEqual(rows, [['release','node','license','stars'],['sponsors','reviews','security','scorecard']], file);
+    assert.equal((text.match(/deadinternet\.com\/badges\//g) || []).length, 24, file);
+    assert.match(top, /Trust Hub.*Socket|Socket.*Trust Hub/);
   }
 });
 

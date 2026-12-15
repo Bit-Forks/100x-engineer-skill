@@ -1,150 +1,144 @@
-<div align="center">
+<!-- Built with github-readmes. The pictures are generated files, edit the spec and build again. -->
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="../docs/img/brand/mask-dark.png">
-  <img src="../docs/img/brand/mask.png" alt="가이 포크스 가면" width="220">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../docs/img/readme/ko/100x.lg.still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/ko/100x.sm.still.svg">
+    <source media="(min-width: 760px)" srcset="../docs/img/readme/ko/100x.lg.svg">
+    <img src="../docs/img/readme/ko/100x.sm.svg" alt="100x Engineer Skill · 코딩 에이전트를 위한 정형 검증 · Cursor/SpaceXSI에서 18개월간 연구 개발 · Guy Fawkes 밤에 푸른 도시 위의 마스크">
+  </picture>
+</p>
+
+<div align="center">
 
 # 100x ENGINEER SKILL
 
 <p align="center">
-  <a href="https://upstar.dev/t/agent-skills/week/2026-11-23"><picture><source media="(prefers-color-scheme: dark)" srcset="https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/award/agent-skills-dark.svg"><img alt="Upstar: #1 Riser Of The Week in Agent skills, November 23 to 29, 2026" src="https://upstar.dev/badge/DeadInternetStudios/100x-engineer-skill/award/agent-skills.svg" width="250" height="55"></picture></a>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=dark&lang=en">
-    <source media="(prefers-color-scheme: light)" srcset="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=light&lang=en">
-    <img alt="GitNova: Seismic Peak, Mag 8.3" src="https://gitnova.dev/badge/award/DeadInternetStudios/100x-engineer-skill.svg?award=seismic-peak&theme=dark&lang=en" width="384">
-  </picture>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="버전: 0.1.8 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../docs/img/badges/release.svg" alt="버전: 0.1.8 · beta"></picture></a>
+<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../docs/img/badges/node.svg" alt="node: ≥ 22"></picture></a>
+<a href="../LICENSE" title="라이센스: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../docs/img/badges/license.svg" alt="라이센스: MIT"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="GitHub 스타 수"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="GitHub 스타 수"></picture></a>
+<br>
+<a href="https://github.com/sponsors/DeadInternetStudios" title="GitHub Sponsors"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=sm" alt="GitHub Sponsors"></picture></a>
+<a href="https://coderabbit.ai" title="CodeRabbit 코드 리뷰 수"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="CodeRabbit 코드 리뷰 수"></picture></a>
+<a href="../readme/checks.md" title="Trust Hub, Socket의 보안감사"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="Trust Hub, Socket의 보안감사"></picture></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
 </p>
 
-### 이제 “거의 돌아가는” 에이전트 코딩은 그만
+*100x는 코딩 에이전트가 일을 끝까지 마치도록 돕습니다*
 
-[![ci](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml)
-[![릴리스: 0.1.8](../docs/img/badges/release.svg)](https://github.com/DeadInternetStudios/100x-engineer-skill/releases)
-[![node: ≥ 22](../docs/img/badges/node.svg)](https://nodejs.org/)
-[![라이선스: MIT](../docs/img/badges/license.svg)](../LICENSE)
-![상태: 베타](../docs/img/badges/status.svg)
-[![Stars](https://img.shields.io/github/stars/DeadInternetStudios/100x-engineer-skill?style=social)](https://github.com/DeadInternetStudios/100x-engineer-skill/stargazers)
-[![GitHub Sponsors](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fsponsors.json)](https://github.com/sponsors/DeadInternetStudios)
-[![Sponsor on GitHub](https://img.shields.io/badge/Sponsor-EA4AAA?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/DeadInternetStudios)
+</div>
 
-[![OpenSSF Best Practices](https://img.shields.io/badge/OpenSSF_Best_Practices-Passing_%C2%B7_Baseline_1-brightgreen)](https://www.bestpractices.dev/projects/17870)
-[![OpenSSF Scorecard](https://api.scorecard.dev/projects/github.com/DeadInternetStudios/100x-engineer-skill/badge)](https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill)
-[![SonarCloud quality gate](https://sonarcloud.io/api/project_badges/measure?project=DeadInternetStudios_100x-engineer-skill&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=DeadInternetStudios_100x-engineer-skill)
-[![CodeRabbit reviews](https://img.shields.io/coderabbit/prs/github/DeadInternetStudios/100x-engineer-skill?labelColor=171717&color=FF570A&label=CodeRabbit+reviews)](https://coderabbit.ai)
-[![Gen Agent Trust Hub](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fath.json)](https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/agent-trust-hub)
-[![Socket Security](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FDeadInternetStudios%2F100x-engineer-skill%2Fbadges%2Fsocket.json)](https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/socket)
+에이전트가 다 됐다고 합니다. 새 버튼을 눌러 봅니다. 아무 일도 일어나지 않습니다.
 
-*100x는 Cursor의 전직 엔지니어가 만든 스킬로, 프롬프트를 형식 검증을 거친 프로덕션용 코드로 바꿔 줍니다.*
+**원하는 것을 평소 쓰는 말로 설명하세요.** 100x를 쓰면 에이전트가 계획을 세우고 기능을 구현한 뒤 직접 써 봅니다. 버튼이 작동하지 않으면 계속 고칩니다.
+
+*100x는 Lauren Tan의 [pstack](https://github.com/cursor/plugins/tree/main/pstack)을 발전시킨 프로젝트입니다*
+
+**[빠른 시작](#빠른-시작)** · [설치](#설치) · [작업 흐름](#받게-되는-것) · [문서](#문서)
+
+### 100x로 만든 프로젝트
+
+100x를 사용해 [**dollarflow.com**](https://dollarflow.com/)을 만들었습니다. 주가를 추정 적정 가치와 비교할 수 있습니다.
 
 <p align="center">
-  <a href="../README.md#sponsors-wanted"><img src="../docs/img/banners/ko/sponsors.png" width="760" alt="스폰서를 모집합니다. 내 모든 skill에 귀사의 배너를 게시합니다."></a>
+  <img src="../readme/pictures/dollarflow-home.webp" width="398" alt="DollarFlow은 Apple의 가치를 역사적 가치, 유사기업, 전체 시장과 비교한다">
+  <img src="../readme/pictures/dollarflow-valuation.webp" width="398" alt="DollarFlow 시간에 따른 주가와 Apple의 공정가치 추정 차트">
+</p>
+
+<details>
+<summary>100x으로 구축된 더 많은 프로젝트<br>&nbsp;</summary>
+
+| 제품 | 100x로 만든 프로젝트 |
+|---|---|
+| [Gold Trader Desk](https://goldtraderdesk.com/)<br>금 거래 앱 | 전적으로<br>[스크린샷](../readme/pictures/shot-goldtraderdesk.jpg) |
+| Phantom<br>법의학 필기 분석 | 부분적으로<br>[스크린샷](../readme/pictures/shot-phantom.jpg) |
+| OptionsFlow<br>실시간 옵션 체인 | 부분적으로<br>[스크린샷](../readme/pictures/shot-optionsflow.jpg) |
+| Skynet<br>프로젝트 관리 | 부분적으로<br>[스크린샷](../readme/pictures/shot-skynet.jpg) |
+| Boneworks<br>텍스트에서 3D 캐릭터 생성 | 부분적으로<br>[스크린샷](../readme/pictures/shot-boneworks.jpg) |
+
+</details>
+
+## 빠른 시작
+
+macOS, Linux 또는 Windows용 [지정 버전을 설치하세요](../docs/install.md#install-a-pinned-release). 명령은 설치 전에 다운로드한 파일을 검증합니다. 그다음 에이전트에서 프로젝트를 열고 처음 한 번만 설정 명령을 실행하세요.
+
+```text
+/100x-setup
+```
+
+에이전트가 돌아올 때 테스트할 수 있는 작업을 에이전트에게 제공하십시오.
+
+```text
+/100x 내 주식 리서치 앱에서 아무 종목이나 S&P 500과 비교할 수 있게 해 줘
+```
+
+Codex에서는 `$100x-setup`과 `$100x`를, Pi에서는 `/skill:100x-setup`과 `/skill:100x`를 사용하세요. [에이전트 찾기](../docs/harnesses.md)
+
+**일반적인 작업에는 몇 시간이 걸립니다.** 약 15분 안에 프로토타입을 보려면 `/100x-mockup`을 사용하세요. 이 모드는 독립적인 검토를 건너뜁니다. [비용](#비용) · [파일 및 권한](#파일-및-권한)
+
+<div align="center">
+
+<p align="center">
+  <a href="#후원자를-찾습니다"><img src="../docs/img/banners/ko/sponsors.png" width="760" alt="스폰서를 모집합니다. 내 모든 skill에 귀사의 배너를 게시합니다."></a>
 </p>
 
 <sub><a href="../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">中文</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <b>한국어</b> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.bn.md">বাংলা</a> · <a href="README.it.md">Italiano</a> · <a href="README.pl.md">Polski</a> · <a href="README.th.md">ไทย</a> · <a href="README.uk.md">Українська</a> · <a href="README.nl.md">Nederlands</a></sub>
 
 </div>
 
-에이전트가 다 됐다고 합니다. 열어 보면 *대충* 돌아갑니다. 겉보기엔 늘 괜찮은데, 바로 출시할 수 있는 상태는 아닙니다.
+## 받게 되는 것
 
-**100x는 코딩 에이전트가 개발의 마지막 10%를 해결하게 만듭니다.**
-
-**작업을 작은 블록으로 나누고, 각 블록을 형식 검증한 다음, 블록들이 함께 동작하는지 확인합니다.**
-
-Claude Code, Cursor, Codex용 오픈소스 스킬입니다. 앱에 기능을 추가하거나 작은 앱을 처음부터 만드는 것처럼 일을 하나 맡기세요. 작업을 계획하고, 만들고, 다듬고, 가장 중요한 부분을 테스트합니다. 그다음 두 번째 AI 모델이 검토합니다. 마지막에는 스크린샷, 테스트 결과, 아직 남은 문제가 담긴 보고서를 받습니다.
+복잡한 프로젝트의 마지막 10%는 에이전트와 가장 많은 대화가 필요한 경우가 많습니다. 주식 차트는 정확해 보이지만 아무도 돈을 잃지 않은 날에도 여전히 폭락을 보여줄 수 있습니다.
 
 <p align="center">
-  <a href="#설치"><img src="../docs/img/banners/ko/install.png" width="760" alt="설치: /100x-setup · Codex: $100x-setup · Pi: /skill:100x-setup. Claude Code, Cursor, Codex, Grok 또는 Pi, Node 22 이상."></a>
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../docs/img/readme/ko/workflow.lg.still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/ko/workflow.sm.still.svg">
+    <source media="(min-width: 760px)" srcset="../docs/img/readme/ko/workflow.lg.svg">
+    <img src="../docs/img/readme/ko/workflow.sm.svg" alt="계획 — 테스트 항목 결정 · 구현 — 위험한 부분부터 확인 · 검토 — 다른 모델이 확인 · 보고서 — 검증 근거 제시">
+  </picture>
 </p>
 
-<!-- Benchmark headline goes here: one line and one picture, the same agent with and without 100x, with a link to the method. -->
-
-## 형식 검증, 작은 블록 하나씩
-
-앱 전체를 한 번에 형식 검증하는 사람은 없습니다. 하지만 잘 설계된 소프트웨어는 거의 다 작은 블록으로 이루어져 있고, 작은 블록에는 정확히 말로 적고 완전히 확인할 수 있는 것들이 있습니다. 100x는 그것들을 적어 두고, 하나하나 확인한 다음, 블록들이 함께 동작하는지 확인합니다. 기본으로 이렇게 동작합니다.
-
-### 블록마다 던지는 여섯 가지 질문
-
-| 질문 | 적는 내용 |
-|---|---|
-| 상태 | 무엇이 존재할 수 있는가 |
-| 전이 | 어떻게 바뀔 수 있는가 |
-| 사전 조건 | 언제 한 단계가 허용되는가 |
-| 사후 조건 | 한 단계 뒤에 무엇이 참인가 |
-| 불변식 | 항상 성립하는 것은 무엇인가 |
-| 활성 | 결국 무엇이 일어나야 하며, 그것이 무엇을 가정하는가 |
-
-프롬프트가 여섯 가지에 모두 쉬운 문장으로 답합니다. 그다음 100x가 실제 함수를 실행하는 작은 모델을 만들고, 검사기가 모델이 도달할 수 있는 모든 상태를 방문합니다. 무언가 깨지면, 거기에 이르는 가장 짧은 단계 목록을 출력합니다.
-
-### 작은 블록이 모여 큰 시스템이 됩니다
+에이전트가 끝나면 `.100x/REPORT.html`을 엽니다. 기능을 사용해 보고, 스크린샷을 검사하고, 어떤 검사가 실행되었는지 확인하고, 리뷰어의 의견을 읽어보세요. 이 보고서는 샘플 프로젝트를 사용합니다.
 
 <p align="center">
-  <img src="../docs/img/diagrams/verified-blocks.svg" width="520" alt="검증된 작은 블록. 각 블록은 여섯 가지 속성을 서술하고 따로 검사됩니다: 계산서 나누기, 주문, 환불. 블록 사이의 이음새도 검사됩니다. 그다음 실제 블록들이 하나의 시스템 모델에서 함께 실행됩니다. 아래 코드가 바뀌면 장부는 증명에 오래됨 표시를 합니다.">
+  <img src="../readme/pictures/morning-gallery.jpg" width="840" alt="세 가지 프로젝트의 미리보기, 각 프로젝트에 대한 평가 및 테스트 지침이 포함된 샘플 보고서">
 </p>
 
-각 블록은 따로 검사되므로, 실패는 작은 한 곳을 가리킵니다. 이음새도 검사됩니다. 한 블록이 넘기는 것은 다음 블록의 규칙을 만족해야 합니다. 그다음 실제 블록들이 하나의 모델에서 함께 실행되고, 검사기가 전체의 모든 상태를 방문합니다. 검사된 블록에 검사된 이음새를 더하면 믿을 수 있는 소프트웨어가 됩니다. 블록이 이음새까지 공짜로 증명해 주지는 않으므로, 100x는 둘 다 검사합니다.
+자리를 비운 동안 에이전트는 [결정을 기록](../docs/pipeline.md)하고 검증 항목을 `verify/ledger.tsv`에 저장합니다. 각 항목은 의도적으로 넣은 버그를 잡아내야 유효합니다. 대상 코드가 바뀌면 다시 검증해야 합니다.
 
-### 계속 참으로 유지됩니다
+<details>
+<summary>공식 검증에 포함되는 내용<br>&nbsp;</summary>
 
-장부는 `verify/ledger.tsv`이며 저장소 안에 있어서 모든 브랜치와 함께 움직입니다. 각 행은 그 행이 다루는 코드의 해시를 보관합니다. 그 코드를 바꾸면 누군가 변경을 읽고, 검사를 실행하고, 동기화할 때까지 그 행은 오래된 것이 됩니다. 모든 속성은 인정받기 전에 일부러 심은 버그에서 한 번 실패해야 합니다. `100x finish`는 오래되었거나, 깨졌거나, 한 번도 실패한 적 없는 속성을 거부합니다. 에이전트가 어떤 규칙도 다루지 않는 코드를 건드리려 하면 `100x verify cover`가 `NO RULE`이라고 답하고, 이것이 절차를 시작합니다.
+100x 요구 사항을 **불변**, 즉 모든 변경 후에도 유지되어야 하는 규칙으로 바꿉니다. 이를 확인하기 위해 공식 검증을 사용합니다.
 
-```text
-$ 100x verify run
-pass  split-keeps-every-cent. invariant, exhaustive, exit 0
+레스토랑 요금을 분할하는 앱을 상상해 보세요. 한 가지 규칙은 모든 개인 지불 총액이 청구서에 팁을 더한 금액(마지막 센트까지)과 같아야 한다는 것입니다. 또 다른 규칙은 부정적인 지불이 있을 수 없다는 것입니다.
 
-# someone swaps Math.floor for Math.round in the split
-$ 100x verify status
-stale   split-keeps-every-cent  the covered code changed after the last sync
+100x 프로그램의 작은 부분에 대한 모델 [6가지 속성](../docs/verification.md#the-six-properties). 실제 기능의 동작을 이 모델과 비교한 다음 [부품 간에 교환되는 데이터](../docs/verification.md#blocks-and-the-system)를 확인합니다. 결과는 실제로 검사된 모델과 입력에만 적용됩니다.
 
-$ 100x verify run
-FAIL  inv:shares-keep-every-cent. a cent was lost or made. Steps: set-bill(1), set-people(2), compute
-```
-
-<sub>작은 팁 계산기에서, 테스트용 저장소에서 직접 실행한 결과</sub>
-
-### 여기서 검증됨이 뜻하는 것
-
-- **전수**(`exhaustive`): 모델의 모든 상태를 방문했으므로, 그 속성은 그 모델과 그 범위에서 성립합니다
-- **제한적**(`bounded`): 탐색이 한계에 닿았고 본 범위에서는 아무것도 찾지 못했습니다. 이것은 증명이 아니며, 활성은 이 결과로 판정하지 않습니다
-- **표본**(`sampled`): 고른 사례나 무작위 사례, 버그를 찾는 데는 좋고 나머지에 대해서는 말이 없습니다
-
-통과는 모델과, 검사가 실행하는 실제 함수를 다룹니다. 레이아웃과 문구는 서술할 것이 없으므로 사유가 적힌 면제를 기록하며, `100x finish`는 각 면제가 넘어가는 코드를 이름으로 알려 줍니다. 이 모든 것을 건너뛰려면 메시지에 `no verification`이라고 쓰거나 `100x config set verify.enabled false`를 실행하세요. 그러면 보고서에 아무것도 검증하지 않았다고 적힙니다.[자세한 내용](../docs/verification.md).
+</details>
 
 ## 에이전트가 “거의 돌아가는” 데서 멈추는 이유
 
-문제는 세 가지이고, 100x는 각각에 대한 답을 갖고 있습니다. 아래 예시는 모두 같은 요청을 씁니다.
-
-> 내 주식 리서치 앱에서 아무 종목이나 S&P 500과 비교할 수 있게 해 줘
+빠른 시작에서 주식 차트를 고려하세요. 이 예에서는 가상의 앱을 사용합니다.
 
 ### 1. “돌아간다”가 무슨 뜻인지 아무도 적지 않았다
 
-요청은 한 줄입니다. 100x는 무엇이든 만들기 전에, 한 시간쯤 여유가 있었다면 당신이 썼을 프롬프트를 씁니다. 목표, 규칙, 가장 위험한 부분, 그리고 각 요구 사항을 확인하는 방법을 정합니다. 이 예시에서는 함정을 일찍 찾아냅니다. 차트가 주식 분할을 보정하지 않으면 분할이 손실처럼 보인다는 점입니다.
-
-<p align="center">
-  <img src="../docs/img/diagrams/prompt-step.svg" width="720" alt="“내 주식 리서치 앱에서 아무 종목이나 S&P 500과 비교할 수 있게 해 줘”라고 입력하면, 100x는 먼저 약 1000단어 분량의 전체 프롬프트를 씁니다. 발췌. 목표: 두 선 모두 첫 공통 거래일에 0%에서 시작한다. 규칙: 가격이 아니라 공통 시작점 대비 변동률. 위험: 주식 분할이 가짜 손실로 보인다. 요구 사항: 9개, 그중 2개는 먼저 실패해야 하는 테스트. 어려운 테스트: 1주를 2주로 나누는 분할에서 변동률 0%. 금지: 공통 축에 원래 가격 그리기. 핵심 순간: 티커를 입력하면 두 선이 0%에서 시작한다. 심사: 분할을 넘어서도 손으로 계산한 값과 맞는가?">
-</p>
-
-<p align="center"><a href="../docs/examples/stock-comparison-prompt.md">전체 프롬프트 읽기</a></p>
+2:1 주식 분할 후에는 투자자가 한 푼도 잃지 않고 각 주식의 가격이 절반으로 떨어질 수 있습니다. 조정되지 않은 가격의 차트는 붕괴를 보여줍니다. 코드를 작성하기 전에 100x에서는 [테스트 가능한 사양](../docs/examples/stock-comparison-prompt.md)에서 분할을 처리하는 방법을 설명합니다.
 
 ### 2. 에이전트가 자기 작업을 스스로 검사한다
 
-자기 작업을 검사하는 모델은 자기 실수를 놓칩니다. 100x에서는 두 번째 모델이 코드와 화면을 여러 라운드에 걸쳐 검토합니다. 빌더는 지적 사항을 하나씩 고치거나, 동의하지 않는 이유를 적어 둡니다. 이 예시에서 프롬프트는 새로 상장한 종목의 경우를 짚고 검토자에게 그 부분을 파고들라고 했지만, 빌더의 테스트는 오래된 종목만 썼습니다. 검토자가 올해 상장한 종목을 넣어 보니 지수 선이 다섯 달 일찍 시작하고 있었습니다.
+리뷰어는 최근 상장된 주식을 시험해 봅니다. 지수선은 주식선보다 몇 달 앞서 시작하므로 비교가 오해를 불러일으킵니다. 코딩 에이전트는 공통된 첫날에 두 라인을 모두 시작하고 테스트를 추가합니다.
 
-<p align="center">
-  <img src="../docs/img/diagrams/review-catch.svg" width="720" alt="주식 비교 차트 검토 예시. 수정 전: S&P 500 선이 종목 선보다 5개월 먼저 시작해서 두 선의 시작점이 다르다. 두 번째 모델이 이를 지적한다. 수정 후: 두 선 모두 둘 다 가격이 있는 첫날에 0%에서 시작한다. 이제 시작일이 다르면 실패하는 테스트가 있고, 그 테스트는 통과한다.">
-</p>
-
-이건 예시입니다. 진짜 사례도 있습니다. 지금 읽고 있는 이 README도 100x를 거쳤습니다. 검토자는 첫 라운드에서 문제 9개를 지적했습니다. 죽은 언어 링크 20개부터 휴대폰에서 너무 작은 라벨까지요. 7개는 고쳤고 2개는 공개 출시 때로 미뤘습니다. [무엇을 찾았는지 읽기](../docs/examples/readme-review.md)
+[이전 README의 리뷰](../docs/examples/readme-review.md)에서 리뷰어가 고의로 번역 링크를 깨뜨려 테스트에 통과한 것으로 나타났습니다. 또한 전화기 화면의 라벨도 확인했습니다.
 
 ### 3. 요약이 기억에 의존한다
 
-에이전트가 “완료”라고 할 때 보고하는 건 기억하는 내용입니다. 100x는 작업하면서 증거를 저장합니다. 스크린샷, 테스트 출력, 검토자의 지적 사항입니다. 마지막에는 코드가 그 파일들로 요약을 쓰고, 증거 없는 요구 사항이나 빠진 검사가 있으면 `100x finish`가 요약 작성을 거부합니다. 아래는 주식 차트 실행이 끝났을 때의 메시지입니다. 리서치 앱은 지어낸 것이라 이 실행도 예시입니다.
-
-<p align="center">
-  <img src="../docs/img/diagrams/final-message.svg" width="560" alt="예시 주식 차트 실행의 최종 메시지. 저장된 결과로 100x finish가 출력한 것이다. 같은 내용이 아래에 일반 텍스트로 이어진다.">
-</p>
+`100x finish` 저장된 증거자료로부터 요약본을 생성합니다. 요청에 증거가 부족한 경우 명령은 완료를 거부합니다. 다음은 차트 예제의 실제 출력입니다.
 
 <details>
-<summary>같은 메시지를 일반 텍스트로</summary>
+<summary>샘플 보고서 읽기<br>&nbsp;</summary>
 
 ```text
 Compare with the S&P 500: ready to ship.
@@ -171,156 +165,56 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 
 </details>
 
-- **핵심 순간(The moment):** 이걸 갖고 싶게 만드는 단 하나
-- **깨지면 안 되는 것(Must not break):** 어려운 테스트와 통과 여부
-- **검토(Review):** 두 번째 모델이 지적한 것과 빌더가 그걸 어떻게 처리했는지
-- **요구 사항(Asks):** 프롬프트에 있는 요구 사항. 각각 증거가 있어야만 닫힌다
-- **다음에 요청할 만한 것(Next likely asks):** 다음에 요청할 가능성이 높은 것. 이미 만들었거나 목록에 있다
+## 테스트가 놓친 버그
 
-## 메시지 하나 보내고 자리를 비우세요
-
-같은 요청을 타임라인으로 보면 이렇습니다. 직접 하면 질문에 답하고 실수를 잡으려고 계속 돌아와야 합니다. 100x를 쓰면 메시지 하나를 보내고, 돌아와서 보고서를 읽으면 됩니다. 파란색은 당신, 호박색은 두 번째 모델입니다. 시간은 지어낸 것입니다.
+[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/)가 결제 예시에서 [정수 검사](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26)를 제거했습니다. 소수 금액을 넣어 본 테스트가 없어 모든 테스트가 통과했습니다.
 
 <p align="center">
-  <img src="../docs/img/diagrams/by-hand-feature.svg" width="720" alt="주식 비교 차트를 추가하는 실행 예시. 직접 하면 메시지 다섯 개를 보내고, 가격 기록이 짧은 경우에 관한 질문에 답하러 돌아온다. 100x를 쓰면 요청 하나만 보낸다. 에이전트는 1주를 2주로 나누는 분할이 손실로 보이지 않는지 테스트하고, 두 번째 모델이 차트 시작일의 불일치를 잡아낸다. 보고서에는 수정된 차트와 테스트 결과가 나온다.">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/ko/payment.still.svg">
+    <img src="../docs/img/readme/ko/payment.svg" width="400" align="top" alt="소수 금액 결제 · 정수 검사가 없으면 주문이 pay(1.5)를 허용합니다 · FAIL  guard:pay · 수정 · pay · 정수 검사를 복원하면 주문이 pay(1.5)를 거부합니다">
+  </picture>
+  <img src="../docs/img/readme/ko/defects.svg" width="400" align="top" alt="의도적으로 넣은 결함 탐지 수 · 기존 검사기 77 / 95 · 개선한 검사기 95 / 95 · 같은 주문 예시와 같은 변경 사항">
 </p>
+
+우리는 예제를 한 번에 하나씩 95번 변경했습니다. 원본 체커는 **77 of 95**를 감지했습니다. 우리는 수표를 다시 작성할 때 놓친 버그가 무엇인지 알았습니다. 수정된 체커는 동일한 세트에서 **95/95**를 감지했습니다. 이는 우리가 이러한 격차를 해결했음을 확인시켜줍니다. 테스트되지 않은 버그에 대해서는 아무 것도 알려주지 않습니다.
+
+[실험 읽기](../docs/verification.md#what-a-pass-can-hide) · [회귀 테스트 보기](../test/property-checker-strength.test.mjs)
 
 <details>
-<summary>작은 앱을 처음부터 만들 때도 마찬가지</summary>
+<summary>저장소의 로컬 복사본에서 오류를 재현합니다<br>&nbsp;</summary>
 
-<p align="center">
-  <img src="../docs/img/diagrams/by-hand-app.svg" width="720" alt="밤새 빌드하는 예시. 직접 하면 메시지 다섯 개를 보내고, 아침에 일어나면 데이터베이스 질문이 기다리고 있다. 100x를 쓰면 요청 하나만 보내고, 보고서는 새벽 2시 15분에 준비되며, 아침에 가계부 앱을 써 볼 수 있다.">
-</p>
+원본 예제를 실행해 보세요.
 
-단어 네 개로 쓴 가계부 앱의 프롬프트: [make me a budget app](../docs/examples/budget-app-prompt.md)
+```sh
+node skills/100x/assets/property-checker.mjs
+```
 
-</details>
-
-<details>
-<summary>실행의 여덟 단계 전체</summary>
-
-| 단계 | 하는 일 |
-|---|---|
-| 1. 계획 | 에이전트가 자세한 프롬프트를 씁니다. 무엇을 만들고 각 요청을 어떻게 확인할지 분명히 적습니다. |
-| 2. 핵심 | 아직 계획을 바꿀 시간이 있을 때 가장 위험한 부분부터 시도합니다. |
-| 3. 빌드 | 첫 버전과, 다음에 요청할 만한 추가 기능을 만듭니다. |
-| 4. 다듬기 | 레이아웃과 세부 사항을 다듬습니다. 패스가 끝날 때마다 두 번째 모델이 스크린샷을 보고 약한 부분을 짚습니다. |
-| 5. 테스트 | 망가지면 작업 전체를 망칠 단 하나를 테스트합니다. 예를 들어 차트가 주식 분할을 잘못 계산하는 경우입니다. 먼저 그 테스트가 실수를 잡아낼 수 있다는 걸 보여 줍니다. |
-| 6. 검토 | 두 번째 모델이 코드와 화면을 검토합니다. 빌더는 각 문제를 고치거나, 미뤄도 되는 이유나 동의하지 않는 이유를 적어 둡니다. |
-| 7. 마무리 | `100x finish` 명령이 보고서를 쓰기 전에 저장된 증거를 검사합니다. |
-| 8. 보고서 | 결과를 보고, 직접 써 보고, 검토자가 찾은 내용을 읽을 수 있습니다. |
-
-당신이 자리에 없으면 에이전트는 내린 결정을 하나하나 적어 두고 계속 작업합니다. [전체 워크플로 읽기](../docs/pipeline.md)
+파일의 복사본을 만드세요. 해당 복사본에서는 `pay` 구현에서 `!Number.isInteger(amount) ||`을 제거합니다. 모델을 변경하지 않고 그대로 둡니다. 복사본을 실행하여 `FAIL  guard:pay`, `Steps: pay(1.5)`를 찾아보세요.
 
 </details>
-
-## 받게 되는 것
-
-<div align="center">
-
-<img src="../docs/img/morning-gallery.jpg" alt="보고서 페이지: 완성된 프로토타입 세 개. 각각 사진, 무엇인지 설명하는 한 문장, 판정, 심사가 거절했을 때의 이유, 볼 만한 이유가 되는 핵심 순간, 실행 방법이 있다" width="900">
-
-<sub>지어낸 실행 세 개로 그린 보고서 페이지입니다. 실제 실행에서는 각 카드에 그 실행의 스크린샷이 들어갑니다.</sub>
-
-</div>
-
-- **기능 또는 앱**, 그리고 직접 써 보는 방법
-- **여러 화면 크기의 스크린샷**. 넘치는 글자, 너무 작은 버튼, 흐릿한 이미지, 브라우저 오류를 검사함
-- **보고서 페이지**(`.100x/REPORT.html`)와 `~/.100x`에 있는 완료된 모든 실행의 갤러리
-- 저장소 안의 **검증 장부**: 각 블록의 속성, 각각이 성립하는지, 그리고 그것이 다루는 코드
-- **결정 로그**: 당신이 자리를 비운 동안 100x가 내린 모든 선택과 그 이유
-- 위에서 본 **최종 메시지**
-
-실행마다 판정이 하나 붙습니다. **출시 가능**, **괜찮음**, **작업 필요** 중 하나입니다. 판정을 막는 것이 있으면 카드에 그게 무엇인지 나옵니다. 100x가 문제를 찾았으면 빨간색, 검사가 빠졌으면 호박색입니다.
-
----
-
-<div align="center">
-
-## 100x로 만든 실제 제품
-
-<table align="left"><tr><td>
-<a href="https://dollarflow.com/"><img src="../docs/img/built/shot-dollarflow.jpg" alt="DollarFlow: 보통 사람을 위한 Bloomberg Terminal 같은 서비스. Tesla가 적정 가치보다 25% 높게 거래되고 있으며, 자체 과거 기록, 가장 가까운 경쟁사, 모든 기업과 비교해 보여 준다." width="380"></a><br>
-<a href="https://dollarflow.com/"><b>DollarFlow</b></a><br>
-주식 스크리너,<br>
-100x의 도움으로 제작
-</td></tr></table>
-<table align="left"><tr><td>
-<a href="https://springtails.wiki/"><img src="../docs/img/built/shot-springtails.jpg" alt="Springtails Wiki: 근거를 갖춘 톡토기 정보. 종 페이지, 사육 카드, 방치형 게임, 3D 해부 탐색기." width="380"></a><br>
-<a href="https://springtails.wiki/"><b>Springtails Wiki</b></a><br>
-톡토기 위키,<br>
-전부 100x로 제작
-</td></tr></table>
-<br clear="all">
-<table align="left"><tr><td>
-<a href="https://bubblewrapapp.com/"><img src="../docs/img/built/shot-bubblewrap.jpg" alt="BubbleWrap: 터뜨리면 음악이 나오는 픽셀 아트 뽁뽁이 격자. 트랙 목록, 이펙트, 믹서가 있다." width="380"></a><br>
-<a href="https://bubblewrapapp.com/"><b>BubbleWrap</b></a><br>
-픽셀 아트 음악 앱,<br>
-전부 100x로 제작
-</td></tr></table>
-<table align="left"><tr><td>
-<a href="https://goldtraderdesk.com/"><img src="../docs/img/built/shot-goldtraderdesk.jpg" alt="Gold Trader Desk: 실시간 XAU/USD 가격 차트와 예정된 이벤트, 그리고 거래에 반론을 제기하는 패널." width="380"></a><br>
-<a href="https://goldtraderdesk.com/"><b>Gold Trader Desk</b></a><br>
-금 트레이딩 앱,<br>
-전부 100x로 제작
-</td></tr></table>
-<br clear="all">
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-phantom.jpg" alt="Phantom: 사진 위에 번호가 매겨진 펜 획을 따라 그린 서명. 왼쪽에는 사진 목록, 오른쪽에는 획 목록." width="380"><br>
-<b>Phantom</b><br>
-법과학 전문가가 필적 분석에<br>
-쓰는 Swift Mac 앱,<br>
-100x의 도움으로 제작
-</td></tr></table>
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-optionsflow.jpg" alt="OptionsFlow: 행사가별 콜과 풋을 보여 주는 옵션 체인 표와 그 옆의 손익 차트." width="380"><br>
-<b>OptionsFlow</b><br>
-퀀트 회사들이 쓰는 React 기반<br>
-실시간 옵션 체인 도구,<br>
-100x의 도움으로 제작
-</td></tr></table>
-<br clear="all">
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-skynet.jpg" alt="Skynet: 어두운 홈 화면. 위쪽에 앱 목록, 처리가 필요한 항목 하나, 네트워크 그래프, 그리고 인시던트·머신·약속·실행 타일." width="380"><br>
-<b>Skynet</b><br>
-Blueprint와 Encore 기반의<br>
-프로젝트 관리 도구,<br>
-100x의 도움으로 제작
-</td></tr></table>
-<table align="left"><tr><td>
-<img src="../docs/img/built/shot-boneworks.jpg" alt="Boneworks: 한 문장짜리 요청에서 그림, 3D 모델, 스킨을 입힌 뼈대, 애니메이션, 게임 속 캐릭터까지 이어지는 여섯 단계." width="380"><br>
-<b>Boneworks</b><br>
-캐릭터를 모델링하고 스킨을 입히고<br>
-리깅하고 애니메이션까지 하는<br>
-텍스트-3D 파이프라인,<br>
-100x의 도움으로 제작
-</td></tr></table>
-<br clear="all">
-
-<p align="center">
-  <a href="mailto:theory@deadinternet.com"><img src="../docs/img/banners/ko/built.png" width="760" alt="프로젝트: 100x로 뭔가 만들었나요? theory@deadinternet.com으로 보내 주세요"></a>
-</p>
-
-</div>
-
----
 
 ## 비용
 
-100x는 시간과 사용량을 들여 증거를 얻습니다.
+계획, 테스트, 검토가 필요한 기능에는 표준 모드를 사용하세요. 한줄 변경은 상담원에게 직접 문의하세요. 각 개선 또는 검토 라운드에서는 더 많은 모델 사용 할당량을 사용합니다.
 
-- **일반 실행은 몇 시간 걸립니다.** 다듬기 패스와 검토 라운드마다 모델이 하나 더 일하므로, 실행 한 번에 요금제의 상당 부분을 씁니다.
-- **먼저 한번 보고 싶다면** `/100x-mockup`이 약 15분 걸립니다. 검토를 건너뛰고, 건너뛰었다고 밝힙니다.
-- **작은 요금제라면** `100x config preset lite --global`로 다듬기 3번과 검토 5라운드 대신 다듬기 1번과 검토 2라운드만 합니다. 증거 검사는 그대로 남습니다.
-- **작은 일에는 맞지 않습니다.** 한 줄 수정이나 질문이라면 에이전트에게 바로 물어보세요. 100x는 계획, 테스트, 검토를 들일 만한 일을 위한 것입니다.
+할당량이 적은 경우, `100x config preset lite --global` 검증 단계를 유지하면서 개선 및 검토 횟수를 줄입니다. [계획 및 설정](../docs/plans-and-setup.md).
+
+## 파일 및 권한
+
+100x 귀하의 권한으로 프로젝트의 명령을 실행합니다. 다른 사람의 저장소에서 검사를 실행하기 전에 `verify/ledger.tsv`를 읽어보세요. 일은 `.100x/`과 `verify/`에 산다. 설치 프로그램은 또한 홈 디렉터리 아래에 파일과 링크를 생성합니다.
+
+에이전트와 리뷰어는 모델 제공자에게 작업을 보냅니다. 100x 자체 분석이나 서버가 없습니다. 배포에는 명시적인 요청이 필요합니다. [파일, 권한 및 다운로드](../SECURITY.md#what-the-tool-does-on-your-machine).
 
 ## 설치
 
-Claude Code, Cursor, Codex, Pi, OpenCode 또는 Grok와 Node.js 22 이상이 필요합니다.
+`SKILL.md`, Claude Code, Cursor, Codex, Pi, OpenCode, Grok 등의 스킬과 Node.js 22개 이상의 스킬을 로드하는 에이전트가 필요합니다.
 
 **1. 도구와 스킬 설치**
 
-도구는 버전 하나와 SHA-256 하나로 고정된 릴리스에서 받습니다. 내려받고, 체크섬을 확인한 뒤에야 설치하는 명령은 macOS, Linux, Windows용으로 [Install a pinned release](../docs/install.md#install-a-pinned-release)에 있습니다. 그 명령을 실행하세요. 마지막 `100x install`이 스킬을 에이전트에 연결합니다. OpenCode를 쓴다면 `100x install --also opencode`도 실행하세요.
+[docs/harnesses.md](../docs/harnesses.md)에서 앱을 찾으세요. 앱이 `~/.agents/skills`를 읽으면 `100x install`만 실행하면 됩니다. 자체 폴더가 있으면 `100x install --also <id>` 명령으로 그 폴더에도 연결하세요.
+
+릴리스에는 고정 버전과 SHA-256 체크섬이 있습니다. macOS, Linux, Windows에 대해서는 [설치 지침](../docs/install.md#install-a-pinned-release)을 따르십시오. 이 명령은 릴리스를 다운로드하고 설치 전에 체크섬을 확인합니다. 마지막 명령인 `100x install`는 스킬을 23개의 앱이 읽는 폴더인 `~/.agents/skills`에 연결합니다. OpenCode 이미 그것을 읽었습니다. `100x install --also opencode` 명령은 단순히 자신의 폴더도 연결합니다.
 
 이 페이지에는 자체 설치 명령이 없습니다. 이 페이지는 릴리스 파일의 일부라서 그 파일의 체크섬을 담을 수 없고, 여기에 명령을 복사해 두면 확인 없이 실행됩니다.
 
@@ -347,11 +241,10 @@ npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
 /100x 내 주식 리서치 앱에서 아무 종목이나 S&P 500과 비교할 수 있게 해 줘
 ```
 
-Claude Code와 Cursor에서는 `/`로 스킬을 시작합니다. Codex는 `$`를 써서 `$100x-setup`, `$100x`처럼 쓰고, Pi는 `/skill:`을 써서 `/skill:100x-setup`, `/skill:100x`처럼 씁니다. 밤새 자리를 비울 때는 `/100x-overnight`, 먼저 한번 보고 싶을 때는 `/100x-mockup`을 쓰세요. Pi에서는 `/skill:100x-overnight`와 `/skill:100x-mockup`입니다.
+Claude Code, Cursor, Grok, Gemini CLI, GitHub Copilot는 `/`으로 스킬을 시작합니다. Codex은 `$100x-setup`와 `$100x`과 같이 `$`을 사용하고, Pi은 `/skill:100x-setup`과 `/skill:100x`와 같이 `/skill:`을 사용하고, OpenCode와 Windsurf는 `@100x`와 같이 `@`를 사용한다. 모든 앱의 통화 양식과 이를 명시하는 페이지는 [docs/harnesses.md](../docs/harnesses.md)에 있습니다. 밤에 떠날 때는 `/100x-overnight`를 사용하고, 처음 볼 때는 `/100x-mockup`를 사용하세요. Pi, `/skill:100x-overnight`, `/skill:100x-mockup`에.
 
-### 다른 설치 방법
-
-**클론해서 설치**(이 저장소를 테스트할 때 쓰는 방법)
+<details>
+<summary>클론에서 설치하고 결과 확인<br>&nbsp;</summary>
 
 ```bash
 ./scripts/install.sh --dry-run   # preview
@@ -361,6 +254,20 @@ Claude Code와 Cursor에서는 `/`로 스킬을 시작합니다. Codex는 `$`를
 100x는 두 부분으로 되어 있습니다. 에이전트가 읽는 스킬과 `100x` 명령줄 도구입니다. 이 도구는 모델 혼자서는 확실하게 할 수 없는 일을 맡습니다. 시간을 재고, 스크린샷을 찍고, 심사를 돌리고, 증거를 검사하고, 보고서를 씁니다. 스크린샷에는 Playwright를 씁니다. 없으면 `100x browsers`가 설치합니다.
 
 설치 프로그램은 바로 가기(심볼릭 링크), 작은 파일 몇 개와 그 폴더만 만듭니다. 실제 파일을 덮어쓰는 일은 없습니다. `100x doctor`로 결과를 확인하고, `./scripts/install.sh --uninstall`로 제거합니다. 건드리는 모든 파일: [docs/cli.md](../docs/cli.md)
+
+</details>
+
+<!-- harnesses:start -->
+## 호환 가능한 에이전트
+
+100x는 표준 `SKILL.md` 형식을 지원하는 모든 곳에서 작동합니다. 설치 프로그램은 Claude Code, Cursor, Codex, Grok, Windsurf, Gemini CLI, GitHub Copilot, Qwen Code 등 73개 앱을 인식합니다. `lib/apps.mjs`에 각 앱의 폴더와 호출 방법이 있습니다.
+
+- **23개의 앱은 공유 폴더 `~/.agents/skills`을 읽습니다.**, Codex, Cursor, Grok, OpenCode, Pi, Gemini CLI. 모두에 대해 `100x install`을 한 번 실행합니다.
+- **다른 앱에는 자체 폴더가 있습니다.** 하나의 앱에는 `100x install --also <id>`을 사용하고 이 컴퓨터에 폴더가 있는 모든 앱에는 `100x install --also all`를 사용합니다.
+- **클라우드 또는 샌드박스의 에이전트의 경우** `100x install --project`을 사용하여 저장소의 `<dir>/.agents/skills`에 스킬을 복사합니다. 프로젝트에서 자체 폴더를 읽는 앱의 경우 `--project --project-apps <id>`을 사용합니다.
+
+[docs/harnesses.md](../docs/harnesses.md) 각 앱, 폴더, 명령 구문 및 소스가 나열됩니다. 테스트에서는 페이지를 테이블과 비교하므로 앱을 추가하려면 문서도 업데이트해야 합니다.
+<!-- harnesses:end -->
 
 ## 모드
 
@@ -401,65 +308,62 @@ Claude Code와 Cursor에서는 `/`로 스킬을 시작합니다. Codex는 `$`를
 
 시간을 주면 시간이 다 될 때까지 라운드를 거듭하며 계속 일합니다. 각 라운드는 프로젝트를 새로운 방식으로 살펴보고, 도움이 된 변경은 남기고 아니면 되돌립니다. 매 라운드를 새로운 두 번째 모델이 검사합니다.
 
-<p align="center">
-  <img src="../docs/img/diagrams/overnight.svg" width="720" alt="입력: /100x-overnight a farming game, for 8 hours. 첫 전체 실행이 끝나면 100x는 시간이 끝날 때까지 라운드를 반복한다: 새로운 눈으로 보기, 망가뜨려 보기, 어려운 테스트, 그리고 계속. 각 라운드는 새로운 두 번째 모델의 검사로 끝난다. 시간이 끝날 때까지 finish는 거부하고, 그 뒤에 보고서가 나온다.">
-</p>
-
 ## 자주 묻는 질문
 
-**왜 두 번째 모델인가요?** 모델마다 사각지대가 다르기 때문입니다. 쓸 수 있는 모델이 없어도 실행은 끝나고, UNREVIEWED라고 표시합니다. 요금제가 하나뿐이라면 같은 회사의 더 작은 모델이 심사할 수 있지만, 다른 회사 모델만큼의 효과는 없습니다.
+**실행이 멈춘다면?** 이용제한이 초기화된 후 같은 폴더에 있는 `/100x-continue`을 이용하세요. 귀하의 진행 상황은 `.100x/STATE.md`에 있습니다.
 
-**내 프로젝트를 배포하나요?** 아니요. 프로젝트에 이미 미리보기가 있을 때만 미리보기를 만듭니다. 실제로 공개하려면 당신이 직접 그렇게 하라고 해야 합니다.
+**단일 모델을 사용할 수 있나요?** 네. `/100x-solo` 에이전트는 자신의 작업을 서면으로 비평합니다. 보고서에는 다른 누구도 이를 검토하지 않았다고 명시되어 있습니다. 사용 가능한 검토자가 없는 표준 실행은 `UNREVIEWED`로 표시됩니다.
 
-**실행 중에 사용량 한도에 걸리면요?** 100x는 진행 상황을 `.100x/STATE.md`에 저장합니다. 한도가 초기화되면 같은 폴더에서 `/100x-continue`를 입력하세요.
+**성공적인 확인은 앱이 정확하다는 것을 증명합니까?** 아니요. 철저한 확인은 모델의 도달 가능한 모든 상태를 방문합니다. 제한된 검색은 한계에서 중지됩니다. 샘플 수표에는 테스트된 사례만 포함됩니다. [결과 해석 방법](../docs/verification.md).
 
-**내 모델이나 설정을 바꾸나요?** 아니요. 모델, 추론 강도, 로그인 방식을 바꾸지 않습니다. `/100x-setup`은 100x 자체 설정만 씁니다.
-
-**실행 기록은 어디에 있나요?** 각 프로젝트의 숨김 폴더 `.100x/`(git이 무시합니다)에 있고, 끝난 실행의 갤러리는 `~/.100x`에 있습니다.
-
-<p align="center">
-  <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new"><img src="../docs/img/banners/ko/issue.png" width="760" alt="이슈: 실행이 잘못됐나요? 무엇을 입력했고 무슨 일이 있었는지 알려 주세요."></a>
-</p>
+**설치 프로그램이 내 에이전트 설정을 변경합니까?** 설치 프로그램은 100x에 대한 설정만 기록합니다. 에이전트는 동일한 모델, 노력 수준 및 로그인을 유지합니다.
 
 ## 문서
 
 | 페이지 | 내용 |
 |---|---|
 | [설치 전체 안내](../docs/install.md) | 모든 설치 방법, 설치 프로그램이 건드리는 모든 파일 |
+| [호환 앱](../docs/harnesses.md) | `SKILL.md`, 해당 스킬 폴더 및 스킬 호출 방법을 로드하는 앱 |
 | [100x 사용하기](../docs/using.md) | 밤새 자리 비우기, 보고서 페이지, 도우미 스킬 |
 | [형식 검증](../docs/verification.md) | 여섯 가지 속성, 장부, 검증됨의 의미, 블록이 시스템이 되는 방식 |
 | [파이프라인과 최종 메시지](../docs/pipeline.md) | 모든 단계 자세히, 그리고 `100x finish`가 검사하는 것 |
 | [설정과 요금제](../docs/plans-and-setup.md) | 권장 Claude Code 설정, lite 프리셋, 요금제별 설정 |
 | [설정 항목](../docs/settings.md) | 모든 설정 키 |
 | [CLI와 파일 구조](../docs/cli.md) | 모든 `100x` 명령과 파일 위치 |
-| [스킬 내부, 검증](../docs/contributing.md) | 저장소 구성과 테스트 방법 |
+| [예시](../docs/examples/stock-comparison-prompt.md) | 전체 주식 차트 프롬프트, [예산 앱](../docs/examples/budget-app-prompt.md) 프롬프트 및 [이 README의 검토 결과](../docs/examples/readme-review.md) |
+| [기고자 가이드](../docs/contributing.md) | 저장소 구조, 각 CI 검사가 확인하는 내용 및 변경 사항을 테스트하는 방법 |
 | [설계 노트](../docs/design.md) | 100x가 이렇게 작동하는 이유 |
+| [보안](../SECURITY.md) | 문제 보고 방법, 도구가 사용하는 로컬 파일 및 릴리스 확인 방법 |
 
 ## 기여하기
 
-버그 제보, 수정, 아이디어 모두 환영합니다. 작은 수정은 바로 풀 리퀘스트로 보내도 됩니다. 더 큰 일이라면 먼저 이슈를 열어 합의부터 해 주세요. [기여 방법](../CONTRIBUTING.md)
+[버그 보고 또는 수정 기여](../CONTRIBUTING.md). 취약점을 신고하기 전에 [보안정책](../SECURITY.md)을 읽어보시기 바랍니다.
 
-<p align="center">
-  <a href="../CONTRIBUTING.md"><img src="../docs/img/banners/ko/contribute.png" width="760" alt="기여하기: 100x를 더 좋게 만드는 데 힘을 보태 주세요. 수정, 검사, 문서, 번역."></a>
-</p>
+## 후원자를 찾습니다
+
+100x 무료이며 오픈소스이며 1인이 개발합니다. 실행하면 비용이 발생합니다. 저는 이 비용을 충당하는 데 도움을 줄 후원자를 찾고 있습니다.
+
+후원이 비용 지불에 도움이 되는 것
+
+- **추론.** 모든 검토 라운드는 두 번째 고급 모델을 사용합니다. 100x이 있는 것과 없는 동일한 물질을 비교하는 각각의 블라인드 테스트도 마찬가지다.
+- **테스팅** 모든 풀 리퀘스트를 macOS, Linux, Windows과 Node.js의 두 가지 버전으로 테스트합니다. 또한 매주 파서에 대한 퍼지 테스트를 실행합니다.
+- **CI/CD.** 파이프라인은 각 릴리스를 스캔, 빌드 및 게시하므로 원래 커밋을 다시 추적할 수 있습니다.
+- **유지 관리.** 새로운 모델 및 새로운 코딩 에이전트와 호환되는 기술을 유지합니다.
+
+### 스폰서가 얻는 것
+
+합리적인 월 사용료로 모든 번역을 포함하여 내가 게시하는 모든 기술의 README에 귀하의 회사 배너가 표시됩니다.
+
+### 연락처
+
+[numbers@deadinternet.com](mailto:numbers@deadinternet.com)로 이메일을 보내주시면 자세한 내용을 보내드리겠습니다.
+
+100x이 시간을 절약했다면 이것이 계속 진행하는 직접적인 방법입니다. 감사합니다.
 
 ## 크레딧
 
-100x는 Lauren Tan의 [pstack](https://github.com/cursor/plugins/tree/main/pstack)(MIT)이 가진 작업 원칙을 바탕으로, 프로토타입과 에이전트와의 대화 한 번에 맞게 다시 만든 것입니다. 다른 점:
-
-- 모든 실행은 보고서 페이지로 끝납니다.
-- `100x finish`는 확인할 수 없는 주장을 거부합니다.
-- 두 번째 모델이 여러 라운드에 걸쳐 작업을 검토합니다.
-
-[NOTICE.md](../NOTICE.md)와 [UPSTREAM.md](../UPSTREAM.md)를 참고하세요.
-
-MIT. [LICENSE](../LICENSE)를 참고하세요.
+저는 Cursor에서 엔지니어로 일했습니다. [pstack에서 달라진 점](../NOTICE.md) · [원본 프로젝트](../UPSTREAM.md) · [MIT 라이선스](../LICENSE)
 
 <p align="center">
-  <a href="https://star-history.com/#DeadInternetStudios/100x-engineer-skill&Date">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=deadinternetstudios/100x-engineer-skill&type=Date&theme=dark">
-      <img src="https://api.star-history.com/svg?repos=deadinternetstudios/100x-engineer-skill&type=Date" width="600" alt="Star history">
-    </picture>
-  </a>
+  <img src="../docs/img/readme/ko/star.svg" width="400" alt="나중에 찾기 쉽게 별표를 눌러 두세요">
 </p>

@@ -30,7 +30,7 @@ test('two rows under the English title preserve the reports and both responsive 
   }
   for (const href of REPORT_LINKS) assert.equal(studioHolds(text, reports.replace(href, 'https://example.com')), false);
   assert.equal(studioHolds(text.replace('<br>', ''), reports), false);
-  assert.equal(studioHolds(text.replace('1024px', '720px'), reports), false);
+  assert.equal(studioHolds(text.replace('1100px', '720px'), reports), false);
   assert.equal(studioHolds(text.replace('# 100x ENGINEER SKILL', '$&\n\nOther text'), reports), false);
   assert.equal(studioHolds('<details>\n\n' + text + '\n\n</details>', reports), false);
 });

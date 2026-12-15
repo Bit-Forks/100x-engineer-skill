@@ -135,7 +135,7 @@ Während einer [Überprüfung eines früheren README](../docs/examples/readme-re
 
 ### 3. Die Zusammenfassung kommt aus dem Gedächtnis
 
-`100x finish` erstellt die Zusammenfassung aus den gespeicherten Belegen. Fehlt für eine Anforderung ein Beleg, verweigert der Befehl den Abschluss. So sieht die Ausgabe für einen simulierten Durchlauf des Diagrammbeispiels aus.
+`100x finish` erstellt die Zusammenfassung aus den gespeicherten Belegen. Für jede erledigte Anforderung muss ein Beleg vorliegen. Für eine verworfene Anforderung genügt eine Begründung. So sieht die Ausgabe für einen simulierten Durchlauf des Diagrammbeispiels aus.
 
 <details>
 <summary>Lesen Sie den Beispielbericht<br>&nbsp;</summary>
@@ -204,7 +204,7 @@ Wenn Ihr Kontingent klein ist, reduziert `100x config preset lite --global` die 
 
 100x führt Projektbefehle mit den Rechten deines Benutzerkontos aus. Lies `verify/ledger.tsv`, bevor du Prüfungen in einem fremden Repository startest. Die Arbeit liegt in `.100x/` und `verify/`. Das Installationsprogramm legt außerdem Dateien und Verknüpfungen in deinem Benutzerverzeichnis an.
 
-Agent und Prüfer senden ihre Arbeit an die jeweiligen Modellanbieter. 100x hat weder einen eigenen Server noch eine Nutzungsanalyse. Ein Deployment musst du ausdrücklich anfordern. [Dateien, Berechtigungen und Downloads](../SECURITY.md#what-the-tool-does-on-your-machine)
+Agent und Prüfer senden ihre Arbeit an die jeweiligen Modellanbieter. 100x hat weder einen eigenen Server noch eine Nutzungsanalyse. Ist das Projekt entsprechend eingerichtet und bist du bei der Plattform angemeldet, kann eine Vorschau automatisch veröffentlicht werden. Die Veröffentlichung in der Produktionsumgebung musst du ausdrücklich anfordern. [Dateien, Berechtigungen und Downloads](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Installation
 
@@ -316,7 +316,7 @@ Gib ihm eine Zeitvorgabe, und er arbeitet in Runden weiter, bis die Zeit um ist.
 
 **Beweist eine erfolgreiche Prüfung, dass die App korrekt ist?** Nein. Eine vollständige Prüfung besucht alle erreichbaren Zustände des Modells. Eine begrenzte Suche endet an einem festgelegten Limit. Eine Stichprobe deckt nur die geprüften Fälle ab. [Ergebnisse verstehen](../docs/verification.md)
 
-**Wird das Setup meine Agenteneinstellungen ändern?** Setup schreibt nur die Einstellungen für 100x. Ihr Agent behält das gleiche Modell, den gleichen Aufwand und den gleichen Login.
+**Wird das Setup meine Agenteneinstellungen ändern?** Die Einrichtung speichert die Einstellungen für 100x. Modell, Aufwandsstufe und Anmeldung deines Agenten bleiben unverändert. Fehlt bei der lokalen Einrichtung `.100x/`, erstellt `100x init` die Projektdateien, initialisiert bei Bedarf Git und fügt `.100x/` zu `.git/info/exclude` hinzu.
 
 ## Doku
 

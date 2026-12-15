@@ -1,5 +1,5 @@
 {
-  "source": "90b282a051404fa1ee5b4b02cf9847e51e4d2c9af87e7624a49b43ceed533d93",
+  "source": "e8520742c2e6f37006607719517cb6a8a433ef9f7249c3f1edef13a9f91ec719",
   "artwork": {
     "headline": "为编程智能体提供形式化验证",
     "credit": "在 Cursor/SpaceXSI 研发了 18 个月",
@@ -74,7 +74,7 @@
     "chart": "审阅者尝试了最近上市的股票。指数线比股票线早几个月开始，这使得比较具有误导性。编码代理使两条线路在它们有共同点的第一天开始，并添加一个测试。",
     "previous": "在[审阅之前README](docs/examples/readme-review.md)的时候，审稿人故意断开了翻译链接，结果发现测试还是通过了。它还检查了手机屏幕上的标签。",
     "memory": "### 3. 总结靠记忆",
-    "evidence": "`100x finish` 根据已保存的证据生成摘要。只要有一项需求缺少证据，命令就会拒绝结束任务。下面是用模拟运行数据生成的股价图表示例输出。",
+    "evidence": "`100x finish` 根据已保存的证据生成摘要。标为已完成的需求必须有证据。放弃的需求则要写明原因。下面是用模拟运行数据生成的股价图表示例输出。",
     "sample": "阅读样本报告",
     "missed": "## 测试漏掉了什么",
     "fraction": "[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/)从付款示例里删掉了[整数检查](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26)。测试全部通过，因为没有一项测试用到了非整数金额。",
@@ -88,7 +88,7 @@
     "lite": "如果你的配额很小，`100x config preset lite --global`减少细化和审查轮次，同时保留验证步骤。 [计划与设置](docs/plans-and-setup.md)。",
     "files": "## 文件和权限",
     "permissions": "100x 以你的用户账号权限执行项目命令。在别人的代码仓库里运行检查前，请先阅读 `verify/ledger.tsv`。工作记录保存在 `.100x/` 和 `verify/` 中。安装程序还会在你的主目录下创建文件和链接。",
-    "providers": "智能体和评审者会把工作内容发送给各自的模型提供商。100x 没有自己的服务器，也不收集使用统计数据。只有你明确要求时才会部署上线。 [文件、权限和下载](SECURITY.md#what-the-tool-does-on-your-machine)",
+    "providers": "智能体和评审者会把工作内容发送给各自的模型提供商。100x 没有自己的服务器，也不收集使用统计数据。如果项目已配置部署且你已登录平台，预览版可以自动部署。部署到生产环境需要你明确提出要求。 [文件、权限和下载](SECURITY.md#what-the-tool-does-on-your-machine)",
     "install": "## 安装",
     "requirements": "你需要 Node.js 22 或更高版本，还需要支持 `SKILL.md` 技能的智能体，例如 Claude Code、Cursor、Codex、Pi、OpenCode、Grok。",
     "getTool": "**1. 安装工具和技能**",
@@ -140,7 +140,7 @@
     "resume": "**如果运行停止怎么办？**使用限制重置后，请在同一文件夹中使用`/100x-continue`。你的进步在于`.100x/STATE.md`。",
     "oneModel": "**我可以使用单一模型吗？** 可以。通过`/100x-solo`，代理人以书面形式批评自己的工作。该报告指出，没有其他人对其进行审查。没有可用审阅者的标准运行被标记为 `UNREVIEWED`。",
     "proof": "**检查通过就能证明应用完全正确吗？** 不能。穷举检查遍历模型的所有可达状态。有界搜索到达设定的上限就会停止。抽样检查只覆盖实际测试过的案例。[如何解读结果](docs/verification.md)",
-    "settings": "**初始化会改动智能体的设置吗？** 初始化只写入 100x 自己的配置。智能体的模型、推理强度和登录状态都保持不变。",
+    "settings": "**初始化会改动智能体的设置吗？** 初始化会保存 100x 的配置，不会更改智能体的模型、推理强度和登录状态。选择项目内配置时，如果还没有 `.100x/`，`100x init` 会创建项目文件，在需要时初始化 Git，并将 `.100x/` 加入 `.git/info/exclude`。",
     "docs": "## 文档",
     "docsHead": "| 页面 | 内容 |",
     "installDoc": "| [完整安装说明](docs/install.md) | 所有安装选项，以及安装程序涉及的每个文件 |",

@@ -1,5 +1,5 @@
 {
-  "source": "90b282a051404fa1ee5b4b02cf9847e51e4d2c9af87e7624a49b43ceed533d93",
+  "source": "e8520742c2e6f37006607719517cb6a8a433ef9f7249c3f1edef13a9f91ec719",
   "artwork": {
     "headline": "Verifikasi formal untuk agen pemrograman",
     "credit": "18 bulan riset dan pengembangan di Cursor/SpaceXSI",
@@ -74,7 +74,7 @@
     "chart": "Reviewer mencoba saham yang baru saja go public. Garis indeks dimulai beberapa bulan sebelum garis saham, sehingga perbandingannya menyesatkan. Agen pengkodean membuat kedua baris dimulai pada hari pertama kesamaannya dan menambahkan tes.",
     "previous": "Dalam [tinjauan README sebelumnya](docs/examples/readme-review.md), peninjau sengaja merusak tautan terjemahan dan menemukan bahwa pengujian tetap lolos. Peninjau juga memeriksa label pada layar ponsel.",
     "memory": "### 3. Ringkasannya ditulis dari ingatan",
-    "evidence": "`100x finish` menyusun ringkasan berdasarkan bukti yang tersimpan. Jika ada permintaan tanpa bukti, perintah ini menolak menyelesaikan tugas. Berikut hasil simulasi untuk contoh grafik.",
+    "evidence": "`100x finish` menyusun ringkasan berdasarkan bukti yang tersimpan. Setiap permintaan yang selesai harus disertai bukti. Untuk permintaan yang dibatalkan, cukup catat alasannya. Berikut hasil simulasi untuk contoh grafik.",
     "sample": "Baca contoh laporan",
     "missed": "## Bug yang luput dari pengujian",
     "fraction": "[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) menghapus [pemeriksaan bilangan bulat](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) dari contoh pembayaran kami. Semua tes lulus karena tidak ada yang mencoba nominal pecahan.",
@@ -88,7 +88,7 @@
     "lite": "Jika kuota Anda kecil, `100x config preset lite --global` kurangi jumlah putaran penyempurnaan dan peninjauan sambil tetap mempertahankan langkah verifikasi. [Rencana dan pengaturan](docs/plans-and-setup.md).",
     "files": "## File dan izin",
     "permissions": "100x menjalankan perintah proyek dengan hak akses akun Anda. Baca `verify/ledger.tsv` sebelum menjalankan pemeriksaan di repositori orang lain. Hasilnya tersimpan di `.100x/` dan `verify/`. Penginstal juga membuat berkas dan tautan di direktori utama Anda.",
-    "providers": "Agen dan peninjau mengirimkan pekerjaan ke penyedia model masing-masing. 100x tidak memiliki server atau sistem analitik sendiri. Anda harus meminta penerapan ke lingkungan produksi secara eksplisit. [File, izin, dan unduhan](SECURITY.md#what-the-tool-does-on-your-machine)",
+    "providers": "Agen dan peninjau mengirimkan pekerjaan ke penyedia model masing-masing. 100x tidak memiliki server atau sistem analitik sendiri. Pratinjau bisa diterbitkan otomatis jika proyek sudah dikonfigurasi dan Anda telah masuk ke platform. Penerapan ke lingkungan produksi memerlukan permintaan eksplisit dari Anda. [File, izin, dan unduhan](SECURITY.md#what-the-tool-does-on-your-machine)",
     "install": "## Instalasi",
     "requirements": "Anda memerlukan Node.js versi 22 atau lebih baru dan agen yang memuat skill berformat `SKILL.md`, seperti Claude Code, Cursor, Codex, Pi, OpenCode, Grok.",
     "getTool": "**1. Instal tool dan skill-nya**",
@@ -140,7 +140,7 @@
     "resume": "**Bagaimana jika proses berhenti?** Gunakan `/100x-continue` di folder yang sama setelah batas penggunaan Anda diatur ulang. Kemajuan Anda ada di `.100x/STATE.md`.",
     "oneModel": "**Dapatkah saya menggunakan satu model?** Ya. Dengan `/100x-solo` agen mengkritik karyanya sendiri secara tertulis. Laporan tersebut menyatakan bahwa tidak ada orang lain yang meninjaunya. Proses standar tanpa pengulas yang tersedia ditandai `UNREVIEWED`.",
     "proof": "**Apakah pemeriksaan yang berhasil membuktikan bahwa aplikasi tersebut benar?** Tidak. Pemeriksaan menyeluruh mengunjungi setiap status model yang dapat dijangkau. Pencarian terbatas berhenti pada suatu batas. Pemeriksaan sampel hanya mencakup kasus yang diuji. [Cara menafsirkan hasil](docs/verification.md).",
-    "settings": "**Apakah pengaturan akan mengubah pengaturan agen saya?** Pengaturan hanya menulis pengaturan untuk 100x. Agen Anda mempertahankan model, tingkat upaya, dan login yang sama.",
+    "settings": "**Apakah pengaturan akan mengubah pengaturan agen saya?** Konfigurasi menyimpan pengaturan 100x tanpa mengubah model, tingkat upaya atau sesi masuk agen. Jika `.100x/` belum ada saat konfigurasi lokal, `100x init` membuat berkas proyek, menginisialisasi Git bila perlu dan menambahkan `.100x/` ke `.git/info/exclude`.",
     "docs": "## Dokumentasi",
     "docsHead": "| Halaman | Isinya |",
     "installDoc": "| [Instalasi lengkap](docs/install.md) | semua opsi instalasi, dan semua file yang disentuh installer |",

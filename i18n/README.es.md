@@ -135,7 +135,7 @@ Durante una [revisión de un README](../docs/examples/readme-review.md) anterior
 
 ### 3. El resumen sale de memoria
 
-`100x finish` genera el resumen a partir de las pruebas guardadas. Si falta evidencia para alguna petición, se niega a terminar. Este es el mensaje que genera para una ejecución simulada del ejemplo del gráfico.
+`100x finish` genera el resumen a partir de las pruebas guardadas. Cada petición completada necesita pruebas. Si descartas una petición, basta con indicar el motivo. Este es el mensaje que genera para una ejecución simulada del ejemplo del gráfico.
 
 <details>
 <summary>Lea el informe de muestra<br>&nbsp;</summary>
@@ -204,7 +204,7 @@ Si tienes poca cuota, `100x config preset lite --global` reduce las rondas de me
 
 100x ejecuta los comandos de tu proyecto con los permisos de tu cuenta. Antes de ejecutar comprobaciones en un repositorio ajeno, lee `verify/ledger.tsv`. El trabajo se guarda en `.100x/` y `verify/`. El instalador también crea archivos y enlaces en tu carpeta personal.
 
-El agente y el revisor envían el trabajo a sus respectivos proveedores de modelos. 100x no tiene servidor propio ni recopila datos de uso. Para desplegar el proyecto, tienes que pedirlo expresamente. [Archivos, permisos y descargas](../SECURITY.md#what-the-tool-does-on-your-machine)
+El agente y el revisor envían el trabajo a sus respectivos proveedores de modelos. 100x no tiene servidor propio ni recopila datos de uso. Si el proyecto está configurado y has iniciado sesión en la plataforma, se puede publicar una vista previa automáticamente. El despliegue en producción requiere tu petición expresa. [Archivos, permisos y descargas](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Instalación
 
@@ -316,7 +316,7 @@ Dale un reloj y seguirá trabajando por rondas hasta que se acabe el tiempo. Cad
 
 **¿Una verificación exitosa demuestra que la aplicación es correcta?** No. Una verificación exhaustiva visita todos los estados alcanzables del modelo. Una búsqueda acotada se detiene en un límite. Un control por muestreo cubre únicamente los casos analizados. [Cómo interpretar los resultados](../docs/verification.md).
 
-**¿Cambiará los ajustes de mi agente?** La configuración solo escribe los ajustes de 100x. No cambia el modelo, el nivel de esfuerzo ni la sesión de tu agente.
+**¿Cambiará los ajustes de mi agente?** La configuración guarda los ajustes de 100x sin cambiar el modelo, el nivel de esfuerzo ni la sesión de tu agente. Si eliges la configuración local y no existe `.100x/`, `100x init` crea los archivos del proyecto, inicializa Git si hace falta y añade `.100x/` a `.git/info/exclude`.
 
 ## Documentación
 

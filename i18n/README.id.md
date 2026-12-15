@@ -135,7 +135,7 @@ Dalam [tinjauan README sebelumnya](../docs/examples/readme-review.md), peninjau 
 
 ### 3. Ringkasannya ditulis dari ingatan
 
-`100x finish` menyusun ringkasan berdasarkan bukti yang tersimpan. Jika ada permintaan tanpa bukti, perintah ini menolak menyelesaikan tugas. Berikut hasil simulasi untuk contoh grafik.
+`100x finish` menyusun ringkasan berdasarkan bukti yang tersimpan. Setiap permintaan yang selesai harus disertai bukti. Untuk permintaan yang dibatalkan, cukup catat alasannya. Berikut hasil simulasi untuk contoh grafik.
 
 <details>
 <summary>Baca contoh laporan<br>&nbsp;</summary>
@@ -204,7 +204,7 @@ Jika kuota Anda kecil, `100x config preset lite --global` kurangi jumlah putaran
 
 100x menjalankan perintah proyek dengan hak akses akun Anda. Baca `verify/ledger.tsv` sebelum menjalankan pemeriksaan di repositori orang lain. Hasilnya tersimpan di `.100x/` dan `verify/`. Penginstal juga membuat berkas dan tautan di direktori utama Anda.
 
-Agen dan peninjau mengirimkan pekerjaan ke penyedia model masing-masing. 100x tidak memiliki server atau sistem analitik sendiri. Anda harus meminta penerapan ke lingkungan produksi secara eksplisit. [File, izin, dan unduhan](../SECURITY.md#what-the-tool-does-on-your-machine)
+Agen dan peninjau mengirimkan pekerjaan ke penyedia model masing-masing. 100x tidak memiliki server atau sistem analitik sendiri. Pratinjau bisa diterbitkan otomatis jika proyek sudah dikonfigurasi dan Anda telah masuk ke platform. Penerapan ke lingkungan produksi memerlukan permintaan eksplisit dari Anda. [File, izin, dan unduhan](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Instalasi
 
@@ -316,7 +316,7 @@ Beri ia waktu, dan ia akan terus bekerja dalam ronde sampai waktunya habis. Seti
 
 **Apakah pemeriksaan yang berhasil membuktikan bahwa aplikasi tersebut benar?** Tidak. Pemeriksaan menyeluruh mengunjungi setiap status model yang dapat dijangkau. Pencarian terbatas berhenti pada suatu batas. Pemeriksaan sampel hanya mencakup kasus yang diuji. [Cara menafsirkan hasil](../docs/verification.md).
 
-**Apakah pengaturan akan mengubah pengaturan agen saya?** Pengaturan hanya menulis pengaturan untuk 100x. Agen Anda mempertahankan model, tingkat upaya, dan login yang sama.
+**Apakah pengaturan akan mengubah pengaturan agen saya?** Konfigurasi menyimpan pengaturan 100x tanpa mengubah model, tingkat upaya atau sesi masuk agen. Jika `.100x/` belum ada saat konfigurasi lokal, `100x init` membuat berkas proyek, menginisialisasi Git bila perlu dan menambahkan `.100x/` ke `.git/info/exclude`.
 
 ## Dokumentasi
 

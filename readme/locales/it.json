@@ -1,5 +1,5 @@
 {
-  "source": "90b282a051404fa1ee5b4b02cf9847e51e4d2c9af87e7624a49b43ceed533d93",
+  "source": "e8520742c2e6f37006607719517cb6a8a433ef9f7249c3f1edef13a9f91ec719",
   "artwork": {
     "headline": "Verifica formale per agenti di sviluppo",
     "credit": "18 mesi di R&S in Cursor/SpaceXSI",
@@ -74,7 +74,7 @@
     "chart": "Il revisore prova un titolo che è stato recentemente quotato in borsa. La linea dell’indice inizia mesi prima della linea delle azioni, rendendo il confronto fuorviante. L'agente di codifica fa sì che entrambe le righe inizino il primo giorno che hanno in comune e aggiunge un test.",
     "previous": "Durante una [revisione di un precedente README](docs/examples/readme-review.md), il revisore ha deliberatamente interrotto i collegamenti alle traduzioni e ha scoperto che il test era comunque superato. Ha anche controllato le etichette sullo schermo del telefono.",
     "memory": "### 3. Il riepilogo viene dalla memoria",
-    "evidence": "`100x finish` genera il riepilogo dalle prove salvate. Se una richiesta è priva di riscontri, il comando si rifiuta di concludere. Ecco il messaggio prodotto per una simulazione dell’esempio del grafico.",
+    "evidence": "`100x finish` genera il riepilogo dalle prove salvate. Ogni richiesta completata richiede una prova. Per una richiesta scartata basta indicare il motivo. Ecco il messaggio prodotto per una simulazione dell’esempio del grafico.",
     "sample": "Leggi il rapporto di esempio",
     "missed": "## Cosa è sfuggito ai test",
     "fraction": "[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) ha rimosso il [controllo sui numeri interi](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) dall’esempio di pagamento. Tutti i test sono passati perché nessuno provava un importo frazionario.",
@@ -88,7 +88,7 @@
     "lite": "Se la tua quota è ridotta, `100x config preset lite --global` riduce il numero di cicli di perfezionamento e revisione mantenendo i passaggi di verifica. [Piani e configurazione](docs/plans-and-setup.md).",
     "files": "## File e permessi",
     "permissions": "100x esegue i comandi del progetto con i permessi del tuo account. Leggi `verify/ledger.tsv` prima di avviare verifiche nel repository di qualcun altro. Il lavoro viene salvato in `.100x/` e `verify/`. Il programma di installazione crea anche file e collegamenti nella tua cartella personale.",
-    "providers": "L’agente e il revisore inviano il lavoro ai rispettivi fornitori dei modelli. 100x non ha un server proprio e non raccoglie dati di utilizzo. La pubblicazione in produzione richiede una tua richiesta esplicita. [File, permessi e download](SECURITY.md#what-the-tool-does-on-your-machine)",
+    "providers": "L’agente e il revisore inviano il lavoro ai rispettivi fornitori dei modelli. 100x non ha un server proprio e non raccoglie dati di utilizzo. Se il progetto è configurato e hai effettuato l’accesso alla piattaforma, l’anteprima può essere pubblicata automaticamente. La messa in produzione richiede una tua richiesta esplicita. [File, permessi e download](SECURITY.md#what-the-tool-does-on-your-machine)",
     "install": "## Installazione",
     "requirements": "Servono Node.js 22 o una versione successiva e un agente che carichi le skill in formato `SKILL.md`, come Claude Code, Cursor, Codex, Pi, OpenCode, Grok.",
     "getTool": "**1. Installa lo strumento e le skill**",
@@ -140,7 +140,7 @@
     "resume": "**Cosa succede se la corsa si interrompe?** Utilizza `/100x-continue` nella stessa cartella dopo aver reimpostato il limite di utilizzo. I tuoi progressi risiedono in `.100x/STATE.md`.",
     "oneModel": "**Posso utilizzare un unico modello?** Sì. Con `/100x-solo` l'agente critica per iscritto il proprio operato. Il rapporto afferma che nessun altro lo ha esaminato. Una corsa standard senza un revisore disponibile è contrassegnata `UNREVIEWED`.",
     "proof": "**Un controllo riuscito dimostra che l'app è corretta?** No. Un controllo esaustivo visita ogni stato raggiungibile del modello. Una ricerca limitata si ferma ad un limite. Un controllo a campione copre solo i casi testati. [Come interpretare i risultati](docs/verification.md).",
-    "settings": "**La configurazione modificherà le impostazioni del mio agente?** La configurazione scrive le impostazioni solo per 100x. Il tuo agente mantiene lo stesso modello, livello di impegno e accesso.",
+    "settings": "**La configurazione modificherà le impostazioni del mio agente?** La configurazione salva le impostazioni di 100x senza cambiare modello, livello di impegno o accesso del tuo agente. Se scegli la configurazione locale e manca `.100x/`, `100x init` crea i file del progetto, inizializza Git se necessario e aggiunge `.100x/` a `.git/info/exclude`.",
     "docs": "## Documentazione",
     "docsHead": "| Pagina | Cosa contiene |",
     "installDoc": "| [Installazione completa](docs/install.md) | tutte le opzioni di installazione e tutti i file che l'installer tocca |",

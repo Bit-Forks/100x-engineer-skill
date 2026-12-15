@@ -109,9 +109,9 @@ Temsilci işini bitirdiğinde `.100x/REPORT.html`'yi açın. Özelliği deneyin,
 Siz yokken ajan [kararlarını kaydeder](../docs/pipeline.md) ve kontrolleri `verify/ledger.tsv` dosyasında saklar. Her kontrolün önce bilerek eklenen bir hatayı yakalaması gerekir. İlgili kod değişirse kontrol tekrarlanmalıdır.
 
 <details>
-<summary>Resmi doğrulama neleri kapsar<br>&nbsp;</summary>
+<summary>Biçimsel doğrulama neleri kapsar<br>&nbsp;</summary>
 
-100x gereksinimlerinizi **değişmezlere**, yani her değişiklikten sonra doğru kalması gereken kurallara dönüştürür. Bunları kontrol etmek için resmi doğrulamayı kullanır.
+100x gereksinimlerinizi her değişiklikten sonra geçerli kalması gereken kurallara, yani **değişmezlere** dönüştürür. Bu kuralları biçimsel doğrulama ile denetler.
 
 Bir restoran faturasını bölen bir uygulama hayal edin. Kurallardan biri, tüm bireysel ödemelerin toplamının, fatura artı bahşişin son kuruşuna kadar eşit olması gerektiğidir. Diğer bir kural ise hiçbir ödemenin olumsuz olamayacağıdır.
 
@@ -135,7 +135,7 @@ Hızlı başlangıçtan itibaren hisse senedi grafiğini düşünün. Bu örnekt
 
 ### 3. Özet hafızadan yazılıyor
 
-`100x finish` özeti kayıtlı kanıtlardan oluşturur. Bir isteğin kanıtı eksikse işi bitirmeyi reddeder. Grafik örneği için yapılan simülasyonun çıktısı aşağıdadır.
+`100x finish` özeti kayıtlı kanıtlardan oluşturur. Tamamlanan her istek için kanıt gerekir. Vazgeçilen istekler için gerekçe belirtmek yeterlidir. Grafik örneği için yapılan simülasyonun çıktısı aşağıdadır.
 
 <details>
 <summary>Örnek raporu okuyun<br>&nbsp;</summary>
@@ -204,7 +204,7 @@ Kotanız küçükse, `100x config preset lite --global` doğrulama adımlarını
 
 100x proje komutlarını kullanıcı hesabınızın yetkileriyle çalıştırır. Başkasının deposunda kontrol yapmadan önce `verify/ledger.tsv` dosyasını okuyun. Çalışmalar `.100x/` ve `verify/` altında saklanır. Yükleyici ana dizininizde de dosya ve bağlantılar oluşturur.
 
-Ajan ve inceleyici yaptıkları işi model sağlayıcılarına gönderir. 100x kendi sunucusunu çalıştırmaz ve kullanım verisi toplamaz. Projeyi yayına almak için açıkça istemeniz gerekir. [Dosyalar, izinler ve indirmeler](../SECURITY.md#what-the-tool-does-on-your-machine)
+Ajan ve inceleyici yaptıkları işi model sağlayıcılarına gönderir. 100x kendi sunucusunu çalıştırmaz ve kullanım verisi toplamaz. Proje ayarları uygunsa ve platformda oturum açtıysanız önizleme otomatik olarak yayımlanabilir. Üretim ortamına geçişi açıkça istemeniz gerekir. [Dosyalar, izinler ve indirmeler](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Kurulum
 
@@ -316,7 +316,7 @@ Ona bir süre verin, süre dolana kadar turlar halinde çalışmaya devam eder. 
 
 **Başarılı bir kontrol uygulamanın doğru olduğunu kanıtlar mı?** Hayır. Kapsamlı bir kontrol, modelin ulaşılabilir her durumunu ziyaret eder. Sınırlı bir arama bir sınırda durur. Örneklenmiş bir kontrol yalnızca test edilen durumları kapsar. [Sonuçların nasıl yorumlanacağı](../docs/verification.md).
 
-**İlk yapılandırma ajanımın ayarlarını değiştirir mi?** Sadece 100x ayarları kaydedilir. Ajanınızın modeli, akıl yürütme düzeyi ve oturumu değişmez.
+**İlk yapılandırma ajanımın ayarlarını değiştirir mi?** İlk yapılandırma 100x ayarlarını kaydeder. Ajanın modeli, akıl yürütme düzeyi ve oturumu değişmez. Yerel yapılandırmada `.100x/` yoksa `100x init` proje dosyalarını oluşturur, gerekirse Git deposunu başlatır ve `.100x/` yolunu `.git/info/exclude` dosyasına ekler.
 
 ## Belgeler
 
@@ -346,7 +346,7 @@ Ona bir süre verin, süre dolana kadar turlar halinde çalışmaya devam eder. 
 Sponsorluk ödemeye ne yardımcı olur?
 
 - **Çıkarım.** Her inceleme turunda ikinci bir gelişmiş model kullanılır. Aynı ajanı 100x ile ve onsuz karşılaştıran kör testlerde de ikinci model kullanılır.
-- **Test ediliyor.** Her çekme isteğini macOS, Linux ve Windows ile Node.js'nin iki versiyonunda test ediyoruz. Ayrıca her hafta ayrıştırıcılar üzerinde tüylenme testleri yürütüyoruz.
+- **Testler.** Her pull request macOS, Linux ve Windows üzerinde iki Node.js sürümüyle test edilir. Ayrıştırıcılar için her hafta fuzz testleri çalıştırırız.
 - **CI/CD.** İşlem hatları her sürümü tarar, derler ve yayınlar, böylece onu orijinal işleme kadar takip edebilirsiniz.
 - **Bakım.** Becerileri yeni modeller ve yeni kodlama aracılarıyla uyumlu tutmak.
 

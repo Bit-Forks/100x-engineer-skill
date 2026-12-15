@@ -135,7 +135,7 @@ Podczas [recenzji poprzedniego README](../docs/examples/readme-review.md) recenz
 
 ### 3. Podsumowanie powstaje z pamięci
 
-`100x finish` tworzy podsumowanie na podstawie zapisanych dowodów. Jeśli brakuje dowodów dla któregoś z wymagań, polecenie odmawia zakończenia pracy. Tak wygląda komunikat z symulacji przykładu z wykresem.
+`100x finish` tworzy podsumowanie na podstawie zapisanych dowodów. Każde zrealizowane żądanie wymaga dowodu. Przy rezygnacji z żądania trzeba podać powód. Tak wygląda komunikat z symulacji przykładu z wykresem.
 
 <details>
 <summary>Przeczytaj przykładowy raport<br>&nbsp;</summary>
@@ -204,7 +204,7 @@ Jeśli Twój limit jest niewielki, `100x config preset lite --global` zmniejsza 
 
 100x uruchamia polecenia projektu z uprawnieniami Twojego konta. Przeczytaj `verify/ledger.tsv` przed uruchomieniem testów w cudzym repozytorium. Wyniki trafiają do `.100x/` i `verify/`. Instalator tworzy też pliki i dowiązania w katalogu domowym.
 
-Agent i recenzent wysyłają materiały do dostawców swoich modeli. 100x nie ma własnego serwera ani systemu analitycznego. Wdrożenie wymaga wyraźnej prośby użytkownika. [Pliki, uprawnienia i pliki do pobrania](../SECURITY.md#what-the-tool-does-on-your-machine)
+Agent i recenzent wysyłają materiały do dostawców swoich modeli. 100x nie ma własnego serwera ani systemu analitycznego. Jeśli projekt jest odpowiednio skonfigurowany i masz aktywną sesję na platformie, wersja poglądowa może zostać wdrożona automatycznie. Wdrożenie produkcyjne wymaga wyraźnego polecenia. [Pliki, uprawnienia i pliki do pobrania](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Instalacja
 
@@ -316,7 +316,7 @@ Daj mu czas, a będzie pracował w rundach, aż czas minie. Każda runda patrzy 
 
 **Czy pomyślne sprawdzenie dowodzi, że aplikacja jest poprawna?** Nie. Wyczerpująca kontrola sprawdza każdy osiągalny stan modelu. Wyszukiwanie ograniczone kończy się na granicy. Kontrola wyrywkowa obejmuje tylko sprawdzone przypadki. [Jak interpretować wyniki](../docs/verification.md).
 
-**Czy konfiguracja zmieni ustawienia mojego agenta?** Zapisywane są tylko ustawienia 100x. Model, poziom wysiłku i stan logowania agenta pozostają bez zmian.
+**Czy konfiguracja zmieni ustawienia mojego agenta?** Konfiguracja zapisuje ustawienia 100x. Model, poziom wysiłku i stan logowania agenta pozostają bez zmian. Jeśli przy konfiguracji lokalnej brakuje `.100x/`, polecenie `100x init` tworzy pliki projektu, w razie potrzeby inicjuje repozytorium Git i dodaje `.100x/` do `.git/info/exclude`.
 
 ## Dokumentacja
 

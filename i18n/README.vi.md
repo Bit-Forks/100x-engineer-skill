@@ -109,9 +109,9 @@ Mở `.100x/REPORT.html` khi tác nhân kết thúc. Hãy dùng thử tính năn
 Khi bạn vắng mặt, tác nhân [ghi lại các quyết định](../docs/pipeline.md) và lưu các phép kiểm tra vào `verify/ledger.tsv`. Mỗi phép kiểm tra phải phát hiện được lỗi cố ý chèn vào thì mới được tính. Nếu mã liên quan thay đổi, bạn cần kiểm tra lại.
 
 <details>
-<summary>Xác minh chính thức bao gồm những gì<br>&nbsp;</summary>
+<summary>Phạm vi kiểm chứng hình thức<br>&nbsp;</summary>
 
-100x biến các yêu cầu của bạn thành **bất biến**, các quy tắc sẽ luôn đúng sau mỗi lần thay đổi. Nó sử dụng xác minh chính thức để kiểm tra chúng.
+100x chuyển yêu cầu thành các **bất biến**, tức những quy tắc phải luôn đúng sau mỗi thay đổi. 100x dùng phương pháp kiểm chứng hình thức để kiểm tra các quy tắc này.
 
 Hãy tưởng tượng một ứng dụng chia hóa đơn nhà hàng. Một quy tắc là tổng của tất cả các khoản thanh toán riêng lẻ phải bằng hóa đơn cộng với tiền boa, tính đến xu cuối cùng. Một quy tắc khác là không có khoản thanh toán nào có thể âm.
 
@@ -135,7 +135,7 @@ Trong quá trình [đánh giá về README](../docs/examples/readme-review.md) t
 
 ### 3. Bản tóm tắt được viết theo trí nhớ
 
-`100x finish` tạo bản tóm tắt từ bằng chứng đã lưu. Nếu bất kỳ yêu cầu nào thiếu bằng chứng, lệnh sẽ từ chối kết thúc. Đây là kết quả mô phỏng một lần chạy với ví dụ biểu đồ.
+`100x finish` tạo bản tóm tắt từ bằng chứng đã lưu. Mỗi yêu cầu hoàn thành cần có bằng chứng. Nếu bỏ một yêu cầu, cần ghi rõ lý do. Đây là kết quả mô phỏng một lần chạy với ví dụ biểu đồ.
 
 <details>
 <summary>Đọc báo cáo mẫu<br>&nbsp;</summary>
@@ -204,7 +204,7 @@ Nếu hạn ngạch của bạn nhỏ, `100x config preset lite --global` giảm
 
 100x chạy các lệnh của dự án với quyền của tài khoản người dùng của bạn. Hãy đọc `verify/ledger.tsv` trước khi chạy kiểm tra trong kho mã của người khác. Kết quả được lưu trong `.100x/` và `verify/`. Trình cài đặt cũng tạo tệp và liên kết trong thư mục cá nhân.
 
-Tác nhân và bên đánh giá gửi nội dung công việc đến nhà cung cấp mô hình tương ứng. 100x không có máy chủ hay hệ thống phân tích riêng. Bạn phải yêu cầu rõ ràng thì tác nhân mới triển khai dự án. [Tệp, quyền và nội dung tải xuống](../SECURITY.md#what-the-tool-does-on-your-machine)
+Tác nhân và bên đánh giá gửi nội dung công việc đến nhà cung cấp mô hình tương ứng. 100x không có máy chủ hay hệ thống phân tích riêng. Khi dự án đã được cấu hình và bạn đã đăng nhập vào nền tảng, hệ thống có thể tự triển khai bản xem trước. Việc triển khai lên môi trường chính thức cần có yêu cầu rõ ràng của bạn. [Tệp, quyền và nội dung tải xuống](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Cài đặt
 
@@ -316,7 +316,7 @@ Cho nó một khoảng thời gian, nó sẽ làm theo từng vòng cho đến k
 
 **Kiểm tra thành công có chứng minh được ứng dụng đúng không?** Không. Kiểm tra toàn diện sẽ truy cập mọi trạng thái có thể truy cập của mô hình. Tìm kiếm giới hạn dừng ở một giới hạn. Kiểm tra mẫu chỉ bao gồm các trường hợp được kiểm tra. [Cách diễn giải kết quả](../docs/verification.md)
 
-**Thiết lập có thay đổi cài đặt tác nhân của tôi không?** Thiết lập chỉ ghi cài đặt cho 100x. Tác nhân của bạn giữ nguyên mô hình, mức độ nỗ lực và thông tin đăng nhập.
+**Thiết lập có thay đổi cài đặt tác nhân của tôi không?** Bước thiết lập lưu cấu hình 100x và giữ nguyên mô hình, mức suy luận và trạng thái đăng nhập của tác nhân. Khi thiết lập cục bộ mà chưa có `.100x/`, lệnh `100x init` tạo các tệp dự án, khởi tạo Git nếu cần và thêm `.100x/` vào `.git/info/exclude`.
 
 ## Tài liệu
 
@@ -325,7 +325,7 @@ Cho nó một khoảng thời gian, nó sẽ làm theo từng vòng cho đến k
 | [Cài đặt đầy đủ](../docs/install.md) | mọi tùy chọn cài đặt, và mọi file trình cài đặt đụng tới |
 | [Ứng dụng tương thích](../docs/harnesses.md) | ứng dụng tải `SKILL.md`, thư mục kỹ năng của chúng và cách kích hoạt kỹ năng |
 | [Dùng 100x](../docs/using.md) | một đêm vắng nhà, trang báo cáo, skill trợ giúp |
-| [Xác minh hình thức](../docs/verification.md) | sáu thuộc tính, sổ cái, đã xác minh nghĩa là gì, và các khối cộng lại thành hệ thống ra sao |
+| [Kiểm chứng hình thức](../docs/verification.md) | sáu thuộc tính, sổ cái, đã xác minh nghĩa là gì, và các khối cộng lại thành hệ thống ra sao |
 | [Quy trình và thông điệp cuối](../docs/pipeline.md) | từng bước đầy đủ, và những gì `100x finish` kiểm tra |
 | [Thiết lập và các gói](../docs/plans-and-setup.md) | thiết lập Claude Code khuyên dùng, preset lite, thiết lập cho từng gói |
 | [Cài đặt](../docs/settings.md) | mọi khóa cấu hình |

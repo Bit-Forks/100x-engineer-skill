@@ -135,7 +135,7 @@ In a [review of an earlier README](docs/examples/readme-review.md), the reviewer
 
 ### 3. The summary comes from memory
 
-`100x finish` writes the summary from the saved evidence. If a request has no evidence, it refuses to finish. Here’s the message the code prints for a simulated run of the chart example.
+`100x finish` writes the summary from the saved evidence. A completed request needs evidence. A dropped request needs a reason instead. Here’s the message the code prints for a simulated run of the chart example.
 
 <details>
 <summary>Read the sample report<br>&nbsp;</summary>
@@ -204,7 +204,7 @@ On a smaller plan, `100x config preset lite --global` reduces the polish and rev
 
 100x runs your project’s commands with your permissions. Read `verify/ledger.tsv` before running checks in someone else’s repository. Work lives in `.100x/` and `verify/`. The installer also creates files and links under your home directory.
 
-Your agent and reviewer send work to their model providers. 100x has no analytics or server of its own. Going live requires you to ask. [Files, permissions and downloads](SECURITY.md#what-the-tool-does-on-your-machine).
+Your agent and reviewer send work to their model providers. 100x has no analytics or server of its own. A configured project can deploy previews automatically when you’re signed in. Production requires your explicit request. [Files, permissions and downloads](SECURITY.md#what-the-tool-does-on-your-machine).
 
 ## Install
 
@@ -316,7 +316,7 @@ Give it a clock and it keeps working in rounds until the time is up. Each round 
 
 **Does a pass prove the app is correct?** No. An exhaustive check visits every reachable state of its model. A bounded search stopped at a limit. A sampled check covers only the cases it tried. [How to read the results](docs/verification.md).
 
-**Will it change my agent settings?** Setup writes the settings for 100x. It leaves your agent’s model, effort level and sign-in alone.
+**Will it change my agent settings?** Setup saves the 100x settings and leaves your agent’s model, effort level and sign-in alone. For local setup in a project without `.100x/`, `100x init` creates the project files, initializes Git if needed and adds `.100x/` to `.git/info/exclude`.
 
 ## Docs
 

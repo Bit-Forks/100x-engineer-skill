@@ -135,7 +135,7 @@ Tijdens een [recensie van een eerdere README](../docs/examples/readme-review.md)
 
 ### 3. De samenvatting komt uit het geheugen
 
-`100x finish` maakt een samenvatting op basis van het opgeslagen bewijs. Ontbreekt het bewijs voor een verzoek, dan weigert de opdracht af te ronden. Dit is de uitvoer voor een simulatie van het grafiekvoorbeeld.
+`100x finish` maakt een samenvatting op basis van het opgeslagen bewijs. Voor elk afgerond verzoek is bewijs nodig. Voor een geschrapt verzoek volstaat een reden. Dit is de uitvoer voor een simulatie van het grafiekvoorbeeld.
 
 <details>
 <summary>Lees het voorbeeldrapport<br>&nbsp;</summary>
@@ -204,7 +204,7 @@ Als uw quotum klein is, `100x config preset lite --global` vermindert u het aant
 
 100x voert de opdrachten van je project uit met de rechten van je gebruikersaccount. Lees `verify/ledger.tsv` voordat je controles uitvoert in de repository van iemand anders. Het werk staat in `.100x/` en `verify/`. Het installatieprogramma maakt ook bestanden en koppelingen aan in je persoonlijke map.
 
-De agent en de beoordelaar sturen werk naar hun modelaanbieders. 100x heeft geen eigen server en verzamelt geen gebruiksstatistieken. Je moet uitdrukkelijk vragen om het project live te zetten. [Bestanden, machtigingen en downloads](../SECURITY.md#what-the-tool-does-on-your-machine)
+De agent en de beoordelaar sturen werk naar hun modelaanbieders. 100x heeft geen eigen server en verzamelt geen gebruiksstatistieken. Als het project ervoor is ingesteld en je bent aangemeld bij het platform, kan er automatisch een voorbeeldversie online komen. Voor publicatie in productie moet je uitdrukkelijk toestemming geven in je opdracht. [Bestanden, machtigingen en downloads](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Installeren
 
@@ -316,7 +316,7 @@ Geef hem een tijd en hij blijft in rondes werken tot de tijd om is. Elke ronde b
 
 **Bewijst een geslaagde controle dat de app klopt?** Nee. Een uitputtende controle bezoekt alle bereikbare toestanden van het model. Een begrensde zoekopdracht stopt bij de ingestelde limiet. Een steekproef dekt alleen de onderzochte gevallen. [Resultaten lezen](../docs/verification.md).
 
-**Verandert de configuratie de instellingen van mijn agent?** Alleen de instellingen voor 100x worden opgeslagen. Je agent behoudt hetzelfde model, inspanningsniveau en account.
+**Verandert de configuratie de instellingen van mijn agent?** De configuratie slaat de instellingen van 100x op en laat het model, het inspanningsniveau en de aanmelding van je agent ongemoeid. Ontbreekt `.100x/` bij lokale configuratie, dan maakt `100x init` de projectbestanden aan, initialiseert Git waar nodig en voegt `.100x/` toe aan `.git/info/exclude`.
 
 ## Documentatie
 

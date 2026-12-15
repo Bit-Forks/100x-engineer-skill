@@ -1,5 +1,5 @@
 {
-  "source": "90b282a051404fa1ee5b4b02cf9847e51e4d2c9af87e7624a49b43ceed533d93",
+  "source": "e8520742c2e6f37006607719517cb6a8a433ef9f7249c3f1edef13a9f91ec719",
   "artwork": {
     "headline": "Formele verificatie voor codeagenten",
     "credit": "18 maanden R&D bij Cursor/SpaceXSI",
@@ -74,7 +74,7 @@
     "chart": "De recensent probeert een aandeel dat onlangs naar de beurs is gegaan. De indexlijn begint maanden vóór de aandelenlijn, wat de vergelijking misleidend maakt. De codeeragent laat beide regels starten op de eerste dag dat ze gemeenschappelijk zijn en voegt een test toe.",
     "previous": "Tijdens een [recensie van een eerdere README](docs/examples/readme-review.md) verbrak de recensent opzettelijk de koppelingen naar vertalingen en ontdekte dat de test nog steeds slaagde. Het controleerde ook de labels op een telefoonscherm.",
     "memory": "### 3. De samenvatting komt uit het geheugen",
-    "evidence": "`100x finish` maakt een samenvatting op basis van het opgeslagen bewijs. Ontbreekt het bewijs voor een verzoek, dan weigert de opdracht af te ronden. Dit is de uitvoer voor een simulatie van het grafiekvoorbeeld.",
+    "evidence": "`100x finish` maakt een samenvatting op basis van het opgeslagen bewijs. Voor elk afgerond verzoek is bewijs nodig. Voor een geschrapt verzoek volstaat een reden. Dit is de uitvoer voor een simulatie van het grafiekvoorbeeld.",
     "sample": "Lees het voorbeeldrapport",
     "missed": "## Wat de tests misten",
     "fraction": "[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) verwijderde de [controle op gehele getallen](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) uit ons betaalvoorbeeld. Alle tests slaagden omdat geen enkele test een bedrag met een breuk gebruikte.",
@@ -88,7 +88,7 @@
     "lite": "Als uw quotum klein is, `100x config preset lite --global` vermindert u het aantal verfijnings- en beoordelingsrondes terwijl de verificatiestappen behouden blijven. [Plannen en installatie](docs/plans-and-setup.md).",
     "files": "## Bestanden en machtigingen",
     "permissions": "100x voert de opdrachten van je project uit met de rechten van je gebruikersaccount. Lees `verify/ledger.tsv` voordat je controles uitvoert in de repository van iemand anders. Het werk staat in `.100x/` en `verify/`. Het installatieprogramma maakt ook bestanden en koppelingen aan in je persoonlijke map.",
-    "providers": "De agent en de beoordelaar sturen werk naar hun modelaanbieders. 100x heeft geen eigen server en verzamelt geen gebruiksstatistieken. Je moet uitdrukkelijk vragen om het project live te zetten. [Bestanden, machtigingen en downloads](SECURITY.md#what-the-tool-does-on-your-machine)",
+    "providers": "De agent en de beoordelaar sturen werk naar hun modelaanbieders. 100x heeft geen eigen server en verzamelt geen gebruiksstatistieken. Als het project ervoor is ingesteld en je bent aangemeld bij het platform, kan er automatisch een voorbeeldversie online komen. Voor publicatie in productie moet je uitdrukkelijk toestemming geven in je opdracht. [Bestanden, machtigingen en downloads](SECURITY.md#what-the-tool-does-on-your-machine)",
     "install": "## Installeren",
     "requirements": "Je hebt Node.js 22 of hoger nodig en een agent die skills in het formaat `SKILL.md` laadt, zoals Claude Code, Cursor, Codex, Pi, OpenCode, Grok.",
     "getTool": "**1. Installeer de tool en de skills**",
@@ -140,7 +140,7 @@
     "resume": "**Wat als de run stopt?** Gebruik `/100x-continue` in dezelfde map nadat uw gebruikslimiet opnieuw is ingesteld. Je voortgang bevindt zich in `.100x/STATE.md`.",
     "oneModel": "**Kan ik één model gebruiken?** Ja. Met `/100x-solo` bekritiseert de agent schriftelijk zijn eigen werk. In het rapport staat dat niemand anders het heeft beoordeeld. Een standaardrun zonder beschikbare reviewer is gemarkeerd met `UNREVIEWED`.",
     "proof": "**Bewijst een geslaagde controle dat de app klopt?** Nee. Een uitputtende controle bezoekt alle bereikbare toestanden van het model. Een begrensde zoekopdracht stopt bij de ingestelde limiet. Een steekproef dekt alleen de onderzochte gevallen. [Resultaten lezen](docs/verification.md).",
-    "settings": "**Verandert de configuratie de instellingen van mijn agent?** Alleen de instellingen voor 100x worden opgeslagen. Je agent behoudt hetzelfde model, inspanningsniveau en account.",
+    "settings": "**Verandert de configuratie de instellingen van mijn agent?** De configuratie slaat de instellingen van 100x op en laat het model, het inspanningsniveau en de aanmelding van je agent ongemoeid. Ontbreekt `.100x/` bij lokale configuratie, dan maakt `100x init` de projectbestanden aan, initialiseert Git waar nodig en voegt `.100x/` toe aan `.git/info/exclude`.",
     "docs": "## Documentatie",
     "docsHead": "| Pagina | Wat erin staat |",
     "installDoc": "| [Installeren, volledig](docs/install.md) | elke installatieoptie, en elk bestand dat de installer aanraakt |",

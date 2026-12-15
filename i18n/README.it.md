@@ -135,7 +135,7 @@ Durante una [revisione di un precedente README](../docs/examples/readme-review.m
 
 ### 3. Il riepilogo viene dalla memoria
 
-`100x finish` genera il riepilogo dalle prove salvate. Se una richiesta è priva di riscontri, il comando si rifiuta di concludere. Ecco il messaggio prodotto per una simulazione dell’esempio del grafico.
+`100x finish` genera il riepilogo dalle prove salvate. Ogni richiesta completata richiede una prova. Per una richiesta scartata basta indicare il motivo. Ecco il messaggio prodotto per una simulazione dell’esempio del grafico.
 
 <details>
 <summary>Leggi il rapporto di esempio<br>&nbsp;</summary>
@@ -204,7 +204,7 @@ Se la tua quota è ridotta, `100x config preset lite --global` riduce il numero 
 
 100x esegue i comandi del progetto con i permessi del tuo account. Leggi `verify/ledger.tsv` prima di avviare verifiche nel repository di qualcun altro. Il lavoro viene salvato in `.100x/` e `verify/`. Il programma di installazione crea anche file e collegamenti nella tua cartella personale.
 
-L’agente e il revisore inviano il lavoro ai rispettivi fornitori dei modelli. 100x non ha un server proprio e non raccoglie dati di utilizzo. La pubblicazione in produzione richiede una tua richiesta esplicita. [File, permessi e download](../SECURITY.md#what-the-tool-does-on-your-machine)
+L’agente e il revisore inviano il lavoro ai rispettivi fornitori dei modelli. 100x non ha un server proprio e non raccoglie dati di utilizzo. Se il progetto è configurato e hai effettuato l’accesso alla piattaforma, l’anteprima può essere pubblicata automaticamente. La messa in produzione richiede una tua richiesta esplicita. [File, permessi e download](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Installazione
 
@@ -316,7 +316,7 @@ Dagli un orario e continua a lavorare a round finché il tempo non scade. Ogni r
 
 **Un controllo riuscito dimostra che l'app è corretta?** No. Un controllo esaustivo visita ogni stato raggiungibile del modello. Una ricerca limitata si ferma ad un limite. Un controllo a campione copre solo i casi testati. [Come interpretare i risultati](../docs/verification.md).
 
-**La configurazione modificherà le impostazioni del mio agente?** La configurazione scrive le impostazioni solo per 100x. Il tuo agente mantiene lo stesso modello, livello di impegno e accesso.
+**La configurazione modificherà le impostazioni del mio agente?** La configurazione salva le impostazioni di 100x senza cambiare modello, livello di impegno o accesso del tuo agente. Se scegli la configurazione locale e manca `.100x/`, `100x init` crea i file del progetto, inizializza Git se necessario e aggiunge `.100x/` a `.git/info/exclude`.
 
 ## Documentazione
 

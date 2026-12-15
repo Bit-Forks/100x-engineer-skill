@@ -135,7 +135,7 @@ Durante uma [revisão de um README](../docs/examples/readme-review.md) anterior,
 
 ### 3. O resumo vem da memória
 
-`100x finish` gera o resumo com base nas evidências salvas. Se faltar evidência para algum pedido, o comando se recusa a concluir. Esta é a mensagem gerada para uma execução simulada do exemplo do gráfico.
+`100x finish` gera o resumo com base nas evidências salvas. Cada pedido concluído precisa de evidências. Para um pedido descartado, é preciso registrar o motivo. Esta é a mensagem gerada para uma execução simulada do exemplo do gráfico.
 
 <details>
 <summary>Leia o exemplo de relatório<br>&nbsp;</summary>
@@ -204,7 +204,7 @@ Se sua cota for pequena, `100x config preset lite --global` reduz o número de r
 
 O 100x executa os comandos do projeto com as permissões da sua conta. Leia `verify/ledger.tsv` antes de executar verificações no repositório de outra pessoa. O trabalho fica em `.100x/` e `verify/`. O instalador também cria arquivos e links na sua pasta pessoal.
 
-O agente e o revisor enviam o trabalho aos respectivos provedores de modelos. O 100x não tem servidor próprio nem coleta dados de uso. Você precisa pedir explicitamente para colocar o projeto em produção. [Arquivos, permissões e downloads](../SECURITY.md#what-the-tool-does-on-your-machine)
+O agente e o revisor enviam o trabalho aos respectivos provedores de modelos. O 100x não tem servidor próprio nem coleta dados de uso. Se o projeto estiver configurado e você tiver feito login na plataforma, a prévia pode ser publicada automaticamente. Você precisa pedir expressamente a publicação em produção. [Arquivos, permissões e downloads](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Instalação
 
@@ -316,7 +316,7 @@ Dê um relógio a ele e ele continua trabalhando em rodadas até o tempo acabar.
 
 **Uma verificação bem-sucedida prova que o aplicativo está correto?** Não. Uma verificação exaustiva visita todos os estados acessíveis do modelo. Uma pesquisa limitada para em um limite. Uma verificação por amostragem cobre apenas os casos testados. [Como interpretar os resultados](../docs/verification.md).
 
-**A configuração alterará as configurações do meu agente?** A configuração grava as configurações apenas para 100x. Seu agente mantém o mesmo modelo, nível de esforço e login.
+**A configuração alterará as configurações do meu agente?** A configuração salva os ajustes do 100x sem alterar o modelo, o nível de esforço nem o login do seu agente. Na configuração local, se `.100x/` ainda não existir, `100x init` cria os arquivos do projeto, inicializa o Git se necessário e adiciona `.100x/` a `.git/info/exclude`.
 
 ## Documentação
 

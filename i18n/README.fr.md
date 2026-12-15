@@ -135,7 +135,7 @@ Lors d'une [révision d'un précédent README](../docs/examples/readme-review.md
 
 ### 3. Le résumé vient de la mémoire
 
-`100x finish` rédige le résumé à partir des preuves enregistrées. Si une demande reste sans preuve, la commande refuse de conclure. Voici le message produit pour une simulation de l’exemple du graphique.
+`100x finish` rédige le résumé à partir des preuves enregistrées. Toute demande terminée exige une preuve. Pour une demande abandonnée, il faut en préciser la raison. Voici le message produit pour une simulation de l’exemple du graphique.
 
 <details>
 <summary>Lire l'exemple de rapport<br>&nbsp;</summary>
@@ -204,7 +204,7 @@ Si votre quota est petit, `100x config preset lite --global` réduit le nombre d
 
 100x exécute les commandes du projet avec les droits de votre compte. Lisez `verify/ledger.tsv` avant de lancer les vérifications dans le dépôt de quelqu’un d’autre. Le travail est enregistré dans `.100x/` et `verify/`. Le programme d’installation crée aussi des fichiers et des liens dans votre dossier personnel.
 
-L’agent et le modèle chargé de la revue transmettent le travail à leurs fournisseurs respectifs. 100x n’a ni serveur ni système d’analyse d’usage. Le déploiement nécessite une demande explicite. [Fichiers, autorisations et téléchargements](../SECURITY.md#what-the-tool-does-on-your-machine)
+L’agent et le modèle chargé de la revue transmettent le travail à leurs fournisseurs respectifs. 100x n’a ni serveur ni système d’analyse d’usage. Si le projet est configuré et que vous êtes connecté à la plateforme, un aperçu peut être déployé automatiquement. La mise en production exige une demande explicite de votre part. [Fichiers, autorisations et téléchargements](../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## Installation
 
@@ -316,7 +316,7 @@ Donnez-lui une horloge et il continue à travailler par tours jusqu'à la fin du
 
 **Une vérification réussie prouve-t-elle que l’application est correcte ?** Non. Une vérification exhaustive parcourt tous les états accessibles du modèle. Une recherche bornée s’arrête à une limite définie. Une vérification par échantillonnage ne couvre que les cas testés. [Interpréter les résultats](../docs/verification.md).
 
-**La configuration initiale modifie-t-elle les réglages de mon agent ?** Elle enregistre uniquement les réglages de 100x. Le modèle, le niveau d’effort et la connexion de votre agent restent inchangés.
+**La configuration initiale modifie-t-elle les réglages de mon agent ?** La configuration enregistre les réglages de 100x sans changer le modèle, le niveau d’effort ni la connexion de votre agent. En mode local, si `.100x/` est absent, `100x init` crée les fichiers du projet, initialise Git si nécessaire et ajoute `.100x/` à `.git/info/exclude`.
 
 ## Documentation
 

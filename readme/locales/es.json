@@ -1,5 +1,5 @@
 {
-  "source": "90b282a051404fa1ee5b4b02cf9847e51e4d2c9af87e7624a49b43ceed533d93",
+  "source": "e8520742c2e6f37006607719517cb6a8a433ef9f7249c3f1edef13a9f91ec719",
   "artwork": {
     "headline": "Verificación formal para agentes de código",
     "credit": "18 meses de I+D en Cursor/SpaceXSI",
@@ -74,7 +74,7 @@
     "chart": "El revisor prueba una acción que salió a bolsa recientemente. La línea del índice comienza meses antes que la línea de las acciones, lo que hace que la comparación sea engañosa. El agente codificador hace que ambas líneas comiencen el primer día que tienen en común y añade una prueba.",
     "previous": "Durante una [revisión de un README](docs/examples/readme-review.md) anterior, el revisor rompió deliberadamente los enlaces a las traducciones y descubrió que la prueba aún pasó. También revisó las etiquetas en la pantalla de un teléfono.",
     "memory": "### 3. El resumen sale de memoria",
-    "evidence": "`100x finish` genera el resumen a partir de las pruebas guardadas. Si falta evidencia para alguna petición, se niega a terminar. Este es el mensaje que genera para una ejecución simulada del ejemplo del gráfico.",
+    "evidence": "`100x finish` genera el resumen a partir de las pruebas guardadas. Cada petición completada necesita pruebas. Si descartas una petición, basta con indicar el motivo. Este es el mensaje que genera para una ejecución simulada del ejemplo del gráfico.",
     "sample": "Lea el informe de muestra",
     "missed": "## Qué se les escapó a las pruebas",
     "fraction": "[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) quitó la [comprobación de números enteros](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) de nuestro ejemplo de pago. Todas las pruebas pasaron porque ninguna usaba un importe fraccionario.",
@@ -88,7 +88,7 @@
     "lite": "Si tienes poca cuota, `100x config preset lite --global` reduce las rondas de mejora y revisión y mantiene la verificación. [Planes y configuración](docs/plans-and-setup.md).",
     "files": "## Archivos y permisos",
     "permissions": "100x ejecuta los comandos de tu proyecto con los permisos de tu cuenta. Antes de ejecutar comprobaciones en un repositorio ajeno, lee `verify/ledger.tsv`. El trabajo se guarda en `.100x/` y `verify/`. El instalador también crea archivos y enlaces en tu carpeta personal.",
-    "providers": "El agente y el revisor envían el trabajo a sus respectivos proveedores de modelos. 100x no tiene servidor propio ni recopila datos de uso. Para desplegar el proyecto, tienes que pedirlo expresamente. [Archivos, permisos y descargas](SECURITY.md#what-the-tool-does-on-your-machine)",
+    "providers": "El agente y el revisor envían el trabajo a sus respectivos proveedores de modelos. 100x no tiene servidor propio ni recopila datos de uso. Si el proyecto está configurado y has iniciado sesión en la plataforma, se puede publicar una vista previa automáticamente. El despliegue en producción requiere tu petición expresa. [Archivos, permisos y descargas](SECURITY.md#what-the-tool-does-on-your-machine)",
     "install": "## Instalación",
     "requirements": "Necesitas Node.js 22 o posterior y un agente que lea skills en formato `SKILL.md`, como Claude Code, Cursor, Codex, Pi, OpenCode, Grok.",
     "getTool": "**1. Instala la herramienta y las skills**",
@@ -140,7 +140,7 @@
     "resume": "**¿Qué pasa si la ejecución se detiene?** Usa `/100x-continue` en la misma carpeta cuando se restablezca tu cuota. El progreso está en `.100x/STATE.md`.",
     "oneModel": "**¿Puedo usar un solo modelo?** Sí. Con `/100x-solo` el agente cuestiona su propio trabajo por escrito. El informe señala que no hubo una revisión externa. Una ejecución normal sin revisor disponible lleva la marca `UNREVIEWED`.",
     "proof": "**¿Una verificación exitosa demuestra que la aplicación es correcta?** No. Una verificación exhaustiva visita todos los estados alcanzables del modelo. Una búsqueda acotada se detiene en un límite. Un control por muestreo cubre únicamente los casos analizados. [Cómo interpretar los resultados](docs/verification.md).",
-    "settings": "**¿Cambiará los ajustes de mi agente?** La configuración solo escribe los ajustes de 100x. No cambia el modelo, el nivel de esfuerzo ni la sesión de tu agente.",
+    "settings": "**¿Cambiará los ajustes de mi agente?** La configuración guarda los ajustes de 100x sin cambiar el modelo, el nivel de esfuerzo ni la sesión de tu agente. Si eliges la configuración local y no existe `.100x/`, `100x init` crea los archivos del proyecto, inicializa Git si hace falta y añade `.100x/` a `.git/info/exclude`.",
     "docs": "## Documentación",
     "docsHead": "| Página | Qué contiene |",
     "installDoc": "| [Instalación completa](docs/install.md) | todas las opciones de instalación y todos los archivos que toca el instalador |",

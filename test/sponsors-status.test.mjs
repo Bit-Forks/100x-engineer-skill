@@ -60,9 +60,21 @@ test('the workflow writes the sponsors badge beside the audit badges, and publis
   assert.match(workflow, /steps\.sponsors\.outcome == 'failure'/, 'a count that could not be read is said out loud');
 });
 
-test('the README and each of its 19 translations show the count and the Sponsor badge beside it, both leading to the sponsors page', () => {
+test('one English sponsor count leads to the sponsors page below Stars', () => {
+  const text = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  const first = text.split('<br>')[0].trimEnd().split('\n');
+  const stars = first.at(-1);
+  const sponsors = text.split('<br>')[1].trimStart().split('\n')[0];
+  assert.ok(stars.includes('/stargazers"') && stars.includes('/stars.svg?row=sm"'));
+  assert.ok(sponsors.startsWith('<a href="' + SPONSORS + '"'));
+  assert.ok(sponsors.includes('/sponsors.svg?row=lg"') && sponsors.includes('/sponsors.svg?row=sm"'));
+  assert.equal(text.split('alt="GitHub Sponsors"').length, 2);
+  assert.ok(!text.includes('[![Sponsor on GitHub]('));
+});
+
+test('the 19 translations show the count and the Sponsor badge beside it, both leading to the sponsors page', () => {
   assert.ok(COPIES.length >= 20, 'the README and the 19 translations');
-  for (const file of COPIES) {
+  for (const file of COPIES.filter((file) => file !== 'README.md')) {
     const lines = fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n');
     const at = lines.indexOf(COUNT);
     assert.ok(at > 0, file + ' has the sponsors count badge, which reads the file the workflow publishes');

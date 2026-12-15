@@ -14,7 +14,7 @@
 // docs/img/banners/<code>/. A right-to-left language turns the card around and its → becomes ←.
 //
 //   node scripts/readme-banners.mjs                    (needs Playwright: 100x browsers)
-//   node scripts/readme-banners.mjs --only sponsors    draws one card, in every language, and leaves the others as they are
+//   node scripts/readme-banners.mjs --only sponsors    draws sponsor cards, skipping English when readme.spec.json owns it
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -102,7 +102,8 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     }
   };
   await draw(OUT, BANNERS, false);
-  if (wanted(SPONSOR[0])) await drawSponsor(OUT, SPONSOR, false);
+  // A studio build owns the English banner alongside the README.
+  if (wanted(SPONSOR[0]) && !fs.existsSync(path.join(ROOT, 'readme.spec.json'))) await drawSponsor(OUT, SPONSOR, false);
   const translations = fs.existsSync(TRANSLATIONS) ? JSON.parse(fs.readFileSync(TRANSLATIONS, 'utf8')) : {};
   for (const [code, cards] of Object.entries(translations)) {
     await draw(path.join(OUT, code), BANNERS.map(([name, , , , sign]) => [name, cards[name].label, cards[name].title, cards[name].line, sign]), RTL.has(code));

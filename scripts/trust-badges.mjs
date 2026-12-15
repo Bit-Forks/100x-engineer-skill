@@ -1,4 +1,4 @@
-// The trust badges of the README and of its 19 translations. Each badge here stands for a gate somebody has seen green on this repository,
+// The trust badges of the 19 translations. The English badges are checked separately below. Each badge here stands for a gate somebody has seen green on this repository,
 // so a badge is added in the change that shows the gate green, and never before. The copies are written from this list and never by hand,
 // and test/trust-badges.test.mjs fails when one of them differs.
 //
@@ -8,7 +8,7 @@
 // answered, and Baseline Level 1, whose 24 criteria are answered on the same project), the gates that watch the code (Scorecard, SonarCloud,
 // CodeRabbit) and two of the audits skills.sh published for the `100x` skill.
 //
-//   node scripts/trust-badges.mjs            write the badges into every copy
+//   node scripts/trust-badges.mjs            check English and write the translations
 //   node scripts/trust-badges.mjs --check    say which copies differ, and exit 1 when one does
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,10 +21,9 @@ export const SLUG = 'DeadInternetStudios/100x-engineer-skill';
 
 export const USAGE = `Usage: node scripts/trust-badges.mjs [--check]
 
-Writes the trust badges of README.md and of every translation in i18n/: the security row as a paragraph of its own under the line of
-badges.
+Checks the generated English badges and writes the trust badges of every translation in i18n/.
 With --check it changes nothing and prints the files that differ.
-Exit 0: every copy has the badges, or they were just written. Exit 1: --check found a copy without them.`;
+Exit 0: English matches and translations match or were updated. Exit 1: English differs or --check found a stale translation.`;
 
 // The line the badges go under, the same line in every copy. A copy without it is a README this script does not know.
 export const ANCHOR = '[![ci](';
@@ -92,6 +91,61 @@ export const COPIES = [
   ...fs.readdirSync(path.join(ROOT, 'i18n')).filter((name) => name.endsWith('.md')).sort().map((name) => path.join('i18n', name)),
 ];
 
+// English has one centered paragraph after the title. Pin the two sources,
+// accessible names and report links independently of readme.spec.json.
+const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+const pin = (alt, href, large, small, fallback) => {
+  const desktop = '<source media="(min-width: 1024px)" srcset="' + large + '">';
+  const mobile = fallback ? '<source media="(min-width: 0px)" srcset="' + small + '">' : '';
+  const img = '<img src="' + (fallback || small) + '" alt="' + alt + '">';
+  return '<a href="' + href + '" title="' + alt + '"><picture>' + desktop + mobile + img + '</picture></a>';
+};
+export const STUDIO_ROWS = [
+  [
+    pin('release: ' + pkg.version + ' · beta', 'https://github.com/DeadInternetStudios/100x-engineer-skill/releases',
+      'https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm', 'docs/img/badges/release.svg'),
+    pin('node: ' + pkg.engines.node.replace(/^>=\s*/, '≥ '), 'https://nodejs.org/',
+      'https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm', 'docs/img/badges/node.svg'),
+    pin('license: ' + pkg.license, 'LICENSE', 'https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm', 'docs/img/badges/license.svg'),
+    pin('GitHub stars', 'https://github.com/DeadInternetStudios/100x-engineer-skill/stargazers',
+      'https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm'),
+  ],
+  [
+    pin('GitHub Sponsors', 'https://github.com/sponsors/DeadInternetStudios',
+      'https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=sm'),
+    pin('CodeRabbit reviews', 'https://coderabbit.ai',
+      'https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm'),
+    pin('Security audits by Trust Hub and Socket', 'readme/checks.md',
+      'https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm'),
+    pin('OpenSSF Scorecard', 'https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill',
+      'https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm'),
+  ],
+];
+
+export const REPORT_LINKS = [
+  'https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml',
+  'https://www.bestpractices.dev/projects/17870',
+  'https://sonarcloud.io/summary/new_code?id=DeadInternetStudios_100x-engineer-skill',
+  'https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/agent-trust-hub',
+  'https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/socket',
+];
+
+export function studioHolds(text, checks) {
+  const title = '<div align="center">\n\n# 100x ENGINEER SKILL\n\n';
+  const [cover, rest, extra] = text.split(title);
+  if (!rest || extra !== undefined || !/^<!--[^>]+-->\n\n<p align="center">\s*<picture>\s*(?:<source [^>]+>\s*)*<img [^>]+>\s*<\/picture>\s*<\/p>\n\n$/.test(cover)) return false;
+  const [top, ...body] = rest.split('\n\n');
+  const expected = '<p align="center">' + STUDIO_ROWS.map((row) => row.join('')).join('<br>') + '</p>';
+  if (top.replace(/>\s+</g, '><') !== expected) return false;
+  const outside = cover + body.join('\n\n');
+  if (/docs\/img\/badges\/|deadinternet\.com\/badges\/|## Project health|upstar\.dev\/badge\/|gitnova\.dev\/badge\//i.test(outside)) return false;
+  const old = ['ci', 'Stars', 'GitHub Sponsors', 'Sponsor on GitHub', ...BADGES.concat(RETIRED_BADGES).map(({ alt }) => alt)];
+  if (old.some((alt) => outside.includes('![' + alt + '](') || outside.includes('alt="' + alt + '"'))) return false;
+  const reports = checks.replace(/<!--[\s\S]*?-->|^(\x60{3}|~~~)[^\n]*\n[\s\S]*?^\1.*$/gm, '');
+  const links = [...reports.matchAll(/^\| \[[^\]]+\]\(([^)]+)\) \|/gm)].map((match) => match[1]);
+  return links.length === REPORT_LINKS.length && REPORT_LINKS.every((href) => links.includes(href));
+}
+
 const isBadge = (line, badge) => line.startsWith(`[![${badge.alt}](`);
 
 // The text with exactly these badges: the `main` ones as the lines right under the ci badge, and the `security` ones as a paragraph of their own
@@ -135,13 +189,19 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (wantsHelp(args)) {
     console.log(USAGE);
   } else {
-    const stale = COPIES.filter((file) => !holds(fs.readFileSync(path.join(ROOT, file), 'utf8')));
+    const reports = path.join(ROOT, 'readme/checks.md');
+    if (!fs.existsSync(reports) || !studioHolds(fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8'), fs.readFileSync(reports, 'utf8'))) {
+      console.error('The English studio badges differ. Check readme.spec.json and rebuild the README.');
+      process.exitCode = 1;
+    }
+    const translations = COPIES.filter((file) => file !== 'README.md');
+    const stale = translations.filter((file) => !holds(fs.readFileSync(path.join(ROOT, file), 'utf8')));
     if (args.includes('--check')) {
       for (const file of stale) console.log(`${file} has not got the trust badges. Run node scripts/trust-badges.mjs`);
-      process.exitCode = stale.length ? 1 : 0;
+      if (stale.length) process.exitCode = 1;
     } else {
       for (const file of stale) fs.writeFileSync(path.join(ROOT, file), withBadges(fs.readFileSync(path.join(ROOT, file), 'utf8')));
-      console.log(`wrote the trust badges into ${stale.length} of ${COPIES.length} files`);
+      console.log(`wrote the trust badges into ${stale.length} of ${translations.length} translations`);
     }
   }
 }

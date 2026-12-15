@@ -1532,3 +1532,5 @@ ts	id	event	commit	hash	note	result
 2026-12-09T01:15:35Z	finish-show-refuses	sync	45442c7	4dab929283edf820	lib/install.mjs and lib/commands/install.mjs gained the project copy route, --also all, the id aliases and the file-in-the-way report; the check was re-run against the code as it is now and still passes	holds
 2026-12-09T01:15:35Z	page-matches-table	run	45442c7	3a4ecc5f2a140cb2	exit 0, 0.1 s	holds
 2026-12-09T01:15:35Z	page-matches-table	sync	45442c7	3a4ecc5f2a140cb2	lib/install.mjs and lib/commands/install.mjs gained the project copy route, --also all, the id aliases and the file-in-the-way report; the check was re-run against the code as it is now and still passes	holds
+2026-12-15T21:45:31Z	skill-frontmatter-keys-own	run	no-commit	fda55812fc531bd8	exit 0, 0.4 s	holds
+2026-12-15T21:45:31Z	skill-frontmatter-keys-own	sync	no-commit	fda55812fc531bd8	Only the stars badge assertion changed in test/skill-spec.test.mjs. The front matter parser and duplicate-key test are unchanged.	holds

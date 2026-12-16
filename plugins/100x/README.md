@@ -8,7 +8,11 @@ This plugin is the skills. They call the `100x` command line tool, which keeps t
 
 You need Claude Code, Node.js 22 or newer, and git. The skills also load in Claude's other apps. A run needs a shell with the tool installed, so Claude Code is where it is used and tested.
 
-1. Add this plugin from the directory.
+1. Add this plugin. On claude.ai, open the plugins page, add the marketplace `DeadInternetStudios/100x-engineer-skill` and install **100x Engineer**. In Claude Code, run:
+
+   ```text
+   /plugin install 100x-engineer --marketplace DeadInternetStudios/100x-engineer-skill
+   ```
 2. Install the tool, once. It comes from release 0.1.8, one file with a fixed SHA-256, and npm runs nothing until the checksum matches:
 
    ```bash

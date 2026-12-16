@@ -13,6 +13,22 @@ Anthropic's plugin directory reads one folder of a repository, the one that hold
 
 The plugin carries the skills and not the tool. A plugin install copies one folder, and the skills call `100x` on PATH, so the README tells people to install the tool from npm as well. The directory's checklist is at <https://claude.com/docs/plugins/pre-submission-checklist>. `claude plugin validate ./plugins/100x` runs the part of it that Claude Code can.
 
+### The marketplace lists plugins/100x and nothing else
+
+`.claude-plugin/marketplace.json` is what people add on claude.ai and in Claude Code. Its one entry must stay `"name": "100x-engineer"`, `"source": "./plugins/100x"`.
+
+- **Never point it at the repository root (`"source": "./"`).** The root holds the CLI in `bin/`. claude.ai and Cowork refuse a plugin with a top-level `bin/`, `hooks/`, `commands/` or `agents/`, and adding the marketplace then says only "1 plugin failed validation". That happened until 0.1.8 ([issue 101](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/101), fixed in pull request 102).
+- **`claude plugin validate .` does not catch it.** For `bin/` it prints a note and still says `✔ Validation passed`. The root still prints that note, because the root `.claude-plugin/plugin.json` (name `100x-engineer-skill`) makes the root look like a plugin. The note is expected. The root manifest is not listed anywhere and is not what claude.ai installs.
+- **The entry name equals the `name` in `plugins/100x/.claude-plugin/plugin.json`.** The entry name is the install id (`100x-engineer@100x-engineer-skill`) and the prefix of every call (`/100x-engineer:100x`), which the skills and both READMEs use. The old entry was named `100x-engineer-skill`, so Claude Code gave `/100x-engineer-skill:` and the documented commands did not match. Anyone who installed that entry reinstalls under the new id.
+- **The name is permanent once the directory lists it.** It is not `100x`, because the directory refuses a name that looks like another (`lib/claude-plugin.mjs` says why). The plugin was submitted to the directory from `plugins/100x` on 2026-12-16. The directory takes the icon from the first submission only.
+
+`test/manifest-versions.test.mjs` enforces the first and third rules: every entry is a folder of its own, holds a manifest of the same name, and has no `bin/`, `hooks/`, `commands/` or `agents/`. If you change the marketplace, the plugin folder or the plugin name:
+
+1. Run `npm test` and `node scripts/build-claude-plugin.mjs --check`.
+2. Run `claude plugin validate --profile directory --strict plugins/100x`. It should find nothing to report.
+3. In a clean config (`CLAUDE_CONFIG_DIR=$(mktemp -d)`), run `claude plugin marketplace add <clone path>`, then `claude plugin install 100x-engineer@100x-engineer-skill`. It should install from `plugins/100x`.
+4. After merging, add the marketplace `DeadInternetStudios/100x-engineer-skill` on claude.ai (on the plugins page). Only claude.ai runs its own validator, so this is the only real check that it installs there.
+
 ## Verify the repository
 
 ```bash

@@ -22,3 +22,19 @@ test('every plugin manifest that a release changes by hand names the version of 
   assert.ok(market.plugins.length >= 1, 'the marketplace lists the plugin');
   for (const plugin of market.plugins) assert.equal(plugin.version, version, `the marketplace lists ${plugin.name} at the version of package.json`);
 });
+
+// claude.ai installs each plugin the marketplace lists, and refuses one with a top-level bin/, hooks/, commands/ or agents/ ("1 plugin failed validation",
+// issue 101). `claude plugin validate` only warns about bin/, so this test is the check. The entry name is the install id and the prefix of every call, so it
+// must equal the name in the plugin's own manifest.
+test('every marketplace entry points at a plugin folder that claude.ai can install, under its own name', () => {
+  for (const entry of read('.claude-plugin/marketplace.json').plugins) {
+    const dir = path.join(ROOT, entry.source);
+    assert.notEqual(path.resolve(dir), path.resolve(ROOT), `${entry.name} is a folder of its own, not the repository root with the CLI in bin/`);
+    const manifest = path.join(dir, '.claude-plugin', 'plugin.json');
+    assert.ok(fs.existsSync(manifest), `${entry.source} holds .claude-plugin/plugin.json`);
+    assert.equal(JSON.parse(fs.readFileSync(manifest, 'utf8')).name, entry.name, `the marketplace lists ${entry.source} under the name in its manifest`);
+    for (const folder of ['bin', 'hooks', 'commands', 'agents']) {
+      assert.ok(!fs.existsSync(path.join(dir, folder)), `${entry.source} has no ${folder}/, which claude.ai refuses`);
+    }
+  }
+});

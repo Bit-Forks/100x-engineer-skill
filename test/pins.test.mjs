@@ -145,6 +145,17 @@ test('a platform package npm skipped for this machine has a lockfile record and 
   fs.rmSync(dir, { recursive: true });
 });
 
+test('a skipped platform package whose folder exists but has no readable package.json is checked, and refused', () => {
+  const dir = tmp();
+  const skipped = Object.keys(PINS).filter((n) => n.startsWith('@cursor/sdk-') && n !== '@cursor/sdk-darwin-arm64');
+  fakeInstall(dir, [...SDK_NAMES, ...skipped], { deps: sdkTree, skipFolder: skipped });
+  fs.mkdirSync(path.join(dir, 'node_modules', '@cursor', 'sdk-linux-x64'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'node_modules', '@cursor', 'sdk-linux-x64', 'package.json'), '{ not json');
+  assert.throws(() => verifyPinned(dir, ['@cursor/sdk']), (error) => /^@cursor\/sdk-linux-x64 does not match.*the folder says nothing/.test(error.message));
+  assert.ok(!fs.existsSync(path.join(dir, 'node_modules', '@cursor', 'sdk-linux-x64')), 'and its folder is removed with the tree');
+  fs.rmSync(dir, { recursive: true });
+});
+
 test('a bad hash anywhere in the SDK tree refuses the SDK, and the whole tree is forgotten together', () => {
   for (const bad of ['@statsig/client-core', 'zod', '@cursor/sdk-darwin-arm64', '@bufbuild/protobuf']) {
     const dir = tmp();

@@ -6,7 +6,7 @@ import test from 'node:test';
 import { cli, ROOT, sandbox, SH, write } from './helpers.mjs';
 import { makeProject } from './projects.mjs';
 
-const DOC = fs.readFileSync(path.join(ROOT, 'skills', '100x', 'references', 'apps.md'), 'utf8');
+const DOC = fs.readFileSync(path.join(ROOT, 'docs', 'judge-commands.md'), 'utf8');
 // One section per app, so a section with no shell block (agy, whose line lives in docs/judge-agy.md) is simply absent.
 const TEMPLATES = Object.fromEntries(DOC.split(/^### /m).slice(1).map((section) => {
   const name = section.slice(0, section.search(/\s/));

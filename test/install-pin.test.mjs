@@ -15,26 +15,21 @@ const INSTALL_PAGE = 'docs/install.md';
 const SHA256 = /\b[0-9a-f]{64}\b/g;
 const checksums = (rel) => [...new Set(read(rel).match(SHA256) ?? [])];
 
-test('the install step in the plugin README names the release by version and checks one SHA-256 before npm runs it', () => {
+// The plugin README is inside the plugin folder the directory scans, so it holds no download command, no npm install and no checksum of its own.
+// It points to the install page, which carries the pinned release and the check.
+test('the install step in the plugin README points to the install page and carries no download or checksum of its own', () => {
   const readme = read(PLUGIN_README);
-  const lines = readme.split('\n');
-  const download = lines.findIndex((line) => line.includes(URL));
-  assert.ok(download >= 0, `the README downloads ${URL}`);
-  const check = lines.find((line) => line.includes(FILE) && line.includes('shasum -a 256 -c -'));
-  assert.ok(check, 'the README checks the file with shasum');
-  assert.match(check, /^\s*echo "[0-9a-f]{64} {2}/, 'the checksum is in the step, not behind a link');
-  const install = lines.find((line) => line.includes('npm install -g') && line.includes(FILE));
-  assert.ok(install, 'npm installs the file that was checked');
-  assert.ok(lines.indexOf(check) > download && lines.indexOf(install) > lines.indexOf(check), 'download, then check, then install');
-  for (const line of [lines[download], check, install]) assert.ok(line.trimEnd().endsWith('&&'), `a failed step stops the chain: ${line.trim().slice(0, 40)}`);
+  assert.ok(readme.includes('docs/install.md#install-a-pinned-release'), 'the README links to the page with the pinned release');
+  assert.deepEqual(readme.match(SHA256) ?? [], [], 'the plugin README holds no 64-hex string');
+  assert.ok(!readme.includes(URL), 'the plugin README names no release download');
+  assert.doesNotMatch(readme, /\bcurl\b|\bnpm (install|i|add) -g|releases\/download/, 'no download or global install in the plugin README');
+  assert.match(read(INSTALL_PAGE), /^### Install a pinned release$/m, 'and that link lands on a heading');
 });
 
-test('the plugin README and the install page carry the same checksum, in the shape of SHA-256', () => {
-  const plugin = checksums(PLUGIN_README);
+test('the install page carries one checksum, in the shape of SHA-256', () => {
   const page = checksums(INSTALL_PAGE);
-  assert.equal(plugin.length, 1, 'the plugin README holds one checksum');
-  assert.deepEqual(page, plugin, 'the install page holds the same one');
-  assert.equal(read(INSTALL_PAGE).split(plugin[0]).length - 1, 3, 'the page lists it once, then uses it in the shell command and in the PowerShell command');
+  assert.equal(page.length, 1, 'the install page holds one checksum');
+  assert.equal(read(INSTALL_PAGE).split(page[0]).length - 1, 3, 'the page lists it once, then uses it in the shell command and in the PowerShell command');
 });
 
 // The root README is inside the release file, so it cannot carry that file's checksum. A copy of the commands without it would run without the check, which a reader

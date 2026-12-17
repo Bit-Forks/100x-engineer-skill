@@ -4,7 +4,7 @@ The one command line in this repository that is deliberately kept out of the ski
 
 ## Why it is not in the skill
 
-`skills/100x/references/apps.md` documents how a judge starts in each app, and `100x ref apps` prints it, so `100x-setup` can write the command word for word. The Antigravity CLI is the exception. The only write rule its version 1.4.5 honored was `write_file(*)`, which is every file the account can write, and its command rules did not narrow the shell. A skill is a page an agent reads and may act on, so the skill names the risk and points here instead of printing a line that grants every file.
+`docs/judge-commands.md` records the commands tried for a judge. The Antigravity CLI is the exception. The only write rule its version 1.4.5 honored was `write_file(*)`, which is every file the account can write, and its command rules did not narrow the shell. A skill is a page an agent reads and may act on, so the skill names the risk and points here instead of printing a line that grants every file.
 
 ## What the runs measured
 

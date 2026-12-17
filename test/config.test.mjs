@@ -31,7 +31,7 @@ test('a setting that changes who looks at the work, or what runs by itself, says
   const box = sandbox();
   cli(['init', '--no-git'], { cwd: box.project, env: box.env });
   const set = (...args) => cli(['config', 'set', ...args], { cwd: box.project, env: box.env });
-  assert.match(set('review.command', 'claude -p "$X100_TASK"', '--global').out, /This command runs by itself, with approvals off and with your permissions\. Use it on projects you wrote, never on one someone sent you\./);
+  assert.match(set('review.command', 'claude -p "$X100_TASK"', '--global').out, /This command runs by itself with your permissions\. Use it on projects you wrote, never on one someone sent you\./);
   assert.match(set('review.rounds', '2', '--local').out, /This project asks for fewer judge rounds than the usual 5\. The report and the final message say so\./);
   assert.doesNotMatch(set('review.rounds', '5', '--local').out, /fewer judge rounds/);
   assert.match(set('review.rounds', '1', '--global').out, /Every project that does not set its own asks for fewer judge rounds than the usual 5\. The report and the final message of each run say so\./, 'the owner may lower their own setting, and is told it reaches every project');

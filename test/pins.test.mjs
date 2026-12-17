@@ -136,6 +136,15 @@ test('the whole tree under the SDK is checked: its dependencies, its peer and th
   fs.rmSync(dir, { recursive: true });
 });
 
+// What npm 11 writes on an arm64 Mac: a .package-lock.json record for all five platform packages, and a folder for only the one that fits (issue 104).
+test('a platform package npm skipped for this machine has a lockfile record and no folder, and is not a gap', () => {
+  const dir = tmp();
+  const skipped = Object.keys(PINS).filter((n) => n.startsWith('@cursor/sdk-') && n !== '@cursor/sdk-darwin-arm64');
+  fakeInstall(dir, [...SDK_NAMES, ...skipped], { deps: sdkTree, skipFolder: skipped });
+  assert.deepEqual(verifyPinned(dir, ['@cursor/sdk']).sort(), [...SDK_NAMES].sort());
+  fs.rmSync(dir, { recursive: true });
+});
+
 test('a bad hash anywhere in the SDK tree refuses the SDK, and the whole tree is forgotten together', () => {
   for (const bad of ['@statsig/client-core', 'zod', '@cursor/sdk-darwin-arm64', '@bufbuild/protobuf']) {
     const dir = tmp();

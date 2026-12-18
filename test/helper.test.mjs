@@ -360,8 +360,8 @@ test('the instruction, the folder and the deadline are checked before anything s
   box.cleanup();
 });
 
-test('the command line in apps.md runs as written with the variables 100x review-run sets, and starts the helper on the model, effort and context window of the review setting', () => {
-  const apps = fs.readFileSync(path.join(ROOT, 'skills', '100x', 'references', 'apps.md'), 'utf8');
+test('the command line in docs/judge-commands.md runs as written with the variables 100x review-run sets, and starts the helper on the model, effort and context window of the review setting', () => {
+  const apps = fs.readFileSync(path.join(ROOT, 'docs', 'judge-commands.md'), 'utf8');
   const section = apps.slice(apps.indexOf('### cursor\n'), apps.indexOf('### codex'));
   const line = section.match(/```sh\n(100x helper run [^\n]+)\n```/)?.[1];
   assert.ok(line, 'the cursor section holds a 100x helper run line');

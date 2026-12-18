@@ -64,7 +64,7 @@ test('the plugin folder holds no script, no package-manager file and none of the
     assert.ok(!/^import [^\n]*;[ \t]*$/m.test(bytes.toString('utf8')), `${rel} has an import line that ends with a semicolon, which a content sniffer reads as Java source`);
   }
   const inManifestFolder = files.filter((rel) => rel.startsWith('.claude-plugin/'));
-  assert.deepEqual(inManifestFolder, ['.claude-plugin/plugin.json'], 'only the manifest goes in .claude-plugin');
+  assert.deepEqual(inManifestFolder, ['.claude-plugin/icon.png', '.claude-plugin/plugin.json'], 'only the manifest and the icon go in .claude-plugin');
 });
 
 test('every call in the plugin form names the plugin by its manifest name', () => {
@@ -103,7 +103,6 @@ test('the README has at least 40 words outside code blocks, and the license is t
 test('the README names every way the skills leave the machine or change a permission', () => {
   const skills = files.filter((rel) => rel.startsWith('skills/') && rel.endsWith('.md')).map((rel) => fs.readFileSync(path.join(dir, rel), 'utf8')).join('\n');
   const mustSay = [
-    [/--allowedTools/, '--allowedTools'],
     [/@cursor\/sdk/, '@cursor/sdk'],
     [/100x browsers/, '100x browsers'],
     [/deploy\.preview|preview URL/, 'preview'],
@@ -126,16 +125,18 @@ test('no file in the plugin starts an agent with a flag that skips permission pr
   }
 });
 
-// GitHub's AI scan flagged `Bash(100x *)` on the policy PR: it lets the judge run `100x install`, `browsers` and `helper`, which write outside the project or use the network.
-test('an allow rule in the plugin names single commands, never a whole tool, a shell or a package script', () => {
-  const broad = /^(\*|100x( \*)?|npm( run)?( \*)?|npx\b.*|pnpm\b.*|yarn\b.*|node\b.*|(ba|z)?sh\b.*|python3?\b.*|curl\b.*|wget\b.*|git( \*)?|git push\b.*|rm\b.*)$/;
-  const rules = [];
+// The directory's policy review refused v0.1.8 because shipped skills and their reference showed a second Claude
+// started with an allowedTools list and a command judge with approvals off. The plugin ships no command that
+// starts an agent: a judge starts through the app's own subagent tool.
+test('no shipped file shows a command that starts an agent with a tool allow list or a permission mode', () => {
   for (const rel of listFiles(dir).filter((f) => f.endsWith('.md'))) {
-    for (const [, rule] of fs.readFileSync(path.join(dir, rel), 'utf8').matchAll(/Bash\(([^()"]*)\)/g)) rules.push({ rel, rule });
+    const text = fs.readFileSync(path.join(dir, rel), 'utf8');
+    assert.doesNotMatch(text, /--allowedTools|--allowed-tools|allow(ed)?Tools\s*[:=]|Bash\(/, `${rel} shows a tool allow list`);
+    assert.doesNotMatch(text, /--permission-mode|--dangerously-|--yolo\b|bypassPermissions|auto(?:nomous)? mode/i, `${rel} names a permission mode`);
+    for (const [, line] of text.matchAll(/^```sh\n([\s\S]*?)\n```/gm)) {
+      assert.doesNotMatch(line, /\b(claude|codex|gemini|agy|opencode)\b[^\n]*\s(-p|exec|run)\b/, `${rel} runs another agent from the shell`);
+    }
   }
-  assert.ok(rules.length >= 8, 'the Claude example carries its allow rules');
-  for (const { rel, rule } of rules) assert.doesNotMatch(rule, broad, `${rel} allows Bash(${rule}), which is wider than one command`);
-  assert.ok(rules.some(({ rule }) => rule === '100x shots *') && rules.some(({ rule }) => rule === '100x text lint *'), 'the judge keeps the two 100x tools its task offers');
 });
 
 test('each script under skills/ ships as a Markdown file with the same code, and its skill says how to use it', () => {

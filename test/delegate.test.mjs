@@ -84,7 +84,7 @@ test('a target with no model becomes the locked selection whatever options it ca
 
 test('a judge command that hard-codes 1m is refused on Cursor and left alone elsewhere', () => {
   for (const command of ['x helper run --context 1m', 'x --context=1M', 'x --context "1m"', "x --context  '1m' --y", 'x --context 1000k', 'x --context 10m', 'x --context 1000000', 'x "--context" 1m', "x '--context'='1m'", 'x --context${IFS}1m', 'x --context$IFS"1m"', 'x \\--context 1m', 'x --context 1m; true', '(x --context 1m)', 'x --context=1m;', "x --context $'1m'", 'x --context 1m && y', 'x --context 1m|y']) {
-    for (const provider of ['cursor', 'Cursor', '', undefined]) assert.throws(() => checkCommand(command, provider, 'judge'), /The judge command passes --context 1m, which is MAX mode on Cursor, and a helper never starts in MAX mode\. Run `100x config unset review\.command --global` and set the SDK line from `100x ref apps`\./, `${command} ${provider}`);
+    for (const provider of ['cursor', 'Cursor', '', undefined]) assert.throws(() => checkCommand(command, provider, 'judge'), /The judge command passes --context 1m, which is MAX mode on Cursor, and a helper never starts in MAX mode\. Run `100x config unset review\.command --global` and set the SDK line as the 100x docs show\./, `${command} ${provider}`);
     assert.doesNotThrow(() => checkCommand(command, 'claude', 'judge'), command);
   }
   for (const command of ['x --context 300k', 'x --context 200k', 'x --context "$W"', 'x ${X100_OPT_CONTEXTWINDOW:+--context "$X100_OPT_CONTEXTWINDOW"}', null, '']) assert.doesNotThrow(() => checkCommand(command, 'cursor', 'judge'), String(command));

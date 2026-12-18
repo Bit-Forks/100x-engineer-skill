@@ -13,17 +13,7 @@ You need Claude Code, Node.js 22 or newer, and git. The skills also load in Clau
    ```text
    /plugin install 100x-engineer --marketplace DeadInternetStudios/100x-engineer-skill
    ```
-2. Install the tool, once. It comes from release 0.1.8, one file with a fixed SHA-256, and npm runs nothing until the checksum matches:
-
-   ```bash
-   curl -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.1.8/100x-engineer-skill-0.1.8.tgz &&
-   echo "de36d8e807046b9cfa96eeb0780e8398fbc2b232a0294284952c487565afa588  100x-engineer-skill-0.1.8.tgz" | shasum -a 256 -c - &&
-   npm install -g ./100x-engineer-skill-0.1.8.tgz &&
-   100x install
-   ```
-
-   The check prints `100x-engineer-skill-0.1.8.tgz: OK`. If it prints anything else, the chain stops and nothing is installed. Delete the file and download it again. If it fails a second time, do not run it, and open an issue. Windows commands are in [docs/install.md](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md#install-a-pinned-release).
-
+2. Install the tool, once, by following its own install instructions: [install 100x](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md#install-a-pinned-release).
 3. In Claude Code, run `/100x-engineer:100x-setup`. It asks which plan you are on and picks which model builds and which one judges.
 4. Give it a job:
 
@@ -66,8 +56,6 @@ Only these reach the network, and only when you ask for them:
 - The live-data template `fresh-data-check.mjs` makes one GET request to the URL you give it, to read a timestamp. It sends no headers or body of yours, reads no credentials and runs only against the source your brief names.
 - A run deploys a **preview** when your project already has a deploy setup (Vercel, Netlify, Cloudflare Pages, Firebase or Fly). It uses the login that is already on your machine and never the production flag, unless your brief says "deploy to production" in words. It does not create accounts or paste tokens.
 - On Cursor only, `100x helper setup`, `login` and `run` install `@cursor/sdk` 1.4.2 from npm, with every package it needs pinned the same way, and start helpers on your own Cursor account. You sign in once in the browser, or set `CURSOR_API_KEY` yourself. 100x never prints the key. The helper's task and what it reads go to Cursor. Claude Code users never need these.
-
-One setting is off until you turn it on. `review.command` lets you start the judge as a shell command, set only in your global config, and only when you ask for it. The example for Claude in `skills/100x/references/apps.md` runs `claude -p` with an allow rule (`--allowedTools`) that names what the judge may do: read the project, edit files under `.100x/`, run `100x shots` and `100x text lint`, run a few read-only `git` commands, and run the project's `npm test`, `npm run build` and `npm run lint`. Those three run the project's own scripts with your permissions, and a script can write outside `.100x/`, so use the command judge only on a project you wrote. `Edit(.100x/**)` limits the judge's file tools, not these commands. The rule adds approvals to the ones in your own Claude settings, so a broader rule there still applies. With none, Claude refuses everything else, including the rest of `100x`. No example starts an app with its approvals off. The plugin never writes that setting itself, and it never changes Claude's permission settings.
 
 The `100x` tool has no analytics and no server of its own.
 

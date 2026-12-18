@@ -1,8 +1,8 @@
 {
   "name": "100x-engineer",
   "displayName": "100x Engineer",
-  "icon": "./assets/icon.png",
-  "version": "0.1.8",
+  "icon": "./.claude-plugin/icon.png",
+  "version": "0.1.9",
   "description": "Runs one brief from plan to a reviewed, screenshot-proven prototype with a report: build, polish, a check on the one thing that must not break, and rounds of review by a second model. Needs the separate 100x command line tool.",
   "author": {
     "name": "Dead Internet Studios",

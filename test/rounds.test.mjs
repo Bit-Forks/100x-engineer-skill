@@ -360,6 +360,7 @@ test('with the grind on, the rounds go on after the usual ones until a ship test
   assert.match(run(box, 'brief').out, /Round 2 of 2, whether it is ready to ship\./);
   const no = writeRound(box, { majors: 2, ready: false });
   assert.match(no.out, /\nNot green yet\. Next, `100x brief` for round 3 of 3, whether it is ready to ship\.\n/, 'the judge said no, so a third round is planned');
+  assert.match(no.out.trimEnd().split('\n').at(-1), /^Not green yet\. Next, /, 'the round-status line is the last line, which the grind reads');
   const call = JSON.parse(run(box, 'review-call', '--json').out);
   assert.deepEqual([call.round.slot, call.round.total, call.round.lens, call.round.held, call.round.done], [3, 3, 'ship', 2, false]);
   assert.match(call.delegateTask.task, /Round 3 of 3, whether it is ready to ship\./, 'the judge is told which round it is');

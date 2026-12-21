@@ -169,3 +169,15 @@ test('a run that handed off is listed as stopped for a fresh session, not as sti
   assert.match(page, /Stopped for a fresh session at 2 Build\./);
   box.cleanup();
 });
+
+test('a run whose handoff record is damaged is listed as stopped, not as still being built', () => {
+  const box = sandbox();
+  const root = handedOff(box, 'kana');
+  fs.writeFileSync(path.join(root, '.100x', 'handoff.json'), '{ not json');
+  const result = morning(box);
+  assert.equal(result.code, 0, result.err);
+  assert.match(result.out, /state {2}Stopped\. Its handoff record \.100x\/handoff\.json cannot be trusted\./);
+  assert.doesNotMatch(result.out, /Working\. Last touched/);
+  assert.match(result.out, /Move \.100x\/handoff\.json aside/);
+  box.cleanup();
+});

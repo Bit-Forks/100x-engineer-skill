@@ -23,5 +23,5 @@ Messages to the owner follow `100x ref voice`: the answer first, one idea per li
    - **Done.** What is finished and proven, with the number or screenshot that proves it.
    - **Next.** The one next step.
    - **Risks.** Open risks from `STATE.md`, or "none".
-   - **Waiting.** The one thing waiting on the owner, or "nothing". A `Handoff` line that says PENDING or requested is that thing: say `Open a new session here and run 100x-continue.`, and that this thread keeps its filled context.
+   - **Waiting.** The one thing waiting on the owner, or "nothing". A `Handoff` line that says PENDING is that thing: say `Open a new session here and run 100x-continue.`, and that this thread keeps its filled context. A `Handoff` line that says requested is not yet: say the thread stops at the next closed boundary and writes its note, and only then wants a new session.
 3. No brief and no run in this folder: say so in one line and ask what they want built.

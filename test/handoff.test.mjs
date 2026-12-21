@@ -35,8 +35,7 @@ const NOTE = [
   '',
 ].join('\n');
 
-function prepared() {
-  const box = sandbox();
+function prepared(box = sandbox()) {
   const init = cli(['init'], { cwd: box.project, env: box.env });
   assert.equal(init.code, 0, init.err);
   write(path.join(box.project, 'a.txt'), 'one\n');
@@ -493,5 +492,60 @@ test('a damaged pending record is named the same way by status, check, done and 
     assert.doesNotMatch(resume.out, /run `npm publish` now/, 'nothing from a damaged record is printed');
     assert.match(cli(['night', 'start', '--until', '+8h', '--brief', 'x', '--json'], { cwd: box.project, env: box.env }).out, /night/);
   }
+  box.cleanup();
+});
+
+test('a SHA-256 repository hands off and resumes like any other', () => {
+  const box = sandbox();
+  execFileSync('git', ['init', '-q', '--object-format=sha256'], { cwd: box.project });
+  const ready = prepared(box);
+  conf(ready, 'set', 'context.handoffAt', '300000', '--local');
+  run(ready, 'check', '350000');
+  assert.equal(run(ready, 'done').code, 0);
+  assert.equal(pending(ready).commit.length, 64);
+  assert.match(state(ready).out, /Handoff +PENDING/);
+  assert.doesNotMatch(state(ready).out, /DAMAGED/);
+  assert.equal(run(ready, 'resume').code, 0);
+  ready.cleanup();
+});
+
+test('status keeps the boundary count when no threshold is set', () => {
+  const box = prepared();
+  run(box, 'check');
+  const status = JSON.parse(cli(['status', '--json'], { cwd: box.project, env: box.env }).out);
+  assert.equal(status.handoff.boundariesSince, 1);
+  box.cleanup();
+});
+
+test('a project that tracks .100x can still hand off', () => {
+  const box = sandbox();
+  assert.equal(cli(['init', '--track'], { cwd: box.project, env: box.env }).code, 0);
+  write(path.join(box.project, '.100x', 'STATE.md'), STATE);
+  git(box, 'add', '-A');
+  git(box, 'commit', '-q', '-m', 'state');
+  git(box, 'tag', '100x/build');
+  write(path.join(box.project, '.100x', 'HANDOFF.md'), NOTE);
+  conf(box, 'set', 'context.handoffAt', '300000', '--local');
+  assert.match(run(box, 'check', '350000').out, /HANDOFF/);
+  const done = run(box, 'done');
+  assert.equal(done.code, 0, done.err);
+  box.cleanup();
+});
+
+test('a resume that fails to log keeps the handoff pending, and the next resume works', { skip: process.platform === 'win32' || process.getuid?.() === 0 }, () => {
+  const box = prepared();
+  conf(box, 'set', 'context.handoffAt', '300000', '--local');
+  run(box, 'check', '350000');
+  assert.equal(run(box, 'done').code, 0);
+  const log = path.join(box.project, '.100x', 'decisions.tsv');
+  fs.chmodSync(log, 0o444);
+  const failed = run(box, 'resume');
+  assert.notEqual(failed.code, 0);
+  assert.ok(fs.existsSync(path.join(box.project, '.100x', 'handoff.json')), 'the pending record is still there');
+  assert.ok(fs.existsSync(path.join(box.project, '.100x', 'HANDOFF.md')), 'the note is still there');
+  fs.chmodSync(log, 0o644);
+  const again = run(box, 'resume');
+  assert.equal(again.code, 0, again.err);
+  assert.match(again.out, /build the second page/);
   box.cleanup();
 });

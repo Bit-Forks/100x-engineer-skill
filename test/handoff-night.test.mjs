@@ -138,3 +138,39 @@ test('a handoff child that died before resuming is retried once, then the attemp
   assert.equal(json(box, ['status']).projects[0].state, 'blocked');
   box.cleanup();
 });
+
+test('a fresh child that resumes before the night records it still keys its start by the handoff id', () => {
+  const box = sandbox();
+  start(box);
+  const first = json(box, ['next']);
+  night(box, 'record', first.slug, 'task-1');
+  const project = json(box, ['status']).projects[0];
+  const handOff = (id) => {
+    fs.writeFileSync(path.join(project.dir, 'a.txt'), `${id}\n`);
+    git(project.dir, 'add', '.');
+    git(project.dir, 'commit', '-q', '-m', id);
+    const commit = git(project.dir, 'rev-parse', 'HEAD');
+    fs.writeFileSync(path.join(project.dir, '.100x', 'handoff.json'), JSON.stringify({ id, stage: '2 Build', next: 'build', commit, tag: null, at: '2026-12-21T10:00:00Z', reason: 'threshold' }));
+  };
+  git(project.dir, 'init', '-q');
+  fs.mkdirSync(path.join(project.dir, '.100x'), { recursive: true });
+  for (const [index, id] of ['20261221T100005Z-eeeeeee', '20261221T100006Z-fffffff'].entries()) {
+    handOff(id);
+    assert.equal(json(box, ['next']).handoff.id, id);
+    // The child runs `100x handoff resume` before the parent gets to `night record`.
+    fs.rmSync(path.join(project.dir, '.100x', 'handoff.json'));
+    assert.equal(night(box, 'record', first.slug, `task-${index + 2}`).code, 0);
+    assert.equal(json(box, ['status']).projects[0].attempts, 1, `handoff ${id} is a new handoff, so it costs no attempt`);
+  }
+  box.cleanup();
+});
+
+test('the stored watchdog tick stops at a handoff written after the watchdog was armed', () => {
+  const box = sandbox();
+  start(box);
+  const tick = tickPrompt(json(box, ['status']).projects[0].dir);
+  assert.doesNotMatch(tick, /A HANDOFF IS PENDING/);
+  assert.match(tick, /- The Handoff line says PENDING or DAMAGED\. This thread has stopped for a fresh session\. Do not carry on here/);
+  assert.ok(tick.indexOf('The Handoff line says PENDING') < tick.indexOf('- Run NOT FINISHED'), 'the handoff line comes before the line that carries on');
+  box.cleanup();
+});

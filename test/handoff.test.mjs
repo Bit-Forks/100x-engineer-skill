@@ -549,3 +549,38 @@ test('a resume that fails to log keeps the handoff pending, and the next resume 
   assert.match(again.out, /build the second page/);
   box.cleanup();
 });
+
+test('resume refuses while a watchdog is recorded, so the old thread cannot wake and work beside the new one', () => {
+  const box = prepared();
+  conf(box, 'set', 'context.handoffAt', '300000', '--local');
+  run(box, 'check', '350000');
+  assert.equal(run(box, 'done').code, 0);
+  const record = path.join(box.project, '.100x', 'watchdog.json');
+  fs.writeFileSync(record, JSON.stringify({ scheduledTaskId: 'task-9' }));
+  const refused = run(box, 'resume');
+  assert.equal(refused.code, 1);
+  assert.match(refused.err, /Cannot resume while a watchdog is recorded/);
+  assert.match(refused.err, /100x watchdog clear/);
+  assert.ok(fs.existsSync(path.join(box.project, '.100x', 'handoff.json')), 'nothing was consumed');
+  fs.rmSync(record);
+  assert.equal(run(box, 'resume').code, 0);
+  box.cleanup();
+});
+
+test('a resume whose archive step failed logs once when it is run again', () => {
+  const box = prepared();
+  conf(box, 'set', 'context.handoffAt', '300000', '--local');
+  run(box, 'check', '350000');
+  assert.equal(run(box, 'done').code, 0);
+  const archive = path.join(box.project, '.100x', 'handoffs');
+  fs.rmSync(archive, { recursive: true, force: true });
+  fs.writeFileSync(archive, 'in the way\n');
+  assert.notEqual(run(box, 'resume').code, 0);
+  fs.rmSync(archive);
+  const again = run(box, 'resume');
+  assert.equal(again.code, 0, again.err);
+  const rows = fs.readFileSync(path.join(box.project, '.100x', 'decisions.tsv'), 'utf8').split('\n').filter((line) => line.includes('Resumed handoff'));
+  assert.equal(rows.length, 1);
+  assert.equal(ledger(box).filter((row) => row.kind === 'resume').length, 1);
+  box.cleanup();
+});

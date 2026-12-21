@@ -3,6 +3,7 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { nightChild } from '../lib/night.mjs';
 import { tickPrompt } from '../lib/watchdog.mjs';
 import { cli, sandbox } from './helpers.mjs';
 
@@ -173,4 +174,25 @@ test('the stored watchdog tick stops at a handoff written after the watchdog was
   assert.match(tick, /- The Handoff line says PENDING or DAMAGED\. This thread has stopped for a fresh session\. Do not carry on here/);
   assert.ok(tick.indexOf('The Handoff line says PENDING') < tick.indexOf('- Run NOT FINISHED'), 'the handoff line comes before the line that carries on');
   box.cleanup();
+});
+
+test('a night child is found when the night was started through a symlinked folder', { skip: process.platform === 'win32' }, () => {
+  const box = sandbox();
+  const real = fs.mkdtempSync(path.join(box.env.X100_HOME, '..', 'real-'));
+  const alias = `${real}-link`;
+  fs.symlinkSync(real, alias, 'dir');
+  fs.mkdirSync(path.join(box.env.X100_HOME, 'night'), { recursive: true });
+  const until = new Date(Date.now() + 3600000).toISOString();
+  fs.writeFileSync(path.join(box.env.X100_HOME, 'night', 'n1.json'), JSON.stringify({ id: 'n1', until, projects: [{ dir: alias, state: 'running' }] }));
+  const before = process.env.X100_HOME;
+  process.env.X100_HOME = box.env.X100_HOME;
+  try {
+    assert.equal(nightChild(fs.realpathSync(real)), true, 'the physical path the child sees matches the alias the plan kept');
+  } finally {
+    if (before === undefined) delete process.env.X100_HOME;
+    else process.env.X100_HOME = before;
+    fs.rmSync(alias, { force: true });
+    fs.rmSync(real, { recursive: true, force: true });
+    box.cleanup();
+  }
 });

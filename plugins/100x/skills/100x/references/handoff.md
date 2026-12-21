@@ -19,11 +19,11 @@ Two optional settings, both `null` (off) by default. `100x config get context.ha
 
 Which apps show what: the section "Reading a thread's context use" in `references/apps.md`. In most apps the thread cannot see its own usage at all; use `context.handoffAfter` or an owner request there. `context.handoffAt` is for apps where the thread does get an absolute token count. If it only sees a percentage, do not turn it into tokens; pass no number. Never guess a number: check with no argument, and only `handoffAfter` counts.
 
-`100x handoff check` is the only trigger this tool knows. It appends a reading row to `.100x/handoff-ledger.jsonl` and prints `NO HANDOFF ...` or `HANDOFF ...` with the reason. Run it at **every** boundary, with or without a threshold: the check row is what records that boundary. With nothing set it prints one line and nothing changes.
+`100x handoff check` is the only trigger this tool knows. It appends a reading row to `.100x/handoff-ledger.jsonl` and prints `NO HANDOFF ...` or `HANDOFF ...` with the reason. Run it at **every** boundary except the end of stage 8, when the run is finished and has nothing to hand off, with or without a threshold: the check row is what records that boundary. With nothing set it prints one line and nothing changes.
 
 ## The owner asks for a handoff
 
-The owner can see the context meter even when the thread cannot. When the owner says "hand off", "fresh session" or "context is full", run `100x handoff request` with a short `--note "<why>"`. The next `100x handoff check` at a boundary says HANDOFF with the reason the owner asked for a handoff at the next boundary. Do not stop mid-step. `100x handoff request --cancel` removes the request.
+The owner can see the context meter even when the thread cannot. When the owner says "hand off", "fresh session" or "context is full", run `100x handoff request` with a short `--note "<why>"`. It needs the `.100x` folder, so when the owner says it before `100x init`, run it right after init. The next `100x handoff check` at a boundary says HANDOFF with the reason the owner asked for a handoff at the next boundary. Do not stop mid-step. `100x handoff request --cancel` removes the request.
 
 ## The boundary
 

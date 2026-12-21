@@ -23,6 +23,20 @@ To make it work for a set time, say so: "work for 10 hours", "work for 2 days", 
 
 When you come back, call `/100x-report`. The agent prints the ranking and opens the report page. Each run gets a line on what it is, and a run the judge held back lists the judge's reasons, with what became of each. Runs that have begun and not finished are listed under the ranking, with where each stands and the line that picks it up, and one nobody has touched for 90 minutes is marked idle. A page opened from a file cannot start anything, so there a card copies the command that runs its prototype. The page the agent serves has a Run button. It starts a prototype's dev server, opens it, and has a Stop button. A command line tool has no address to open, so its card still copies the command and says so. If an older gallery server is still running, the same command restarts it so you get the new page, and says what to stop first when a prototype is running in it. If something else already answers at a prototype's address, the card says it did not start the run and opens nothing, and a link opens that address anyway for when you know it is the one. A run whose record is damaged is left out, and the page says how many.
 
+## Long runs and context
+
+A run that fills its context window gets slower and worse before it stops. 100x hands off at a safe point: the end of a stage, a closed judge round, an answered polish pass or a logged fill round. At every such boundary the thread runs `100x handoff check`. With nothing set, it prints one line and the run carries on.
+
+Two settings or one phrase can stop the run at the next boundary:
+
+- `100x config set context.handoffAfter 4 --local` hands off after four boundaries. It needs no reading of the context window.
+- `100x config set context.handoffAt 300000 --local` hands off when the thread passes a real context reading at or above that many tokens. Most apps do not give their model a usable reading, so in most apps this setting cannot fire; what is known per app is in the app reference. Passing no number is normal.
+- Saying "hand off", "fresh session" or "context is full" to the agent runs `100x handoff request` and stops at the next boundary, even mid-stage the thread finishes the current step first. `--cancel` removes the request.
+
+When a handoff fires, the thread writes `.100x/HANDOFF.md` (what changed, the first action, what failed), closes the boundary with `100x handoff done`, and stops. That is a clean stop, not a reset of the thread: open a new session in the same folder and call `/100x-continue` there. Its first step runs `100x handoff resume`, which prints the note, archives it and logs the resume. A night with a night parent opens the fresh child itself. An attended run with a running clock and no night parent does not hand off on a threshold, so overnight work is not stranded; an explicit request still hands off.
+
+At the window, `/100x-report` lists a stopped run as waiting for a fresh session, not as still being built.
+
 ## How 100x talks
 
 Every mode answers in the same short shape: the result on line 1, one idea per line, and one question last with a guess attached. Nothing is dropped to get there. Errors, numbers and commands stay, and anything risky is written out in full. Say `more` and the agent gives that answer in full, or `shorter` and the next ones come at half the length. The final message that `100x finish` prints has the same shape, with the verdict alone on its first line. It ends with one closing line that says which mode ran, who worked and a light, such as `100x-solo: single agent enforced; 80% Sonnet-med, 20% Sonnet-max. green light, self-judged`. The agent writes the middle words, and `100x finish` works out the mode and the light from the run. For a slower talk, one question at a time, call `/100x-adhd`. The rules are in [`skills/100x/references/voice.md`](../skills/100x/references/voice.md).

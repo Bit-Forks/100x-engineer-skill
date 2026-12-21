@@ -167,6 +167,24 @@ test('a second run in the same folder is not finished because the first one was'
   box.cleanup();
 });
 
+test('init --fresh moves the handoff files aside so a new run cannot inherit a handoff', () => {
+  const box = sandbox();
+  earlierRunIn(box);
+  const dir = path.join(box.project, '.100x');
+  write(path.join(dir, 'HANDOFF.md'), 'old note');
+  write(path.join(dir, 'handoff.json'), '{}');
+  write(path.join(dir, 'handoff-request.json'), '{}');
+  write(path.join(dir, 'handoff-ledger.jsonl'), '{}\n');
+  write(path.join(dir, 'handoffs', 'old.md'), 'archived');
+  const info = JSON.parse(cli(['init', '--fresh', '--json'], { cwd: box.project, env: box.env }).out);
+  const moved = path.join(box.project, info.earlier.archivedTo);
+  for (const name of ['HANDOFF.md', 'handoff.json', 'handoff-request.json', 'handoff-ledger.jsonl', 'handoffs/old.md']) {
+    assert.ok(fs.existsSync(path.join(moved, name)), `${name} moved aside`);
+    assert.equal(fs.existsSync(path.join(dir, name)), false, `${name} gone from the new run`);
+  }
+  box.cleanup();
+});
+
 test('init --fresh moves the earlier run\'s stage tags aside, so the new run can use the names, and its report lists only its own', () => {
   const box = sandbox();
   earlierRunIn(box);

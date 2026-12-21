@@ -617,3 +617,16 @@ test('a resume that stopped after it moved the note still prints it from the arc
   assert.equal(fs.existsSync(pending), false);
   box.cleanup();
 });
+
+test('status on a finished run does not say that an owner request will stop the thread', () => {
+  const box = prepared();
+  run(box, 'request');
+  const finishedAt = new Date().toISOString();
+  write(path.join(box.project, '.100x', 'run.json'), JSON.stringify({ id: 'done-run', finishedAt, verdict: 'unreviewed' }));
+  write(path.join(box.project, '.100x', 'finished.json'), JSON.stringify({ runId: 'done-run', finishedAt, verdict: 'unreviewed' }));
+  const said = state(box).out;
+  assert.match(said, /FINISHED/);
+  assert.match(said, /Handoff\s+requested by the owner\. This run is finished, so only a grind that is still going/);
+  assert.doesNotMatch(said, /the thread stops at the next boundary/);
+  box.cleanup();
+});

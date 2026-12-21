@@ -23,7 +23,7 @@ Which apps show what: the section "Reading a thread's context use" in `reference
 
 ## The owner asks for a handoff
 
-The owner can see the context meter even when the thread cannot. When the owner says "hand off", "fresh session" or "context is full", run `100x handoff request` with a short `--note "<why>"`. It needs the `.100x` folder, so when the owner says it before `100x init`, run it right after init. The next `100x handoff check` at a boundary says HANDOFF with the reason the owner asked for a handoff at the next boundary. Do not stop mid-step. `100x handoff request --cancel` removes the request.
+The owner can see the context meter even when the thread cannot. When the owner says "hand off", "fresh session" or "context is full", run `100x handoff request` with a short `--note "<why>"`. It needs the `.100x` folder, so when the owner says it before `100x init`, run it after the last init command: `100x init --fresh` archives an earlier request. The next `100x handoff check` at a boundary says HANDOFF with the reason the owner asked for a handoff at the next boundary. Do not stop mid-step. `100x handoff request --cancel` removes the request.
 
 ## The boundary
 

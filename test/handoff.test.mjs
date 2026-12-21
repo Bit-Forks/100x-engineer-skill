@@ -584,3 +584,36 @@ test('a resume whose archive step failed logs once when it is run again', () => 
   assert.equal(ledger(box).filter((row) => row.kind === 'resume').length, 1);
   box.cleanup();
 });
+
+test('a resume that stopped after it moved the note still prints it from the archive when it is run again', () => {
+  const box = prepared();
+  run(box, 'check');
+  assert.equal(run(box, 'done').code, 0);
+  const pending = path.join(box.project, '.100x', 'handoff.json');
+  const record = fs.readFileSync(pending, 'utf8');
+  const first = run(box, 'resume');
+  assert.equal(first.code, 0, first.err);
+  const resumeRows = () => ledger(box).filter((row) => row.kind === 'resume');
+  const decisions = () => fs.readFileSync(path.join(box.project, '.100x', 'decisions.tsv'), 'utf8').split('\n').filter((line) => line.includes('Resumed handoff'));
+
+  fs.writeFileSync(pending, record);
+  const again = run(box, 'resume');
+  assert.equal(again.code, 0, again.err);
+  assert.equal(again.out, first.out, 'the retry prints the same note and names the same archive');
+  assert.equal(resumeRows().length, 1);
+  assert.equal(decisions().length, 1);
+
+  // HEAD moves before the next retry: the archive keeps its first name, and one new row says the resume is stale.
+  fs.writeFileSync(pending, record);
+  execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.com', 'commit', '-q', '--allow-empty', '-m', 'later work'], { cwd: box.project });
+  const moved = run(box, 'resume');
+  assert.equal(moved.code, 0, moved.err);
+  assert.match(moved.out, /^STALE:/);
+  assert.match(moved.out, /build the second page/);
+  assert.equal(fs.readdirSync(path.join(box.project, '.100x', 'handoffs')).length, 1);
+  assert.deepEqual(resumeRows().map((row) => row.stale), [false, true]);
+  assert.match(decisions().at(-1), /stale note, archived/);
+  assert.equal(decisions().length, 2);
+  assert.equal(fs.existsSync(pending), false);
+  box.cleanup();
+});

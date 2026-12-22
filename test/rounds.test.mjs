@@ -11,10 +11,10 @@ const run = (box, ...args) => cli(args, { cwd: box.project, env: box.env });
 const dot = (box, ...parts) => path.join(box.project, '.100x', ...parts);
 const entry = (slot, lens, { blocker = 0, major = 0, ready = true } = {}) => ({ slot, lens, ready, severities: { blocker, major, minor: 1, nit: 0 } });
 
-test('the lenses run code first, then UI and UX, and the last round is always the ship test', () => {
+test('a short review judges everything in each round, and a longer one runs code first, then UI and UX, then the ship test', () => {
   const plan = (total) => Array.from({ length: total }, (_, i) => lensFor(i + 1, total)).join(' ');
   assert.equal(plan(1), 'ship');
-  assert.equal(plan(2), 'code ship');
+  assert.equal(plan(2), 'ship ship');
   assert.equal(plan(3), 'code product ship');
   assert.equal(plan(4), 'code code product ship');
   assert.equal(plan(5), 'code code product product ship');
@@ -28,6 +28,10 @@ test('a clean round skips the rest of its lens, a dirty one does not', () => {
   assert.equal(nextSlot([entry(1, 'code'), entry(3, 'product'), entry(5, 'ship')], 5), null);
   assert.equal(nextSlot([entry(1, 'code', { ready: false })], 5), 2, 'not ready is never clean');
   assert.equal(nextSlot([entry(1, 'code', { blocker: 1 }), entry(2, 'code', { major: 1 }), entry(3, 'product'), entry(4, 'product'), entry(5, 'ship')], 5), null);
+  assert.equal(nextSlot([entry(1, 'ship')], 2), null, 'a clean first look at everything needs no second');
+  assert.equal(nextSlot([entry(1, 'ship', { major: 1 })], 2), 2);
+  assert.equal(nextSlot([entry(1, 'ship', { ready: false })], 2), 2);
+  assert.equal(nextSlot([entry(1, 'ship', { ready: null })], 2), 2, 'a judge that gave no answer is asked again');
   assert.equal(converged(entry(1, 'code')), true);
   assert.equal(converged(entry(1, 'code', { blocker: 1 })), false);
 });
@@ -123,16 +127,13 @@ test('finish waits for the planned rounds, and a clock with no room for another 
   box.cleanup();
 });
 
-test('a run under lite says it took fewer passes and rounds than the usual, even when lite is set for every project', () => {
+test('a lean run whose first judge says ready to ship is done after one look, and the report calls it whole', () => {
   const box = sandbox();
-  makeProject(box, { run: runJson({ polishPasses: 1 }), rounds: 2 });
-  assert.equal(run(box, 'config', 'preset', 'lite', '--global').code, 0);
-  // The fixture holds one judge round, and the clock has no room for the second, as in the test above.
-  run(box, 'clock', 'set', '+12m');
+  makeProject(box, { run: runJson({ polishPasses: 1 }), rounds: 2, findings: FINDINGS.replace('[major]', '[minor]') });
   const done = run(box, 'finish');
   assert.equal(done.code, 0, done.err + done.out);
-  assert.match(done.out, /Judge rounds: 1 of 2 done \(this project's setting is lower than the usual 5\), .*\nLooked at: /);
-  assert.match(fs.readFileSync(dot(box, 'REPORT.md'), 'utf8'), /1 of 3/, 'the report says one polish pass of the usual three');
+  assert.match(done.out, /Judge rounds: 1 of 1 done, and the last word was ready to ship\nLooked at: whether it is ready to ship\n/);
+  assert.match(fs.readFileSync(dot(box, 'REPORT.md'), 'utf8'), /Polish passes: 1\n/);
   box.cleanup();
 });
 
@@ -353,11 +354,15 @@ test('with the grind on, the rounds go on after the usual ones until a ship test
   const box = sandbox();
   makeProject(box, { rounds: 2, findings: null, triage: null });
   assert.equal(run(box, 'config', 'set', 'review.grind', 'true', '--local').code, 0);
-  assert.match(run(box, 'brief').out, /Round 1 of 2, the code and how it behaves\./);
-  const first = writeRound(box, { ready: true });
-  assert.match(first.out, /Round 1 of 2 closed, the code and how it behaves\. Ready to ship: yes\./);
+  assert.match(run(box, 'brief').out, /Round 1 of 2, whether it is ready to ship\./);
+  const firstBrief = fs.readFileSync(dot(box, 'review', 'brief.md'), 'utf8');
+  assert.match(firstBrief, /What to judge, in this order\. The code and how it behaves[^]*What to judge, in this order\. The UI and UX[^]*Would you ship this/, 'the only judge gets all three lists');
+  assert.match(firstBrief, /Round 1 of 2\. Judge everything, as a user would\./);
+  const first = writeRound(box, { majors: 1, ready: true });
+  assert.match(first.out, /Round 1 of 2 closed, whether it is ready to ship\. Ready to ship: yes\./);
   assert.match(first.out, /\nNext, `100x brief` for round 2 of 2, whether it is ready to ship\.\n/, 'the usual rounds come first, so nothing says it is not green yet');
   assert.match(run(box, 'brief').out, /Round 2 of 2, whether it is ready to ship\./);
+  assert.doesNotMatch(fs.readFileSync(dot(box, 'review', 'brief.md'), 'utf8'), /What to judge, in this order/, 'the second look checks the fixes and does not walk the long lists again');
   const no = writeRound(box, { majors: 2, ready: false });
   assert.match(no.out, /\nNot green yet\. Next, `100x brief` for round 3 of 3, whether it is ready to ship\.\n/, 'the judge said no, so a third round is planned');
   assert.match(no.out.trimEnd().split('\n').at(-1), /^Not green yet\. Next, /, 'the round-status line is the last line, which the grind reads');

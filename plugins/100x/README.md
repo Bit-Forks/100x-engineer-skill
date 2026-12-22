@@ -29,7 +29,8 @@ Each mode is a skill of its own. A word inside your brief never picks a mode, so
 
 | Skill | What it does |
 |---|---|
-| `100x` | The normal run: plan, build, polish, test the one thing that must not break, review. |
+| `100x` | A fix, a feature or an app. It works out the size of the job and shows proof at the end. |
+| `100x-cook` | One sentence in, a finished product out. Keeps fixing until a fresh judge says it is ready to ship. |
 | `100x-mockup` | A first look in about 15 minutes. No review, and it says so. |
 | `100x-overnight` | For when you are leaving. Runs one brief or several for a set time. |
 | `100x-wrapup` | For a deadline. Makes the main path work and hides the rest. |

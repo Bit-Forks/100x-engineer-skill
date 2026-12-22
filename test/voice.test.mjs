@@ -29,7 +29,7 @@ test('the voice guide is printed by `100x ref voice`, and says what the owner ne
 
 test('every skill points at the voice, and the router is the one that names the file', () => {
   const names = ['100x', ...modes()];
-  assert.equal(names.length, 13);
+  assert.equal(names.length, 14);
   for (const name of names) assert.ok(points(name, fs.readFileSync(path.join(SKILLS, name, 'SKILL.md'), 'utf8')), `${name} points at the voice`);
 });
 

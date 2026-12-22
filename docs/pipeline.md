@@ -34,7 +34,7 @@ The last line of what `100x finish` prints is one more line, the closing line. I
 ## The pipeline
 
 <p align="center">
-  <img src="img/diagrams/pipeline.svg" width="720" alt="The eight steps in a full run, with a second model reviewing the work during polish and again before the report.">
+  <img src="img/diagrams/pipeline.svg" width="720" alt="The eight steps in a run, with a second model reviewing the work before the report.">
 </p>
 
 | Stage | Name | What happens |
@@ -42,12 +42,12 @@ The last line of what `100x finish` prints is one more line, the closing line. I
 | 0 | Open | Reads your profile and settings and your global and local agent rules (`CLAUDE.md`, `AGENTS.md`). A rule that forbids something the run needs, such as "never use subagents" against the judge, gets one question when you are here, and the stricter reading, logged, when you are away. Then reads what your brief names and writes the longer prompt you would have written: the rules, the riskiest unknown, the asks with a proof for each claim, the scope, what not to do, the moment and the one thing that must not break. It checks the prompt, sends a short pre-flight and keeps working. |
 | 1 | Core | A fast first build of the riskiest part, scored out of six, with a verdict of ready to ship, fine or needs work, and screenshots as evidence. A needs-work verdict pivots the idea, the mechanic or the visual world, at most twice. If it still needs work after that, the run finishes cheaply and honestly. |
 | 2 | Build | The first full version. Quick test only. |
-| 3 | Depth | The next asks you would probably make, built behind seams. Taste forks become switches. |
-| 4 | Polish | Three passes on look and feel. Each pass is measured with screenshots, and a fresh judge from a different model grades every pass and has to be answered. |
+| 3 | Depth | A normal run lists the next asks you would probably make and builds none of them. A grind and an overnight run build up to five, each behind a seam, and taste forks become switches. |
+| 4 | Polish | One pass on look and feel, measured with screenshots before and after. A grind and an overnight run take three passes, and a fresh judge from a different model grades each one and has to be answered. |
 | 5 | Must not break | The one thing that must not break, tested hard once. Scaling across resolutions for a mobile game, money math for a finance app, fresh-data for a dashboard, asset quality for an art pack. |
-| 6 | Review | A different model judges it in rounds, asked "is this ready to ship, be brutal". The code first, then the UI and UX, last the ship test. Every finding gets an accept, reject or defer with a reason, and each round checks the last one's fixes. |
+| 6 | Review | A different model judges it, asked "is this ready to ship, be brutal". It looks at the code, the UI and UX and the whole. When it finds a blocker or a major problem, or does not say it is ready, a fresh judge looks a second time. With three or more rounds they go one by one: the code, the UI and UX, the ship test. Every finding gets an accept, reject or defer with a reason, and each round checks the last one's fixes. |
 | 7 | Ship | A preview deploy if the project already has one configured. Production never, unless you say so. |
-| 8 | Finish | `100x finish` computes what it can instead of trusting notes. It refuses a hero that is not a real, non-blank PNG screenshot inside the project, a matrix from before the run started or one `100x shots` did not sign, a `ship` with broken findings, a must-not-break check with no output behind it (a `screen-sizes` check needs its signed all-rotate run), polish passes that are not on disk, a mockup that was polished, a prompt section left unwritten, an ask closed without evidence, an untriaged finding, a polish pass or fill round with no judge behind it, and a pitch or verdict reason too long to read on a phone. Then it writes the report and registers the run. |
+| 8 | Finish | `100x finish` computes what it can instead of trusting notes. It refuses a hero that is not a real, non-blank PNG screenshot inside the project, a matrix from before the run started or one `100x shots` did not sign, a `ship` with broken findings, a must-not-break check with no output behind it (a `screen-sizes` check needs its signed all-rotate run), polish passes that are not on disk, a mockup that was polished, a prompt section left unwritten, an ask closed without evidence, an untriaged finding, a fill round, or a polish pass that owes a judge, with none behind it, and a pitch or verdict reason too long to read on a phone. Then it writes the report and registers the run. |
 
 At each stage boundary the thread updates `STATE.md` and runs `100x handoff check`; a closed judge round, an answered polish pass and a logged fill round are boundaries too. With `context.handoffAfter` or `context.handoffAt` set, the check can say HANDOFF: the thread writes `.100x/HANDOFF.md`, runs `100x handoff done` and stops, so a fresh session can pick the work up with `100x-continue`. [Long runs and context](using.md#long-runs-and-context) has the owner's side.
 

@@ -87,33 +87,32 @@ Set up my Claude Code environment. Do each step in order, check before changing 
 
 ## On a small plan
 
-A normal run is built for a lot of budget: three polish passes with a judge each, five judge rounds, and five features built ahead. That is 8 fresh judge looks, and it is why a run takes hours. On a $20 plan, one normal run can use up the allowance of a whole usage window. The lite preset is the same pipeline with less of each:
+A normal run is light by default: one polish pass, then one judge who looks at everything. A second look comes only when the first one was not clean. Nothing is built that you did not ask for.
+
+A grind and an overnight run do more, because you gave them the time: three polish passes with a judge in each, up to five judge rounds and up to five features built ahead. The lite preset keeps those light too:
 
 ```bash
 100x config preset lite --global     # every project. Use --local for one project
 100x config preset standard --global # back to the usual
 ```
 
-| | Usual | Lite |
-|---|---|---|
-| **Made for** | A big budget, or a night away | A $20 plan, or a quick keeper |
-| **Polish passes**, each with a judge | 3: structure, craft, the moment | 1: structure, plus the 3 details a stranger sees first |
-| **Judge rounds** | 5: the code, UI and UX, then ship tests | 2: the code, then the ship test |
-| **Features built ahead** | 5 | 2 |
-| **Fresh judge looks in a run** | 8 | 3 |
-| **Your models** | as you set them | the same |
-| **A judge in every loop** | yes | yes |
-| **The one careful test** of the one thing that must not break | yes | yes |
-| **`100x finish` proof checks** | all | all |
-| **Report and final message** | the plain numbers | say "1 of 3" polish passes and the lower round count |
-| **Tokens** | not measured | not measured |
-| **Set with** | `100x config preset standard` | `100x config preset lite` |
+| | Usual, and lite | Medium | Full |
+|---|---|---|---|
+| **Made for** | Most work | A plan with some room | A night away, or work that has to be great |
+| **Polish passes** | 1 | 2, each with a judge | 3, each with a judge |
+| **Judge rounds**, at most | 2, each over everything | 3: the code, UI and UX, the ship test | 5: the code, UI and UX, the ship test |
+| **Features built ahead**, at most | 0, the likely next asks are listed | 3 | 5 |
+| **Fresh judge looks in a run**, at most | 2 | 5 | 8 |
+| **The one careful test** of the one thing that must not break | yes | yes | yes |
+| **`100x finish` proof checks** | all | all | all |
+| **Tokens** | not measured | not measured | not measured |
+| **Set with** | `100x config preset standard` or `lite` | `100x config preset medium` | `100x config preset full` |
 
-Lite does not touch your models, the judge in every loop, the one careful test of the one thing that must not break, or the checks `100x finish` makes. A lite run is proven as much as a normal one, over less. The report and the final message say `1 of 3` polish passes and a lower round count than usual, so it never reads as a full run.
+A preset does not touch your models, the one careful test or the checks `100x finish` makes. A grind and an overnight run move to full by themselves and keep any of these numbers you set. A grind then adds rounds until a judge says yes, and a fill clock ("for 10 hours") adds rounds with a judge in each, whatever the preset.
 
 What to know:
 
-- **Tokens are not counted for the thread.** 3 judge looks against 8 is a count of looks, not of tokens. `budget.tokens` only adds up helpers started with `100x helper run`, which is Cursor. In Claude Code and Codex the thread's own use is not measured, and nobody has measured a lite run yet.
+- **Tokens are not counted for the thread.** 2 judge looks against 8 is a count of looks, not of tokens. `budget.tokens` only adds up helpers started with `100x helper run`, which is Cursor. In Claude Code and Codex the thread's own use is not measured, and nobody has measured the presets against each other yet.
 - **The quick mode is not the cheap one.** `100x-mockup` is fast and runs no judge, but in the bake-off it used about 6 times the tokens of a plain agent. Use it for a first look, and a plain agent when you only want a page.
 - **A usage limit mid-run is not a failed run.** The state is in `.100x/STATE.md`. When the window resets, call `100x-continue` in the same folder and it picks up at the last true stage.
 - **The judge has to be a different model from the builder.** On one plan, pick the smaller model of the same vendor as judge. With both a Claude and a Codex plan, the other vendor's command line can judge through `review.command`. That route has not come back with a review yet, so run `100x doctor` first. `100x-setup` sorts the models into jobs.
@@ -125,9 +124,10 @@ In Claude Code or the Claude desktop app, `100x-setup` asks which plan you are o
 
 | | Pro | Max | Ultra |
 |---|---|---|---|
-| Usage preset | `lite` | `medium` | `standard` |
-| Polish passes, judge rounds, features built ahead | 1, 2, 2 | 2, 3, 3 | 3, 5, 5 |
-| Fresh judge looks in a run | 3 | 5 | 8 |
+| Usage preset | `lite` | `standard` | `standard` |
+| Polish passes, judge rounds, features built ahead | 1, up to 2, 0 | 1, up to 2, 0 | 1, up to 2, 0 |
+| Fresh judge looks in a run, at most | 2 | 2 | 2 |
+| The same overnight, and in a grind before its extra rounds | 2 | 8 | 8 |
 | Builds | Sonnet, high | Opus, high | Opus, max |
 | Judge, a different model | Opus, medium | Fable, high | Fable, high |
 | Backup judge | none | Sonnet, high | Sonnet, high |
@@ -140,7 +140,7 @@ In Claude Code or the Claude desktop app, `100x-setup` asks which plan you are o
 - **Deploys are not in a plan.** Putting something online stays your call, so the preview and live deploy settings are left as they are.
 - **Pro and the judge.** A judge on Opus uses a lot of the allowance. If a window runs out mid-run, call `100x-continue` after the reset.
 - **Same vendor.** Every judge here is another model from the same vendor. A judge from another vendor is stronger, and needs `review.command`, which has not been proven.
-- **By hand.** `100x config preset lite|medium|standard` sets just the usage part. The table is `100x ref plans`.
+- **By hand.** `100x config preset lite|medium|full|standard` sets just the usage part. The table is `100x ref plans`.
 
 ## Standard setups for OpenAI plans
 
@@ -148,9 +148,10 @@ In Codex, or when you mention OpenAI or ChatGPT, `100x-setup` shows these instea
 
 | | Go or Plus | Pro 100 | Pro 200 or 500 |
 |---|---|---|---|
-| Usage preset | `lite` | `medium` | `standard` |
-| Polish passes, judge rounds, features built ahead | 1, 2, 2 | 2, 3, 3 | 3, 5, 5 |
-| Fresh judge looks in a run | 3 | 5 | 8 |
+| Usage preset | `lite` | `standard` | `standard` |
+| Polish passes, judge rounds, features built ahead | 1, up to 2, 0 | 1, up to 2, 0 | 1, up to 2, 0 |
+| Fresh judge looks in a run, at most | 2 | 2 | 2 |
+| The same overnight, and in a grind before its extra rounds | 2 | 8 | 8 |
 | Builds | Sol, medium | Sol, high | Sol, high |
 | Judge, a different model | Astra, medium | Astra, high | Astra, high |
 | Backup judge | none | none | none |

@@ -10,10 +10,11 @@ Back to the [README](../README.md).
 |---|---|
 | `init` | Scaffold `.100x/` in a project, keep it out of git, detect the stack. |
 | `prompt` | Check the prompt in `project.md`, or print it as one text to paste into another chat. |
+| `proof` | Show that one fix or feature works, and write the receipt. It runs each command itself, compares before and after, and refuses while something failed, a file changed since the last try, or a feature had no second look. |
 | `verify` | Keep the verified properties of the code in a ledger in the project (`verify/ledger.tsv`, tracked by git), run their checks, and say which rule covers a piece of code. |
-| `ref` | Print one of the suite's shared references by name, such as `100x ref apps`. A skill installed on its own reads them this way. |
+| `ref` | Print one of the suite's shared references by name, such as `100x ref apps`. A skill installed on its own reads them this way. Words from a heading print only that part, and `contents` lists the headings. |
 | `install` | Link the skills and bootstrap `~/.100x`, or undo it. `--also <id>` for an app's own folder, `--also all` for every app here, `--project` for a checkout. |
-| `config` | Show or change settings. `config preset lite` or `medium` moves three settings for a smaller plan, `config preset standard` takes them back. |
+| `config` | Show or change settings. `config preset lite`, `medium` or `full` sets how much polish and judging a run gets, `config preset standard` takes it back, and `--keep-mine` leaves the numbers you set. |
 | `log` | Append a decision row, or show recent ones. |
 | `status` | Where the run stands, and whether it is finished. Only `100x finish` marks a run finished. |
 | `handoff` | Record a boundary and an optional context reading, write and gate the handoff note, or resume it in a fresh session. `check [used]`, `request [--note] [--cancel]`, `done`, `resume`, `status`. Off by default; see the `context.handoffAt` and `context.handoffAfter` settings. |

@@ -149,7 +149,7 @@ test('ref prints a shared reference by name, lists them with no name, and refuse
   for (const name of ['apps', 'words', 'finish', 'looks', 'watchdog', 'unattended', 'fill']) assert.match(list.out, new RegExp(`^${name}\\s{2,}\\S`, 'm'));
   const apps = cli(['ref', 'apps']);
   assert.equal(apps.out, fs.readFileSync(path.join(ROOT, 'skills', '100x', 'references', 'apps.md'), 'utf8'));
-  for (const bad of ['../SKILL', 'nope', 'apps.md', 'apps words']) {
+  for (const bad of ['../SKILL', 'nope', 'apps.md', 'nope words']) {
     const refused = cli(['ref', ...bad.split(' ')]);
     assert.equal(refused.code, 1, bad);
     assert.match(refused.err, /No reference called/);
@@ -181,4 +181,24 @@ test('every skill passes the specification\'s own validator, skills-ref', { skip
     assert.equal(run.status, 0, `${name}: ${out}`);
     assert.match(out, /Valid skill/, name);
   }
+});
+
+test('100x ref prints one section by words from its heading, lists the headings, and names them when nothing matches', () => {
+  const sea = cli(['ref', 'looks', 'deep', 'sea']);
+  assert.equal(sea.code, 0, sea.err);
+  assert.match(sea.out, /^## 10\. Deep sea\n/);
+  assert.equal((sea.out.match(/^## /gm) ?? []).length, 1);
+  assert.ok(sea.out.length < cli(['ref', 'looks']).out.length / 5);
+  const heads = cli(['ref', 'kinds', 'contents']).out.trim().split('\n');
+  for (const head of heads) assert.ok(cli(['ref', 'kinds', head]).out.startsWith(`## ${head}\n`), head);
+  assert.ok(heads.includes('screen-sizes') && heads.includes('main-flow'));
+  const none = cli(['ref', 'looks', 'vaporwave']);
+  assert.equal(none.code, 1);
+  assert.match(none.err, /No section of looks has "vaporwave" in its heading\. The sections: How to use it, 1\. Instrument panel,/);
+  // Every section a guide sends the agent to is there.
+  const skills = path.join(ROOT, 'skills');
+  const files = fs.readdirSync(skills, { recursive: true }).filter((file) => file.endsWith('.md'));
+  const asked = new Set(files.flatMap((file) => [...fs.readFileSync(path.join(skills, file), 'utf8').matchAll(/`100x ref ([a-z-]+) ("[^"]+"|[a-z-]+)`/g)].map((m) => `${m[1]} ${m[2].replaceAll('"', '')}`)));
+  assert.ok(asked.size >= 4, [...asked].join(', '));
+  for (const line of asked) assert.equal(cli(['ref', ...line.split(' ')]).code, 0, line);
 });

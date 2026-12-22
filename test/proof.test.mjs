@@ -21,10 +21,11 @@ function sixteenBitPng() {
   return png;
 }
 
-function refused(name, setup, pattern) {
+function refused(name, { full = false, ...setup }, pattern) {
   test(`finish refuses ${name}`, () => {
     const box = sandbox();
     makeProject(box, setup);
+    if (full) cli(['config', 'preset', 'full', '--global'], { cwd: box.project, env: box.env });
     const result = finish(box);
     assert.equal(result.code, 1, result.out);
     assert.match(result.err, pattern);
@@ -58,8 +59,8 @@ refused('a must-not-break check summary with no numbers', { run: runJson({ mustN
 refused('a must-not-break check that claims a result with no output behind it', { run: runJson({ mustNotBreak: check('numbers', 'pass', '12 of 12 cases') }), checkFiles: {} }, /It says pass but there is no output to back it up. Save the check output to \.100x\/must-not-break\/numbers\.txt/);
 refused('a screen-sizes check with no all-rotate screen run behind it, however good its words', { matrix: { matrix: 'all' } }, /the must-not-break check "screen-sizes"\. It says pass but no all-rotate screen run backs it up\. Run `100x shots <url> --label must-not-break --matrix all-rotate --resize-test`/);
 refused('a final matrix that 100x shots did not write', { sealed: false }, /the final matrix was not written by `100x shots`, or it was changed after it was, so it does not count/);
-refused('a run that polished once when the setting asks for three, which a claim of one cannot hide', { run: runJson({ polishPasses: 1 }), polished: 3 }, /this run left 1 polish pass behind and a run takes 3 \(`polish\.passes`\)\. Run the missing 2 passes, each with its judge/);
-refused('a run with no polish passes at all', { run: runJson({ polishPasses: 0 }), polished: 3 }, /this run left no polish passes behind and a run takes 3/);
+refused('a run that polished once when the setting asks for three, which a claim of one cannot hide', { full: true, run: runJson({ polishPasses: 1 }), polished: 3 }, /this run left 1 polish pass behind and a run takes 3 \(`polish\.passes`\)\. Run the missing 2 passes, each with its judge/);
+refused('a run with no polish passes at all', { run: runJson({ polishPasses: 0 }), polished: 3 }, /this run left no polish passes behind and a run takes 1 \(`polish\.passes`\)\. Run the missing 1 pass \(stage 4\)/);
 // A plain clock set for 100 minutes, with this much of it used.
 function clockUsed(box, percent) {
   const total = 100 * 60000;
@@ -70,6 +71,7 @@ function clockUsed(box, percent) {
 test('a run whose clock is 80 percent used finishes with fewer polish passes than the setting, and the report says how many ran', () => {
   const box = sandbox();
   makeProject(box, { run: runJson({ polishPasses: 1 }), polished: 3 });
+  cli(['config', 'preset', 'full', '--global'], { cwd: box.project, env: box.env });
   clockUsed(box, 85);
   const done = finish(box);
   assert.equal(done.code, 0, done.err + done.out);
@@ -81,6 +83,7 @@ test('a run whose clock is 80 percent used finishes with fewer polish passes tha
 test('a run whose clock is half used is still refused for fewer polish passes than the setting', () => {
   const box = sandbox();
   makeProject(box, { run: runJson({ polishPasses: 1 }), polished: 3 });
+  cli(['config', 'preset', 'full', '--global'], { cwd: box.project, env: box.env });
   clockUsed(box, 50);
   const result = finish(box);
   assert.equal(result.code, 1, result.out);
@@ -91,6 +94,7 @@ test('a run whose clock is half used is still refused for fewer polish passes th
 test('a project set to fewer polish passes than the owner usually asks for says so in the report', () => {
   const box = sandbox();
   makeProject(box, { run: runJson({ polishPasses: 1 }), polished: 3 });
+  cli(['config', 'set', 'polish.passes', '3', '--global'], { cwd: box.project, env: box.env });
   assert.equal(cli(['config', 'set', 'polish.passes', '1', '--local'], { cwd: box.project, env: box.env }).code, 0);
   const done = finish(box);
   assert.equal(done.code, 0, done.err + done.out);
@@ -98,7 +102,7 @@ test('a project set to fewer polish passes than the owner usually asks for says 
   box.cleanup();
 });
 
-refused('polish passes nobody ran', { loops: false }, /run\.json says 3 polish passes but \.100x holds none\. A pass leaves its shots in \.100x\/shots\/pass-N and its judge in \.100x\/loops\/pass-N/);
+refused('polish passes nobody ran', { loops: false }, /run\.json says 3 polish passes but \.100x holds none\. A pass leaves its shots in \.100x\/shots\/pass-N, or its notes or judge in \.100x\/loops\/pass-N/);
 refused('a reviewed run with no judge in the decision log', { reviewRow: false }, /a reviewed run has no review row in the decision log/);
 refused('a JPEG hero, which cannot be checked for a blank page', { hero: Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xc0, 0x00, 0x11, 0x08, 0x02, 0x58, 0x03, 0x20, 0x03, 0x01, 0x22, 0x00, 0x02, 0x11, 0x01, 0x03, 0x11, 0x01]), Buffer.alloc(40)]) }, /hero .* is a JPEG\. A hero is a PNG screenshot, because only a PNG can be checked for a blank page/);
 refused('a PNG hero this check cannot read, which could be blank', { hero: sixteenBitPng() }, /is a PNG this check cannot read \(16 bit, interlaced or with a palette\), so it cannot tell a blank page from a real one/);
@@ -229,6 +233,7 @@ test('a finished marker from another run does not count', () => {
 test('a polish pass with no loop judge is refused, and finishes once the judge answered', () => {
   const box = sandbox();
   makeProject(box, { run: runJson({ polishPasses: 1 }), loops: false });
+  cli(['config', 'set', 'polish.judge', 'true', '--local'], { cwd: box.project, env: box.env });
   fs.mkdirSync(path.join(box.project, '.100x', 'shots', 'pass-1'), { recursive: true });
   const refused = finish(box);
   assert.notEqual(refused.code, 0);
@@ -253,7 +258,7 @@ test('a project with a screen needs pictures for every polish pass as well as it
   }
   const refused = finish(box);
   assert.notEqual(refused.code, 0, refused.err + refused.out);
-  assert.match(refused.err + refused.out, /polish pass-1 has a judge folder and no pictures/);
+  assert.match(refused.err + refused.out, /polish pass-1 has a loop folder and no pictures/);
   fs.mkdirSync(path.join(box.project, '.100x', 'shots', 'pass-1'), { recursive: true });
   assert.equal(finish(box).code, 0, 'the pictures are there, so it finishes');
   box.cleanup();
@@ -323,4 +328,20 @@ test('a screen run of a page on this machine, a file in the project, or the addr
     assert.equal(result.code, 0, `${target}: ${result.err}`);
     box.cleanup();
   }
+});
+
+test('a polish pass needs no judge by default, and one that was asked for a judge has to be answered', () => {
+  const box = sandbox();
+  makeProject(box, { run: runJson({ polishPasses: 1 }), loops: false });
+  fs.mkdirSync(path.join(box.project, '.100x', 'shots', 'pass-1'), { recursive: true });
+  const dir = path.join(box.project, '.100x', 'loops', 'pass-1');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'ask.md'), 'Pass 1. Structure.\n');
+  const asked = finish(box);
+  assert.equal(asked.code, 1, asked.out);
+  assert.match(asked.err, /loop pass-1 has no judge/, 'a judge that was asked for is not dropped quietly');
+  fs.rmSync(dir, { recursive: true });
+  const done = finish(box);
+  assert.equal(done.code, 0, done.err + done.out);
+  box.cleanup();
 });

@@ -8,7 +8,10 @@ test('defaults come from the built-in file', () => {
   const box = sandbox();
   const model = cli(['config', 'get', 'review.model'], { cwd: box.project, env: box.env });
   assert.equal(model.out.trim(), 'null', 'no vendor or model is built in, the judge is whatever the owner chose');
-  assert.equal(cli(['config', 'get', 'polish.passes'], { cwd: box.project, env: box.env }).out.trim(), '3');
+  assert.equal(cli(['config', 'get', 'polish.passes'], { cwd: box.project, env: box.env }).out.trim(), '1');
+  assert.equal(cli(['config', 'get', 'polish.judge'], { cwd: box.project, env: box.env }).out.trim(), 'false');
+  assert.equal(cli(['config', 'get', 'review.rounds'], { cwd: box.project, env: box.env }).out.trim(), '2');
+  assert.equal(cli(['config', 'get', 'depth.max'], { cwd: box.project, env: box.env }).out.trim(), '0');
   assert.equal(cli(['config', 'get', 'variants.parallel'], { cwd: box.project, env: box.env }).out.trim(), 'false');
   assert.equal(cli(['config', 'get', 'subagents.atOnce'], { cwd: box.project, env: box.env }).out.trim(), '1');
   assert.equal(cli(['config', 'set', 'subagents.atOnce', '5', '--global'], { cwd: box.project, env: box.env }).code, 0);
@@ -32,9 +35,10 @@ test('a setting that changes who looks at the work, or what runs by itself, says
   cli(['init', '--no-git'], { cwd: box.project, env: box.env });
   const set = (...args) => cli(['config', 'set', ...args], { cwd: box.project, env: box.env });
   assert.match(set('review.command', 'claude -p "$X100_TASK"', '--global').out, /This command runs by itself with your permissions\. Use it on projects you wrote, never on one someone sent you\./);
+  set('review.rounds', '5', '--global');
   assert.match(set('review.rounds', '2', '--local').out, /This project asks for fewer judge rounds than the usual 5\. The report and the final message say so\./);
   assert.doesNotMatch(set('review.rounds', '5', '--local').out, /fewer judge rounds/);
-  assert.match(set('review.rounds', '1', '--global').out, /Every project that does not set its own asks for fewer judge rounds than the usual 5\. The report and the final message of each run say so\./, 'the owner may lower their own setting, and is told it reaches every project');
+  assert.match(set('review.rounds', '1', '--global').out, /Every project that does not set its own asks for fewer judge rounds than the usual 2\. The report and the final message of each run say so\./, 'the owner may lower their own setting, and is told it reaches every project');
   assert.doesNotMatch(set('review.rounds', '3', '--local').out, /fewer judge rounds/, 'more rounds than the owner usually asks for is not a cut');
   assert.doesNotMatch(set('review.rounds', '5', '--global').out, /fewer judge rounds/, 'back to the usual is not a cut');
   assert.match(set('review.enabled', 'false', '--local').out, /Review is off for this project\. The report and the final message say that no judge looked at it\./);
@@ -55,18 +59,18 @@ test('config with no word says in plain words who judges, who builds and how muc
   const first = say();
   assert.equal(first.code, 0, first.err);
   assert.match(first.out, /^Who judges\. Not chosen yet\. Call 100x-setup to pick one\./m);
-  assert.match(first.out, /Up to 5 rounds before it ships\./);
+  assert.match(first.out, /Up to 2 rounds before it ships\./);
   assert.match(first.out, /^Who builds\. The model of the thread you start it in\./m);
-  assert.match(first.out, /^Polish\. 3 passes after the build\./m);
+  assert.match(first.out, /^Polish\. 1 pass after the build\./m);
   assert.match(first.out, /^Report page\. The last 18 hours of finished runs\./m);
   assert.doesNotMatch(first.out, /[{}"]|reasoning_effort|fallbackModel|timeoutMinutes/, 'no JSON and no setting names');
   cli(['config', 'role', 'review', '--model', 'a-model', '--provider', 'some-app', '--global'], { cwd: box.project, env: box.env });
   cli(['config', 'set', 'polish.passes', '1', '--local'], { cwd: box.project, env: box.env });
   const next = say();
-  assert.match(next.out, /^Who judges\. a-model through some-app\. Up to 5 rounds before it ships\./m);
+  assert.match(next.out, /^Who judges\. a-model through some-app\. Up to 2 rounds before it ships\./m);
   assert.match(next.out, /^Polish\. 1 pass after the build\./m);
   cli(['config', 'set', 'review.grind', 'true', '--local'], { cwd: box.project, env: box.env });
-  assert.match(say().out, /^Who judges\. a-model through some-app\. 5 rounds, then more for as long as no judge says it is ready to ship\./m);
+  assert.match(say().out, /^Who judges\. a-model through some-app\. 2 rounds, then more for as long as no judge says it is ready to ship\./m);
   cli(['config', 'set', 'review.grind', 'false', '--local'], { cwd: box.project, env: box.env });
   cli(['config', 'set', 'review.enabled', 'false', '--local'], { cwd: box.project, env: box.env });
   assert.match(say().out, /^Who judges\. Nobody\. Review is off, so the report and the final message say that no judge looked at it\./m);
@@ -113,7 +117,7 @@ test('unset removes a key so the default shows again', () => {
   const box = sandbox();
   cli(['config', 'set', 'polish.passes', '7', '--global'], { cwd: box.project, env: box.env });
   cli(['config', 'unset', 'polish.passes', '--global'], { cwd: box.project, env: box.env });
-  assert.equal(cli(['config', 'get', 'polish.passes'], { cwd: box.project, env: box.env }).out.trim(), '3');
+  assert.equal(cli(['config', 'get', 'polish.passes'], { cwd: box.project, env: box.env }).out.trim(), '1');
   box.cleanup();
 });
 
@@ -364,40 +368,43 @@ test('config target gives a judge or an overnight child only what a helper may u
   box.cleanup();
 });
 
-test('preset lite moves three settings together, standard puts them back, and neither touches anything else', () => {
+test('preset lite writes the usual values down, standard takes them out again, and neither touches anything else', () => {
   const box = sandbox();
   const run = (...args) => cli(args, { cwd: box.project, env: box.env });
   const get = (key) => run('config', 'get', key).out.trim();
-  assert.match(run('config', 'preset').out, /Now\. standard\. About 8 judge calls a run\./);
+  assert.match(run('config', 'preset').out, /Now\. standard\. At most 2 judge calls a run\./);
   run('config', 'set', 'subagents.atOnce', '3', '--global');
   const lite = run('config', 'preset', 'lite', '--global');
   assert.equal(lite.code, 0, lite.err);
-  assert.match(lite.out, /Lite is on for every project that does not set its own\. 1 polish pass, 2 judge rounds, 2 features built ahead\. About 3 judge calls a run and not 8\./);
-  assert.deepEqual([get('polish.passes'), get('review.rounds'), get('depth.max')], ['1', '2', '2']);
+  assert.match(lite.out, /Lite is on for every project that does not set its own\. 1 polish pass, up to 2 judge rounds, no features built ahead\. At most 2 judge calls a run\./);
+  assert.deepEqual([get('polish.passes'), get('polish.judge'), get('review.rounds'), get('depth.max')], ['1', 'false', '2', '0']);
   assert.equal(get('test.budget'), 'after-polish', 'the one careful test stays');
   assert.equal(get('review.enabled'), 'true', 'the judge stays on');
   assert.equal(get('subagents.atOnce'), '3', 'a setting that is not part of the preset is left alone');
-  assert.match(run('config', 'preset').out, /Now\. lite\. About 3 judge calls a run\./);
-  assert.match(run('config').out, /Polish\. 1 pass after the build\. Lite is on, so about 3 judge calls a run\. Tokens the thread itself uses are not counted\./);
+  assert.match(run('config', 'preset').out, /Now\. lite\. At most 2 judge calls a run\./);
+  assert.match(run('config').out, /Polish\. 1 pass after the build\. Lite is on, so at most 2 judge calls a run\. Tokens the thread itself uses are not counted\./);
   assert.equal(run('config', 'validate').out.trim(), 'config ok');
   run('config', 'set', 'polish.passes', '2', '--global');
   assert.match(run('config', 'preset').out, /Now\. custom\./, 'a lite setting changed by hand is no longer lite');
   const standard = run('config', 'preset', 'standard', '--global');
-  assert.match(standard.out, /The usual is back for every project that does not set its own\. 3 polish passes, 5 judge rounds, 5 features built ahead\./);
+  assert.match(standard.out, /The usual is back for every project that does not set its own\. 1 polish pass, up to 2 judge rounds, no features built ahead\./);
   const written = JSON.parse(fs.readFileSync(box.env.X100_HOME + '/config.json', 'utf8'));
   assert.equal(JSON.stringify(written.polish ?? {}) + JSON.stringify(written.review ?? {}) + JSON.stringify(written.depth ?? {}), '{}{}{}', 'standard removes the keys, it does not write the defaults');
   assert.equal(written.subagents.atOnce, 3);
   box.cleanup();
 });
 
-test('preset medium sits between lite and standard, and is told apart from both', () => {
+test('presets medium and full are told apart from lite and standard', () => {
   const box = sandbox();
   const run = (...args) => cli(args, { cwd: box.project, env: box.env });
   const medium = run('config', 'preset', 'medium', '--global');
   assert.equal(medium.code, 0, medium.err);
-  assert.match(medium.out, /Medium is on for every project that does not set its own\. 2 polish passes, 3 judge rounds, 3 features built ahead\. About 5 judge calls a run and not 8\./);
-  assert.match(run('config', 'preset').out, /Now\. medium\. About 5 judge calls a run\./);
-  assert.match(run('config').out, /Medium is on, so about 5 judge calls a run\./);
+  assert.match(medium.out, /Medium is on for every project that does not set its own\. 2 polish passes with a judge in each, up to 3 judge rounds, 3 features built ahead\. At most 5 judge calls a run\./);
+  assert.match(run('config', 'preset').out, /Now\. medium\. At most 5 judge calls a run\./);
+  assert.match(run('config').out, /Medium is on, so at most 5 judge calls a run\./);
+  const full = run('config', 'preset', 'full', '--global');
+  assert.match(full.out, /Full is on for every project that does not set its own\. 3 polish passes with a judge in each, up to 5 judge rounds, 5 features built ahead\. At most 8 judge calls a run\./);
+  assert.match(run('config', 'preset').out, /Now\. full\./);
   assert.equal(run('config', 'validate').out.trim(), 'config ok');
   run('config', 'preset', 'lite', '--global');
   assert.match(run('config', 'preset').out, /Now\. lite\./);
@@ -441,11 +448,34 @@ test('preset works for one project, and a name that is not a preset is refused',
   assert.match(local.out, /Lite is on for this project\./);
   assert.equal(run('config', 'get', 'review.rounds').out.trim(), '2');
   const other = sandbox();
-  assert.equal(cli(['config', 'get', 'review.rounds'], { cwd: other.project, env: other.env }).out.trim(), '5', 'another home is untouched');
+  assert.equal(cli(['config', 'get', 'review.rounds'], { cwd: other.project, env: other.env }).out.trim(), '2');
+  assert.match(cli(['config', 'preset'], { cwd: other.project, env: other.env }).out, /Now\. standard\./, 'another home is untouched');
   other.cleanup();
   const refused = run('config', 'preset', 'tiny', '--local');
   assert.equal(refused.code, 1);
-  assert.match(refused.err, /There is no preset "tiny"\. The presets are lite, medium and standard\./);
+  assert.match(refused.err, /There is no preset "tiny"\. The presets are lite, medium, full and standard\./);
   assert.equal(run('config', 'preset', 'lite').code, 1, 'a scope is required');
+  box.cleanup();
+});
+
+test('--keep-mine raises a run to full and leaves every number the owner chose, in either file', () => {
+  const box = sandbox();
+  cli(['init', '--no-git'], { cwd: box.project, env: box.env });
+  const run = (...args) => cli(args, { cwd: box.project, env: box.env });
+  const get = (key) => run('config', 'get', key).out.trim();
+  const values = () => ['polish.passes', 'polish.judge', 'review.rounds', 'depth.max'].map(get);
+  run('config', 'set', 'polish.passes', '2', '--global');
+  run('config', 'set', 'review.rounds', '4', '--local');
+  const some = run('config', 'preset', 'full', '--local', '--keep-mine');
+  assert.equal(some.code, 0, some.err);
+  assert.match(some.out, /Kept what you had set: polish\.passes, review\.rounds\./);
+  assert.deepEqual(values(), ['2', 'true', '4', '5']);
+  run('config', 'preset', 'standard', '--local');
+  run('config', 'preset', 'lite', '--global');
+  const none = run('config', 'preset', 'full', '--local', '--keep-mine');
+  assert.match(none.out, /Nothing changed for this project\./, 'lite is written down, so a grind or an overnight run stays light');
+  assert.deepEqual(values(), ['1', 'false', '2', '0']);
+  run('config', 'preset', 'full', '--local');
+  assert.deepEqual(values(), ['3', 'true', '5', '5'], 'without the flag the preset is written');
   box.cleanup();
 });

@@ -157,6 +157,7 @@ test('what the tool writes for a solo run says one agent, and the other modes na
   assert.equal(modeName({}), '100x');
   assert.equal(modeName({}, { grind: true }), '100x-grind');
   assert.equal(modeName({}, { overnight: true, grind: true }), '100x-overnight');
+  assert.equal(modeName({}, { cook: true, grind: true }), '100x-cook', 'a cook turns the grind on and is still a cook');
   assert.equal(modeName({ mode: 'solo' }, { overnight: true }), '100x-solo', 'the run says solo before any modifier does');
   assert.equal(modeName(undefined), '100x');
 });

@@ -162,7 +162,8 @@ test('the policy names every skill in the repository, and its ceilings match the
   for (const ceilings of Object.values(POLICY.ceiling)) assert.deepEqual(Object.keys(ceilings).filter((key) => !['ath', 'socket'].includes(key)), [], 'the policy judges only Gen Agent Trust Hub and Socket');
   const live = json('audits-live.json');
   for (const [slug, ceilings] of Object.entries(POLICY.ceiling)) for (const [partner, ceiling] of Object.entries(ceilings)) {
-    const seen = verdictOfEntry(partner, live[slug][partner]);
+    // A skill skills.sh has not seen yet has no recorded audit, which reads as unknown. Once one is recorded, the ceiling has to say what it said.
+    const seen = verdictOfEntry(partner, live[slug]?.[partner]);
     assert.equal(seen, ceiling, `${slug} / ${partner}: the recorded audit says ${seen}, the ceiling says ${ceiling}`);
   }
 });

@@ -20,6 +20,10 @@
       "ath": "pass",
       "socket": "pass"
     },
+    "100x-cook": {
+      "ath": "unknown",
+      "socket": "unknown"
+    },
     "100x-grind": {
       "ath": "pass",
       "socket": "pass"

@@ -14,19 +14,22 @@ const slug = s => s.replace(/^#+ /, '').trim().toLowerCase().replace(/[^\p{L}\p{
 const xml = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const codes = [...english.matchAll(/href="i18n\/README\.([a-z]{2})\.md"/g)].map(m => m[1]);
 const keys = [
-  'tagline', 'problem', 'answer', 'origin', 'nav', 'built', 'dollarflow', 'homeAlt',
+  'tagline', 'problem', 'answer', 'origin', 'nav',
+  'cookHead', 'cookLine', 'cookWhy', 'cookList', 'cookSlot', 'cookLost', 'cookPhone', 'cookFresh', 'cookJudge', 'cookDone',
+  'jobHead', 'jobLine', 'jobTable', 'jobFix', 'jobFeature', 'jobApp', 'receiptHead', 'receiptReal', 'receiptTable', 'receiptRow', 'receiptRules',
+  'versusHead', 'versusTable', 'versusType', 'versusShow', 'versusCheck', 'versusStop', 'versusKeep', 'built', 'dollarflow', 'homeAlt',
   'chartAlt', 'otherProjects', 'productHead', 'gold', 'phantom', 'options', 'skynet', 'boneworks',
-  'start', 'startSetup', 'firstTask', 'example', 'syntax', 'runtime', 'sponsorAlt', 'workflow',
+  'start', 'startSetup', 'firstTask', 'example', 'firstCook', 'syntax', 'runtime', 'sponsorAlt', 'workflow',
   'lastMile', 'report', 'reportAlt', 'ledger', 'verification', 'invariants', 'bill', 'model',
   'why', 'fiction', 'brief', 'split', 'review', 'chart', 'previous', 'memory',
   'evidence', 'sample', 'missed', 'fraction', 'results', 'experiment', 'reproduce', 'original',
-  'copy', 'cost', 'quota', 'lite', 'files', 'permissions', 'providers', 'install',
+  'copy', 'cost', 'quota', 'normalCost', 'lite', 'files', 'permissions', 'providers', 'install',
   'requirements', 'getTool', 'chooseApp', 'pin', 'checksum', 'skillsSite', 'updates', 'setup',
   'plan', 'job', 'repeatExample', 'invoke', 'clone', 'cli', 'uninstall', 'agents',
   'harnesses', 'shared', 'private', 'cloud', 'appTable', 'modes', 'chooseMode', 'modeHead',
-  'run', 'mockup', 'overnight', 'wrapup', 'solo', 'judge', 'grind', 'status',
+  'run', 'cook', 'mockup', 'overnight', 'wrapup', 'solo', 'judge', 'grind', 'status',
   'continue', 'showReport', 'adhd', 'setupMode', 'bakeoff', 'phrases', 'numbers', 'phraseHead',
-  'versions', 'hours', 'rounds', 'agentsMax', 'parsed', 'clock', 'faq', 'resume',
+  'versions', 'hours', 'rounds', 'agentsMax', 'parsed', 'clock', 'faq', 'whyCook', 'resume',
   'oneModel', 'proof', 'settings', 'docs', 'docsHead', 'installDoc', 'harnessDoc', 'usageDoc',
   'verifyDoc', 'pipelineDoc', 'plansDoc', 'settingsDoc', 'cliDoc', 'examplesDoc', 'contributeDoc', 'designDoc',
   'securityDoc', 'contribute', 'issues', 'sponsors', 'funding', 'costs', 'inference', 'testing',
@@ -82,7 +85,7 @@ function validate(code, locale) {
 function altText({ artwork: a, mask }) {
   return {
     '100x': ['100x Engineer Skill', a.headline, a.credit, mask].join(' · '),
-    workflow: ['plan','build','review','report'].map(k => a[k] + ' — ' + a[k+'Note']).join(' · '),
+    cook: ['plan','build','review','report'].map(k => a[k] + ' — ' + a[k+'Note']).join(' · '),
     payment: [a.payment, a.beforeA + ' ' + a.beforeB, 'FAIL  guard:pay', a.fix + ' · pay', a.afterA + ' ' + a.afterB].join(' · '),
     defects: [a.defects, a.original + ' 77 / 95', a.revised + ' 95 / 95', a.same].join(' · '),
     star: a.star,
@@ -95,10 +98,10 @@ function slots(file) {
   const small = file.includes('.sm.');
   switch (file.split('.')[0]) {
     case '100x': return [
-      ['Formal verification for coding agents','headline',small ? 566 : 350],
+      ['One sentence in, finished product out','headline',small ? 566 : 350],
       ['18 months of R&amp;D at Cursor/SpaceXSI','credit',small ? 566 : 345],
     ];
-    case 'workflow': return ['Plan','Decide what to test','Build','Try the risky part','Review','Ask a second model','Report','Show the evidence']
+    case 'cook': return ['List','What a finished app needs','Build','All of it, not a demo','Break','A fresh judge attacks it','Repeat','Until a judge says ship']
       .map((label, i) => [label, artKeys[i+2], small ? 248 : 176]);
     case 'payment': return [
       ['A fractional payment','payment',232], ['Failing','fail',57], ['Passing','pass',57],
@@ -117,7 +120,7 @@ function slots(file) {
 function picture(file, svg, code, a, desc) {
   const remaining = new Map(slots(file).map(([label,key,width]) => [label,{key,width}]));
   const name = file.split('.')[0];
-  const title = { '100x': '100x Engineer Skill', workflow: a.plan + ' → ' + a.report, payment: a.payment, defects: a.defects, star: a.star }[name];
+  const title = { '100x': '100x Engineer Skill', cook: a.plan + ' → ' + a.report, payment: a.payment, defects: a.defects, star: a.star }[name];
   // Use native script shaping. Embedded Latin subsets would leave a fallback
   // font in the middle of a word and repeat font files on every localized card.
   if (name === 'star') {

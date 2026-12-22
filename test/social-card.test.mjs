@@ -34,7 +34,7 @@ test('the card carries the mask, the wordmark, who built it, and the three thing
     'Shows proof that it works, before and after',
   ]);
   const html = page('data:image/png;base64,AA==');
-  for (const word of [CARD.wordmark, CARD.label, CARD.headline, CARD.byline.replace('&', '&amp;'), ...CARD.points]) {
+  for (const word of [CARD.wordmark, CARD.label, CARD.headline, CARD.byline.replaceAll('&', '&amp;'), ...CARD.points]) {
     assert.ok(html.includes(word), `the page draws ${word}`);
   }
   assert.ok(html.includes(CARD.scorecard.label), 'the scorecard badge is drawn');

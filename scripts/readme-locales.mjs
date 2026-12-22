@@ -249,7 +249,7 @@ export function build(check) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--source')) {
     // The words on the cards, by the key they have under "artwork" in a locale file.
-    const artwork = Object.fromEntries([...templates.keys()].flatMap(file => slots(file).map(([label, key]) => [key, label.replace(/<[^>]+>/g, '').replace('&amp;', '&').replace(' · src/cart.mjs', '')])));
+    const artwork = Object.fromEntries([...templates.keys()].flatMap(file => slots(file).map(([label, key]) => [key, label.split(/<[^>]+>/).join('').replaceAll('&amp;', '&').replace(' · src/cart.mjs', '')])));
     console.log(JSON.stringify({source:revision, text:source, artwork, descriptions}, null, 2));
   } else {
     const check = process.argv.includes('--check');

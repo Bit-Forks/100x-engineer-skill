@@ -2,7 +2,7 @@
   "name": "100x-engineer",
   "displayName": "100x Engineer",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.1.10",
+  "version": "0.2.0",
   "description": "Makes your agent finish the job and show proof: a fix with the bug shown before and after, a feature that was used and reviewed, or one sentence cooked into a finished product. Needs the separate 100x command line tool.",
   "author": {
     "name": "Dead Internet Studios",

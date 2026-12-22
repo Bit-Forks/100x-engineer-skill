@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
@@ -132,5 +133,51 @@ test('a project whose folder is gone is left off the list without a word', () =>
   assert.equal(result.code, 0, result.err);
   assert.doesNotMatch(result.out, /In progress/);
   assert.equal(result.err, '');
+  box.cleanup();
+});
+
+// A run that handed off has a pending record and a committed note, which is what a real handoff leaves.
+function handedOff(box, name) {
+  const root = begun(box, name);
+  fs.writeFileSync(path.join(root, 'a.txt'), 'one\n');
+  const sh = (cmd) => {
+    const r = spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...cmd.split(' ')], { cwd: root, encoding: 'utf8' });
+    assert.equal(r.status, 0, r.stderr);
+  };
+  fs.writeFileSync(path.join(root, '.gitignore'), '.100x/\n');
+  sh('init -q'); sh('add .'); sh('commit -q -m first'); sh('tag 100x/build');
+  fs.writeFileSync(path.join(root, '.100x', 'STATE.md'), 'Stage: 2 Build\nNext: build page two\nOpen risks: none yet\n');
+  sh('add -f .100x/STATE.md'); sh('commit -q -m state'); sh('tag 100x/core');
+  fs.writeFileSync(path.join(root, '.100x', 'HANDOFF.md'), 'Stage: 2 Build\nNext: build page two\nOpen risks: none yet\n\n## What changed\nBuilt page one.\n\n## First action\nRun `npm test`.\n\n## Read first\nREADME.md\n\n## Tried and failed\nA fixed table.\n\n## Evidence\n.100x/shots/contact-sheet.png\n');
+  sh('add -f .100x/HANDOFF.md'); sh('commit -q -m note');
+  const check = cli(['handoff', 'check'], { cwd: root, env: box.env });
+  assert.equal(check.code, 0, check.err);
+  const done = cli(['handoff', 'done'], { cwd: root, env: box.env });
+  assert.equal(done.code, 0, done.err);
+  return root;
+}
+
+test('a run that handed off is listed as stopped for a fresh session, not as still being built', () => {
+  const box = sandbox();
+  handedOff(box, 'kana');
+  const result = morning(box);
+  assert.equal(result.code, 0, result.err);
+  assert.match(result.out, /\nIn progress\. 1 run not finished\.\n01 kana\.\n {3}state {2}Stopped for a fresh session at 2 Build\./);
+  assert.doesNotMatch(result.out, /Working\. Last touched/);
+  assert.match(result.out, /go on {2}Open a new clean session in .* and call `100x-continue` there\./);
+  const page = fs.readFileSync(path.join(box.env.X100_HOME, 'morning', 'index.html'), 'utf8');
+  assert.match(page, /Stopped for a fresh session at 2 Build\./);
+  box.cleanup();
+});
+
+test('a run whose handoff record is damaged is listed as stopped, not as still being built', () => {
+  const box = sandbox();
+  const root = handedOff(box, 'kana');
+  fs.writeFileSync(path.join(root, '.100x', 'handoff.json'), '{ not json');
+  const result = morning(box);
+  assert.equal(result.code, 0, result.err);
+  assert.match(result.out, /state {2}Stopped\. Its handoff record \.100x\/handoff\.json cannot be trusted\./);
+  assert.doesNotMatch(result.out, /Working\. Last touched/);
+  assert.match(result.out, /Move \.100x\/handoff\.json aside/);
   box.cleanup();
 });

@@ -16,6 +16,7 @@ Back to the [README](../README.md).
 | `config` | Show or change settings. `config preset lite` or `medium` moves three settings for a smaller plan, `config preset standard` takes them back. |
 | `log` | Append a decision row, or show recent ones. |
 | `status` | Where the run stands, and whether it is finished. Only `100x finish` marks a run finished. |
+| `handoff` | Record a boundary and an optional context reading, write and gate the handoff note, or resume it in a fresh session. `check [used]`, `request [--note] [--cancel]`, `done`, `resume`, `status`. Off by default; see the `context.handoffAt` and `context.handoffAfter` settings. |
 | `run` | Set and push the run facts in `run.json` without hand editing JSON. |
 | `shots` | Screenshot and check a page across resolutions and states. |
 | `port` | Print a free local port for a dev server. |

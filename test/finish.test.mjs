@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
@@ -126,6 +127,25 @@ test('a judge that is the model that built the run is named in the warning, the 
   const page = cli(['morning', '--all'], { env: box.env });
   assert.equal(page.code, 0, page.err + page.out);
   assert.match(fs.readFileSync(path.join(box.home, '.100x', 'morning', 'index.html'), 'utf8'), /The judge was the model that built it/);
+  box.cleanup();
+});
+
+test('finish refuses while a handoff is pending, and does not register the run', () => {
+  const box = sandbox();
+  makeProject(box);
+  const git = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd: box.project, encoding: 'utf8' }).trim();
+  git('init', '-q');
+  git('add', '.');
+  git('commit', '-q', '-m', 'state');
+  const commit = git('rev-parse', 'HEAD');
+  fs.writeFileSync(
+    path.join(box.project, '.100x', 'handoff.json'),
+    JSON.stringify({ id: '20261221T100000Z-abc1234', stage: '2 Build', commit, at: '2026-12-21T10:00:00Z', reason: 'threshold' }),
+  );
+  const done = finish(box);
+  assert.equal(done.code, 1);
+  assert.match(done.err, /A handoff is pending\. Resume it in a fresh session first \(`100x handoff resume`\)\./);
+  assert.equal(cli(['registry', 'list', '--json'], { env: box.env }).out.trim(), '[]');
   box.cleanup();
 });
 

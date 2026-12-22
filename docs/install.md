@@ -28,25 +28,25 @@ Run it again any time. It reports `unchanged` for what is already right. It neve
 
 Each release has one file, `100x-engineer-skill-<version>.tgz`. This page names the SHA-256 of the current one, so you can check it before npm runs anything from it. No clone is needed.
 
-- Version: `0.1.9`
-- SHA-256: `0730affb5119f5bf696e765a4a0abcd9a451b1c35f1484d72712982e834202dd`
+- Version: `0.1.10`
+- SHA-256: `de50a38ee36b0de87109e202bf9058432d2fe096212daf930aed2c3e1f2b4ed4`
 
 On macOS and Linux:
 
 ```bash
-curl -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.1.9/100x-engineer-skill-0.1.9.tgz &&
-echo "0730affb5119f5bf696e765a4a0abcd9a451b1c35f1484d72712982e834202dd  100x-engineer-skill-0.1.9.tgz" | shasum -a 256 -c - &&
-npm install -g ./100x-engineer-skill-0.1.9.tgz &&
+curl -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.1.10/100x-engineer-skill-0.1.10.tgz &&
+echo "de50a38ee36b0de87109e202bf9058432d2fe096212daf930aed2c3e1f2b4ed4  100x-engineer-skill-0.1.10.tgz" | shasum -a 256 -c - &&
+npm install -g ./100x-engineer-skill-0.1.10.tgz &&
 100x install
 ```
 
-The check prints `100x-engineer-skill-0.1.9.tgz: OK`. Each line runs only if the one before it worked, so a wrong checksum stops the chain and nothing is installed. If the check fails, on either system, delete the file and download it again. If it fails a second time, do not run it, and open an issue.
+The check prints `100x-engineer-skill-0.1.10.tgz: OK`. Each line runs only if the one before it worked, so a wrong checksum stops the chain and nothing is installed. If the check fails, on either system, delete the file and download it again. If it fails a second time, do not run it, and open an issue.
 
 On Windows, in PowerShell:
 
 ```powershell
-curl.exe -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.1.9/100x-engineer-skill-0.1.9.tgz
-if ((Get-FileHash .\100x-engineer-skill-0.1.9.tgz -Algorithm SHA256).Hash -eq '0730affb5119f5bf696e765a4a0abcd9a451b1c35f1484d72712982e834202dd') { npm install -g .\100x-engineer-skill-0.1.9.tgz; if ($LASTEXITCODE -eq 0) { 100x install } } else { Write-Error 'The checksum does not match. Nothing was installed.' }
+curl.exe -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.1.10/100x-engineer-skill-0.1.10.tgz
+if ((Get-FileHash .\100x-engineer-skill-0.1.10.tgz -Algorithm SHA256).Hash -eq 'de50a38ee36b0de87109e202bf9058432d2fe096212daf930aed2c3e1f2b4ed4') { npm install -g .\100x-engineer-skill-0.1.10.tgz; if ($LASTEXITCODE -eq 0) { 100x install } } else { Write-Error 'The checksum does not match. Nothing was installed.' }
 ```
 
 The install line puts the tool on your PATH, with the skills inside the package. `100x install` does what the installer above does, from there. To update, install the newer release the same way, with the checksum this page names for it, then run `100x install` again. `npm update -g` does not look for releases, because the package came from a file.

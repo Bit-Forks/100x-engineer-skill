@@ -27,5 +27,6 @@
   "deploy": { "preview": "auto", "prod": "on-say-so", "previewCommand": null },
   "watchdog": { "mode": "schedule", "intervalMinutes": 20 },
   "morning": { "windowHours": 18 },
-  "budget": { "tokens": null }
+  "budget": { "tokens": null },
+  "context": { "handoffAt": null, "handoffAfter": null }
 }

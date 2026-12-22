@@ -71,7 +71,7 @@ Decisions columns. `ts phase decision why evidence result`, tab separated, appen
 
 ## CLI
 
-`100x init|install|config|clock|log|status|run|shots|port|prompt|ref|verify|brief|review-call|review-run|review-verify|helper|solo|triage|eval|report|finish|registry|morning|night|watchdog|upstream|browsers|text|doctor|validate`. Run `100x help` for flags.
+`100x init|install|config|clock|log|status|handoff|run|shots|port|prompt|ref|verify|brief|review-call|review-run|review-verify|helper|solo|triage|eval|report|finish|registry|morning|night|watchdog|upstream|browsers|text|doctor|validate`. Run `100x help` for flags.
 
 ## Guardrails
 
@@ -80,6 +80,13 @@ Decisions columns. `ts phase decision why evidence result`, tab separated, appen
 - Stay inside the project folder and `~/.100x`.
 - No new paid external services unless the project already has the keys.
 - At most one second agent, and only the reviewer, unless the project config says otherwise.
+
+## Context handoff decisions
+
+- **A boundary is a `100x handoff check` row, not a git tag.** Judge rounds and fill rounds close without tagging, so the skill declares the boundary and the row is the record. A check row is keyed by commit, stage and the `decisions.tsv` row count at the check: a round that logs a new row at the same commit (a judge round with nothing to fix, a fill round back at an earlier `100x/best`, a grind ship test with no gain) still counts, and a second check with no new log row is the same boundary.
+- **The owner's request is a trigger; the reading is optional.** Most apps show their model no context count. `100x handoff request` needs none. A damaged request file is still read as a request, so an owner's ask is never lost silently. `context.handoffAt` only fires on a real reading, and `context.handoffAfter` counts declared boundaries.
+- **A threshold does not fire in an unattended run with nobody to open the fresh session.** When `100x clock` is running and this is not a night child, such a trigger prints `NO HANDOFF (unattended: no one would open a fresh session; carry on)` and is logged. An owner request still hands off. Night children are unaffected: their parent opens the fresh session, and the first hand-out for one handoff id costs no attempt.
+- **The pending record is data, not instructions.** `readPending` validates its id, commit and stage; a damaged record is refused by every command, the watchdog tick disarms, and a night parent never hands it out. The resume output carries the same trust line as a watchdog or night child.
 
 ## Build status
 

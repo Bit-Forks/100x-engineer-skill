@@ -32,5 +32,7 @@ Layers, lowest to highest: built-in defaults, `~/.100x/config.json`, `<project>/
 | `watchdog.mode`, `watchdog.intervalMinutes` | `schedule`, `20` | Or `off`. |
 | `morning.windowHours` | `18` | How far back the gallery looks. |
 | `budget.tokens` | none | A cap on the tokens the helpers of one run may use. `100x helper run` writes each helper's tokens to `.100x/helpers.jsonl`, `100x status` adds them up, and no helper starts once the total reaches the cap. |
+| `context.handoffAt` | none | An absolute token count, such as `300000`, for a context handoff. At a stage boundary the thread passes the number its app reports for its own context use to `100x handoff check <used>`; it never estimates. The app owns that reading: in most apps the thread sees none (see the context-use section of `skills/100x/references/apps.md`), so this setting cannot fire there; `context.handoffAfter` or `100x handoff request` are the triggers. Off by default. |
+| `context.handoffAfter` | none | A whole number of completed stage boundaries since the last handoff, counted from the `100x handoff check` rows after the last `done` or `resume`. Needs no app reading. A threshold does not fire while `100x clock` is running without a night parent (there would be nobody to open a fresh session); an owner request still does. Off by default. |
 
 `~/.100x/profile.md` holds how you work and what you reject. Stage 0 reads it on every run. Edit it freely. The installer never overwrites it.

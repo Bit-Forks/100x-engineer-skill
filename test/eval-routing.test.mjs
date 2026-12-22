@@ -212,11 +212,17 @@ test('evals/triggers.json holds, for every skill, at least 3 prompts that call i
   const skills = installedSkills().map((s) => s.name);
   assert.equal(skills.length, fs.readdirSync(path.join(ROOT, 'skills')).filter((n) => fs.existsSync(path.join(ROOT, 'skills', n, 'SKILL.md'))).length);
   const inSet = (set) => data.prompts.filter((p) => p.set === set);
+  // 100x-cook has no holdout prompts yet: nobody but the builder has written any. The owner chose to release without them. Remove it from this list when they exist.
+  const holdoutPending = ['100x-cook'];
   for (const skill of skills) {
     const should = (set) => inSet(set).filter((p) => p.expect === skill && p.near === undefined).length;
     const near = (set) => inSet(set).filter((p) => p.near === skill && p.expect !== skill).length;
     assert.ok(should('tune') >= 3, `${skill} has ${should('tune')} tune prompts that should call it, 3 are needed`);
     assert.ok(near('tune') >= 2, `${skill} has ${near('tune')} tune near-misses, 2 are needed`);
+    if (holdoutPending.includes(skill)) {
+      assert.equal(should('holdout') + near('holdout'), 0, `${skill} has holdout prompts now, take it off the pending list`);
+      continue;
+    }
     assert.ok(should('holdout') >= 2, `${skill} has ${should('holdout')} holdout prompts that should call it, 2 are needed`);
     assert.ok(near('holdout') >= 1, `${skill} has ${near('holdout')} holdout near-misses, 1 is needed`);
   }

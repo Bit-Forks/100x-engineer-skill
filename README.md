@@ -45,7 +45,14 @@ Your agent says it’s done. You click the new button. Nothing happens.
 
 **One sentence, then go do something else**
 
-Most agents stop at the demo. It looks right, then falls over the first time a stranger touches it. `/100x-cook` keeps going. It works out what a finished booking app needs, including the parts you didn’t think to ask for, and builds all of it.
+Most agents stop at the demo. It looks right, then falls over the first time a stranger touches it. `/100x-cook` works out what a finished booking app needs, including the parts you didn’t think to ask for, and builds all of it.
+
+<p align="center">
+  <img src="docs/img/readme/asked.svg" width="400" align="top" alt="What you typed: a booking app, for my barbershop">
+  <img src="docs/img/readme/needed.svg" width="400" align="top" alt="What it also has to handle. Two people, one slot: only one of them gets it. A dropped signal: nothing they typed is lost. Someone else’s bookings: nobody can read or change them. A forgotten password: there’s a way back in. A new customer on a phone: it’s clear what to do first. A fresh copy of the code: the README gets it running">
+</p>
+
+Then a separate judge tries to break it. 100x fixes what the judge finds and brings in a fresh one, round after round, until one says it’s ready to ship.
 
 <p align="center">
   <picture>
@@ -56,16 +63,9 @@ Most agents stop at the demo. It looks right, then falls over the first time a s
   </picture>
 </p>
 
-Before it comes out, it has to survive things like these:
-
-- **Two people book the same slot.** Only one of them gets it
-- **Someone forgets a password, loses signal or taps twice.** Nothing breaks and nothing is lost
-- **A new customer opens it on a phone.** It’s clear what to do first
-- **A stranger follows the README on a fresh copy.** It runs
-
-Then a separate judge tries to break it. 100x fixes what the judge finds and brings in a fresh one, round after round, until one says it’s ready to ship.
-
 **It comes out when it’s ready.** If it gets stuck, it stops and tells you what’s missing instead of calling it finished. Nothing goes live unless you say so. [What “finished” means](skills/100x/references/product.md)
+
+<!-- benchmark: your three apps go here, same prompt with and without 100x. The section to paste is in readme/benchmark.md -->
 
 ## Or give it one job
 
@@ -81,11 +81,15 @@ Then a separate judge tries to break it. 100x fixes what the judge finds and bri
 
 This one is real. We planted a bug in a small test shop and gave a fresh agent that first line.
 
-| Tried | Before | After |
-|---|---|---|
-| Apply SAVE10 to a $49.00 cart | `$53.90` | `$44.10` |
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/receipt.still.svg">
+    <img src="docs/img/readme/receipt.svg" width="400" align="top" alt="A backwards coupon. Failing: SAVE10 took a $49.00 cart to $53.90 (the output lacks &quot;$44.10&quot;). Fix in src/cart.mjs: - sum + (sum * percent) / 100; + sum - (sum * percent) / 100. Passing: SAVE10 takes the same cart to $44.10.">
+  </picture>
+  <img src="docs/img/readme/norules.svg" width="400" align="top" alt="You get no receipt if the bug was never shown, something still fails, or the code changed since">
+</p>
 
-100x runs the commands itself and writes down what happened. You get no receipt if the bug was never shown, if something still fails, or if the code changed after the last try. It also tells you what nobody checked. [Read the whole receipt](docs/examples/fix-receipt.md)
+100x runs the commands itself and writes down what happened. It also tells you what nobody checked. [Read the whole receipt](docs/examples/fix-receipt.md)
 
 ## Your agent, but it finishes
 
@@ -112,17 +116,25 @@ I used 100x to help build [**dollarflow.com**](https://dollarflow.com/), where y
 
 | Product | Built with 100x |
 |---|---|
-| [Gold Trader Desk](https://goldtraderdesk.com/)<br>Gold trading app | Entirely<br>[Screenshot](readme/pictures/shot-goldtraderdesk.jpg) |
-| Phantom<br>Forensic handwriting analysis | In part<br>[Screenshot](readme/pictures/shot-phantom.jpg) |
-| OptionsFlow<br>Real-time options chain | In part<br>[Screenshot](readme/pictures/shot-optionsflow.jpg) |
-| Skynet<br>Project management | In part<br>[Screenshot](readme/pictures/shot-skynet.jpg) |
-| Boneworks<br>Text-to-3D characters | In part<br>[Screenshot](readme/pictures/shot-boneworks.jpg) |
+| [Gold Trader Desk](https://goldtraderdesk.com/)<br>Gold trading app | Entirely<br>[Screenshot](docs/built-with.md#gold-trader-desk) |
+| Phantom<br>Forensic handwriting analysis | In part<br>[Screenshot](docs/built-with.md#phantom) |
+| OptionsFlow<br>Real-time options chain | In part<br>[Screenshot](docs/built-with.md#optionsflow) |
+| Skynet<br>Project management | In part<br>[Screenshot](docs/built-with.md#skynet) |
+| Boneworks<br>Text-to-3D characters | In part<br>[Screenshot](docs/built-with.md#boneworks) |
 
 </details>
 
 ## Quick start
 
-[Install the pinned release](docs/install.md#install-a-pinned-release) for macOS, Linux or Windows. The commands check the download before installing it. Then open your project in your agent and run setup once.
+[Install the pinned release](docs/install.md#install-a-pinned-release) for macOS, Linux or Windows. The commands check the download before installing it. Or paste this into your agent and let it do the work.
+
+```text
+Install 100x and link it for the app you run in. Follow "Install a pinned release" in
+https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md
+Stop if the checksum does not match
+```
+
+Then open your project in your agent and run setup once.
 
 ```text
 /100x-setup
@@ -156,9 +168,7 @@ Codex uses `$100x-setup` and `$100x`. Pi uses `/skill:100x-setup` and `/skill:10
 
 ## What you get
 
-An app run ends with a report. Finishing the last 10% of complex engineering work is often where you spend the most time going back and forth. For example, a chart can look right and still show a crash on a day when nobody lost money.
-
-Open `.100x/REPORT.html` after a run. You can try the feature, inspect the screenshots, see which checks ran and read the reviewer’s objections. The report below uses sample projects.
+You come back to a page you can look at, not a wall of chat. Open `.100x/REPORT.html`, try what was built, look at the screenshots, see which checks ran and read what the reviewer objected to. The report below uses sample projects.
 
 <p align="center">
   <img src="readme/pictures/morning-gallery.jpg" width="840" alt="Sample report gallery showing three project previews, verdicts and how to try each one">
@@ -220,35 +230,6 @@ Asks: 9 of 9 closed
 Report: file:///Users/you/projects/research-app/.100x/REPORT.html
 Next likely asks: Count dividends in the comparison; Show the gap for several stocks in one table
 ```
-
-</details>
-
-## What the tests missed
-
-[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) removed the [whole-number check](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) from our payment example. The tests passed. None tried a fraction.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/payment.still.svg">
-    <img src="docs/img/readme/payment.svg" width="400" align="top" alt="A fractional payment. Failing: Without the whole-number check, the order accepts pay(1.5) (FAIL guard:pay). Fix in pay: - amount &lt; 1; + !Number.isInteger(amount) || amount &lt; 1. Passing: With the check restored, the order refuses pay(1.5).">
-  </picture>
-  <img src="docs/img/readme/defects.svg" width="400" align="top" alt="Planted defects caught. Original checker 77 / 95. Revised checker 95 / 95. Same order example, same set of edits">
-</p>
-
-We tried 95 edits to that example, one at a time. The original checker caught **77 of 95**. We knew which edits it missed when we rewrote the checks. The new checker caught **95 of 95** on the same set. That tells us we closed those gaps. It says nothing about bugs we haven’t tried.
-
-[Read the experiment](docs/verification.md#what-a-pass-can-hide) · [See the regression test](test/property-checker-strength.test.mjs)
-
-<details>
-<summary>Reproduce the failure in a clone<br>&nbsp;</summary>
-
-Run the example as shipped.
-
-```sh
-node skills/100x/assets/property-checker.mjs
-```
-
-Make a copy of that file. In the copy, remove `!Number.isInteger(amount) ||` from the implementation of `pay`, leaving the model alone. Run the copy. Look for `FAIL  guard:pay` and `Steps: pay(1.5)`.
 
 </details>
 
@@ -368,6 +349,27 @@ Add these to your message to change a run. They work with `/100x`, `/100x-cook` 
 Each run starts by listing the phrases it understood, so you can spot a misread.
 
 Give it a clock and it keeps working in rounds until the time is up. Each round looks at the project in a new way, keeps the change if it helped, and rolls it back if it didn't. A fresh second model checks every round.
+
+## What the tests missed
+
+[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) removed the [whole-number check](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) from our payment example. The tests passed. None tried a fraction.
+
+We tried 95 edits to that example, one at a time. The original checker caught **77 of 95**. We knew which edits it missed when we rewrote the checks. The new checker caught **95 of 95** on the same set. That tells us we closed those gaps. It says nothing about bugs we haven’t tried.
+
+[Read the experiment](docs/verification.md#what-a-pass-can-hide) · [See the regression test](test/property-checker-strength.test.mjs)
+
+<details>
+<summary>Reproduce the failure in a clone<br>&nbsp;</summary>
+
+Run the example as shipped.
+
+```sh
+node skills/100x/assets/property-checker.mjs
+```
+
+Make a copy of that file. In the copy, remove `!Number.isInteger(amount) ||` from the implementation of `pay`, leaving the model alone. Run the copy. Look for `FAIL  guard:pay` and `Steps: pay(1.5)`.
+
+</details>
 
 ## FAQ
 

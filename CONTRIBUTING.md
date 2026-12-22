@@ -90,6 +90,7 @@ Edit [readme.spec.json](readme.spec.json). The English README, three local fallb
 
 ```sh
 node ../github-readmes-system/scripts/studio-build.mjs .
+node scripts/readme-tidy.mjs
 node ../github-readmes-system/bin/github-readmes.mjs claims readme.spec.json
 node --test test/readme*.test.mjs
 ```
@@ -98,7 +99,7 @@ Check the small and wide pictures, including reduced motion. Leave final periods
 
 ## Translate the README
 
-Edit the matching JSON file in [readme/locales](readme/locales). Run `node scripts/readme-locales.mjs --source` to see the English text and revision. After reviewing changes, translate the affected entries and update the source hash. Keep command names, inline code and link targets intact. Use repository-relative links and English anchors in the JSON. The build adjusts both for the destination page. The translated pages use the English SVG layouts and localize the lettering, including the still frames.
+Edit the matching JSON file in [readme/locales](readme/locales). Run `node scripts/readme-locales.mjs --source` to see the English text, the words on the cards (`artwork`) and the revision. After reviewing changes, translate the affected entries and update the source hash. Keep command names, inline code and link targets intact. Use repository-relative links and English anchors in the JSON. The build adjusts both for the destination page. The translated pages use the English SVG layouts and localize the lettering, including the still frames.
 
     node scripts/readme-locales.mjs
     node scripts/trust-badges.mjs --check

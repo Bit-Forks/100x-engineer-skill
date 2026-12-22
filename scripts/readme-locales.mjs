@@ -15,28 +15,28 @@ const xml = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('
 const codes = [...english.matchAll(/href="i18n\/README\.([a-z]{2})\.md"/g)].map(m => m[1]);
 const keys = [
   'tagline', 'problem', 'answer', 'origin', 'nav',
-  'cookHead', 'cookLine', 'cookWhy', 'cookList', 'cookSlot', 'cookLost', 'cookPhone', 'cookFresh', 'cookJudge', 'cookDone',
-  'jobHead', 'jobLine', 'jobTable', 'jobFix', 'jobFeature', 'jobApp', 'receiptHead', 'receiptReal', 'receiptTable', 'receiptRow', 'receiptRules',
+  'cookHead', 'cookLine', 'cookWhy', 'cookJudge', 'cookDone',
+  'jobHead', 'jobLine', 'jobTable', 'jobFix', 'jobFeature', 'jobApp', 'receiptHead', 'receiptReal', 'receiptRules',
   'versusHead', 'versusTable', 'versusType', 'versusShow', 'versusCheck', 'versusStop', 'versusKeep', 'built', 'dollarflow', 'homeAlt',
   'chartAlt', 'otherProjects', 'productHead', 'gold', 'phantom', 'options', 'skynet', 'boneworks',
-  'start', 'startSetup', 'firstTask', 'example', 'firstCook', 'syntax', 'runtime', 'sponsorAlt', 'workflow',
-  'lastMile', 'report', 'reportAlt', 'ledger', 'verification', 'invariants', 'bill', 'model',
+  'start', 'startSetup', 'startRun', 'firstTask', 'example', 'firstCook', 'syntax', 'runtime', 'sponsorAlt', 'workflow',
+  'report', 'reportAlt', 'ledger', 'verification', 'invariants', 'bill', 'model',
   'why', 'fiction', 'brief', 'split', 'review', 'chart', 'previous', 'memory',
-  'evidence', 'sample', 'missed', 'fraction', 'results', 'experiment', 'reproduce', 'original',
-  'copy', 'cost', 'quota', 'normalCost', 'lite', 'files', 'permissions', 'providers', 'install',
+  'evidence', 'sample', 'cost', 'quota', 'normalCost', 'lite', 'files', 'permissions', 'providers', 'install',
   'requirements', 'getTool', 'chooseApp', 'pin', 'checksum', 'skillsSite', 'updates', 'setup',
   'plan', 'job', 'repeatExample', 'invoke', 'clone', 'cli', 'uninstall', 'agents',
   'harnesses', 'shared', 'private', 'cloud', 'appTable', 'modes', 'chooseMode', 'modeHead',
   'run', 'cook', 'mockup', 'overnight', 'wrapup', 'solo', 'judge', 'grind', 'status',
   'continue', 'showReport', 'adhd', 'setupMode', 'bakeoff', 'phrases', 'numbers', 'phraseHead',
-  'versions', 'hours', 'rounds', 'agentsMax', 'parsed', 'clock', 'faq', 'whyCook', 'resume',
+  'versions', 'hours', 'rounds', 'agentsMax', 'parsed', 'clock',
+  'missed', 'fraction', 'results', 'experiment', 'reproduce', 'original', 'copy', 'faq', 'whyCook', 'resume',
   'oneModel', 'proof', 'settings', 'docs', 'docsHead', 'installDoc', 'harnessDoc', 'usageDoc',
   'verifyDoc', 'pipelineDoc', 'plansDoc', 'settingsDoc', 'cliDoc', 'examplesDoc', 'contributeDoc', 'designDoc',
   'securityDoc', 'contribute', 'issues', 'sponsors', 'funding', 'costs', 'inference', 'testing',
   'ci', 'maintenance', 'offer', 'banner', 'contact', 'email', 'thanks', 'credits',
   'license',
 ];
-const artKeys = 'headline credit plan planNote build buildNote review reviewNote report reportNote payment fail pass beforeA beforeB fix afterA afterB defects original revised same star'.split(' ');
+const artKeys = 'headline credit plan planNote build buildNote review reviewNote report reportNote asked askedApp askedWho needed slot slotNote signal signalNote privacy privacyNote password passwordNote phone phoneNote fresh freshNote receipt fail pass before fix after norules unseen unseenNote failing failingNote changed changedNote star'.split(' ');
 const source = {};
 const byLine = new Map();
 let fence = false;
@@ -79,15 +79,20 @@ function validate(code, locale) {
   }
   for (const key of ['release','license','stars','security','reviews']) assert.ok(locale.badges[key]?.trim(), code + ' ' + key);
   assert.ok(locale.artwork.credit.includes('18') && locale.artwork.credit.includes('Cursor/SpaceXSI'));
-  assert.ok(locale.artwork.beforeB.includes('pay(1.5)') && locale.artwork.afterB.includes('pay(1.5)'));
+  assert.ok(['SAVE10', '$49.00', '$53.90'].every(s => locale.artwork.before.includes(s)) && ['SAVE10', '$44.10'].every(s => locale.artwork.after.includes(s)));
 }
+
+const needs = ['slot', 'signal', 'privacy', 'password', 'phone', 'fresh'];
+const refusals = ['unseen', 'failing', 'changed'];
 
 function altText({ artwork: a, mask }) {
   return {
     '100x': ['100x Engineer Skill', a.headline, a.credit, mask].join(' · '),
     cook: ['plan','build','review','report'].map(k => a[k] + ' — ' + a[k+'Note']).join(' · '),
-    payment: [a.payment, a.beforeA + ' ' + a.beforeB, 'FAIL  guard:pay', a.fix + ' · pay', a.afterA + ' ' + a.afterB].join(' · '),
-    defects: [a.defects, a.original + ' 77 / 95', a.revised + ' 95 / 95', a.same].join(' · '),
+    asked: [a.asked, a.askedApp, a.askedWho].join(' · '),
+    needed: [a.needed, ...needs.map(k => a[k] + ' — ' + a[k+'Note'])].join(' · '),
+    receipt: [a.receipt, a.before, 'the output lacks "$44.10"', a.fix + ' · src/cart.mjs', a.after].join(' · '),
+    norules: [a.norules, ...refusals.map(k => a[k] + ' — ' + a[k+'Note'])].join(' · '),
     star: a.star,
   };
 }
@@ -103,14 +108,28 @@ function slots(file) {
     ];
     case 'cook': return ['List','What a finished app needs','Build','All of it, not a demo','Break','A fresh judge attacks it','Repeat','Until a judge says ship']
       .map((label, i) => [label, artKeys[i+2], small ? 248 : 176]);
-    case 'payment': return [
-      ['A fractional payment','payment',232], ['Failing','fail',57], ['Passing','pass',57],
-      ['Without the whole-number check, the','beforeA',284], ['order accepts pay(1.5)','beforeB',284],
-      ['Fix · pay','fix',304], ['With the check restored, the order','afterA',284], ['refuses pay(1.5)','afterB',284],
+    case 'asked': return [
+      ['What you typed','asked',348], ['A booking app','askedApp',304], ['For my barbershop','askedWho',304],
+    ];
+    case 'needed': return [
+      ['What it also has to handle','needed',348],
+      ['Two people, one slot','slot',304], ['Only one of them gets it','slotNote',304],
+      ['A dropped signal','signal',304], ['Nothing they typed is lost','signalNote',304],
+      ['Someone else’s bookings','privacy',304], ['Nobody can read or change them','privacyNote',304],
+      ['A forgotten password','password',304], ['There’s a way back in','passwordNote',304],
+      ['A new customer on a phone','phone',304], ['It’s clear what to do first','phoneNote',304],
+      ['A fresh copy of the code','fresh',304], ['The README gets it running','freshNote',304],
+    ];
+    case 'receipt': return [
+      ['A backwards coupon','receipt',232], ['Failing','fail',57], ['Passing','pass',57],
+      ['SAVE10 took a $49.00 cart to $53.90','before',284], ['Fix · src/cart.mjs','fix',304],
+      ['SAVE10 takes the same cart to $44.10','after',284],
     ].filter(([, key]) => key !== 'fail' || !file.includes('.still.'));
-    case 'defects': return [
-      ['Planted defects caught','defects',348], ['Original checker','original',267],
-      ['Revised checker','revised',267], ['Same order example, same set of edits','same',348],
+    case 'norules': return [
+      ['You get no receipt if','norules',348],
+      ['The bug was never shown','unseen',304], ['A fix for a bug nobody saw proves nothing','unseenNote',304],
+      ['Something still fails','failing',304], ['One failing check is enough','failingNote',304],
+      ['The code changed since','changed',304], ['It has to be tried again','changedNote',304],
     ];
     case 'star': return [['<tspan fill="#72C9FF">Star</tspan> this repo to find it again','star',278]];
     default: throw new Error('Untranslated artwork ' + file);
@@ -120,7 +139,7 @@ function slots(file) {
 function picture(file, svg, code, a, desc) {
   const remaining = new Map(slots(file).map(([label,key,width]) => [label,{key,width}]));
   const name = file.split('.')[0];
-  const title = { '100x': '100x Engineer Skill', cook: a.plan + ' → ' + a.report, payment: a.payment, defects: a.defects, star: a.star }[name];
+  const title = { '100x': '100x Engineer Skill', cook: a.plan + ' → ' + a.report, asked: a.asked, needed: a.needed, receipt: a.receipt, norules: a.norules, star: a.star }[name];
   // Use native script shaping. Embedded Latin subsets would leave a fallback
   // font in the middle of a word and repeat font files on every localized card.
   if (name === 'star') {
@@ -137,7 +156,7 @@ function picture(file, svg, code, a, desc) {
       if (!remaining.has(label)) return original;
       const {key, width} = remaining.get(label);
       remaining.delete(label);
-      const text = a[key] + (key === 'fix' ? ' · pay' : '');
+      const text = a[key] + (key === 'fix' ? ' · src/cart.mjs' : '');
       const middle = key === 'star' || attrs.includes('text-anchor="middle"');
       const rtl = code === 'ar';
       let x = Number(attrs.match(/\bx="([^"]+)"/)[1]);
@@ -217,13 +236,21 @@ export function build(check) {
         fs.writeFileSync(dest, content);
       }
     }
+    // A card the English page no longer shows leaves its translated copies behind.
+    const folder = 'docs/img/readme/' + code;
+    for (const name of fs.readdirSync(path.join(root, folder)).filter(name => name.endsWith('.svg') && !templates.has(name))) {
+      changed.push(folder + '/' + name);
+      if (!check) fs.rmSync(path.join(root, folder, name));
+    }
   }
   return changed;
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--source')) {
-    console.log(JSON.stringify({source:revision, text:source, descriptions}, null, 2));
+    // The words on the cards, by the key they have under "artwork" in a locale file.
+    const artwork = Object.fromEntries([...templates.keys()].flatMap(file => slots(file).map(([label, key]) => [key, label.replace(/<[^>]+>/g, '').replace('&amp;', '&').replace(' · src/cart.mjs', '')])));
+    console.log(JSON.stringify({source:revision, text:source, artwork, descriptions}, null, 2));
   } else {
     const check = process.argv.includes('--check');
     const changed = build(check);

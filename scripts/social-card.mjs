@@ -2,7 +2,7 @@
 // beside the result. One picture, 1280 by 640, the size GitHub asks for its social preview:
 //
 //   surface  the social preview, uploaded once in Settings, and kept here so it can be drawn again
-//   rules    four things: the mask on the right, the wordmark and its label, who built it, and what it does in three lines
+//   rules    four things: the mask on the right, the wordmark and its label, what you get, who built it, and what it does in three lines
 //   layout   copy on the left, mark on the right, both on the card's own centre line. A card is read at about half size in a
 //            timeline, so the type is set large and the margins are small. Nothing here is printed
 //   color    the card is a night sky, not a splash screen: near-black with a cold glow behind the mask
@@ -31,15 +31,15 @@ export const CARD = {
   wordmark: '100x',
   label: 'ENGINEER SKILL',
   // The owner writes the company as SpaceXSI. It is not a slip and should not be tidied into SpaceX.
-  byline: '18 months of engineering research and development at Cursor / SpaceXSI',
-  intro: 'A systematic approach to making coding agents reliable',
+  headline: 'One sentence in, finished product out',
+  byline: '18 months of R&D at Cursor / SpaceXSI',
   // The integer OpenSSF Scorecard reports for this repository, from api.scorecard.dev. Pinned rather than fetched:
   // the card has to draw the same bytes on a machine with no network. A drop in the score is an edit here.
   scorecard: { label: 'OpenSSF Scorecard', score: 9 },
   points: [
-    'Automatically formalize requirements into internal invariants',
-    'Eliminate endless back-and-forth with agents',
-    'Solve the last 10% of complex engineering work',
+    'Works out the parts you forgot to ask for',
+    'Keeps fixing until a fresh judge says ship',
+    'Shows proof that it works, before and after',
   ],
 };
 
@@ -69,7 +69,7 @@ export const page = (mask) => ['<!doctype html><meta charset=utf-8><style>',
   '.chip .k{display:inline-flex;align-items:center;gap:10px;padding:11px 17px;background:' + C.sealLabel + ';color:#fff;font:700 18px/1 ' + SANS + '}',
   '.chip svg{width:18px;height:20px;display:block;flex:none}',
   '.chip .v{padding:11px 17px;background:' + C.sealScore + ';color:#fff;font:700 19px/1 ' + SANS + '}',
-  '.who{font:700 34px/1.2 ' + SANS + ';color:' + C.byline + ';margin-top:20px}',
+  '.who{font:700 40px/1.2 ' + SANS + ';color:' + C.byline + ';margin-top:20px}',
   '.what{font:400 27px/1.28 ' + SANS + ';color:' + C.intro + ';margin-top:13px}',
   '.points{list-style:none;margin:24px 0 0;padding:0}',
   '.points li{position:relative;font:400 27px/1.28 ' + SANS + ';color:' + C.point + ';padding-left:32px;margin-bottom:14px}',
@@ -80,8 +80,8 @@ export const page = (mask) => ['<!doctype html><meta charset=utf-8><style>',
   '<div class=copy>',
   '<div class=head><span class=word>' + CARD.wordmark + '</span><span class=label>' + CARD.label + '</span></div>',
   '<div class=chip><span class=k>' + SHIELD + CARD.scorecard.label + '</span><span class=v>' + CARD.scorecard.score + '/10</span></div>',
-  '<div class=who>' + CARD.byline + '</div>',
-  '<div class=what>' + CARD.intro + '</div>',
+  '<div class=who>' + CARD.headline + '</div>',
+  '<div class=what>' + CARD.byline.replace('&', '&amp;') + '</div>',
   '<ul class=points>' + CARD.points.map((t) => '<li>' + t + '</li>').join('') + '</ul>',
   '</div>',
   GRAIN,

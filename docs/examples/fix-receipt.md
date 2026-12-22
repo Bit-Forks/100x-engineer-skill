@@ -8,6 +8,13 @@ We made a tiny shop and planted a bug in it: a 10% coupon on a $49.00 cart was a
 /100x the coupon on the cart page adds money instead of taking it off
 ```
 
+The bug was one sign. This is the fix the agent made in `src/cart.mjs`:
+
+```diff
+-  return Math.round(sum + (sum * percent) / 100);
++  return Math.round(sum - (sum * percent) / 100);
+```
+
 This is the receipt `100x proof done` wrote, as it was saved. `100x` ran every command in it. The run was a test of the instructions, and it is one run on one small project, so it shows what a receipt looks like and not how often a fix works. After it we made the guide for fixes shorter: a fix like this one no longer adds files under `verify/`.
 
 ---

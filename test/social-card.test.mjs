@@ -24,17 +24,17 @@ test('the social preview is the 1280 by 640 PNG GitHub asks for, and small enoug
 test('the card carries the mask, the wordmark, who built it, and the three things it does', () => {
   assert.equal(CARD.wordmark, '100x', 'the name as the README and the command write it');
   assert.equal(CARD.label, 'ENGINEER SKILL');
-  assert.equal(CARD.byline, '18 months of engineering research and development at Cursor / SpaceXSI');
-  assert.equal(CARD.intro, 'A systematic approach to making coding agents reliable');
+  assert.equal(CARD.headline, 'One sentence in, finished product out', 'the same line as the README banner');
+  assert.equal(CARD.byline, '18 months of R&D at Cursor / SpaceXSI');
   // The number is pinned, so a card cannot keep claiming a score the project no longer holds.
   assert.deepEqual(CARD.scorecard, { label: 'OpenSSF Scorecard', score: 9 });
   assert.deepEqual(CARD.points, [
-    'Automatically formalize requirements into internal invariants',
-    'Eliminate endless back-and-forth with agents',
-    'Solve the last 10% of complex engineering work',
+    'Works out the parts you forgot to ask for',
+    'Keeps fixing until a fresh judge says ship',
+    'Shows proof that it works, before and after',
   ]);
   const html = page('data:image/png;base64,AA==');
-  for (const word of [CARD.wordmark, CARD.label, CARD.byline, CARD.intro, ...CARD.points]) {
+  for (const word of [CARD.wordmark, CARD.label, CARD.headline, CARD.byline.replace('&', '&amp;'), ...CARD.points]) {
     assert.ok(html.includes(word), `the page draws ${word}`);
   }
   assert.ok(html.includes(CARD.scorecard.label), 'the scorecard badge is drawn');

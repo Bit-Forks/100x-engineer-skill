@@ -1,4 +1,4 @@
-// The English README defines the two responsive rows. Translations use
+// The English README defines the two buttons and the two rows of tiles. Translations use
 // the same targets, pictures and layout, with their own accessible text.
 // The previous Shields catalogue below is retained for checks of report
 // sources and for migrating older copies. Never write it into a new page.
@@ -96,7 +96,12 @@ const pin = (alt, href, large, small, xs, fallback) => {
   const img = '<img src="' + (fallback || small) + '" alt="' + alt + '">';
   return '<a href="' + href + '" title="' + alt + '"><picture>' + desktop + narrow + mobile + img + '</picture></a>';
 };
+const live = (kind, alt, href) => pin(alt, href, ...['lg', 'sm', 'xs'].map((row) => 'https://deadinternet.com/badges/100x-engineer-skill/' + kind + '.svg?row=' + row));
 export const STUDIO_ROWS = [
+  [
+    live('build', 'Build status of the main branch', 'https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain'),
+    live('sponsor', 'Sponsor 100x on GitHub', 'https://github.com/sponsors/DeadInternetStudios'),
+  ],
   [
     pin('release: ' + pkg.version + ' · beta', 'https://github.com/DeadInternetStudios/100x-engineer-skill/releases',
       'https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm', 'https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=xs', 'docs/img/badges/release.svg'),
@@ -107,8 +112,6 @@ export const STUDIO_ROWS = [
       'https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm', 'https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=xs'),
   ],
   [
-    pin('GitHub Sponsors', 'https://github.com/sponsors/DeadInternetStudios',
-      'https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=sm', 'https://deadinternet.com/badges/100x-engineer-skill/sponsors.svg?row=xs'),
     pin('CodeRabbit reviews', 'https://coderabbit.ai',
       'https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm', 'https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=xs'),
     pin('Security audits by Trust Hub and Socket', 'readme/checks.md',

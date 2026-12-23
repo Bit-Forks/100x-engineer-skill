@@ -44,6 +44,8 @@
   },
   "mask": "밤에 푸른 도시 위에 있는 Guy Fawkes 마스크",
   "badges": {
+    "build": "main 브랜치 빌드 상태",
+    "sponsor": "GitHub에서 100x 후원하기",
     "release": "버전",
     "license": "라이선스",
     "stars": "GitHub 스타 수",

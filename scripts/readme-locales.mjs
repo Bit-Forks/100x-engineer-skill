@@ -77,7 +77,7 @@ function validate(code, locale) {
     const value = locale.artwork[name];
     assert.ok(typeof value === 'string' && value.trim() && !/[\r\n]/.test(value) && !/[.。।]$/u.test(value.trimEnd()), code + ' artwork ' + name);
   }
-  for (const key of ['release','license','stars','security','reviews']) assert.ok(locale.badges[key]?.trim(), code + ' ' + key);
+  for (const key of ['build','sponsor','release','license','stars','security','reviews']) assert.ok(locale.badges[key]?.trim(), code + ' ' + key);
   assert.ok(locale.artwork.credit.includes('18') && locale.artwork.credit.includes('Cursor/SpaceXSI'));
   assert.ok(['SAVE10', '$49.00', '$53.90'].every(s => locale.artwork.before.includes(s)) && ['SAVE10', '$44.10'].every(s => locale.artwork.after.includes(s)));
 }

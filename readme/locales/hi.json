@@ -2,6 +2,8 @@
   "source": "1643fa76886708bb06a135ef41eea8df38b25cc9b87c8eabf5f5cf06d0be40ca",
   "mask": "रात में नीले शहर के ऊपर Guy Fawkes का मुखौटा",
   "badges": {
+    "build": "main शाखा के बिल्ड की स्थिति",
+    "sponsor": "GitHub पर 100x को प्रायोजित करें",
     "release": "संस्करण",
     "license": "लाइसेंस",
     "stars": "GitHub पर स्टार",

@@ -6,7 +6,7 @@ Thanks for helping. Bug reports, fixes, new checks, clearer docs and translation
 
 A security problem is not a bug report. Do not open a public issue for it. [SECURITY.md](SECURITY.md) says how to report it privately.
 
-[Open an issue](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new) and include:
+[Open an issue](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new/choose) and include:
 
 - the line you typed, for example `/100x Let me compare any stock with the S&P 500`
 - your agent and model (Claude Code, Cursor, Codex, Pi, OpenCode, Grok or any other app in [docs/harnesses.md](docs/harnesses.md))
@@ -78,7 +78,7 @@ Two rules no test checks:
 
 ## Be decent
 
-Be kind, stay on the work, and assume good intent. Maintainers may close issues or pull requests that don't follow this.
+Be kind, stay on the work, and assume good intent. The [code of conduct](CODE_OF_CONDUCT.md) says what that means and how to report a problem in private. Maintainers may close issues or pull requests that don't follow it.
 
 ## License
 
@@ -86,7 +86,7 @@ By contributing, you agree that your work is released under the [MIT license](LI
 
 ## Change the English README
 
-Edit [readme.spec.json](readme.spec.json). The English README, three local fallback badges and the SVGs in `docs/img/readme` are generated. All three sizes of the eight badges come from deadinternet.com. Readers without picture support see the checked-in release, Node and license badges. Use a separate local checkout of the studio's `github-readmes-system` project beside this repository. The generator is not distributed through a package registry.
+Edit [readme.spec.json](readme.spec.json). The English README, three local fallback badges and the SVGs in `docs/img/readme` are generated. All three sizes of the two buttons and the eight tiles come from deadinternet.com. Readers without picture support see the checked-in release, Node and license badges. Use a separate local checkout of the studio's `github-readmes-system` project beside this repository. The generator is not distributed through a package registry.
 
 ```sh
 node ../github-readmes-system/scripts/studio-build.mjs .

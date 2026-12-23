@@ -44,6 +44,8 @@
   },
   "mask": "Topeng Guy Fawkes di atas kota biru pada malam hari",
   "badges": {
+    "build": "Status build cabang main",
+    "sponsor": "Sponsori 100x di GitHub",
     "release": "Versi",
     "license": "Lisensi",
     "stars": "Bintang di GitHub",

@@ -208,6 +208,8 @@
   },
   "mask": "Guy Fawkes 面具悬在夜晚的蓝色城市上空",
   "badges": {
+    "build": "main 分支的构建状态",
+    "sponsor": "在 GitHub 上赞助 100x",
     "release": "版本",
     "license": "许可证",
     "stars": "GitHub 星标数",

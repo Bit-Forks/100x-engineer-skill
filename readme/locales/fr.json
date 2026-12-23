@@ -44,6 +44,8 @@
   },
   "mask": "Masque de Guy Fawkes au-dessus d’une ville bleue la nuit",
   "badges": {
+    "build": "État du build de la branche main",
+    "sponsor": "Sponsoriser 100x sur GitHub",
     "release": "Version",
     "license": "Licence",
     "stars": "Étoiles sur GitHub",

@@ -145,6 +145,20 @@ test('a second --also all run changes nothing', () => {
 });
 
 // Rovo Dev CLI became Rovo CLI, which keeps its settings in ~/.rovo and never reads ~/.rovodev/skills.
+test('a legacy Rovo Dev home is detected without creating a new Rovo CLI folder', (t) => {
+  const box = sandbox();
+  t.after(() => box.cleanup());
+  fs.mkdirSync(path.join(box.home, '.rovodev'), { recursive: true });
+  const plain = cli(['install', '--no-unslop', '--no-bin'], { env: box.env });
+  assert.equal(plain.code, 0, plain.err);
+  assert.doesNotMatch(plain.out, /No agent app was found here|--also rovodev/);
+  assert.match(plain.out, /Rovo CLI is on this machine and reads ~\/\.agents\/skills/);
+  const all = cli(['install', '--also', 'all', '--no-unslop', '--no-bin'], { env: box.env });
+  assert.equal(all.code, 0, all.err);
+  assert.equal(fs.existsSync(path.join(box.home, '.rovo')), false);
+  assert.equal(fs.realpathSync(path.join(box.home, '.agents', 'skills', '100x')), fs.realpathSync(path.join(ROOT, 'skills', '100x')));
+});
+
 test('Rovo CLI is found by ~/.rovo, and --also rovodev links ~/.rovo/skills, the folder it reads', () => {
   const box = sandbox();
   fs.mkdirSync(path.join(box.home, '.rovo'), { recursive: true });

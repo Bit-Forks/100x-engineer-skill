@@ -1,5 +1,5 @@
 #!/bin/bash -eu
-# Builds the fuzz targets in fuzz/ for ClusterFuzzLite, which runs them with Jazzer.js. Runs inside the image of .clusterfuzzlite/Dockerfile,
+# Builds the fuzz targets in test/fuzz/ for ClusterFuzzLite, which runs them with Jazzer.js. Runs inside the image of .clusterfuzzlite/Dockerfile,
 # on a copy of the repository, so nothing here changes the repository.
 cd "$SRC/100x-engineer-skill"
 
@@ -16,11 +16,11 @@ program="$OUT/100x-engineer-skill"
 mkdir -p "$program"
 cp -R . "$program"
 
-# Seed inputs. The targets that read a SKILL.md start from the real ones. The others start from the small files in fuzz/seeds/<target>/.
+# Seed inputs. The targets that read a SKILL.md start from the real ones. The others start from the small files in test/fuzz/seeds/<target>/.
 skills="$(mktemp -d)"
 for skill in skills/*/SKILL.md; do cp "$skill" "$skills/$(basename "$(dirname "$skill")")"; done
 
-for target in fuzz/fuzz_*.js; do
+for target in test/fuzz/fuzz_*.js; do
   name="$(basename "$target" .js)"
   # The word LLVMFuzzerTestOneInput is how the build check knows this script is a fuzz target.
   cat > "$OUT/$name" <<WRAPPER
@@ -32,6 +32,6 @@ WRAPPER
   chmod +x "$OUT/$name"
   case "$name" in
     fuzz_skill_frontmatter | fuzz_skill_lint) (cd "$skills" && zip -q "$OUT/${name}_seed_corpus.zip" ./*) ;;
-    *) if [[ -d "fuzz/seeds/$name" ]]; then (cd "fuzz/seeds/$name" && zip -q "$OUT/${name}_seed_corpus.zip" ./*); fi ;;
+    *) if [[ -d "test/fuzz/seeds/$name" ]]; then (cd "test/fuzz/seeds/$name" && zip -q "$OUT/${name}_seed_corpus.zip" ./*); fi ;;
   esac
 done

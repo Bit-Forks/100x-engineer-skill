@@ -2,7 +2,7 @@
 // Copy the skill folder of unslop-text into vendor/ and pin the commit it came from.
 //   node scripts/vendor-companions.mjs                      from the checkout next to this repository
 //   node scripts/vendor-companions.mjs --text ~/code/unslop-text
-//   node scripts/vendor-companions.mjs --check              say whether vendor/ still matches companions.json
+//   node scripts/vendor-companions.mjs --check              say whether vendor/ still matches vendor/companions.json
 // A checkout with uncommitted changes in its skill folder is refused, so a pin always names real code. --allow-dirty overrides.
 import path from 'node:path';
 import { parseArgs } from 'node:util';

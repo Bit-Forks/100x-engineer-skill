@@ -9,7 +9,7 @@ import { ROOT } from './helpers.mjs';
 // "Sponsors wanted" in the same language, which says what the money pays for, what a sponsor gets, and where to write.
 const EMAIL = 'numbers@deadinternet.com';
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
-const TRANSLATIONS = fs.readdirSync(path.join(ROOT, 'i18n')).filter((name) => /^README\.[a-z]{2}\.md$/.test(name)).sort();
+const TRANSLATIONS = fs.readdirSync(path.join(ROOT, 'docs/i18n')).filter((name) => /^README\.[a-z]{2}\.md$/.test(name)).sort();
 const CARDS = JSON.parse(read('scripts/readme-banners.i18n.json'));
 const pngSize = (file) => {
   const head = fs.readFileSync(path.join(ROOT, file)).subarray(0, 24);
@@ -49,12 +49,12 @@ test('each translation shows its own sponsor banner above its language links, an
   assert.equal(TRANSLATIONS.length, 19);
   for (const name of TRANSLATIONS) {
     const code = name.split('.')[1];
-    const { lines, links, at } = bannerOf(read(`i18n/${name}`));
+    const { lines, links, at } = bannerOf(read(`docs/i18n/${name}`));
     assert.ok(links > 0 && at > 0, `${name} has the language links and the banner`);
     assert.equal(at, links - 3, `${name}: the banner is the paragraph just above the language links`);
     assert.equal(lines[at - 1], '<p align="center">', name);
     assert.equal(lines[at + 1], '</p>', name);
-    assert.match(lines[at], new RegExp(`^ {2}<a href="#[^"]+"><img src="\\.\\./docs/img/banners/${code}/sponsors\\.png" width="760" alt="[^"]+"></a>$`), name);
+    assert.match(lines[at], new RegExp(`^ {2}<a href="#[^"]+"><img src="\\.\\./img/banners/${code}/sponsors\\.png" width="760" alt="[^"]+"></a>$`), name);
     const heading = lines.filter(line => line.startsWith('## ')).at(-2);
     const slug = heading.slice(3).toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
     assert.ok(lines[at].includes('href="#' + slug + '"'), name);

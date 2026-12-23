@@ -5,7 +5,7 @@ FROM gcr.io/oss-fuzz-base/base-builder-javascript@sha256:41161b7ec9c5428d3c4a90c
 COPY lib $SRC/100x-engineer-skill/lib
 COPY scripts $SRC/100x-engineer-skill/scripts
 COPY skills $SRC/100x-engineer-skill/skills
-COPY fuzz $SRC/100x-engineer-skill/fuzz
+COPY test/fuzz $SRC/100x-engineer-skill/test/fuzz
 COPY .clusterfuzzlite $SRC/100x-engineer-skill/.clusterfuzzlite
 COPY package.json $SRC/100x-engineer-skill/package.json
 COPY .github/scorecard-policy.json .github/skills-audit-policy.json $SRC/100x-engineer-skill/.github/

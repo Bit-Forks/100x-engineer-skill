@@ -45,4 +45,4 @@ SOFTWARE.
 
 ## unslop-text
 
-It is the owner's own project (MIT), in its own repository. A pinned copy of the folder it publishes as a skill ships in `vendor/`, unmodified, and `companions.json` records the commit. The pinned folder holds the skill only, so it carries no license file of its own. The MIT License of that project covers its folder here, as the MIT License of this repository covers the rest. Change it in its own repository, then run `node scripts/vendor-companions.mjs`.
+It is the owner's own project (MIT), in its own repository. A pinned copy of the folder it publishes as a skill ships in `vendor/`, unmodified, and `vendor/companions.json` records the commit. The pinned folder holds the skill only, so it carries no license file of its own. The MIT License of that project covers its folder here, as the MIT License of this repository covers the rest. Change it in its own repository, then run `node scripts/vendor-companions.mjs`.

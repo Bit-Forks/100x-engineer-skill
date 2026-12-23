@@ -7,10 +7,10 @@ import test from 'node:test';
 import { pathToFileURL } from 'node:url';
 import { ROOT } from './helpers.mjs';
 
-// The fuzz targets in fuzz/ run under ClusterFuzzLite, which this suite cannot start. What it can do is call each target the way the fuzzer does,
+// The fuzz targets in test/fuzz/ run under ClusterFuzzLite, which this suite cannot start. What it can do is call each target the way the fuzzer does,
 // on the inputs the fuzzer starts from and on the inputs that once made a target fail, so a target that no longer loads, or a bug that comes
 // back, shows up here and not only in a weekly run.
-const FUZZ = path.join(ROOT, 'fuzz');
+const FUZZ = path.join(ROOT, 'test/fuzz');
 const targets = fs.readdirSync(FUZZ).filter((name) => /^fuzz_[a-z_]+\.js$/.test(name)).map((name) => name.replace(/\.js$/, ''));
 const READS_SKILLS = ['fuzz_skill_frontmatter', 'fuzz_skill_lint'];
 
@@ -31,10 +31,10 @@ const seedsOf = (name) => {
 test('the fuzz targets are the ones the build script and the seeds expect', () => {
   assert.deepEqual(targets, ['fuzz_deadline', 'fuzz_helper_starts', 'fuzz_ready_line', 'fuzz_review_output', 'fuzz_skill_frontmatter', 'fuzz_skill_lint', 'fuzz_trust_gates']);
   const seedFolders = fs.readdirSync(path.join(FUZZ, 'seeds'));
-  for (const folder of seedFolders) assert.ok(targets.includes(folder), `fuzz/seeds/${folder} has no target`);
+  for (const folder of seedFolders) assert.ok(targets.includes(folder), `test/fuzz/seeds/${folder} has no target`);
   for (const name of targets) assert.ok(READS_SKILLS.includes(name) || seedFolders.includes(name), `${name} has no seed folder, and a target that starts from nothing finds little`);
   const build = fs.readFileSync(path.join(ROOT, '.clusterfuzzlite', 'build.sh'), 'utf8');
-  assert.match(build, /for target in fuzz\/fuzz_\*\.js/);
+  assert.match(build, /for target in test\/fuzz\/fuzz_\*\.js/);
   assert.match(build, /npm ci --ignore-scripts\)/, 'Jazzer.js is installed from the lock file, so every package is pinned by hash, and no install script runs');
   assert.doesNotMatch(build, /npm install|npm ci\)/);
   // Windows has no execute bit on a file, so what counts is the mode git records, which is what a Linux checkout gets.
@@ -76,9 +76,9 @@ const RUN_FROM_COPY = `
 const fs = await import('node:fs');
 const path = await import('node:path');
 const [name, ...extra] = process.argv.slice(1);
-const { fuzz } = await import('./fuzz/' + name + '.js');
+const { fuzz } = await import('./test/fuzz/' + name + '.js');
 const inputs = [];
-for (const dir of ['fuzz/seeds/' + name, ...extra]) {
+for (const dir of ['test/fuzz/seeds/' + name, ...extra]) {
   if (fs.existsSync(dir)) for (const file of fs.readdirSync(dir)) inputs.push(path.join(dir, file));
 }
 for (const skill of extra.includes('skills') ? fs.readdirSync('skills') : []) inputs.push(path.join('skills', skill, 'SKILL.md'));

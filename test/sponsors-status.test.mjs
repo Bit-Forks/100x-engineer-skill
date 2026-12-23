@@ -68,7 +68,7 @@ test('all 20 pages link one sponsor button to GitHub Sponsors, beside the build 
     assert.ok(sponsors.startsWith('<a href="' + SPONSORS + '"'));
     assert.ok(sponsors.includes('/sponsor.svg?row=lg"') && sponsors.includes('/sponsor.svg?row=sm"'));
     const code = file.match(/README\.([a-z]{2})\.md$/)?.[1];
-    const name = code ? JSON.parse(fs.readFileSync(path.join(ROOT, 'readme/locales', code + '.json'), 'utf8')).badges.sponsor : 'Sponsor 100x on GitHub';
+    const name = code ? JSON.parse(fs.readFileSync(path.join(ROOT, 'docs/readme/locales', code + '.json'), 'utf8')).badges.sponsor : 'Sponsor 100x on GitHub';
     assert.equal(text.split('alt="' + name + '"').length, 2, file);
     if (code) assert.ok(!text.includes('Build status of the main branch') && !text.includes('Sponsor 100x on GitHub'), file + ' names the buttons in its own language');
     assert.equal(text.split('href="' + SPONSORS + '"').length, 2);

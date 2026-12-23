@@ -48,10 +48,10 @@ export function problems(markdown, root, from = root) {
 test('every local link and picture in the README resolves, and every #anchor names a heading', () => {
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   assert.ok(localTargets(readme).length > 20, 'the README has its pictures and links');
-  // The language row links translations that are written before the repo goes public. While there is no i18n/ folder at all, they are
+  // The language row links translations that are written before the repo goes public. While there is no docs/i18n/ folder at all, they are
   // the only links allowed to be missing. Once the folder exists, or with README_PUBLISH=1 (the check before a push), every one must.
-  const waiting = !fs.existsSync(path.join(ROOT, 'i18n')) && process.env.README_PUBLISH !== '1';
-  const left = problems(readme, ROOT).filter((p) => !(waiting && /^missing i18n\/README\.[a-z-]+\.md$/.test(p)));
+  const waiting = !fs.existsSync(path.join(ROOT, 'docs/i18n')) && process.env.README_PUBLISH !== '1';
+  const left = problems(readme, ROOT).filter((p) => !(waiting && /^missing docs\/i18n\/README\.[a-z-]+\.md$/.test(p)));
   assert.deepEqual(left, []);
 });
 
@@ -89,12 +89,12 @@ test('every picture tag in the README is well formed, so a quote inside alt text
 });
 
 test('every translated README links and shows only things that exist, and links back to the English one', () => {
-  const dir = path.join(ROOT, 'i18n');
+  const dir = path.join(ROOT, 'docs/i18n');
   const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((name) => /^README\.[a-z-]+\.md$/.test(name)) : [];
   for (const name of files) {
     const text = fs.readFileSync(path.join(dir, name), 'utf8');
     assert.deepEqual(problems(text, ROOT, dir), [], name);
-    assert.ok(text.includes('href="../README.md"'), `${name} links back to the English README`);
+    assert.ok(text.includes('href="../../README.md"'), `${name} links back to the English README`);
     const tags = text.match(/<img\b[^>]*>/g) ?? [];
     assert.deepEqual(tags.filter((tag) => !/^<img(\s+[\w-]+="[^"]*")+\s*\/?>$/.test(tag)), [], `${name} has a malformed picture tag`);
   }

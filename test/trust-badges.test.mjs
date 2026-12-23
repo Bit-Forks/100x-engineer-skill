@@ -16,7 +16,7 @@ test('two buttons and two rows under the English title preserve the reports and 
   const text = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const reports = fs.readFileSync(path.join(ROOT, 'readme/checks.md'), 'utf8');
   assert.ok(studioHolds(text, reports), 'check the studio sources, links and layout in readme.spec.json');
-  assert.deepEqual(STUDIO_ROWS.map((row) => row.length), [2, 4, 4]);
+  assert.deepEqual(STUDIO_ROWS.map((row) => row.length), [2, 4, 3]);
   for (const { markdown } of rowOf('security')) {
     const href = markdown.slice(markdown.lastIndexOf('](') + 2, -1);
     assert.ok(text.includes('href="' + href + '"') || REPORT_LINKS.includes(href), href);

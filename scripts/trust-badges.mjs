@@ -118,7 +118,6 @@ export const STUDIO_ROWS = [
       'https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm', 'https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=xs'),
     pin('OpenSSF Scorecard', 'https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill',
       'https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm', 'https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=xs'),
-    live('covenant', 'Contributor Covenant 3.0 code of conduct', 'CODE_OF_CONDUCT.md'),
   ],
 ];
 

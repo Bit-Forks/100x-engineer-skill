@@ -14,7 +14,7 @@ test('the flagless install links every skill, says how to call it, changes nothi
   const first = install(box);
   assert.equal(first.code, 0, first.err);
   const linked = fs.readdirSync(skills(box)).filter((name) => fs.existsSync(path.join(skills(box), name, 'SKILL.md')));
-  assert.equal(linked.length, 13, 'every skill in this suite is linked, and none of them is a stray file');
+  assert.equal(linked.length, 14, 'every skill in this suite is linked, and none of them is a stray file');
   assert.match(first.out, /^Installed\. Call the 100x skill with a brief in a new thread/m, 'the line that says it worked, and how to start');
   assert.match(first.out, /The other modes are skills of their own/, 'the modes are named');
   assert.ok(fs.existsSync(path.join(box.home, '.100x', 'install.json')), 'the record of what it made');

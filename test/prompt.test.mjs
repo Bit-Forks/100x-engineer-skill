@@ -610,7 +610,7 @@ test('the judge is told the builder\'s own rules, scope and promises, and nothin
 
 test('the loop judges\' asks are told to carry the same terms the review judge gets, when the run has them', () => {
   const skill = (...parts) => fs.readFileSync(path.join(ROOT, 'skills', '100x', ...parts), 'utf8');
-  for (const file of ['polish.md', 'fill.md']) {
+  for (const file of ['polish-full.md', 'fill.md']) {
     assert.match(skill('references', file), /the Rules, Scope and Do not lines from `\.100x\/project\.md` when it has them/, `${file}: a run from before the prompt step has no such lines, and is not told to look for them`);
   }
   assert.match(fs.readFileSync(path.join(ROOT, 'skills', '100x-continue', 'SKILL.md'), 'utf8'), /and its rules and do-nots when it has them/, 'continue reads an older project.md too');

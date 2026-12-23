@@ -1544,3 +1544,5 @@ ts	id	event	commit	hash	note	result
 2026-12-15T22:43:52Z	readme-locales	run	dd5e5c4	0e33ebad05393849	exit 0, 0.5 s	holds
 2026-12-15T22:43:53Z	readme-locales	sync	dd5e5c4	0e33ebad05393849	Reviewed key-set comparison and separate line-ending checks. The committed locale files and rendered output reproduce byte for byte.	holds
 2026-12-15T22:43:56Z	readme-locales	mutate	dd5e5c4	0e33ebad05393849	killed 4, survived 0, invalid 0. 4 planted. Report in verify/mutation/readme-locales.txt	killed 4 of 4
+2026-12-22T11:30:47Z	skill-frontmatter-keys-own	run	9e4dcf8	0eca1d89b2daab6c	exit 0, 0.7 s	holds
+2026-12-22T11:30:48Z	skill-frontmatter-keys-own	sync	9e4dcf8	0eca1d89b2daab6c	test/skill-spec.test.mjs gained a test for ref sections and one bad-name case changed. The front matter code and its test did not change	holds

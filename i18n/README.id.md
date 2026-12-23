@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../docs/img/readme/id/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/id/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../docs/img/readme/id/100x.lg.svg">
-    <img src="../docs/img/readme/id/100x.sm.svg" alt="100x Engineer Skill · Verifikasi formal untuk agen pemrograman · 18 bulan riset dan pengembangan di Cursor/SpaceXSI · Guy Fawkes topeng di atas kota biru di malam hari">
+    <img src="../docs/img/readme/id/100x.sm.svg" alt="100x Engineer Skill · Satu kalimat masuk, produk jadi keluar · 18 bulan riset dan pengembangan di Cursor/SpaceXSI · Topeng Guy Fawkes di atas kota biru pada malam hari">
   </picture>
 </p>
 
@@ -14,7 +14,7 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="Versi: 0.1.10 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../docs/img/badges/release.svg" alt="Versi: 0.1.10 · beta"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="Versi: 0.2.0 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../docs/img/badges/release.svg" alt="Versi: 0.2.0 · beta"></picture></a>
 <a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../docs/img/badges/node.svg" alt="node: ≥ 22"></picture></a>
 <a href="../LICENSE" title="Lisensi: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../docs/img/badges/license.svg" alt="Lisensi: MIT"></picture></a>
 <a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="Bintang di GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="Bintang di GitHub"></picture></a>
@@ -25,117 +25,185 @@
 <a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
 </p>
 
-*100x membantu agen pemrograman Anda menuntaskan pekerjaan*
+*100x membuat agen pengodean Anda menuntaskan pekerjaan*
 
 </div>
 
-Agen bilang pekerjaannya selesai. Anda mengeklik tombol baru. Tidak terjadi apa-apa.
+Agen Anda bilang pekerjaannya sudah selesai. Anda mengeklik tombol barunya. Tidak terjadi apa-apa.
 
-**Beri tahu agen apa yang Anda inginkan dengan bahasa sehari-hari.** Dengan 100x, agen menyusun rencana, membuat fitur, lalu mencobanya. Jika tombol belum berfungsi, agen terus bekerja.
+**100x membuatnya membuktikannya.** Ini adalah skill untuk agen pengodean yang sudah Anda gunakan. Agen ini membangun apa yang Anda minta, menggunakannya seperti Anda akan menggunakannya, dan tidak akan bilang "selesai" sampai bisa menunjukkannya kepada Anda.
 
-*100x adalah pengembangan dari [pstack](https://github.com/cursor/plugins/tree/main/pstack) karya Lauren Tan*
+*100x adalah evolusi dari [pstack](https://github.com/cursor/plugins/tree/main/pstack) karya Lauren Tan*
 
-**[Mulai cepat](#mulai-cepat)** · [Instalasi](#instalasi) · [Alur kerja](#apa-yang-anda-dapat) · [Dokumentasi](#dokumentasi)
+**[Biarkan ia memasak](#biarkan-ia-memasak)** · [Mulai cepat](#mulai-cepat) · [Instalasi](#instalasi) · [Mode](#mode) · [Dokumentasi](#dokumentasi)
+
+## Biarkan ia memasak
+
+```text
+/100x-cook a booking app for my barbershop
+```
+
+**Satu kalimat, lalu pergilah melakukan hal lain**
+
+Sebagian besar agen berhenti di tahap demo. Tampilannya terlihat benar, lalu langsung gagal saat pertama kali orang asing mencobanya. `/100x-cook` mencari tahu apa saja yang dibutuhkan aplikasi pemesanan yang sudah jadi, termasuk bagian yang tidak terpikir untuk Anda minta, lalu membangun semuanya.
+
+<p align="center">
+  <img src="../docs/img/readme/id/asked.svg" width="400" align="top" alt="Yang Anda ketik · Aplikasi pemesanan · Untuk barbershop saya">
+  <img src="../docs/img/readme/id/needed.svg" width="400" align="top" alt="Yang juga harus ditangani · Dua orang, satu slot — Hanya satu yang mendapatkannya · Sinyal yang putus — Tidak ada ketikan mereka yang hilang · Pemesanan orang lain — Tidak ada yang bisa membaca atau mengubahnya · Kata sandi yang terlupakan — Ada jalan untuk masuk kembali · Pelanggan baru lewat ponsel — Jelas apa yang harus dilakukan lebih dulu · Salinan baru dari kode itu — README membuatnya berjalan">
+</p>
+
+Kemudian penilai terpisah mencoba merusaknya. 100x memperbaiki apa yang ditemukan penilai itu dan mendatangkan penilai baru, putaran demi putaran, sampai ada yang bilang siap dirilis.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../docs/img/readme/id/cook.lg.still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/id/cook.sm.still.svg">
+    <source media="(min-width: 760px)" srcset="../docs/img/readme/id/cook.lg.svg">
+    <img src="../docs/img/readme/id/cook.sm.svg" alt="Daftar — Kebutuhan aplikasi yang sudah jadi · Bangun — Semuanya, bukan demo · Rusakkan — Penilai baru mencoba merusaknya · Ulangi — Sampai penilai bilang siap rilis">
+  </picture>
+</p>
+
+**Hasilnya keluar saat sudah siap.** Jika macet, ia berhenti dan memberi tahu Anda apa yang kurang, bukan menganggapnya selesai. Tidak ada yang diterbitkan kecuali Anda mengizinkannya. [Apa arti “selesai”](../skills/100x/references/product.md)
+
+<!-- benchmark: your three apps go here, same prompt with and without 100x. The section to paste is in readme/benchmark.md -->
+
+## Atau beri ia satu tugas
+
+`/100x` memperkirakan seberapa besar tugasnya dan hanya melakukan seperlunya.
+
+| Anda ketik | Yang Anda dapat |
+|---|---|
+| `/100x the coupon on the cart page adds money instead of taking it off` | **Perbaikan.** Ia menunjukkan bug-nya, memperbaiki penyebabnya, lalu menjalankan langkah yang sama lagi |
+| `/100x show a message when the coupon code doesn’t exist` | **Fitur.** Ia membangunnya dengan cara yang sudah dipakai proyek Anda, menggunakannya, lalu mendapat tinjauan kedua |
+| `/100x an invoice app for freelancers` | **Aplikasi.** Proses lengkap, dengan tinjauan dan laporan yang bisa Anda buka |
+
+### Bukti, bukan janji
+
+Yang ini nyata. Kami menyisipkan bug ke sebuah toko uji kecil dan memberikan baris pertama itu kepada agen baru.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/id/receipt.still.svg">
+    <img src="../docs/img/readme/id/receipt.svg" width="400" align="top" alt="Kupon yang terbalik · SAVE10 membuat keranjang $49.00 menjadi $53.90 · the output lacks &quot;$44.10&quot; · Perbaikan · src/cart.mjs · SAVE10 membuat keranjang yang sama menjadi $44.10">
+  </picture>
+  <img src="../docs/img/readme/id/norules.svg" width="400" align="top" alt="Anda tidak mendapat bukti jika · Bug-nya tidak pernah ditunjukkan — Perbaikan bug yang tak terlihat bukanlah bukti · Masih ada yang gagal — Satu pemeriksaan yang gagal sudah cukup · Kodenya berubah sejak saat itu — Harus dicoba lagi">
+</p>
+
+100x menjalankan perintahnya sendiri dan mencatat apa yang terjadi. Ia juga memberi tahu Anda apa yang tidak diperiksa siapa pun. [Baca bukti lengkapnya](../docs/examples/fix-receipt.md)
+
+## Agen Anda, tetapi sampai tuntas
+
+| Agen Anda sendiri | Dengan 100x |
+|---|---|
+| Membangun apa yang Anda ketik | Memikirkan apa yang lupa Anda ketik |
+| Mengaku berfungsi | Menunjukkan bahwa ia berfungsi, sebelum dan sesudahnya |
+| Memeriksa pekerjaannya sendiri | Penilai terpisah mencoba merusaknya |
+| Berhenti saat mengira sudah selesai | `/100x-cook` berhenti saat penilai bilang siap |
+
+Anda tetap memakai agen, model, dan paket Anda. 100x berjalan di dalam Claude Code, Cursor, Codex, OpenCode, Pi, dan [banyak lagi](../docs/harnesses.md).
 
 ### Dibuat dengan 100x
 
-Saya menggunakan 100x untuk membuat [**dollarflow.com**](https://dollarflow.com/), tempat Anda dapat membandingkan harga saham dengan estimasi nilai wajarnya.
+Saya menggunakan 100x untuk membantu membangun [**dollarflow.com**](https://dollarflow.com/), tempat Anda bisa membandingkan harga saham dengan perkiraan nilai wajarnya.
 
 <p align="center">
-  <img src="../readme/pictures/dollarflow-home.webp" width="398" alt="DollarFlow membandingkan penilaian Apple dengan nilai historisnya, perusahaan serupa, dan keseluruhan pasar">
-  <img src="../readme/pictures/dollarflow-valuation.webp" width="398" alt="DollarFlow grafik harga saham dan perkiraan nilai wajar Apple dari waktu ke waktu">
+  <img src="../readme/pictures/dollarflow-home.webp" width="398" alt="Beranda DollarFlow yang menunjukkan valuasi Apple dibandingkan dengan riwayatnya sendiri, para pesaing terdekatnya, dan seluruh pasar">
+  <img src="../readme/pictures/dollarflow-valuation.webp" width="398" alt="Grafik DollarFlow yang membandingkan harga saham Apple dengan perkiraan nilai wajarnya dari waktu ke waktu">
 </p>
 
 <details>
-<summary>Lebih banyak proyek yang dibangun dengan 100x<br>&nbsp;</summary>
+<summary>Lebih banyak proyek yang dibuat dengan 100x<br>&nbsp;</summary>
 
 | Produk | Dibuat dengan 100x |
 |---|---|
-| [Gold Trader Desk](https://goldtraderdesk.com/)<br>Aplikasi perdagangan emas | Sepenuhnya<br>[Tangkapan layar](../readme/pictures/shot-goldtraderdesk.jpg) |
-| Phantom<br>Analisis tulisan tangan forensik | Sebagian<br>[Tangkapan layar](../readme/pictures/shot-phantom.jpg) |
-| OptionsFlow<br>Rantai opsi waktu nyata | Sebagian<br>[Tangkapan layar](../readme/pictures/shot-optionsflow.jpg) |
-| Skynet<br>Manajemen proyek | Sebagian<br>[Tangkapan layar](../readme/pictures/shot-skynet.jpg) |
-| Boneworks<br>Menghasilkan karakter 3D dari teks | Sebagian<br>[Tangkapan layar](../readme/pictures/shot-boneworks.jpg) |
+| [Gold Trader Desk](https://goldtraderdesk.com/)<br>Aplikasi perdagangan emas | Sepenuhnya<br>[Tangkapan layar](../docs/built-with.md#gold-trader-desk) |
+| Phantom<br>Analisis tulisan tangan forensik | Sebagian<br>[Tangkapan layar](../docs/built-with.md#phantom) |
+| OptionsFlow<br>Rantai opsi waktu nyata | Sebagian<br>[Tangkapan layar](../docs/built-with.md#optionsflow) |
+| Skynet<br>Manajemen proyek | Sebagian<br>[Tangkapan layar](../docs/built-with.md#skynet) |
+| Boneworks<br>Pembuatan karakter 3D dari teks | Sebagian<br>[Tangkapan layar](../docs/built-with.md#boneworks) |
 
 </details>
 
 ## Mulai cepat
 
-[Instal versi yang ditentukan](../docs/install.md#install-a-pinned-release) untuk macOS, Linux atau Windows. Perintah ini memverifikasi unduhan sebelum instalasi. Setelah itu, buka proyek di agen Anda dan jalankan konfigurasi sekali saja.
+[Instal rilis dengan versi yang dipatok](../docs/install.md#install-a-pinned-release) untuk macOS, Linux, atau Windows. Perintahnya memeriksa unduhan sebelum memasangnya. Atau tempelkan ini ke agen Anda dan biarkan ia mengerjakannya.
+
+```text
+Install 100x and link it for the app you run in. Follow "Install a pinned release" in
+https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md
+Stop if the checksum does not match
+```
+
+Lalu buka proyek Anda di agen dan jalankan pengaturan sekali.
 
 ```text
 /100x-setup
 ```
 
-Berikan agen tersebut tugas yang dapat Anda uji saat Anda kembali.
+Kemudian beri ia tugas.
 
 ```text
-/100x Aku mau bisa membandingkan saham apa saja dengan S&P 500 di aplikasi riset pasar sahamku
+/100x Biar saya bandingkan saham apa pun dengan S&P 500 di aplikasi riset pasar saham saya
 ```
 
-Codex → `$100x-setup` · `$100x`<br>Pi → `/skill:100x-setup` · `/skill:100x`<br>OpenCode · Windsurf → `@100x-setup` · `@100x`<br>[Temukan agen Anda](../docs/harnesses.md)
+Atau biarkan ia memasak.
 
-**Tugas biasa membutuhkan waktu berjam-jam.** Untuk melihat prototipe dalam waktu sekitar 15 menit, gunakan `/100x-mockup`. Mode ini melewati tinjauan independen. [Biaya](#berapa-biayanya) · [File dan izin](#file-dan-izin)
+```text
+/100x-cook a booking app for my barbershop
+```
+
+Codex memakai `$100x-setup` dan `$100x`. Pi memakai `/skill:100x-setup` dan `/skill:100x`. OpenCode dan Windsurf memakai `@100x-setup` dan `@100x`. [Temukan agen Anda](../docs/harnesses.md).
+
+**Aplikasi lengkap membutuhkan waktu berjam-jam.** Untuk melihat versi awal dalam sekitar 15 menit, gunakan `/100x-mockup`. Mode ini melewati tinjauan independen. [Berapa biayanya](#berapa-biayanya) · [Apa saja yang disentuh](#apa-yang-disentuh)
 
 <div align="center">
 
 <p align="center">
-  <a href="#mencari-sponsor"><img src="../docs/img/banners/id/sponsors.png" width="760" alt="Mencari sponsor. Banner perusahaan Anda di semua skill saya."></a>
+  <a href="#mencari-sponsor"><img src="../docs/img/banners/id/sponsors.png" width="760" alt="Sponsor: kami sedang mencari sponsor. Banner perusahaan Anda di semua skill saya. Klik untuk detailnya."></a>
 </p>
 
 <sub><a href="../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">中文</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ko.md">한국어</a> · <b>Bahasa Indonesia</b> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.bn.md">বাংলা</a> · <a href="README.it.md">Italiano</a> · <a href="README.pl.md">Polski</a> · <a href="README.th.md">ไทย</a> · <a href="README.uk.md">Українська</a> · <a href="README.nl.md">Nederlands</a></sub>
 
 </div>
 
-## Apa yang Anda dapat
+## Yang Anda dapat
 
-10% terakhir dari proyek yang kompleks seringkali merupakan bagian yang paling banyak memerlukan pertukaran dengan agen Anda. Grafik saham bisa terlihat benar dan masih menunjukkan kehancuran pada hari ketika tidak ada yang kehilangan uang.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../docs/img/readme/id/workflow.lg.still.svg">
-    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/id/workflow.sm.still.svg">
-    <source media="(min-width: 760px)" srcset="../docs/img/readme/id/workflow.lg.svg">
-    <img src="../docs/img/readme/id/workflow.sm.svg" alt="Rencana — Pilih pengujian · Kode — Uji bagian berisiko · Tinjauan — Model kedua menilai · Laporan — Tunjukkan bukti">
-  </picture>
-</p>
-
-Buka `.100x/REPORT.html` ketika agen selesai. Coba fitur ini, periksa tangkapan layar, lihat pemeriksaan mana yang dijalankan, dan baca komentar dari pengulas. Laporan ini menggunakan proyek sampel.
+Anda kembali ke halaman yang bisa dilihat, bukan dinding obrolan. Buka `.100x/REPORT.html`, coba apa yang dibangun, lihat tangkapan layarnya, cek pemeriksaan mana yang dijalankan, dan baca apa yang menjadi keberatan peninjau. Laporan di bawah ini memakai proyek contoh.
 
 <p align="center">
-  <img src="../readme/pictures/morning-gallery.jpg" width="840" alt="Contoh laporan dengan pratinjau tiga proyek, keputusan masing-masing proyek, dan instruksi untuk mengujinya">
+  <img src="../readme/pictures/morning-gallery.jpg" width="840" alt="Galeri laporan contoh yang menampilkan pratinjau tiga proyek, putusannya, dan cara mencoba tiap proyek">
 </p>
 
-Selama Anda pergi, agen [mencatat keputusannya](../docs/pipeline.md) dan menyimpan pemeriksaan di `verify/ledger.tsv`. Setiap pemeriksaan harus mendeteksi bug yang sengaja disisipkan. Jika kode yang diperiksa berubah, pemeriksaan harus diulang.
+Saat Anda pergi, agen [mencatat keputusannya](../docs/pipeline.md). Ia menyimpan pemeriksaan di `verify/ledger.tsv`. Setiap pemeriksaan harus gagal pada bug yang sengaja ditanam sebelum bisa dianggap sah. Ubah kode yang dicakupinya, dan entri itu menjadi usang.
 
 <details>
-<summary>Apa yang tercakup dalam verifikasi formal<br>&nbsp;</summary>
+<summary>Apa yang dicakup verifikasi formal<br>&nbsp;</summary>
 
-100x mengubah kebutuhan Anda menjadi **invarian**, aturan yang harus tetap berlaku setelah setiap perubahan. Ia menggunakan verifikasi formal untuk memeriksanya.
+100x mengubah kebutuhan Anda menjadi **invarian**, aturan yang harus tetap berlaku setelah setiap perubahan. Ia memakai verifikasi formal untuk memeriksanya.
 
-Bayangkan sebuah aplikasi yang membagi tagihan restoran. Salah satu aturannya adalah jumlah seluruh pembayaran individu harus sama dengan tagihan ditambah tip, hingga sen terakhir. Aturan lainnya adalah tidak ada pembayaran yang negatif.
+Misalkan aplikasi Anda membagi tagihan restoran. Satu aturan yang bisa diperiksa adalah semua bagian harus berjumlah sama dengan tagihan ditambah tip, hingga ke sen terakhir. Aturan lain adalah tidak ada yang mendapat bagian negatif.
 
-100x memodelkan [enam properti](../docs/verification.md#the-six-properties) dari sebagian kecil program Anda. Ini membandingkan perilaku fungsi Anda yang sebenarnya dengan model ini, lalu memeriksa [data yang dipertukarkan antar bagian](../docs/verification.md#blocks-and-the-system). Hasilnya hanya berlaku untuk model dan masukan yang benar-benar diperiksa.
+100x memodelkan [enam properti](../docs/verification.md#the-six-properties) dari sebagian kecil program Anda. Ia menjalankan fungsi asli Anda terhadap model itu, lalu memeriksa [apa yang diteruskan antarbagian](../docs/verification.md#blocks-and-the-system). Lulus berarti hanya mencakup model dan masukan yang benar-benar dikunjungi pemeriksa.
 
 </details>
 
 ## Kenapa agen berhenti di "hampir jalan"
 
-Pertimbangkan grafik saham dari awal cepat. Contoh ini menggunakan aplikasi fiksi.
+Ambil grafik saham dari bagian mulai cepat. Ini adalah contoh yang dikerjakan untuk aplikasi fiktif.
 
-### 1. Tidak ada yang menuliskan apa arti "jalan" sebenarnya
+### 1. Tidak ada yang menuliskan apa arti "berfungsi" yang sebenarnya
 
-Setelah pemecahan saham dua-untuk-satu, harga setiap saham bisa turun setengahnya tanpa investor kehilangan satu sen pun. Grafik harga yang tidak disesuaikan menunjukkan penurunan. Sebelum menulis kode, 100x menjelaskan cara menangani pemisahan dalam [spesifikasi yang dapat diuji](../docs/examples/stock-comparison-prompt.md).
+Jika perusahaan memecah sahamnya menjadi dua, nilai setiap saham bisa menjadi setengahnya tanpa investor kehilangan satu sen pun. Jika harga mentah digambarkan, grafiknya terlihat seperti anjlok. Sebelum membangun, 100x menulis [ringkasan yang dapat diuji](../docs/examples/stock-comparison-prompt.md) yang menyoroti pemecahan saham itu.
 
 ### 2. Agen memeriksa pekerjaannya sendiri
 
-Reviewer mencoba saham yang baru saja go public. Garis indeks dimulai beberapa bulan sebelum garis saham, sehingga perbandingannya menyesatkan. Agen pengkodean membuat kedua baris dimulai pada hari pertama kesamaannya dan menambahkan tes.
+Peninjau mencoba saham yang baru tercatat. Garis indeks dimulai berbulan-bulan sebelum garis saham, sehingga perbandingannya menyesatkan. Agen pembangun menyelaraskan kedua garis ke hari pertama yang mereka miliki bersama dan menambahkan tes.
 
-Dalam [tinjauan README sebelumnya](../docs/examples/readme-review.md), peninjau sengaja merusak tautan terjemahan dan menemukan bahwa pengujian tetap lolos. Peninjau juga memeriksa label pada layar ponsel.
+Dalam [tinjauan README sebelumnya](../docs/examples/readme-review.md), peninjau mencoba tautan bahasa yang rusak dan menemukan bahwa tes tautan meloloskannya. Ia juga memeriksa label pada ukuran layar ponsel.
 
-### 3. Ringkasannya ditulis dari ingatan
+### 3. Ringkasannya berasal dari ingatan
 
-`100x finish` menyusun ringkasan berdasarkan bukti yang tersimpan. Setiap permintaan yang selesai harus disertai bukti. Untuk permintaan yang dibatalkan, cukup catat alasannya. Berikut hasil simulasi untuk contoh grafik.
+`100x finish` menulis ringkasan dari bukti yang tersimpan. Permintaan yang selesai memerlukan bukti. Permintaan yang tidak dikerjakan memerlukan alasan sebagai gantinya. Berikut pesan yang dicetak kode untuk simulasi contoh grafik.
 
 <details>
 <summary>Baca contoh laporan<br>&nbsp;</summary>
@@ -165,67 +233,40 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 
 </details>
 
-## Bug yang luput dari pengujian
-
-[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) menghapus [pemeriksaan bilangan bulat](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) dari contoh pembayaran kami. Semua tes lulus karena tidak ada yang mencoba nominal pecahan.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="../docs/img/readme/id/payment.still.svg">
-    <img src="../docs/img/readme/id/payment.svg" width="400" align="top" alt="Nilai pecahan · Tanpa pemeriksaan bilangan bulat, pesanan menerima pay(1.5) · FAIL  guard:pay · Perbaikan · pay · Setelah pemeriksaan dipulihkan, pesanan menolak pay(1.5)">
-  </picture>
-  <img src="../docs/img/readme/id/defects.svg" width="400" align="top" alt="Kesalahan sisipan yang terdeteksi · Pemeriksa awal 77 / 95 · Pemeriksa baru 95 / 95 · Pesanan dan perubahan yang sama">
-</p>
-
-Kami mencoba 95 perubahan satu per satu. Pemeriksa awal mendeteksi **77 dari 95**. Saat menulis ulang pemeriksaan, kami sudah tahu bug mana yang terlewat. Versi baru mendeteksi **95 dari 95** pada kumpulan yang sama. Kekurangan itu sudah diperbaiki. Hasil ini tidak menjelaskan bug lain yang belum diuji.
-
-[Baca eksperimennya](../docs/verification.md#what-a-pass-can-hide) · [Lihat uji regresinya](../test/property-checker-strength.test.mjs)
-
-<details>
-<summary>Reproduksi kesalahan dalam salinan lokal repositori<br>&nbsp;</summary>
-
-Jalankan contoh aslinya.
-
-```sh
-node skills/100x/assets/property-checker.mjs
-```
-
-Buat salinan file tersebut. Dalam salinan itu, hapus `!Number.isInteger(amount) ||` dari implementasi `pay`. Biarkan modelnya tidak berubah. Jalankan salinannya dan cari `FAIL  guard:pay` dan `Steps: pay(1.5)`.
-
-</details>
-
 ## Berapa biayanya
 
-Gunakan mode standar untuk fitur yang memerlukan rencana, pengujian, dan peninjauan. Untuk pergantian satu jalur, tanyakan langsung pada agennya. Setiap putaran penyempurnaan atau peninjauan menghabiskan lebih banyak kuota penggunaan model Anda.
+`/100x-cook` adalah yang terbesar. Ia bisa memakan waktu berjam-jam dan cukup banyak kuota paket Anda, karena melakukan pemolesan dalam beberapa putaran dan mendatangkan penilai baru di setiap ronde. Ia berhenti saat penilai bilang ya, setelah tiga tinjauan berturut-turut yang tidak menemukan hal lebih baik, atau pada ronde ke-15. Anda juga bisa memberinya batas, seperti `by 6am`.
 
-Jika kuota Anda kecil, `100x config preset lite --global` kurangi jumlah putaran penyempurnaan dan peninjauan sambil tetap mempertahankan langkah verifikasi. [Rencana dan pengaturan](../docs/plans-and-setup.md).
+Proses untuk aplikasi biasa lebih ringan: satu putaran pemolesan dan satu atau dua peninjauan oleh model kedua. Fitur mendapat satu kali peninjauan. Perbaikan tidak menjalani tinjauan.
 
-## File dan izin
+Pada paket yang lebih kecil, `100x config preset lite --global` membuat proses panjang tetap ringan. [Paket dan pengaturan](../docs/plans-and-setup.md).
 
-100x menjalankan perintah proyek dengan hak akses akun Anda. Baca `verify/ledger.tsv` sebelum menjalankan pemeriksaan di repositori orang lain. Hasilnya tersimpan di `.100x/` dan `verify/`. Penginstal juga membuat berkas dan tautan di direktori utama Anda.
+## Apa yang disentuh
 
-Agen dan peninjau mengirimkan pekerjaan ke penyedia model masing-masing. 100x tidak memiliki server atau sistem analitik sendiri. Pratinjau bisa diterbitkan otomatis jika proyek sudah dikonfigurasi dan Anda telah masuk ke platform. Penerapan ke lingkungan produksi memerlukan permintaan eksplisit dari Anda. [File, izin, dan unduhan](../SECURITY.md#what-the-tool-does-on-your-machine)
+100x menjalankan perintah proyek Anda dengan izin yang Anda miliki. Baca `verify/ledger.tsv` sebelum menjalankan pemeriksaan di repositori orang lain. Hasil kerja tersimpan di `.100x/` dan `verify/`. Penginstal juga membuat file dan tautan di direktori home Anda.
+
+Agen dan peninjau Anda mengirim pekerjaan ke penyedia model masing-masing. 100x tidak memiliki analitik atau server sendiri. Proyek yang sudah dikonfigurasi bisa menerbitkan pratinjau secara otomatis saat Anda sudah masuk. Lingkungan produksi memerlukan permintaan eksplisit dari Anda. [File, izin, dan unduhan](../SECURITY.md#what-the-tool-does-on-your-machine).
 
 ## Instalasi
 
-Anda memerlukan Node.js versi 22 atau lebih baru dan agen yang memuat skill berformat `SKILL.md`, seperti Claude Code, Cursor, Codex, Pi, OpenCode, Grok.
+Anda memerlukan agen yang memuat skill `SKILL.md`, seperti Claude Code, Cursor, Codex, Pi, OpenCode, atau Grok, serta Node.js 22 atau yang lebih baru.
 
-**1. Instal tool dan skill-nya**
+**1. Instal alat dan skill-nya**
 
-Temukan aplikasi Anda di [docs/harnesses.md](../docs/harnesses.md). Jika terbaca `~/.agents/skills`, `100x install` sudah cukup. Jika ia memiliki foldernya sendiri, `100x install --also <id>` menghubungkan folder itu juga.
+Temukan aplikasi Anda di [docs/harnesses.md](../docs/harnesses.md). Jika ia membaca `~/.agents/skills`, `100x install` sudah cukup. Jika ia punya foldernya sendiri, `100x install --also <id>` juga menautkan folder itu.
 
-Rilis ini memiliki versi tetap dan SHA-256 checksum. Ikuti [instruksi instalasi](../docs/install.md#install-a-pinned-release) untuk macOS, Linux atau Windows. Perintah mengunduh rilis dan memverifikasi checksum sebelum instalasi. Perintah terakhir, `100x install`, menghubungkan keterampilan ke `~/.agents/skills`, folder yang dibaca oleh 23 aplikasi. OpenCode sudah membacanya. Perintah `100x install --also opencode` cukup menghubungkan foldernya sendiri juga.
+Alat ini berasal dari rilis yang dikunci ke satu versi dan satu SHA-256. Perintah untuk mengunduhnya, memeriksa checksum, lalu baru memasangnya ada di [Instal rilis dengan versi terkunci](../docs/install.md#install-a-pinned-release), untuk macOS, Linux, dan Windows. Jalankan perintah itu. Perintah terakhir, `100x install`, menautkan skill ke `~/.agents/skills`, yang dibaca oleh 23 aplikasi. OpenCode sudah membaca folder itu, jadi `100x install --also opencode` hanya perlu menambahkan foldernya sendiri.
 
-Halaman ini tidak punya perintah instal sendiri. Halaman ini bagian dari berkas rilis, jadi tidak bisa memuat checksum berkas itu, dan salinan perintah di sini akan berjalan tanpa pemeriksaan.
+Halaman ini tidak memuat perintah instalasi sendiri. Halaman ini bagian dari file rilis, jadi tidak bisa mencantumkan checksum file itu, dan salinan perintah di sini akan berjalan tanpa pemeriksaan.
 
-Untuk mendapatkan skill lewat skills.sh, pasang tool dengan perintah itu terlebih dulu, lalu jalankan:
+Untuk mendapatkan skill lewat skills.sh, pasang alatnya dulu dengan perintah tadi, lalu jalankan:
 
 ```bash
 npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
 100x install
 ```
 
-Tool `skills` hanya menyalin skill, jadi tool `100x` tetap berasal dari rilis. Setelah itu `100x install` melihat salinan tersebut dan membiarkannya. Perbarui dengan `npx skills update -g`.
+Alat `skills` hanya menyalin skill, jadi alat `100x` tetap berasal dari rilis. Setelah itu `100x install` melihat salinannya dan tidak mengubahnya. Perbarui dengan `npx skills update -g`.
 
 **2. Atur di dalam agen Anda**
 
@@ -233,15 +274,15 @@ Tool `skills` hanya menyalin skill, jadi tool `100x` tetap berasal dari rilis. S
 /100x-setup
 ```
 
-Ia akan bertanya paket apa yang Anda pakai (Claude Pro, Max, atau Ultra, atau OpenAI Go, Plus, atau Pro), lalu memilih model mana yang membangun dan mana yang menilai. Kalau paket Anda kecil, bilang saja dan ia akan menyalakan preset lite. Selengkapnya: [docs/plans-and-setup.md](../docs/plans-and-setup.md).
+Ia bertanya paket apa yang Anda gunakan (Claude Pro, Max atau Ultra, atau OpenAI Go, Plus atau Pro) dan memilih model mana yang membangun serta mana yang menilai. Pada paket kecil, katakan saja, dan ia akan menyalakan preset lite. Selengkapnya: [docs/plans-and-setup.md](../docs/plans-and-setup.md).
 
-**3. Beri tugas**
+**3. Beri ia tugas**
 
 ```text
-/100x Aku mau bisa membandingkan saham apa saja dengan S&P 500 di aplikasi riset pasar sahamku
+/100x Biar saya bandingkan saham apa pun dengan S&P 500 di aplikasi riset pasar saham saya
 ```
 
-Claude Code, Cursor, Grok, Gemini CLI dan GitHub Copilot memulai keterampilan dengan `/`. Codex menggunakan `$`, seperti dalam `$100x-setup` dan `$100x`, Pi menggunakan `/skill:`, seperti dalam `/skill:100x-setup` dan `/skill:100x`, dan OpenCode dan Windsurf menyebutkannya dengan `@`, seperti dalam `@100x`. Formulir panggilan setiap aplikasi, dan halaman yang menyatakannya, ada di [docs/harnesses.md](../docs/harnesses.md). Gunakan `/100x-overnight` saat Anda berangkat malam, atau `/100x-mockup` untuk tampilan pertama. Pada Pi, `/skill:100x-overnight` dan `/skill:100x-mockup`.
+Claude Code, Cursor, Grok, Gemini CLI, dan GitHub Copilot memulai skill dengan `/`. Codex memakai `$`, seperti pada `$100x-setup` dan `$100x`, Pi memakai `/skill:`, seperti pada `/skill:100x-setup` dan `/skill:100x`, sedangkan OpenCode dan Windsurf menyebutnya dengan `@`, seperti pada `@100x`. Bentuk pemanggilan setiap aplikasi, beserta halaman yang menyatakannya, ada di [docs/harnesses.md](../docs/harnesses.md). Gunakan `/100x-cook` untuk produk lengkap, `/100x-overnight` saat Anda hendak pergi semalaman, atau `/100x-mockup` untuk melihat versi awalnya. Di Pi, `/skill:100x-overnight` dan `/skill:100x-mockup`.
 
 <details>
 <summary>Instal dari klon dan periksa hasilnya<br>&nbsp;</summary>
@@ -251,52 +292,53 @@ Claude Code, Cursor, Grok, Gemini CLI dan GitHub Copilot memulai keterampilan de
 ./scripts/install.sh
 ```
 
-100x terdiri dari dua bagian: skill yang dibaca agen Anda, dan tool command line `100x`. Tool ini mengerjakan hal yang tidak bisa diandalkan dari model sendirian. Ia mengatur waktu, mengambil screenshot, menjalankan juri, memeriksa bukti, dan menulis laporan. Screenshot memakai Playwright. Kalau belum ada, `100x browsers` akan memasangnya.
+100x terdiri dari dua bagian: skill yang dibaca agen Anda, dan alat command line `100x`. Alat ini mengerjakan hal yang tidak bisa diandalkan model sendirian. Ia mengatur waktu, mengambil tangkapan layar, menjalankan penilai, memeriksa bukti, dan menulis laporan. Tangkapan layar memakai Playwright. Jika belum ada, `100x browsers` memasangnya.
 
-Installer hanya membuat shortcut (symbolic link), beberapa file kecil, dan foldernya. Ia tidak pernah menimpa file sungguhan. `100x doctor` memeriksa hasilnya, dan `./scripts/install.sh --uninstall` menghapusnya. Semua file yang disentuhnya: [docs/cli.md](../docs/cli.md).
+Penginstal hanya membuat pintasan (tautan simbolik), beberapa file kecil, dan foldernya. Ia tidak pernah menimpa file sungguhan. `100x doctor` memeriksa hasilnya, dan `./scripts/install.sh --uninstall` menghapusnya. Semua file yang disentuhnya: [docs/cli.md](../docs/cli.md).
 
 </details>
 
 <!-- harnesses:start -->
-## Agen yang kompatibel
+## Bekerja dengan agen Anda
 
-100x menggunakan format standar `SKILL.md` dan berfungsi di mana pun keterampilan ini didukung. Pemasang mengenali 73 aplikasi, termasuk Claude Code, Cursor, Codex, Grok, Windsurf, Gemini CLI, GitHub Copilot dan Qwen Code. Tabel di `lib/apps.mjs` mencantumkan folder dan sintaks perintah untuk setiap aplikasi.
+100x adalah skill `SKILL.md` biasa, jadi ia berjalan di mana pun skill berjalan. Bagian instalasi mengenali 73 aplikasi, dari Claude Code, Cursor, Codex, dan Grok hingga Windsurf, Gemini CLI, GitHub Copilot, dan Qwen Code. Satu tabel di `lib/apps.mjs` menyimpan folder dan bentuk pemanggilan setiap aplikasi.
 
-- **23 aplikasi membaca folder bersama `~/.agents/skills`**, termasuk Codex, Cursor, Grok, OpenCode, Pi dan Gemini CLI. Jalankan `100x install` sekali untuk semuanya.
-- **Aplikasi lain mempunyai foldernya sendiri.** Gunakan `100x install --also <id>` untuk satu aplikasi atau `100x install --also all` untuk setiap aplikasi yang foldernya ada di mesin ini.
-- **Untuk agen di cloud atau sandbox**, gunakan `100x install --project` untuk menyalin keterampilan ke `<dir>/.agents/skills` di repositori. Untuk aplikasi yang membaca foldernya sendiri di proyek, gunakan `--project --project-apps <id>`.
+- **23 aplikasi membaca `~/.agents/skills`**, folder bersama: Codex, Cursor, Grok, OpenCode, Pi, Gemini CLI, dan lainnya. `100x install` menulisnya sekali dan semuanya menemukan skill.
+- **Aplikasi lainnya punya folder sendiri.** `100x install --also <id>` menautkan satu, dan `100x install --also all` menautkan setiap aplikasi yang foldernya ada di mesin ini.
+- **Agen cloud atau dalam sandbox** mendapatkan salinan di dalam repositori dengan `100x install --project`, di `<dir>/.agents/skills`. Aplikasi yang dibuka pada checkout yang membaca foldernya sendiri di sana memakai `--project --project-apps <id>`.
 
-[docs/harnesses.md](../docs/harnesses.md) mencantumkan setiap aplikasi, folder, sintaks perintah, dan sumber. Pengujian membandingkan halaman dengan tabel sehingga penambahan aplikasi juga memerlukan pembaruan dokumentasi.
+Setiap baris, foldernya, bentuk pemanggilannya, dan asal-usulnya: [docs/harnesses.md](../docs/harnesses.md). Sebuah tes membandingkan halaman itu dengan tabelnya, jadi aplikasi tidak bisa ditambahkan ke kode tanpa halaman itu ikut diperbarui.
 <!-- harnesses:end -->
 
 ## Mode
 
-100x adalah sekumpulan skill yang disebut mode. Ketik nama mode untuk memakainya. Kata-kata dalam pesan Anda tidak pernah memilih mode, jadi `/100x an overnight oats app` membangun aplikasi overnight oats.
+100x adalah sekumpulan skill yang disebut mode. Ketik nama sebuah mode untuk memakainya. Kata-kata dalam pesan Anda tidak pernah memilih mode, jadi `/100x an overnight oats app` membangun aplikasi oats.
 
-| Ketik ini | Untuk | Apa yang dilakukan |
+| Ketik ini | Untuk | Yang dilakukannya |
 |---|---|---|
-| `/100x` | Bangun | Run normal: bangun, poles, tes, tinjauan model kedua. |
-| `/100x-mockup` | Bangun | Lihat sekilas dengan cepat, sekitar 15 menit. Hanya momen kuncinya yang jalan. Tanpa tinjauan, dan ia mengatakannya (UNREVIEWED). |
-| `/100x-overnight` | Bangun | Untuk saat Anda pergi. Menjalankan satu ide atau beberapa, selama waktu yang ditentukan, dan menyenggol agen kalau macet. |
-| `/100x-wrapup` | Bangun | Untuk tenggat. Membuat jalur utama berfungsi dan menyembunyikan sisanya. |
-| `/100x-solo` | Bangun | Seluruh proses dalam satu chat, tanpa subagen, tanpa pembantu, dan tanpa model kedua. Ia menilai pekerjaannya sendiri secara tertulis dari sudut pandang lain, dan laporannya menyebutkan bahwa tidak ada yang lain yang melihat. |
+| `/100x` | Bangun | Perbaikan, fitur, atau aplikasi. Ia memperkirakan besar tugasnya dan menunjukkan bukti di akhir. |
+| `/100x-cook` | Bangun | Satu kalimat masuk, satu produk jadi keluar. Ia membangun apa yang dibutuhkan produk dan terus memperbaiki sampai penilai baru bilang siap dirilis. |
+| `/100x-mockup` | Bangun | Tampilan awal yang cepat dalam sekitar 15 menit. Hanya momen kuncinya yang berfungsi. Tanpa tinjauan, dan ia mengatakannya (UNREVIEWED). |
+| `/100x-overnight` | Bangun | Untuk saat Anda akan pergi. Menjalankan satu ide atau beberapa, selama waktu yang ditentukan, dan menyenggol agen jika macet. |
+| `/100x-wrapup` | Bangun | Untuk tenggat waktu. Membuat jalur utama berfungsi dan menyembunyikan sisanya. |
+| `/100x-solo` | Bangun | Seluruh proses dalam satu obrolan, tanpa subagen, tanpa pembantu, dan tanpa model kedua. Ia menilai pekerjaannya sendiri secara tertulis, dari sudut pandang lain, dan laporannya menyatakan tidak ada orang lain yang memeriksanya. |
 | `/100x-judge` | Tinjauan | Meninjau sesuatu yang sudah dibangun. Tidak membangun hal baru. |
-| `/100x-grind` | Tinjauan | Tinjau, perbaiki, tinjau lagi sampai juri bilang siap rilis. Berhenti kalau tiga tinjauan berturut-turut tidak menemukan yang lebih baik, di ronde ke-15, atau saat waktunya habis. |
-| `/100x-status` | Sebuah run | Posisi run saat ini, dalam enam baris atau kurang. |
-| `/100x-continue` | Sebuah run | Melanjutkan run yang berhenti, misalnya karena batas pemakaian. |
-| `/100x-report` | Sebuah run | Menampilkan semua yang sudah selesai, yang terbaik lebih dulu. Tidak membangun apa pun. |
+| `/100x-grind` | Tinjauan | Tinjau, perbaiki, tinjau lagi sampai penilai bilang siap dirilis. Berhenti jika tiga tinjauan berturut-turut tidak menemukan hal yang lebih baik, pada ronde ke-15, atau saat waktunya habis. |
+| `/100x-status` | Sebuah proses | Posisi proses saat ini, dalam enam baris atau kurang. |
+| `/100x-continue` | Sebuah proses | Melanjutkan proses yang berhenti, misalnya karena batas penggunaan. |
+| `/100x-report` | Sebuah proses | Menampilkan semua yang sudah selesai, yang terbaik lebih dulu. Tidak membangun apa pun. |
 | `/100x-adhd` | Rencana | Tanya jawab singkat, satu pertanyaan setiap kali, yang mengubah ide mentah menjadi rencana. Tidak ada yang dibangun sampai Anda bilang mulai. |
-| `/100x-setup` | Pengaturan | Mengajukan satu pertanyaan soal paket Anda, lalu menentukan model mana mengerjakan tugas apa. |
-| `/100x-bakeoff` | Uji 100x | Menguji 100x itu sendiri: agen yang sama membangun ide yang sama dengan dan tanpa 100x, lalu juri buta membandingkannya. Tidak membangun apa pun. |
+| `/100x-setup` | Pengaturan | Menanyakan satu hal tentang paket Anda, lalu menentukan model mana yang mengerjakan tugas mana. |
+| `/100x-bakeoff` | Uji 100x | Menguji 100x itu sendiri: agen yang sama membangun ide yang sama dengan dan tanpa alat ini, lalu penilai buta membandingkannya. Tidak membangun apa pun. |
 
 ### Frasa angka
 
-Tambahkan ini ke pesan Anda untuk mengubah sebuah run. Frasa ini berlaku untuk `/100x` dan `/100x-overnight`. Kata lain, seperti "cepat" atau "kilat", tidak berpengaruh apa-apa.
+Tambahkan frasa ini ke pesan Anda untuk mengubah sebuah proses. Semuanya berfungsi dengan `/100x`, `/100x-cook`, dan `/100x-overnight`. Dalam `/100x-cook`, waktu adalah batas, dan ia berhenti lebih awal saat sudah selesai. Kata lain, seperti "cepat" atau "kilat", tidak berpengaruh.
 
-| Anda menulis | Apa yang terjadi |
+| Anda menulis | Yang terjadi |
 |---|---|
-| `3 versions` | Membangun 3 versi dari ide itu dan menuntaskan yang terbaik. Angka berapa pun bisa. |
-| `for 10 hours`, `for 2 days`, `until 6am` | Memakai seluruh waktu itu. Run tidak akan selesai lebih awal. |
+| `3 versions` | Membangun 3 versi ide itu dan menuntaskan yang terbaik. Angka berapa pun bisa. |
+| `for 10 hours`, `for 2 days`, `until 6am` | Memakai seluruh waktu itu. Prosesnya tidak akan selesai lebih awal. |
 | `5 rounds of judging` | Menjalankan ronde tinjauan sebanyak itu. |
 | `max 5 subagents` | Paling banyak 5 subagen sekaligus. Bawaannya 1. |
 
@@ -304,36 +346,59 @@ Tambahkan ini ke pesan Anda untuk mengubah sebuah run. Frasa ini berlaku untuk `
 /100x-overnight 3 versions of a farming game, for 8 hours, max 3 subagents
 ```
 
-Setiap run dimulai dengan menyebutkan frasa yang dipahaminya, jadi Anda bisa melihat kalau ada yang salah baca.
+Setiap proses dimulai dengan menuliskan frasa yang dipahaminya, jadi Anda bisa melihat jika ada yang salah baca.
 
-Beri ia waktu, dan ia akan terus bekerja dalam ronde sampai waktunya habis. Setiap ronde melihat proyek dengan cara baru, mempertahankan perubahan kalau membantu, dan membatalkannya kalau tidak. Model kedua yang masih segar memeriksa setiap ronde.
+Beri ia batas waktu, dan ia akan terus bekerja dalam beberapa putaran sampai waktunya habis. Setiap putaran melihat proyek dengan cara baru, mempertahankan perubahan jika membantu, dan membatalkannya jika tidak. Model kedua yang baru memeriksa setiap putaran.
+
+## Apa yang luput dari pengujian
+
+[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) menghapus [pemeriksaan bilangan bulat](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) dari contoh pembayaran kami. Semua tes lulus. Tidak ada yang mencoba pecahan.
+
+Kami mencoba 95 perubahan pada contoh itu, satu per satu. Pemeriksa awal menangkap **77 dari 95**. Kami sudah tahu perubahan mana yang terlewat saat menulis ulang pemeriksaan. Pemeriksa baru menangkap **95 dari 95** pada kumpulan yang sama. Itu berarti celah-celah tersebut sudah kami tutup. Ini tidak menjelaskan apa pun tentang bug yang belum kami coba.
+
+[Baca eksperimennya](../docs/verification.md#what-a-pass-can-hide) · [Lihat uji regresinya](../test/property-checker-strength.test.mjs)
+
+<details>
+<summary>Reproduksi kegagalan dalam salinan repositori<br>&nbsp;</summary>
+
+Jalankan contoh seperti yang dirilis.
+
+```sh
+node skills/100x/assets/property-checker.mjs
+```
+
+Buat salinan file itu. Dalam salinannya, hapus `!Number.isInteger(amount) ||` dari implementasi `pay`, tanpa mengubah modelnya. Jalankan salinannya. Cari `FAIL  guard:pay` dan `Steps: pay(1.5)`.
+
+</details>
 
 ## FAQ
 
-**Bagaimana jika proses berhenti?** Gunakan `/100x-continue` di folder yang sama setelah batas penggunaan Anda diatur ulang. Kemajuan Anda ada di `.100x/STATE.md`.
+**Agen saya sudah bisa berjalan berjam-jam. Kenapa harus ini?** Berjalan lebih lama hanya membuat model tetap sibuk. Itu tidak menjelaskan arti selesai, dan model tetap menilai pekerjaannya sendiri. `/100x-cook` menambahkan keduanya: daftar kebutuhan sebuah produk, dan penilai terpisah yang harus bilang ya.
 
-**Dapatkah saya menggunakan satu model?** Ya. Dengan `/100x-solo` agen mengkritik karyanya sendiri secara tertulis. Laporan tersebut menyatakan bahwa tidak ada orang lain yang meninjaunya. Proses standar tanpa pengulas yang tersedia ditandai `UNREVIEWED`.
+**Bagaimana jika prosesnya berhenti?** Gunakan `/100x-continue` di folder yang sama setelah batas penggunaan Anda diatur ulang. Kemajuan Anda tersimpan di `.100x/STATE.md`.
 
-**Apakah pemeriksaan yang berhasil membuktikan bahwa aplikasi tersebut benar?** Tidak. Pemeriksaan menyeluruh mengunjungi setiap status model yang dapat dijangkau. Pencarian terbatas berhenti pada suatu batas. Pemeriksaan sampel hanya mencakup kasus yang diuji. [Cara menafsirkan hasil](../docs/verification.md).
+**Bisakah saya memakai satu model saja?** Bisa. Dengan `/100x-solo`, agen pembangun menantang pekerjaannya sendiri secara tertulis. Laporan menyatakan bahwa tidak ada orang lain yang meninjaunya. Proses biasa tanpa peninjau yang tersedia ditandai `UNREVIEWED`.
 
-**Apakah pengaturan akan mengubah pengaturan agen saya?** Konfigurasi menyimpan pengaturan 100x tanpa mengubah model, tingkat upaya atau sesi masuk agen. Jika `.100x/` belum ada saat konfigurasi lokal, `100x init` membuat berkas proyek, menginisialisasi Git bila perlu dan menambahkan `.100x/` ke `.git/info/exclude`.
+**Apakah hasil lulus membuktikan aplikasinya benar?** Tidak. Pemeriksaan menyeluruh mengunjungi setiap keadaan yang dapat dijangkau dalam modelnya. Pencarian berbatas berhenti pada suatu batas. Pemeriksaan berbasis sampel hanya mencakup kasus yang dicobanya. [Cara membaca hasilnya](../docs/verification.md).
+
+**Apakah ini akan mengubah pengaturan agen saya?** Pengaturan menyimpan konfigurasi 100x dan tidak mengubah model, tingkat upaya, atau status masuk agen Anda. Untuk pengaturan lokal di proyek tanpa `.100x/`, `100x init` membuat file proyek, menginisialisasi Git jika perlu, dan menambahkan `.100x/` ke `.git/info/exclude`.
 
 ## Dokumentasi
 
 | Halaman | Isinya |
 |---|---|
-| [Instalasi lengkap](../docs/install.md) | semua opsi instalasi, dan semua file yang disentuh installer |
-| [Aplikasi yang kompatibel](../docs/harnesses.md) | aplikasi yang memuat `SKILL.md`, folder keterampilannya, dan cara menjalankan keterampilan |
+| [Instalasi selengkapnya](../docs/install.md) | setiap opsi instalasi, dan setiap file yang disentuh penginstal |
+| [Aplikasi yang kompatibel](../docs/harnesses.md) | setiap aplikasi yang memuat `SKILL.md`, folder skill-nya, dan cara memanggil skill |
 | [Memakai 100x](../docs/using.md) | semalam ditinggal, halaman laporan, skill pembantu |
-| [Verifikasi formal](../docs/verification.md) | enam properti, buku catatan, arti terverifikasi, dan bagaimana blok menyusun sistem |
+| [Verifikasi formal](../docs/verification.md) | enam properti, buku catatan, arti terverifikasi, dan bagaimana blok-blok membentuk sebuah sistem |
 | [Pipeline dan pesan akhir](../docs/pipeline.md) | setiap langkah secara lengkap, dan apa yang diperiksa `100x finish` |
-| [Pengaturan dan paket](../docs/plans-and-setup.md) | setup Claude Code yang disarankan, preset lite, setup untuk tiap paket |
-| [Pengaturan](../docs/settings.md) | semua kunci konfigurasi |
-| [CLI dan struktur file](../docs/cli.md) | semua perintah `100x`, dan di mana file disimpan |
-| [Contoh](../docs/examples/stock-comparison-prompt.md) | prompt grafik saham lengkap, prompt [aplikasi anggaran](../docs/examples/budget-app-prompt.md) dan [hasil ulasan ini README](../docs/examples/readme-review.md) |
-| [Panduan kontributor](../docs/contributing.md) | struktur repositori, apa yang diverifikasi oleh setiap pemeriksaan CI, dan cara menguji perubahan |
-| [Catatan desain](../docs/design.md) | kenapa 100x bekerja dengan cara ini |
-| [Keamanan](../SECURITY.md) | cara melaporkan masalah, file lokal mana yang digunakan alat tersebut, dan cara memverifikasi rilis |
+| [Pengaturan dan paket](../docs/plans-and-setup.md) | pengaturan Claude Code yang disarankan, preset lite, pengaturan untuk setiap paket |
+| [Pengaturan](../docs/settings.md) | setiap kunci konfigurasi |
+| [CLI dan tata letak file](../docs/cli.md) | setiap perintah `100x`, dan tempat file disimpan |
+| [Contoh yang dikerjakan](../docs/examples/stock-comparison-prompt.md) | [bukti nyata dari sebuah perbaikan](../docs/examples/fix-receipt.md), seluruh prompt untuk grafik saham, prompt [aplikasi anggaran](../docs/examples/budget-app-prompt.md), dan [apa yang ditemukan peninjau di README ini](../docs/examples/readme-review.md) |
+| [Berkontribusi, secara mendalam](../docs/contributing.md) | bagaimana repositori disusun, apa yang dibuktikan setiap pemeriksaan CI, dan cara menguji perubahan Anda |
+| [Catatan desain](../docs/design.md) | mengapa 100x bekerja dengan cara ini |
+| [Keamanan](../SECURITY.md) | cara melaporkan masalah, apa yang disentuh alat ini di mesin Anda, cara memeriksa rilis |
 
 ## Berkontribusi
 
@@ -341,29 +406,29 @@ Beri ia waktu, dan ia akan terus bekerja dalam ronde sampai waktunya habis. Seti
 
 ## Mencari sponsor
 
-100x gratis, open source dan dikembangkan oleh satu orang. Menjalankannya memerlukan biaya. Saya mencari sponsor untuk membantu menutupi biaya ini.
+100x gratis, sumber terbuka, dan dibangun oleh satu orang. Menjalankannya tidak gratis, dan saya mencari sponsor untuk membantu membiayainya.
 
-Sponsor apa yang membantu membayar
+Biayanya timbul dari menjaga skill-skill ini tetap jujur:
 
-- **Inferensi.** Setiap putaran peninjauan menggunakan model lanjutan kedua. Begitu pula dengan setiap tes buta yang membandingkan agen yang sama dengan dan tanpa 100x.
-- **Pengujian.** Kami menguji setiap permintaan penarikan pada macOS, Linux dan Windows dan pada dua versi Node.js. Kami juga menjalankan tes fuzz pada parser setiap minggu.
-- **CI/CD.** Pipeline memindai, membangun, dan menerbitkan setiap rilis sehingga Anda dapat melacaknya kembali ke penerapan aslinya.
-- **Pemeliharaan.** Menjaga agar keterampilan tetap kompatibel dengan model baru dan agen pengkodean baru.
+- **Inferensi.** Setiap putaran penilaian memanggil model terdepan lain, dan begitu juga setiap bake-off, uji buta skill ini terhadap agen yang sama tanpanya.
+- **Pengujian.** Setiap pull request diuji pada macOS, Linux, dan Windows serta pada dua versi Node, dan parser-nya menjalani uji fuzz setiap minggu.
+- **CI/CD.** Pipeline yang memindai, membangun, dan merilisnya, sehingga sebuah rilis dapat dilacak sampai ke commit asalnya.
+- **Sisanya.** Segala hal lain yang diperlukan agar tetap mengikuti setiap model baru dan setiap aplikasi agen baru.
 
 ### Apa yang didapat sponsor
 
-Dengan biaya bulanan yang wajar, spanduk perusahaan Anda muncul di README setiap keterampilan yang saya terbitkan, termasuk semua terjemahan.
+Banner perusahaan Anda, di README setiap skill yang saya terbitkan, termasuk terjemahannya, dengan biaya bulanan yang wajar.
 
-### Kontak
+### Hubungi saya
 
-Kirimkan email kepada saya di [numbers@deadinternet.com](mailto:numbers@deadinternet.com) dan saya akan mengirimkan detailnya kepada Anda.
+Kirim email ke [numbers@deadinternet.com](mailto:numbers@deadinternet.com) dan saya akan mengirimkan detailnya kepada Anda.
 
-Jika 100x telah menghemat waktu Anda, ini adalah cara langsung untuk mempertahankannya. Terima kasih.
+Jika 100x sudah menghemat waktu Anda, ini cara langsung untuk terus menjalankannya. Terima kasih.
 
 ## Kredit
 
-Saya dulu bekerja sebagai insinyur di Cursor. [Perubahan sejak pstack](../NOTICE.md) · [Proyek asli](../UPSTREAM.md) · [MIT lisensi](../LICENSE)
+Saya mantan insinyur Cursor. [Apa yang berubah dari pstack](../NOTICE.md) · [Proyek asal](../UPSTREAM.md) · [Lisensi MIT](../LICENSE)
 
 <p align="center">
-  <img src="../docs/img/readme/id/star.svg" width="400" alt="Beri bintang agar mudah ditemukan lagi">
+  <img src="../docs/img/readme/id/star.svg" width="400" alt="Beri bintang pada repo ini agar mudah ditemukan lagi">
 </p>

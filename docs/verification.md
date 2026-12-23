@@ -55,6 +55,14 @@ A bare `true` or `false` in place of the sentence stops the run with exit 2.
 
 A check that passes says little until you have seen it fail. [Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) tested this skill from outside. Its report planted 92 single-edit defects in a run of 100x, and the checks caught 85 and missed 7. It also traced one miss to the shipped example. That example let a fractional payment through and never tried one, so removing its `Number.isInteger` test still passed ([issue 26](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26)). The seven came in three shapes.
 
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="img/readme/payment.still.svg">
+    <img src="img/readme/payment.svg" width="400" align="top" alt="A fractional payment. Without the whole-number check, the order accepts pay(1.5). With the check restored, the order refuses it">
+  </picture>
+  <img src="img/readme/defects.svg" width="400" align="top" alt="Planted defects caught. Original checker 77 / 95. Revised checker 95 / 95. Same order example, same set of edits">
+</p>
+
 | What passed | Why | What now catches it |
 |---|---|---|
 | Two defects | the values that expose them were never tried | `values:<step>` names the kinds a list is missing |

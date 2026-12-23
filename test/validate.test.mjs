@@ -245,7 +245,7 @@ test('the skill asks back when it cannot tell what the owner wants, and never wh
   const skill = fs.readFileSync(routerFile, 'utf8');
   assert.match(skill, /\*\*Ask back when you cannot tell\.\*\*/);
   assert.match(skill, /## When you are not sure[\s\S]*The message is not a brief:[\s\S]*never ask: take the most reasonable reading and log it/);
-  assert.match(skill, /A taste fork is not one of those times: build both\./);
+  assert.match(skill, /A taste fork is not one of those times: pick the better one\./);
   assert.match(skill, /A message that is not a brief gets the question from "When you are not sure"\. Create nothing until it is answered\./);
   assert.match(skill, /A word you do not know is not the name of a prototype to make\./, 'a normal build is for a brief, not for any message');
   assert.match(skill, /A lone word that is the name of a mode in the table above, without the `100x-` \(`status`, `report`, `mockup` and the rest\) gets the question with that skill as the guess, "Do you mean `100x-status`\?" for `status`, because the mode is picked by calling the skill\./, 'a lone mode word is asked about, not built and not run');

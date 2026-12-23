@@ -22,12 +22,12 @@ test('each translation retains the example, release instructions, results and ev
     const md = read(file);
     assert.deepEqual(commands(md), commands(english), file);
     assert.deepEqual(literal(md), literal(english), file);
-    for (const claim of ['pstack', 'dollarflow-home.webp', 'dollarflow-valuation.webp', '18', 'Cursor/SpaceXSI', '77 / 95', '95 / 95', 'SHA-256', '73', '23']) {
+    for (const claim of ['pstack', 'dollarflow-home.webp', 'dollarflow-valuation.webp', '18', 'Cursor/SpaceXSI', '77', '95', '$53.90', '$44.10', 'SHA-256', '73', '23']) {
       assert.ok(md.includes(claim), file + ': ' + claim);
     }
     const local = new Set([...md.matchAll(/(?:srcset="|src="|\]\()(\.\.\/[^"\s)]+\.(?:png|svg|jpe?g|webp))(?=[")])/gi)].map(m => m[1]));
     const pictures = [...local].filter(name => name.startsWith('../docs/img/readme/' + code + '/'));
-    assert.equal(pictures.length, 12, file);
+    assert.equal(pictures.length, 14, file);
     let bytes = Buffer.byteLength(md);
     for (const name of local) bytes += fs.statSync(path.join(ROOT, 'i18n', name)).size;
     assert.ok(bytes <= 600 * 1024, file + ' weighs ' + bytes + ' bytes');
@@ -39,7 +39,7 @@ test('each translation retains the example, release instructions, results and ev
         assert.match(svg, /transform="translate\(54 32\)"/);
         assert.match(svg, /x="228" text-anchor="middle"/);
       }
-      assert.doesNotMatch(svg, /Formal verification for coding agents|Planted defects caught|Decide what to test|Star this repo to find it again/);
+      assert.doesNotMatch(svg, /Formal verification for coding agents|What you typed|You get no receipt if|What a finished app needs|Star this repo to find it again/);
     }
   }
 });

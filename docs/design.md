@@ -26,7 +26,7 @@ The MVP is done when all eight hold, each checked against the real artifact.
 ## Shape
 
 - One CLI at `~/.100x/bin/100x` does the mechanical work (config, logs, screenshots, briefs, gallery, watchdog checks).
-- One skill, `100x`, is the router and the pipeline. Each other mode is a skill of its own next to it: `100x-mockup`, `100x-wrapup`, `100x-overnight`, `100x-report`, `100x-setup`, `100x-continue`, `100x-judge`, `100x-grind`, `100x-solo`, `100x-status`, `100x-adhd`, `100x-bakeoff`. The owner picks a mode by calling it, and no word in a brief picks one. The two helpers every run shares, must-not-break and the watchdog, are in `skills/100x/references/`, and the runnable test templates are in `skills/100x/assets/`. (The first build had one skill and read trigger words, and a brief that mentioned a status page could start the wrong mode. See `docs/decisions.tsv`.)
+- One skill, `100x`, is the router and the pipeline. Each other mode is a skill of its own next to it: `100x-cook`, `100x-mockup`, `100x-wrapup`, `100x-overnight`, `100x-report`, `100x-setup`, `100x-continue`, `100x-judge`, `100x-grind`, `100x-solo`, `100x-status`, `100x-adhd`, `100x-bakeoff`. The owner picks a mode by calling it, and no word in a brief picks one. The two helpers every run shares, must-not-break and the watchdog, are in `skills/100x/references/`, and the runnable test templates are in `skills/100x/assets/`. (The first build had one skill and read trigger words, and a brief that mentioned a status page could start the wrong mode. See `docs/decisions.tsv`.)
 - Every skill is a folder that stands alone and follows the Agent Skills specification (agentskills.io). `npx skills add --skill <name>` installs one skill by itself, so a skill never names a file outside its own folder: it names another skill by its name, and prints a shared guide with `100x ref <name>`. `name`, `description`, `license`, `compatibility` and `metadata` are the only front matter. The license, compatibility and metadata come from `package.json` through `node scripts/stamp-skills.mjs`, and `100x validate` checks all of it.
 - One companion skill, `unslop-text`, lives in its own repository. A pinned copy ships in `vendor/` (see `companions.json`), the install links it, and `100x text` runs it. No submodules.
 - State lives in files. Global in `~/.100x`, per project in `<project>/.100x`.
@@ -39,8 +39,8 @@ The MVP is done when all eight hold, each checked against the real artifact.
 | 0 | Open | pre-flight written, config and profile read, watchdog armed if unattended | `.100x/project.md`, `start` row |
 | 1 | Core | verdict of ready to ship, fine or needs work, with evidence | `.100x/shots/core`, `core` row |
 | 2 | Build | first full version runs, the quick test passes, tag `100x/build` | commits |
-| 3 | Depth | top predicted next asks built behind one seam each | cut-hints, tag `100x/depth` |
-| 4 | Polish | three passes done, each with before and after counts and a loop judge answered | `.100x/shots/pass-N`, `.100x/loops/pass-N`, tags |
+| 3 | Depth | next asks listed, or built behind one seam each when `depth.max` is above 0 | cut-hints, tag `100x/depth` |
+| 4 | Polish | `polish.passes` done, each with before and after counts, and a loop judge answered when `polish.judge` is on | `.100x/shots/pass-N`, `.100x/loops/pass-N`, tags |
 | 5 | Must not break | the one thing that must not break, tested hard | `.100x/must-not-break/` |
 | 6 | Review | one other-model review triaged | `.100x/review/` |
 | 7 | Ship | preview deployed if configured, never prod | commits, URL |
@@ -71,7 +71,7 @@ Decisions columns. `ts phase decision why evidence result`, tab separated, appen
 
 ## CLI
 
-`100x init|install|config|clock|log|status|handoff|run|shots|port|prompt|ref|verify|brief|review-call|review-run|review-verify|helper|solo|triage|eval|report|finish|registry|morning|night|watchdog|upstream|browsers|text|doctor|validate`. Run `100x help` for flags.
+`100x init|install|config|clock|log|status|handoff|run|shots|port|prompt|proof|ref|verify|brief|review-call|review-run|review-verify|helper|solo|triage|eval|report|finish|registry|morning|night|watchdog|upstream|browsers|text|doctor|validate`. Run `100x help` for flags.
 
 ## Guardrails
 

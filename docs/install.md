@@ -19,7 +19,7 @@ The installer makes symlinks, a few small files and the folders for them, and no
 
 - `~/.100x/` with the CLI link in `bin/`, `repo` (where this checkout lives), `config.json`, `profile.md` and a record of what it made (`install.json`).
 - `~/.local/bin/100x`, so `100x` works in any shell that has that folder on its PATH.
-- One link for each skill in `~/.agents/skills`: `100x` and its modes `100x-mockup`, `100x-wrapup`, `100x-overnight`, `100x-report`, `100x-setup`, `100x-continue`, `100x-judge`, `100x-grind`, `100x-solo`, `100x-status`, `100x-adhd` and `100x-bakeoff`. 23 apps read that folder. The other 50 have a folder of their own, and `--also <id>` links it, as in `--also claude` or `--also windsurf`. `--also all` links every app whose folder is on this machine, which is the short way in when you use more than one. The installer names the apps it found and prints the command that reaches them. Every app, its folder and its call form: [harnesses.md](harnesses.md). Any other app takes the folder it reads: `--also-dir <folder>`. For an agent that opens a repository and never your home folder, `100x install --project` copies the skills into `<dir>/.agents/skills`, and `--project --project-apps claude` copies them into the folder that app reads there as well.
+- One link for each skill in `~/.agents/skills`: `100x` and its modes `100x-cook`, `100x-mockup`, `100x-wrapup`, `100x-overnight`, `100x-report`, `100x-setup`, `100x-continue`, `100x-judge`, `100x-grind`, `100x-solo`, `100x-status`, `100x-adhd` and `100x-bakeoff`. 23 apps read that folder. The other 50 have a folder of their own, and `--also <id>` links it, as in `--also claude` or `--also windsurf`. `--also all` links every app whose folder is on this machine, which is the short way in when you use more than one. The installer names the apps it found and prints the command that reaches them. Every app, its folder and its call form: [harnesses.md](harnesses.md). Any other app takes the folder it reads: `--also-dir <folder>`. For an agent that opens a repository and never your home folder, `100x install --project` copies the skills into `<dir>/.agents/skills`, and `--project --project-apps claude` copies them into the folder that app reads there as well.
 - One more link, for the helper skill `unslop-text`. It points at the pinned copy in `vendor/`, and the run uses it as `100x text`. A link you made to your own copy is kept unless you pass `--force`. Pass `--unslop-text <dir>` to link a checkout, or `--no-unslop` to skip it. An older install that linked `unslop-design` loses that link the next time you run the installer, and gets back the one you had made before.
 
 Run it again any time. It reports `unchanged` for what is already right. It never replaces a real folder or file, and it replaces a link that points elsewhere only with `--force`. A `git pull` in this repo updates the install because everything is a link.
@@ -28,25 +28,25 @@ Run it again any time. It reports `unchanged` for what is already right. It neve
 
 Each release has one file, `100x-engineer-skill-<version>.tgz`. This page names the SHA-256 of the current one, so you can check it before npm runs anything from it. No clone is needed.
 
-- Version: `0.1.10`
-- SHA-256: `de50a38ee36b0de87109e202bf9058432d2fe096212daf930aed2c3e1f2b4ed4`
+- Version: `0.2.0`
+- SHA-256: `cac676c7317f21c1a6bfa846460b706181edfcc3fbe3ac9e8b719312a50d8ed1`
 
 On macOS and Linux:
 
 ```bash
-curl -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.1.10/100x-engineer-skill-0.1.10.tgz &&
-echo "de50a38ee36b0de87109e202bf9058432d2fe096212daf930aed2c3e1f2b4ed4  100x-engineer-skill-0.1.10.tgz" | shasum -a 256 -c - &&
-npm install -g ./100x-engineer-skill-0.1.10.tgz &&
+curl -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.2.0/100x-engineer-skill-0.2.0.tgz &&
+echo "cac676c7317f21c1a6bfa846460b706181edfcc3fbe3ac9e8b719312a50d8ed1  100x-engineer-skill-0.2.0.tgz" | shasum -a 256 -c - &&
+npm install -g ./100x-engineer-skill-0.2.0.tgz &&
 100x install
 ```
 
-The check prints `100x-engineer-skill-0.1.10.tgz: OK`. Each line runs only if the one before it worked, so a wrong checksum stops the chain and nothing is installed. If the check fails, on either system, delete the file and download it again. If it fails a second time, do not run it, and open an issue.
+The check prints `100x-engineer-skill-0.2.0.tgz: OK`. Each line runs only if the one before it worked, so a wrong checksum stops the chain and nothing is installed. If the check fails, on either system, delete the file and download it again. If it fails a second time, do not run it, and open an issue.
 
 On Windows, in PowerShell:
 
 ```powershell
-curl.exe -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.1.10/100x-engineer-skill-0.1.10.tgz
-if ((Get-FileHash .\100x-engineer-skill-0.1.10.tgz -Algorithm SHA256).Hash -eq 'de50a38ee36b0de87109e202bf9058432d2fe096212daf930aed2c3e1f2b4ed4') { npm install -g .\100x-engineer-skill-0.1.10.tgz; if ($LASTEXITCODE -eq 0) { 100x install } } else { Write-Error 'The checksum does not match. Nothing was installed.' }
+curl.exe -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.2.0/100x-engineer-skill-0.2.0.tgz
+if ((Get-FileHash .\100x-engineer-skill-0.2.0.tgz -Algorithm SHA256).Hash -eq 'cac676c7317f21c1a6bfa846460b706181edfcc3fbe3ac9e8b719312a50d8ed1') { npm install -g .\100x-engineer-skill-0.2.0.tgz; if ($LASTEXITCODE -eq 0) { 100x install } } else { Write-Error 'The checksum does not match. Nothing was installed.' }
 ```
 
 The install line puts the tool on your PATH, with the skills inside the package. `100x install` does what the installer above does, from there. To update, install the newer release the same way, with the checksum this page names for it, then run `100x install` again. `npm update -g` does not look for releases, because the package came from a file.

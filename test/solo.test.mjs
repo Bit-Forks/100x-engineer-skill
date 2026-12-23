@@ -150,7 +150,7 @@ test('review-call in a solo run starts nothing, ignores review.enabled and says 
   assert.equal(json.enabled, true);
   assert.equal(json.delegateTask, undefined, 'there is no task for another model');
   const text = run(box, 'review-call').out;
-  assert.match(text, /^Solo round 1 of \d, the code and how it behaves\. No judge starts: you judge it yourself\./);
+  assert.match(text, /^Solo round 1 of \d, whether it is ready to ship\. No judge starts: you judge it yourself\./);
   assert.match(text, /Write the suspicions before you run anything/);
   assert.doesNotMatch(text, /delegateTask|review-run|subagent tool/);
   box.cleanup();
@@ -177,6 +177,7 @@ test('review-call --loop in a solo run prints the steps of judging a loop yourse
 test('the brief of a solo round is written for the builder in another chair, and keeps the formats the triage reads', () => {
   const box = sandbox();
   bareSolo(box);
+  run(box, 'config', 'set', 'review.rounds', '5', '--local');
   const made = run(box, 'brief');
   assert.equal(made.code, 0, made.err);
   const brief = fs.readFileSync(dot(box, 'review', 'brief.md'), 'utf8');
@@ -608,6 +609,7 @@ test('the brief of round 2 keeps the builder\'s commit messages out, counts the 
   git('commit', '-qm', 'first');
   assert.equal(run(box, 'init').code, 0);
   assert.equal(run(box, 'run', 'set', 'mode', 'solo').code, 0);
+  run(box, 'config', 'set', 'review.rounds', '5', '--local');
   assert.equal(run(box, 'brief').code, 0);
   const one = fs.readFileSync(dot(box, 'review', 'brief.md'), 'utf8');
   assert.match(one, /Your seat this round: a staff engineer who is paged/);

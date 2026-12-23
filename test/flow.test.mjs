@@ -41,15 +41,15 @@ test('the whole agent sequence works on a fixture project, from init to the morn
   const brief = fs.readFileSync(dot('review', 'brief.md'), 'utf8');
   assert.match(brief, /a thing that glows/);
   assert.match(brief, /contact-sheet\.png/);
-  assert.match(brief, /Round 1 of 2\. Lens: the code and how it behaves/);
+  assert.match(brief, /Round 1 of 2\. Lens: whether it is ready to ship/);
   assert.match(brief, /is this ready to ship\? Be brutal/);
   ok(run('config', 'role', 'review', '--provider', 'cursor', '--model', 'muse-wonder-1.0', '--option', 'reasoning_effort=max', '--option', 'contextWindow=300k', '--global'), 'judge');
   const call = JSON.parse(run('review-call', '--json').out);
   assert.equal(call.delegateTask.role, 'review');
   assert.equal(call.delegateTask.target.model, 'muse-wonder-1.0');
   assert.equal(call.delegateTask.target.options.reasoning_effort, 'max');
-  assert.deepEqual([call.round.slot, call.round.total, call.round.lens], [1, 2, 'code']);
-  assert.match(call.delegateTask.task, /Round 1 of 2, the code and how it behaves/);
+  assert.deepEqual([call.round.slot, call.round.total, call.round.lens], [1, 2, 'ship']);
+  assert.match(call.delegateTask.task, /Round 1 of 2, whether it is ready to ship/);
   ok(run('log', 'review', 'starting the second-model review', 'the code is built', 'muse-wonder-1.0'), 'log the judge');
 
   fs.rmSync(dot('review', 'findings.md'), { force: true });
@@ -60,7 +60,7 @@ test('the whole agent sequence works on a fixture project, from init to the morn
   fs.writeFileSync(dot('review', 'triage.md'), TRIAGE);
   const closed = run('triage');
   ok(closed, 'triage');
-  assert.match(closed.out, /Round 1 of 2 closed, the code and how it behaves/);
+  assert.match(closed.out, /Round 1 of 2 closed, whether it is ready to ship/);
   assert.match(closed.out, /Next, `100x brief` for round 2 of 2, whether it is ready to ship/);
   const early = run('finish', '--check');
   assert.equal(early.code, 1, 'one of two rounds is not enough');
@@ -86,7 +86,7 @@ test('the whole agent sequence works on a fixture project, from init to the morn
   const finish = run('finish');
   ok(finish, 'finish');
   assert.match(finish.out, /Glow/);
-  assert.match(finish.out, /Judge rounds: 2 of 2 done, and the last word was ready to ship\nLooked at: the code and how it behaves and whether it is ready to ship\n/);
+  assert.match(finish.out, /Judge rounds: 2 of 2 done, and the last word was ready to ship\nLooked at: whether it is ready to ship\n/);
   assert.ok(fs.existsSync(dot('REPORT.md')));
   assert.ok(fs.existsSync(dot('REPORT.html')));
   assert.match(finish.out, /Report: file:\/\/.*\/\.100x\/REPORT\.html/);

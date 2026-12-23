@@ -1,6 +1,6 @@
 {
   "name": "100x-engineer-skill",
-  "version": "0.1.10",
+  "version": "0.2.0",
   "description": "Skills that plan the work before coding and verify it with tests and formal checks before calling it done, for Claude Code, Cursor, Codex and every other app that loads a SKILL.md skill.",
   "author": {
     "name": "DeadInternetStudios",

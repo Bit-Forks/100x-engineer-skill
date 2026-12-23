@@ -1,7 +1,7 @@
 {
   "name": "100x-engineer-skill",
-  "version": "0.1.10",
-  "description": "100x is a skill by a former Cursor engineer that turns prompts into formally verified, production-ready code",
+  "version": "0.2.0",
+  "description": "One sentence in, finished product out. 100x makes your coding agent finish the job and show proof that it works",
   "type": "module",
   "license": "MIT",
   "bin": {

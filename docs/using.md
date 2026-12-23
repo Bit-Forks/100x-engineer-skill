@@ -5,7 +5,10 @@ More on a normal run, a night away and the report page. Back to the [README](../
 ## Try it
 
 ```text
+/100x the coupon on the cart page adds money instead of taking it off
+/100x add dark mode to my settings page
 /100x an idle game about running a lighthouse. phone first.
+/100x-cook a booking app for my barbershop
 /100x-mockup a tip splitter with big buttons
 /100x-solo a habit tracker with streaks
 /100x-overnight 3 versions of a farming game, for 8 hours, max 3 subagents
@@ -13,7 +16,17 @@ More on a normal run, a night away and the report page. Back to the [README](../
 /100x-status
 ```
 
-A normal run takes hours, not minutes. Every polish pass and every round of judging is another model at work, and that is where the time goes. `/100x-mockup` is the fast way: about fifteen minutes, and no judge looks at it. `100x helper run` writes each helper's tokens to `.100x/helpers.jsonl`, and `100x status` adds them up and says when a helper reported none. A helper started another way is not counted. The caps are time (`for 10 hours`), polish passes (`polish.passes`), parallel helpers (`max 3 subagents`) and, when you set it, tokens (`budget.tokens`). Past those, the limit is your app's own, so set it before a long run.
+`/100x` sizes the job first.
+
+- **A fix.** It shows the bug on the old code, fixes the cause, and shows the same steps working. No judge and no pipeline.
+- **A feature.** It builds one thing the way your project already does things, uses it like a user would, and gets one look from a second model.
+- **An app.** The full run: a prompt, the riskiest part first, polish, one careful test, the judge and a report page.
+
+A fix and a feature end with a receipt you can paste into a pull request. `100x proof` ran each command in it, so "works" is something that happened. Pictures are the agent's own, and the receipt says so. It also lists what was not checked. The files are in `.100x/proof/`, which git ignores.
+
+`/100x-cook` is for the finished product. It takes one sentence, writes down what a product of that kind needs ([the list](../skills/100x/references/product.md)), builds that, tries it from an empty folder, and keeps fixing until a fresh judge says it is ready to ship. It stops when it is done. It also stops after three ship tests in a row that bring nothing better, at 15 rounds, or at a time limit you gave, and then it says what is missing. Nothing goes live unless you say so. It can take hours and a good part of a plan, and it has not been timed or compared with anything yet.
+
+A full run can take hours. Most of it is building and checking, with one or two looks by another model at the end. A grind and an overnight run add polish passes and judge rounds, each another model at work. `/100x-mockup` is the fast way: about fifteen minutes, and no judge looks at it. `100x helper run` writes each helper's tokens to `.100x/helpers.jsonl`, and `100x status` adds them up and says when a helper reported none. A helper started another way is not counted. The caps are time (`for 10 hours`), polish passes (`polish.passes`), parallel helpers (`max 3 subagents`) and, when you set it, tokens (`budget.tokens`). Past those, the limit is your app's own, so set it before a long run.
 
 For a run where nobody else may touch the work, call `/100x-solo`. It is the same pipeline in one chat: no subagents, no helpers, no second model. Every look another model would give, the model in this chat gives its own work instead, in writing and from another chair. It writes down what could be wrong before it checks, names the command or screenshot that shows each one, and looks again when it finds nothing. `100x finish` refuses a solo run with a missing challenge, a round or loop without its list, or any helper in the log. It is weaker than a second model, because a model cannot see all of its own blind spots, so the report and the card say "solo run, no other model looked". `100x solo check` lists what a run still owes.
 

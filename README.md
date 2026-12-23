@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="docs/img/readme/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="docs/img/readme/100x.lg.svg">
-    <img src="docs/img/readme/100x.sm.svg" alt="100x Engineer Skill. Formal verification for coding agents. 18 months of R&amp;D at Cursor/SpaceXSI. The Guy Fawkes mask above a blue city at night.">
+    <img src="docs/img/readme/100x.sm.svg" alt="100x Engineer Skill. One sentence in, finished product out. 18 months of R&amp;D at Cursor/SpaceXSI. The Guy Fawkes mask above a blue city at night.">
   </picture>
 </p>
 
@@ -14,7 +14,7 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="release: 0.1.10 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="docs/img/badges/release.svg" alt="release: 0.1.10 · beta"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="release: 0.2.0 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="docs/img/badges/release.svg" alt="release: 0.2.0 · beta"></picture></a>
 <a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="docs/img/badges/node.svg" alt="node: ≥ 22"></picture></a>
 <a href="LICENSE" title="license: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=xs"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="docs/img/badges/license.svg" alt="license: MIT"></picture></a>
 <a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="GitHub stars"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="GitHub stars"></picture></a>
@@ -25,17 +25,82 @@
 <a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
 </p>
 
-*100x helps your coding agent finish the job*
+*100x makes your coding agent finish the job*
 
 </div>
 
 Your agent says it’s done. You click the new button. Nothing happens.
 
-**Tell your agent what you want in plain English.** With 100x, it plans the work, builds the feature and tries it out. If the button doesn’t work, it keeps going.
+**100x makes it prove it.** It’s a skill for the coding agent you already use. It builds what you asked for, uses it the way you would, and doesn’t say “done” until it can show you.
 
 *100x is an evolution of Lauren Tan’s [pstack](https://github.com/cursor/plugins/tree/main/pstack)*
 
-**[Quick start](#quick-start)** · [Install](#install) · [Workflow](#what-you-get) · [Docs](#docs)
+**[Let it cook](#let-it-cook)** · [Quick start](#quick-start) · [Install](#install) · [Modes](#modes) · [Docs](#docs)
+
+## Let it cook
+
+```text
+/100x-cook a booking app for my barbershop
+```
+
+**One sentence, then go do something else**
+
+Most agents stop at the demo. It looks right, then falls over the first time a stranger touches it. `/100x-cook` works out what a finished booking app needs, including the parts you didn’t think to ask for, and builds all of it.
+
+<p align="center">
+  <img src="docs/img/readme/asked.svg" width="400" align="top" alt="What you typed: a booking app, for my barbershop">
+  <img src="docs/img/readme/needed.svg" width="400" align="top" alt="What it also has to handle. Two people, one slot: only one of them gets it. A dropped signal: nothing they typed is lost. Someone else’s bookings: nobody can read or change them. A forgotten password: there’s a way back in. A new customer on a phone: it’s clear what to do first. A fresh copy of the code: the README gets it running">
+</p>
+
+Then a separate judge tries to break it. 100x fixes what the judge finds and brings in a fresh one, round after round, until one says it’s ready to ship.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="docs/img/readme/cook.lg.still.svg">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/cook.sm.still.svg">
+    <source media="(min-width: 760px)" srcset="docs/img/readme/cook.lg.svg">
+    <img src="docs/img/readme/cook.sm.svg" alt="List, What a finished app needs. Build, All of it, not a demo. Break, A fresh judge attacks it. Repeat, Until a judge says ship">
+  </picture>
+</p>
+
+**It comes out when it’s ready.** If it gets stuck, it stops and tells you what’s missing instead of calling it finished. Nothing goes live unless you say so. [What “finished” means](skills/100x/references/product.md)
+
+<!-- benchmark: your three apps go here, same prompt with and without 100x. The section to paste is in readme/benchmark.md -->
+
+## Or give it one job
+
+`/100x` works out how big the job is and does no more than it needs.
+
+| You type | What you get |
+|---|---|
+| `/100x the coupon on the cart page adds money instead of taking it off` | **A fix.** It shows you the bug, fixes the cause, then runs the same steps again |
+| `/100x show a message when the coupon code doesn’t exist` | **A feature.** It builds it the way your project already does things, uses it, and gets a second look |
+| `/100x an invoice app for freelancers` | **An app.** The full run, with a review and a report you can open |
+
+### A receipt, not a promise
+
+This one is real. We planted a bug in a small test shop and gave a fresh agent that first line.
+
+<p align="center">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/receipt.still.svg">
+    <img src="docs/img/readme/receipt.svg" width="400" align="top" alt="A backwards coupon. Failing: SAVE10 took a $49.00 cart to $53.90 (the output lacks &quot;$44.10&quot;). Fix in src/cart.mjs: - sum + (sum * percent) / 100; + sum - (sum * percent) / 100. Passing: SAVE10 takes the same cart to $44.10.">
+  </picture>
+  <img src="docs/img/readme/norules.svg" width="400" align="top" alt="You get no receipt if the bug was never shown, something still fails, or the code changed since">
+</p>
+
+100x runs the commands itself and writes down what happened. It also tells you what nobody checked. [Read the whole receipt](docs/examples/fix-receipt.md)
+
+## Your agent, but it finishes
+
+| Your agent on its own | With 100x |
+|---|---|
+| Builds what you typed | Works out what you forgot to type |
+| Says it works | Shows it working, before and after |
+| Checks its own work | A separate judge tries to break it |
+| Stops when it thinks it’s done | `/100x-cook` stops when the judge says it’s ready |
+
+You keep your agent, your model and your plan. 100x runs inside Claude Code, Cursor, Codex, OpenCode, Pi and [many more](docs/harnesses.md).
 
 ### Built with 100x
 
@@ -51,31 +116,45 @@ I used 100x to help build [**dollarflow.com**](https://dollarflow.com/), where y
 
 | Product | Built with 100x |
 |---|---|
-| [Gold Trader Desk](https://goldtraderdesk.com/)<br>Gold trading app | Entirely<br>[Screenshot](readme/pictures/shot-goldtraderdesk.jpg) |
-| Phantom<br>Forensic handwriting analysis | In part<br>[Screenshot](readme/pictures/shot-phantom.jpg) |
-| OptionsFlow<br>Real-time options chain | In part<br>[Screenshot](readme/pictures/shot-optionsflow.jpg) |
-| Skynet<br>Project management | In part<br>[Screenshot](readme/pictures/shot-skynet.jpg) |
-| Boneworks<br>Text-to-3D characters | In part<br>[Screenshot](readme/pictures/shot-boneworks.jpg) |
+| [Gold Trader Desk](https://goldtraderdesk.com/)<br>Gold trading app | Entirely<br>[Screenshot](docs/built-with.md#gold-trader-desk) |
+| Phantom<br>Forensic handwriting analysis | In part<br>[Screenshot](docs/built-with.md#phantom) |
+| OptionsFlow<br>Real-time options chain | In part<br>[Screenshot](docs/built-with.md#optionsflow) |
+| Skynet<br>Project management | In part<br>[Screenshot](docs/built-with.md#skynet) |
+| Boneworks<br>Text-to-3D characters | In part<br>[Screenshot](docs/built-with.md#boneworks) |
 
 </details>
 
 ## Quick start
 
-[Install the pinned release](docs/install.md#install-a-pinned-release) for macOS, Linux or Windows. The commands check the download before installing it. Then open your project in your agent and run setup once.
+[Install the pinned release](docs/install.md#install-a-pinned-release) for macOS, Linux or Windows. The commands check the download before installing it. Or paste this into your agent and let it do the work.
+
+```text
+Install 100x and link it for the app you run in. Follow "Install a pinned release" in
+https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md
+Stop if the checksum does not match
+```
+
+Then open your project in your agent and run setup once.
 
 ```text
 /100x-setup
 ```
 
-Give it a job you can try when you come back.
+Then give it a job.
 
 ```text
 /100x Let me compare any stock with the S&P 500 in my stock market research app
 ```
 
+Or let it cook.
+
+```text
+/100x-cook a booking app for my barbershop
+```
+
 Codex uses `$100x-setup` and `$100x`. Pi uses `/skill:100x-setup` and `/skill:100x`. OpenCode and Windsurf use `@100x-setup` and `@100x`. [Find your agent](docs/harnesses.md).
 
-**A normal run takes hours.** For a first look in about 15 minutes, use `/100x-mockup`. It skips independent review. [What it costs](#what-it-costs) · [What it touches](#what-it-touches)
+**A full app takes hours.** For a first look in about 15 minutes, use `/100x-mockup`. It skips independent review. [What it costs](#what-it-costs) · [What it touches](#what-it-touches)
 
 <div align="center">
 
@@ -89,18 +168,7 @@ Codex uses `$100x-setup` and `$100x`. Pi uses `/skill:100x-setup` and `/skill:10
 
 ## What you get
 
-Finishing the last 10% of complex engineering work is often where you spend the most time going back and forth. For example, a chart can look right and still show a crash on a day when nobody lost money.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="docs/img/readme/workflow.lg.still.svg">
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/workflow.sm.still.svg">
-    <source media="(min-width: 760px)" srcset="docs/img/readme/workflow.lg.svg">
-    <img src="docs/img/readme/workflow.sm.svg" alt="Plan, Decide what to test. Build, Try the risky part. Review, Ask a second model. Report, Show the evidence">
-  </picture>
-</p>
-
-Open `.100x/REPORT.html` after a run. You can try the feature, inspect the screenshots, see which checks ran and read the reviewer’s objections. The report below uses sample projects.
+You come back to a page you can look at, not a wall of chat. Open `.100x/REPORT.html`, try what was built, look at the screenshots, see which checks ran and read what the reviewer objected to. The report below uses sample projects.
 
 <p align="center">
   <img src="readme/pictures/morning-gallery.jpg" width="840" alt="Sample report gallery showing three project previews, verdicts and how to try each one">
@@ -165,40 +233,13 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 
 </details>
 
-## What the tests missed
-
-[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) removed the [whole-number check](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) from our payment example. The tests passed. None tried a fraction.
-
-<p align="center">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/payment.still.svg">
-    <img src="docs/img/readme/payment.svg" width="400" align="top" alt="A fractional payment. Failing: Without the whole-number check, the order accepts pay(1.5) (FAIL guard:pay). Fix in pay: - amount &lt; 1; + !Number.isInteger(amount) || amount &lt; 1. Passing: With the check restored, the order refuses pay(1.5).">
-  </picture>
-  <img src="docs/img/readme/defects.svg" width="400" align="top" alt="Planted defects caught. Original checker 77 / 95. Revised checker 95 / 95. Same order example, same set of edits">
-</p>
-
-We tried 95 edits to that example, one at a time. The original checker caught **77 of 95**. We knew which edits it missed when we rewrote the checks. The new checker caught **95 of 95** on the same set. That tells us we closed those gaps. It says nothing about bugs we haven’t tried.
-
-[Read the experiment](docs/verification.md#what-a-pass-can-hide) · [See the regression test](test/property-checker-strength.test.mjs)
-
-<details>
-<summary>Reproduce the failure in a clone<br>&nbsp;</summary>
-
-Run the example as shipped.
-
-```sh
-node skills/100x/assets/property-checker.mjs
-```
-
-Make a copy of that file. In the copy, remove `!Number.isInteger(amount) ||` from the implementation of `pay`, leaving the model alone. Run the copy. Look for `FAIL  guard:pay` and `Steps: pay(1.5)`.
-
-</details>
-
 ## What it costs
 
-Use a normal run for a feature that deserves a plan, tests and review. For a one-line change, ask your agent directly. Each polish pass and review round uses more of your model plan.
+`/100x-cook` is the big one. It can take hours and a good part of your plan, because it polishes in several passes and brings in a fresh judge every round. It ends when the judge says yes, after three reviews in a row that find nothing better, or at 15 rounds. You can also give it a limit, like `by 6am`.
 
-On a smaller plan, `100x config preset lite --global` reduces the polish and review rounds while keeping the proof checks. [Plans and setup](docs/plans-and-setup.md).
+A normal app run is lighter: one polish pass and one or two looks from a second model. A feature gets one look. A fix skips the review.
+
+On a smaller plan, `100x config preset lite --global` keeps the long runs light too. [Plans and setup](docs/plans-and-setup.md).
 
 ## What it touches
 
@@ -241,7 +282,7 @@ It asks which plan you're on (Claude Pro, Max or Ultra, or OpenAI Go, Plus or Pr
 /100x Let me compare any stock with the S&P 500 in my stock market research app
 ```
 
-Claude Code, Cursor, Grok, Gemini CLI and GitHub Copilot start a skill with `/`. Codex uses `$`, as in `$100x-setup` and `$100x`, Pi uses `/skill:`, as in `/skill:100x-setup` and `/skill:100x`, and OpenCode and Windsurf mention it with `@`, as in `@100x`. Every app's call form, and the page that states it, is in [docs/harnesses.md](docs/harnesses.md). Use `/100x-overnight` when you're leaving for the night, or `/100x-mockup` for a first look. On Pi, `/skill:100x-overnight` and `/skill:100x-mockup`.
+Claude Code, Cursor, Grok, Gemini CLI and GitHub Copilot start a skill with `/`. Codex uses `$`, as in `$100x-setup` and `$100x`, Pi uses `/skill:`, as in `/skill:100x-setup` and `/skill:100x`, and OpenCode and Windsurf mention it with `@`, as in `@100x`. Every app's call form, and the page that states it, is in [docs/harnesses.md](docs/harnesses.md). Use `/100x-cook` for a whole product, `/100x-overnight` when you're leaving for the night, or `/100x-mockup` for a first look. On Pi, `/skill:100x-overnight` and `/skill:100x-mockup`.
 
 <details>
 <summary>Install from a clone and check the result<br>&nbsp;</summary>
@@ -275,7 +316,8 @@ Every row, its folder, its call form and where that came from: [docs/harnesses.m
 
 | Type this | For | What it does |
 |---|---|---|
-| `/100x` | Build | The normal run: build, polish, test, second-model review. |
+| `/100x` | Build | A fix, a feature or an app. It works out the size of the job and shows proof at the end. |
+| `/100x-cook` | Build | One sentence in, a finished product out. Builds what the product needs and keeps fixing until a fresh judge says it’s ready to ship. |
 | `/100x-mockup` | Build | A fast first look in about 15 minutes. Only the key moment works. No review, and it says so (UNREVIEWED). |
 | `/100x-overnight` | Build | For when you're leaving. Runs one idea or several, for a set time, and nudges the agent if it stalls. |
 | `/100x-wrapup` | Build | For deadlines. Makes the main path work and hides the rest. |
@@ -291,7 +333,7 @@ Every row, its folder, its call form and where that came from: [docs/harnesses.m
 
 ### Number phrases
 
-Add these to your message to change a run. They work with `/100x` and `/100x-overnight`. Other words, like "fast" or "quick", do nothing.
+Add these to your message to change a run. They work with `/100x`, `/100x-cook` and `/100x-overnight`. In `/100x-cook` a time is a limit, and it stops earlier when it’s done. Other words, like "fast" or "quick", do nothing.
 
 | You write | What happens |
 |---|---|
@@ -308,7 +350,30 @@ Each run starts by listing the phrases it understood, so you can spot a misread.
 
 Give it a clock and it keeps working in rounds until the time is up. Each round looks at the project in a new way, keeps the change if it helped, and rolls it back if it didn't. A fresh second model checks every round.
 
+## What the tests missed
+
+[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) removed the [whole-number check](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) from our payment example. The tests passed. None tried a fraction.
+
+We tried 95 edits to that example, one at a time. The original checker caught **77 of 95**. We knew which edits it missed when we rewrote the checks. The new checker caught **95 of 95** on the same set. That tells us we closed those gaps. It says nothing about bugs we haven’t tried.
+
+[Read the experiment](docs/verification.md#what-a-pass-can-hide) · [See the regression test](test/property-checker-strength.test.mjs)
+
+<details>
+<summary>Reproduce the failure in a clone<br>&nbsp;</summary>
+
+Run the example as shipped.
+
+```sh
+node skills/100x/assets/property-checker.mjs
+```
+
+Make a copy of that file. In the copy, remove `!Number.isInteger(amount) ||` from the implementation of `pay`, leaving the model alone. Run the copy. Look for `FAIL  guard:pay` and `Steps: pay(1.5)`.
+
+</details>
+
 ## FAQ
+
+**My agent can already run for hours. Why this?** Running longer keeps a model busy. It doesn’t tell it what finished means, and the model still grades its own work. `/100x-cook` adds both: a list of what a product needs, and a separate judge that has to say yes.
 
 **What if the run stops?** Use `/100x-continue` in the same folder after your usage limit resets. Your progress lives in `.100x/STATE.md`.
 
@@ -330,7 +395,7 @@ Give it a clock and it keeps working in rounds until the time is up. Each round 
 | [Setup and plans](docs/plans-and-setup.md) | recommended Claude Code setup, the lite preset, setups for each plan |
 | [Settings](docs/settings.md) | every config key |
 | [CLI and file layout](docs/cli.md) | every `100x` command, and where files live |
-| [Worked examples](docs/examples/stock-comparison-prompt.md) | the whole prompt for the stock chart, the [budget app](docs/examples/budget-app-prompt.md) prompt, and [what a reviewer found in this README](docs/examples/readme-review.md) |
+| [Worked examples](docs/examples/stock-comparison-prompt.md) | [a real receipt from a fix](docs/examples/fix-receipt.md), the whole prompt for the stock chart, the [budget app](docs/examples/budget-app-prompt.md) prompt, and [what a reviewer found in this README](docs/examples/readme-review.md) |
 | [Contributing, in depth](docs/contributing.md) | how the repo is laid out, what each CI check proves, and how to test your change |
 | [Design notes](docs/design.md) | why 100x works this way |
 | [Security](SECURITY.md) | how to report a problem, what the tool touches on your machine, how to check a release |

@@ -85,7 +85,7 @@ The ids are the ones in the tables below. `100x install --dry-run` prints what i
 | Qoder CN (`qodercn`) | not stated by a source | `~/.qoder-cn/skills` | the shared table |
 | Reasonix (`reasonix`) | not stated by a source | `~/.reasonix/skills` | the shared table |
 | Roo Code (`roo`) | not stated by a source | `~/.roo/skills` | the shared table |
-| Rovo Dev (`rovodev`) | not stated by a source | `~/.rovodev/skills` | the shared table |
+| Rovo CLI (`rovodev`) | not stated by a source | `~/.rovo/skills` | its own docs |
 | Tabnine CLI (`tabnine`) | not stated by a source | `~/.tabnine/agent/skills` | the shared table |
 | Terramind (`terramind`) | not stated by a source | `~/.terramind/skills` | the shared table |
 | Tinycloud (`tinycloud`) | not stated by a source | `~/.tinycloud/skills` | the shared table |
@@ -141,7 +141,7 @@ A repository folder is the shared one for 13 of them. The other 54 read a folder
 
 ## Sources
 
-The 7 rows marked "its own docs" were read from that app's own page. The rest come from the shared table, checked against the compatibility matrix where it has a row. All of them were read on 9 December 2026:
+The 8 rows marked "its own docs" were read from that app's own page. The rest come from the shared table, checked against the compatibility matrix where it has a row. All of them were read on 9 December 2026:
 
 - https://raw.githubusercontent.com/vercel-labs/skills/main/docs/agents.md, the per-app folder table: every row not marked "its own docs"
 - https://agentskills.io/specification, the `SKILL.md` contract every row depends on

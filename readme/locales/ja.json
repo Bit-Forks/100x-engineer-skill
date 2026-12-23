@@ -44,6 +44,8 @@
   },
   "mask": "夜の青い街の上に浮かぶガイ・フォークス・マスク",
   "badges": {
+    "build": "main ブランチのビルド状況",
+    "sponsor": "GitHub で 100x のスポンサーになる",
     "release": "バージョン",
     "license": "ライセンス",
     "stars": "GitHub のスター数",

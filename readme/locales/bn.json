@@ -44,6 +44,8 @@
   },
   "mask": "রাতের এক নীল শহরের উপরে Guy Fawkes মুখোশ",
   "badges": {
+    "build": "main শাখার বিল্ডের অবস্থা",
+    "sponsor": "GitHub-এ 100x স্পনসর করুন",
     "release": "সংস্করণ",
     "license": "লাইসেন্স",
     "stars": "GitHub স্টার",

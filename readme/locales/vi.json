@@ -208,6 +208,8 @@
   },
   "mask": "Mặt nạ Guy Fawkes phía trên thành phố xanh vào ban đêm",
   "badges": {
+    "build": "Trạng thái bản dựng của nhánh main",
+    "sponsor": "Tài trợ 100x trên GitHub",
     "release": "Phiên bản",
     "license": "Giấy phép",
     "stars": "Số sao trên GitHub",

@@ -1,6 +1,6 @@
 # Security audits
 
-The Security badge says passed only when both Trust Hub and Socket pass the skill. It turns red when one of them fails and amber when one of them warns or is still pending. A dash means a result could not be read.
+The Security badge says passed only when both Trust Hub and Socket pass the skill. It turns red when Trust Hub fails the skill, and amber when either one warns or is still pending. Socket gives the badge only a count of alerts, so any Socket alert shows as amber and a Socket failure can only be seen on its own page. A dash means a result could not be read.
 
 | Report | What it covers |
 | --- | --- |

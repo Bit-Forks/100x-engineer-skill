@@ -44,6 +44,8 @@
   },
   "mask": "Gece, mavi bir şehrin üzerinde Guy Fawkes maskesi",
   "badges": {
+    "build": "main dalının derleme durumu",
+    "sponsor": "GitHub'da 100x'e sponsor olun",
     "release": "Sürüm",
     "license": "Lisans",
     "stars": "GitHub yıldızları",

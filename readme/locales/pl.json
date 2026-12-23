@@ -44,6 +44,8 @@
   },
   "mask": "Maska Guya Fawkesa nad niebieskim miastem nocą",
   "badges": {
+    "build": "Stan kompilacji gałęzi main",
+    "sponsor": "Wesprzyj 100x na GitHubie",
     "release": "Wersja",
     "license": "Licencja",
     "stars": "Gwiazdki na GitHubie",

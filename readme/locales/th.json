@@ -44,6 +44,8 @@
   },
   "mask": "Guy Fawkes หน้ากากเหนือเมืองสีฟ้าในเวลากลางคืน",
   "badges": {
+    "build": "สถานะบิลด์ของแบรนช์ main",
+    "sponsor": "สนับสนุน 100x บน GitHub",
     "release": "เวอร์ชัน",
     "license": "ใบอนุญาต",
     "stars": "ดาวบน GitHub",

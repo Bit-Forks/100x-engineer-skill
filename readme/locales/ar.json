@@ -44,6 +44,8 @@
   },
   "mask": "قناع Guy Fawkes فوق مدينة زرقاء في الليل",
   "badges": {
+    "build": "حالة بناء الفرع main",
+    "sponsor": "ادعم 100x على GitHub",
     "release": "الإصدار",
     "license": "الترخيص",
     "stars": "النجوم على GitHub",

@@ -1077,3 +1077,16 @@ test('the help of 100x verify shows its examples on the first screen, and each o
     assert.match(line, / {2,}\S/, `${line}: says what it does`);
   }
 });
+
+test('a tracked link to a folder is copied as the same link, so the run is not stopped by it', () => {
+  const { box, verify, run } = toy();
+  write(path.join(box.project, 'shared', 'skill', 'SKILL.md'), 'shared\n');
+  fs.mkdirSync(path.join(box.project, 'linked'), { recursive: true });
+  symlink(path.join('..', 'shared', 'skill'), path.join(box.project, 'linked', 'skill'));
+  // The copy takes the list git gives, and git lists a link as a file of its own.
+  for (const args of [['init', '-q'], ['add', '-A']]) assert.equal(spawnSync('git', args, { cwd: box.project }).status, 0);
+  assert.equal(run().code, 0);
+  const result = verify('mutate', 'pay-rules', '--max', '1', '--timeout', '60');
+  assert.equal(result.code, 0, result.err + result.out);
+  box.cleanup();
+});

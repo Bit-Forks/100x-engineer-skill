@@ -12,11 +12,11 @@ const MAIN = { alt: 'Main one', row: 'main', markdown: '[![Main one](https://exa
 const SIDE = { alt: 'Side one', row: 'security', markdown: '[![Side one](https://example.com/s.svg)](https://example.com/s)' };
 const TWO = [MAIN, SIDE];
 
-test('two rows under the English title preserve the reports and both responsive sizes', () => {
+test('two buttons and two rows under the English title preserve the reports and both responsive sizes', () => {
   const text = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const reports = fs.readFileSync(path.join(ROOT, 'readme/checks.md'), 'utf8');
   assert.ok(studioHolds(text, reports), 'check the studio sources, links and layout in readme.spec.json');
-  assert.deepEqual(STUDIO_ROWS.map((row) => row.length), [4, 4]);
+  assert.deepEqual(STUDIO_ROWS.map((row) => row.length), [2, 4, 4]);
   for (const { markdown } of rowOf('security')) {
     const href = markdown.slice(markdown.lastIndexOf('](') + 2, -1);
     assert.ok(text.includes('href="' + href + '"') || REPORT_LINKS.includes(href), href);

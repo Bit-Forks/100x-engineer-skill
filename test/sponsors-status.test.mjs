@@ -57,17 +57,17 @@ test('the workflow writes the sponsors badge beside the audit badges, and publis
   assert.match(workflow, /steps\.sponsors\.outcome == 'failure'/, 'a count that could not be read is said out loud');
 });
 
-test('all 20 pages link one sponsor count to GitHub Sponsors below the Stars row', () => {
+test('all 20 pages link one sponsor button to GitHub Sponsors, beside the build status and above the tiles', () => {
   assert.equal(COPIES.length, 20);
   for (const file of COPIES) {
     const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
     const first = text.split('<br>')[0].trimEnd().split('\n');
-    const stars = first.at(-1);
-    const sponsors = text.split('<br>')[1].trimStart().split('\n')[0];
-    assert.ok(stars.includes('href="https://github.com/DeadInternetStudios/100x-engineer-skill"') && stars.includes('/stars.svg?row=sm"'));
+    const sponsors = first.at(-1);
+    const build = first.at(-2);
+    assert.ok(build.includes('/actions/workflows/ci.yml?query=branch%3Amain"') && build.includes('/build.svg?row=sm"'));
     assert.ok(sponsors.startsWith('<a href="' + SPONSORS + '"'));
-    assert.ok(sponsors.includes('/sponsors.svg?row=lg"') && sponsors.includes('/sponsors.svg?row=sm"'));
-    assert.equal(text.split('alt="GitHub Sponsors"').length, 2);
+    assert.ok(sponsors.includes('/sponsor.svg?row=lg"') && sponsors.includes('/sponsor.svg?row=sm"'));
+    assert.equal(text.split('alt="Sponsor 100x on GitHub"').length, 2);
     assert.equal(text.split('href="' + SPONSORS + '"').length, 2);
     assert.ok(!text.includes('[![Sponsor on GitHub]('));
   }

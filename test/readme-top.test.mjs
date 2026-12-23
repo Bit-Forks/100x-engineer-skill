@@ -16,14 +16,14 @@ test('the title is written with a plain x, in the README and in each translation
   }
 });
 
-test('every language uses the two studio badge rows and drops historical awards', () => {
+test('every language shows the build and sponsor buttons over two rows of tiles and drops historical awards', () => {
   for (const file of FILES) {
     const text = read(file);
     assert.doesNotMatch(text, /upstar|gitnova|img\.shields\.io/i);
     const top = text.split('# 100x ENGINEER SKILL\n\n')[1].split('\n\n')[0];
     const rows = top.split('<br>').map(row => [...row.matchAll(/\/([a-z]+)\.svg\?row=lg/g)].map(m => m[1]));
-    assert.deepEqual(rows, [['release','node','license','stars'],['sponsors','reviews','security','scorecard']], file);
-    assert.equal((text.match(/deadinternet\.com\/badges\//g) || []).length, 24, file);
+    assert.deepEqual(rows, [['build','sponsor'],['release','node','license','stars'],['reviews','security','scorecard','covenant']], file);
+    assert.equal((text.match(/deadinternet\.com\/badges\//g) || []).length, 30, file);
     assert.match(top, /Trust Hub.*Socket|Socket.*Trust Hub/);
   }
 });

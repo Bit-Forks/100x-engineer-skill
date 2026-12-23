@@ -1,6 +1,6 @@
 # Security audits
 
-The Security badge counts passing audits from Trust Hub and Socket. A warning, failure or pending result counts as zero. A dash means a result was unavailable.
+The Security badge says passed only when both Trust Hub and Socket pass the skill. It turns red when one of them fails and amber when one of them warns or is still pending. A dash means a result could not be read.
 
 | Report | What it covers |
 | --- | --- |

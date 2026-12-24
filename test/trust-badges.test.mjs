@@ -39,7 +39,7 @@ test('all localized badge links, image sources and row breaks match English', ()
   // Resolve every local href/src from the file that holds it. The translations used to sit one
   // folder below root and English at root; now they sit at docs/i18n and English at root.
   const pins = (file) => {
-    const base = path.posix.dirname(file);
+    const base = path.posix.dirname(file.replaceAll('\\', '/'));
     return fs.readFileSync(path.join(ROOT, file), 'utf8').split('# 100x ENGINEER SKILL\n\n')[1].split('\n\n')[0]
       .replace(/((?:href|src)=")([^"]+)"/g, (whole, attr, url) => {
         if (url.startsWith('#') || /^[a-z][a-z0-9+.-]*:/i.test(url)) return whole;

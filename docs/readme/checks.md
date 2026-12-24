@@ -19,4 +19,4 @@ These reports do not affect the Security badge.
 
 The [OpenSSF Scorecard](https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill) is a separate rating. The [CodeRabbit review count](https://coderabbit.ai) measures activity. Neither affects the number of checks that passed.
 
-[Back to the README](../README.md)
+[Back to the README](../../README.md)

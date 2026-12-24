@@ -764,6 +764,27 @@ test('a check that is green in the project and red in the copy is refused with t
   clean.box.cleanup();
 });
 
+test('a link to a folder that git lists is copied as the link: the copy is made, and the run does not stop on "Recursive option not enabled"', () => {
+  const { box } = toy();
+  const temp = path.join(box.dir, 'temp');
+  fs.mkdirSync(temp);
+  const env = { ...box.env, TMPDIR: temp, TEMP: temp, TMP: temp };
+  assert.equal(spawnSync('git', ['init', '-q'], { cwd: box.project }).status, 0);
+  write(path.join(box.project, 'skills', 'scout', 'SKILL.md'), '# scout\n');
+  fs.mkdirSync(path.join(box.project, 'skills', 'sweep'), { recursive: true });
+  symlink('../scout', path.join(box.project, 'skills', 'sweep', 'scout'));
+  const kept = cli(['verify', '--root', box.project, 'mutate', 'pay-rules', '--max', '2', '--timeout', '30', '--keep'], { cwd: box.project, env });
+  assert.equal(kept.code, 0, kept.err + kept.out);
+  assert.doesNotMatch(kept.err, /Recursive option not enabled/, 'a link to a folder is not a folder to copy');
+  const [folder] = fs.readdirSync(temp);
+  const copied = path.join(temp, folder, 'copy-0', 'skills', 'sweep', 'scout');
+  assert.ok(fs.lstatSync(copied).isSymbolicLink(), 'the copy holds the link, as a link');
+  assert.equal(fs.readlinkSync(copied), '../scout', 'and it leads where the project\'s link leads');
+  assert.equal(fs.readFileSync(path.join(temp, folder, 'copy-0', 'skills', 'sweep', 'scout', 'SKILL.md'), 'utf8'), '# scout\n', 'and it leads there, since the folder it names was copied too');
+  assert.ok(fs.lstatSync(path.join(box.project, 'skills', 'sweep', 'scout')).isSymbolicLink(), 'the project keeps its link as it was');
+  box.cleanup();
+});
+
 test('--keep names the folder of the copies in the report, in the JSON and in a refusal, and without it nothing is named and nothing is left', () => {
   const { box, verify } = toy();
   const temp = path.join(box.dir, 'temp');

@@ -24,7 +24,7 @@ test('every language shows the build and sponsor buttons over two rows of tiles 
     const rows = top.split('<br>').map(row => [...new Set([...row.matchAll(/\/([a-z]+)\.svg\?row=lg/g)].map(m => m[1]))]);
     assert.deepEqual(rows, [['build','sponsor'],['release','node','license','stars'],['reviews','security','scorecard']], file);
     assert.equal((text.match(/deadinternet\.com\/badges\//g) || []).length, 27, file);
-    assert.equal((top.match(/<source media="\(max-width: 540px\)" srcset="[^"]+row=lg"/g) || []).length, 9, `${file}: every badge is large on a phone`);
+    assert.equal((top.match(/<source media="\(max-width: 540px\)" srcset="[^"]+row=lg&v=2"/g) || []).length, 9, `${file}: every badge is large on a phone`);
     assert.doesNotMatch(top, /row=xs/, `${file}: no tiny phone badge`);
     assert.match(top, /Trust Hub.*Socket|Socket.*Trust Hub/);
   }

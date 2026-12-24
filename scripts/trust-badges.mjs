@@ -98,7 +98,7 @@ const pin = (alt, href, large, small, fallback) => {
   const img = '<img src="' + (fallback || small) + '" alt="' + alt + '">';
   return '<a href="' + href + '" title="' + alt + '"><picture>' + desktop + phone + mobile + img + '</picture></a>';
 };
-const live = (kind, alt, href) => pin(alt, href, ...['lg', 'sm'].map((row) => 'https://deadinternet.com/badges/100x-engineer-skill/' + kind + '.svg?row=' + row));
+const live = (kind, alt, href) => pin(alt, href, ...['lg', 'sm'].map((row) => 'https://deadinternet.com/badges/100x-engineer-skill/' + kind + '.svg?row=' + row + (row === 'lg' ? '&v=2' : '')));
 export const STUDIO_ROWS = [
   [
     live('build', 'Build status of the main branch', 'https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain'),
@@ -106,20 +106,20 @@ export const STUDIO_ROWS = [
   ],
   [
     pin('release: ' + pkg.version + ' · beta', 'https://github.com/DeadInternetStudios/100x-engineer-skill/releases',
-      'https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm', 'docs/img/badges/release.svg'),
+      'https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2', 'https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm', 'docs/img/badges/release.svg'),
     pin('node: ' + pkg.engines.node.replace(/^>=\s*/, '≥ '), 'https://nodejs.org/',
-      'https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm', 'docs/img/badges/node.svg'),
-    pin('license: ' + pkg.license, 'LICENSE', 'https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm', 'docs/img/badges/license.svg'),
+      'https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2', 'https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm', 'docs/img/badges/node.svg'),
+    pin('license: ' + pkg.license, 'LICENSE', 'https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2', 'https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm', 'docs/img/badges/license.svg'),
     pin('GitHub stars', 'https://github.com/DeadInternetStudios/100x-engineer-skill',
-      'https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm'),
+      'https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2', 'https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm'),
   ],
   [
     pin('CodeRabbit reviews', 'https://coderabbit.ai',
-      'https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm'),
+      'https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2', 'https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm'),
     pin('Security audits by Trust Hub and Socket', 'docs/readme/checks.md',
-      'https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm'),
+      'https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2', 'https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm'),
     pin('OpenSSF Scorecard', 'https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill',
-      'https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm'),
+      'https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2', 'https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm'),
   ],
 ];
 

@@ -8,7 +8,7 @@ The run used Claude Opus 5.5 as the builder and a fresh Claude Opus 5.5 session 
 
 | # | Severity | What the reviewer found | What happened |
 |---|---|---|---|
-| F1 | major | The 20 language links at the top lead to translations that do not exist yet, and the link test let them through. | Waited for the launch. The translations are written before the repo goes public, and the test now fails as soon as an `i18n/` folder exists with any file missing. |
+| F1 | major | The 20 language links at the top lead to translations that do not exist yet, and the link test let them through. | Waited for the launch. The translations are written before the repo goes public, and the test now fails as soon as a `docs/i18n/` folder exists with any file missing. |
 | F2 | minor | Two badges show red errors. | Waited for the launch. They cannot load while the repo is private. |
 | F3 | minor | On a phone, labels in the pictures fall under 10 px. | Fixed. Labels grew from 15 to 17 px to 20 to 22 px, and the final message picture is narrower so its text stays large. |
 | F4 | minor | Two proof screenshots were older than the commit they claimed to show. | Fixed. Taken again from the latest commit. |

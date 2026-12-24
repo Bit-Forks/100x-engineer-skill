@@ -23,7 +23,7 @@
 <a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="GitHub stars"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="GitHub stars"></picture></a>
 <br>
 <a href="https://coderabbit.ai" title="CodeRabbit reviews"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="CodeRabbit reviews"></picture></a>
-<a href="readme/checks.md" title="Security audits by Trust Hub and Socket"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="Security audits by Trust Hub and Socket"></picture></a>
+<a href="docs/readme/checks.md" title="Security audits by Trust Hub and Socket"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="Security audits by Trust Hub and Socket"></picture></a>
 <a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg"><source media="(max-width: 359px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=xs"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
 </p>
 
@@ -67,7 +67,7 @@ Then a separate judge tries to break it. 100x fixes what the judge finds and bri
 
 **It comes out when it’s ready.** If it gets stuck, it stops and tells you what’s missing instead of calling it finished. Nothing goes live unless you say so. [What “finished” means](skills/100x/references/product.md)
 
-<!-- benchmark: your three apps go here, same prompt with and without 100x. The section to paste is in readme/benchmark.md -->
+<!-- benchmark: your three apps go here, same prompt with and without 100x. The section to paste is in docs/readme/benchmark.md -->
 
 ## Or give it one job
 
@@ -109,8 +109,8 @@ You keep your agent, your model and your plan. 100x runs inside Claude Code, Cur
 I used 100x to help build [**dollarflow.com**](https://dollarflow.com/), where you can compare a stock’s price with its estimated fair value.
 
 <p align="center">
-  <img src="readme/pictures/dollarflow-home.webp" width="398" alt="DollarFlow homepage showing Apple’s valuation against its own history, its closest peers and the whole market">
-  <img src="readme/pictures/dollarflow-valuation.webp" width="398" alt="DollarFlow chart comparing Apple’s stock price with its estimated fair value over time">
+  <img src="docs/readme/pictures/dollarflow-home.webp" width="398" alt="DollarFlow homepage showing Apple’s valuation against its own history, its closest peers and the whole market">
+  <img src="docs/readme/pictures/dollarflow-valuation.webp" width="398" alt="DollarFlow chart comparing Apple’s stock price with its estimated fair value over time">
 </p>
 
 <details>
@@ -164,7 +164,7 @@ Codex uses `$100x-setup` and `$100x`. Pi uses `/skill:100x-setup` and `/skill:10
   <a href="#sponsors-wanted"><img src="docs/img/banners/sponsors.png" width="760" alt="Sponsors: looking for sponsors. Your company's banner on all my skills. Click for details."></a>
 </p>
 
-<sub><b>English</b> · <a href="i18n/README.es.md">Español</a> · <a href="i18n/README.zh.md">中文</a> · <a href="i18n/README.pt.md">Português</a> · <a href="i18n/README.ru.md">Русский</a> · <a href="i18n/README.ja.md">日本語</a> · <a href="i18n/README.fr.md">Français</a> · <a href="i18n/README.de.md">Deutsch</a> · <a href="i18n/README.ar.md">العربية</a> · <a href="i18n/README.hi.md">हिन्दी</a> · <a href="i18n/README.ko.md">한국어</a> · <a href="i18n/README.id.md">Bahasa Indonesia</a> · <a href="i18n/README.tr.md">Türkçe</a> · <a href="i18n/README.vi.md">Tiếng Việt</a> · <a href="i18n/README.bn.md">বাংলা</a> · <a href="i18n/README.it.md">Italiano</a> · <a href="i18n/README.pl.md">Polski</a> · <a href="i18n/README.th.md">ไทย</a> · <a href="i18n/README.uk.md">Українська</a> · <a href="i18n/README.nl.md">Nederlands</a></sub>
+<sub><b>English</b> · <a href="docs/i18n/README.es.md">Español</a> · <a href="docs/i18n/README.zh.md">中文</a> · <a href="docs/i18n/README.pt.md">Português</a> · <a href="docs/i18n/README.ru.md">Русский</a> · <a href="docs/i18n/README.ja.md">日本語</a> · <a href="docs/i18n/README.fr.md">Français</a> · <a href="docs/i18n/README.de.md">Deutsch</a> · <a href="docs/i18n/README.ar.md">العربية</a> · <a href="docs/i18n/README.hi.md">हिन्दी</a> · <a href="docs/i18n/README.ko.md">한국어</a> · <a href="docs/i18n/README.id.md">Bahasa Indonesia</a> · <a href="docs/i18n/README.tr.md">Türkçe</a> · <a href="docs/i18n/README.vi.md">Tiếng Việt</a> · <a href="docs/i18n/README.bn.md">বাংলা</a> · <a href="docs/i18n/README.it.md">Italiano</a> · <a href="docs/i18n/README.pl.md">Polski</a> · <a href="docs/i18n/README.th.md">ไทย</a> · <a href="docs/i18n/README.uk.md">Українська</a> · <a href="docs/i18n/README.nl.md">Nederlands</a></sub>
 
 </div>
 
@@ -173,7 +173,7 @@ Codex uses `$100x-setup` and `$100x`. Pi uses `/skill:100x-setup` and `/skill:10
 You come back to a page you can look at, not a wall of chat. Open `.100x/REPORT.html`, try what was built, look at the screenshots, see which checks ran and read what the reviewer objected to. The report below uses sample projects.
 
 <p align="center">
-  <img src="readme/pictures/morning-gallery.jpg" width="840" alt="Sample report gallery showing three project previews, verdicts and how to try each one">
+  <img src="docs/readme/pictures/morning-gallery.jpg" width="840" alt="Sample report gallery showing three project previews, verdicts and how to try each one">
 </p>
 
 While you’re away, the agent [records its decisions](docs/pipeline.md). It keeps the checks in `verify/ledger.tsv`. Each check has to fail on a planted bug before it counts. Change the code it covers and that entry goes stale.
@@ -429,7 +429,7 @@ If 100x has saved you time, this is a direct way to keep it going. Thank you.
 
 ## Credits
 
-I’m a former Cursor engineer. [What changed from pstack](NOTICE.md) · [Upstream](UPSTREAM.md) · [MIT license](LICENSE)
+I’m a former Cursor engineer. [What changed from pstack](NOTICE.md) · [Upstream](docs/upstream.md) · [MIT license](LICENSE)
 
 <p align="center">
   <img src="docs/img/readme/star.svg" width="400" alt="Star this repo to find it again">

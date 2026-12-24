@@ -83,11 +83,11 @@ export const rowOf = (row, badges = BADGES) => badges.filter((badge) => badge.ro
 
 export const COPIES = [
   'README.md',
-  ...fs.readdirSync(path.join(ROOT, 'i18n')).filter((name) => name.endsWith('.md')).sort().map((name) => path.join('i18n', name)),
+  ...fs.readdirSync(path.join(ROOT, 'docs', 'i18n')).filter((name) => name.endsWith('.md')).sort().map((name) => path.join('docs', 'i18n', name)),
 ];
 
 // English has one centered paragraph after the title. Pin the two sources,
-// accessible names and report links independently of readme.spec.json.
+// accessible names and report links independently of docs/readme/readme.spec.json.
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const pin = (alt, href, large, small, xs, fallback) => {
   const desktop = '<source media="(min-width: 1100px)" srcset="' + large + '">';
@@ -114,7 +114,7 @@ export const STUDIO_ROWS = [
   [
     pin('CodeRabbit reviews', 'https://coderabbit.ai',
       'https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm', 'https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=xs'),
-    pin('Security audits by Trust Hub and Socket', 'readme/checks.md',
+    pin('Security audits by Trust Hub and Socket', 'docs/readme/checks.md',
       'https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm', 'https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=xs'),
     pin('OpenSSF Scorecard', 'https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill',
       'https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg', 'https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm', 'https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=xs'),
@@ -188,9 +188,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (wantsHelp(args)) {
     console.log(USAGE);
   } else {
-    const reports = path.join(ROOT, 'readme/checks.md');
+    const reports = path.join(ROOT, 'docs/readme/checks.md');
     if (!fs.existsSync(reports) || !studioHolds(fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8'), fs.readFileSync(reports, 'utf8'))) {
-      console.error('The English studio badges differ. Check readme.spec.json and rebuild the README.');
+      console.error('The English studio badges differ. Check docs/readme/readme.spec.json and rebuild the README.');
       process.exitCode = 1;
     }
     if (!process.exitCode) {

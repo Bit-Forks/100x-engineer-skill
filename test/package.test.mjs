@@ -12,7 +12,7 @@ test('npm install -g from the repository carries what the tool reads at run time
   assert.equal(packed.status, 0, packed.stderr);
   const files = new Set(JSON.parse(packed.stdout)[0].files.map((f) => f.path));
   const skills = fs.readdirSync(path.join(ROOT, 'skills'), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
-  const need = [pkg.bin['100x'], 'LICENSE', 'README.md', 'companions.json', 'evals/briefs.json', 'evals/PROTOCOL.md', 'evals/triggers.json', 'vendor/unslop-text/SKILL.md', 'scripts/install.sh', 'skills/100x/references/apps.md', 'skills/100x/assets/asset-check.mjs', ...skills.map((name) => `skills/${name}/SKILL.md`)];
+  const need = [pkg.bin['100x'], 'LICENSE', 'README.md', 'vendor/companions.json', 'docs/upstream.md', 'evals/briefs.json', 'evals/PROTOCOL.md', 'evals/triggers.json', 'vendor/unslop-text/SKILL.md', 'scripts/install.sh', 'skills/100x/references/apps.md', 'skills/100x/assets/asset-check.mjs', ...skills.map((name) => `skills/${name}/SKILL.md`)];
   for (const file of need) assert.ok(files.has(file), `${file} is in the package`);
   for (const file of files) assert.ok(!/^(test|\.100x|\.git)\//.test(file), `${file} stays out of the package`);
   assert.ok(fs.statSync(path.join(ROOT, pkg.bin['100x'])).isFile());

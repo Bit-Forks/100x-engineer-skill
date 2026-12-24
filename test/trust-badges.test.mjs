@@ -14,8 +14,8 @@ const TWO = [MAIN, SIDE];
 
 test('two buttons and two rows under the English title preserve the reports and both responsive sizes', () => {
   const text = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
-  const reports = fs.readFileSync(path.join(ROOT, 'readme/checks.md'), 'utf8');
-  assert.ok(studioHolds(text, reports), 'check the studio sources, links and layout in readme.spec.json');
+  const reports = fs.readFileSync(path.join(ROOT, 'docs/readme/checks.md'), 'utf8');
+  assert.ok(studioHolds(text, reports), 'check the studio sources, links and layout in docs/readme/readme.spec.json');
   assert.deepEqual(STUDIO_ROWS.map((row) => row.length), [2, 4, 3]);
   for (const { markdown } of rowOf('security')) {
     const href = markdown.slice(markdown.lastIndexOf('](') + 2, -1);
@@ -36,8 +36,17 @@ test('two buttons and two rows under the English title preserve the reports and 
 });
 
 test('all localized badge links, image sources and row breaks match English', () => {
-  const pins = file => fs.readFileSync(path.join(ROOT, file), 'utf8').split('# 100x ENGINEER SKILL\n\n')[1].split('\n\n')[0]
-    .replace(/((?:href|src)=")\.\.\//g, '$1').replace(/ (?:title|alt)="[^"]+"/g, '');
+  // Resolve every local href/src from the file that holds it. The translations used to sit one
+  // folder below root and English at root; now they sit at docs/i18n and English at root.
+  const pins = (file) => {
+    const base = path.posix.dirname(file.replaceAll('\\', '/'));
+    return fs.readFileSync(path.join(ROOT, file), 'utf8').split('# 100x ENGINEER SKILL\n\n')[1].split('\n\n')[0]
+      .replace(/((?:href|src)=")([^"]+)"/g, (whole, attr, url) => {
+        if (url.startsWith('#') || /^[a-z][a-z0-9+.-]*:/i.test(url)) return whole;
+        return attr + path.posix.normalize(path.posix.join(base, url)) + '"';
+      })
+      .replace(/ (?:title|alt)="[^"]+"/g, '');
+  };
   const canonical = pins('README.md');
   assert.equal(COPIES.length, 20);
   for (const file of COPIES) assert.equal(pins(file), canonical, file);

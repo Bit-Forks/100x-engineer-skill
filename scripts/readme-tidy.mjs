@@ -1,7 +1,7 @@
 // Run this after the card system has built README.md. It makes the two changes this repository's own checks ask for:
 //   the anchor for the top of the page goes, and the star card at the foot stops linking to it, because no heading has that name
 //   the list cards get a description in whole sentences. The one the card system writes joins the rows with long dashes, which the
-//   prose check refuses. When the words on one of these cards change in readme.spec.json, change them here as well
+//   prose check refuses. When the words on one of these cards change in docs/readme/readme.spec.json, change them here as well
 // Running it twice changes nothing.
 import fs from 'node:fs';
 import path from 'node:path';

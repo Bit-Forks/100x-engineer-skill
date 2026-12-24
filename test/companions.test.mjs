@@ -22,7 +22,7 @@ function checkout(box, name, body = 'one') {
   return dir;
 }
 
-test('the copy in vendor/ is exactly what companions.json pins', () => {
+test('the copy in vendor/ is exactly what vendor/companions.json pins', () => {
   const results = checkVendored(ROOT);
   assert.deepEqual(results.map((r) => r.name), Object.keys(COMPANIONS));
   assert.deepEqual(results.filter((r) => !r.ok).map((r) => r.problem), []);
@@ -32,7 +32,7 @@ test('a hand edit of a pinned copy is found, and so is a missing one', () => {
   const box = sandbox();
   const repo = path.join(box.dir, 'repo');
   fs.cpSync(path.join(ROOT, 'vendor'), path.join(repo, 'vendor'), { recursive: true });
-  fs.copyFileSync(path.join(ROOT, 'companions.json'), path.join(repo, 'companions.json'));
+  fs.copyFileSync(path.join(ROOT, 'vendor', 'companions.json'), path.join(repo, 'vendor', 'companions.json'));
   assert.equal(checkVendored(repo).every((r) => r.ok), true);
   fs.appendFileSync(path.join(vendorDir('unslop-text', repo), 'SKILL.md'), '\nA hand edit.\n');
   const [text] = checkVendored(repo);

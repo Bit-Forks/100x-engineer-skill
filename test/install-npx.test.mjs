@@ -119,7 +119,8 @@ test('--copy copies from a clone too, copies the package and not the clone, and 
   const first = cli(['install', '--copy', '--no-unslop', '--json'], { env: box.env });
   assert.equal(first.code, 0, first.err);
   assert.equal(events(first)[0].status, 'created');
-  assert.deepEqual(list(w.copy).filter((name) => ['test', 'bench', 'docs', 'i18n', '.git', '.100x', 'node_modules'].includes(name)), [], 'the clone is not in the copy');
+  assert.deepEqual(list(w.copy).filter((name) => ['test', 'bench', 'i18n', '.git', '.100x', 'node_modules'].includes(name)), [], 'the clone is not in the copy');
+  assert.deepEqual(list(path.join(w.copy, 'docs')), ['upstream.md'], 'docs/ in the copy holds only the packaged docs file');
   assert.ok(inside(path.join(w.skills, '100x'), w.copy));
   const again = cli(['install', '--copy', '--no-unslop', '--json'], { env: box.env });
   assert.equal(events(again)[0].status, 'unchanged');

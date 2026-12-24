@@ -12,7 +12,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const english = read('README.md');
 const slug = s => s.replace(/^#+ /, '').trim().toLowerCase().replace(/[^\p{L}\p{M}\p{N}\s_-]/gu, '').replace(/\s/g, '-');
 const xml = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const codes = [...english.matchAll(/href="i18n\/README\.([a-z]{2})\.md"/g)].map(m => m[1]);
+const codes = [...english.matchAll(/href="docs\/i18n\/README\.([a-z]{2})\.md"/g)].map(m => m[1]);
 const keys = [
   'tagline', 'problem', 'answer', 'origin', 'nav',
   'cookHead', 'cookLine', 'cookWhy', 'cookJudge', 'cookDone',
@@ -47,7 +47,7 @@ for (const [i, line] of lines.entries()) {
   let value = line;
   if (line.trimStart().startsWith('<')) {
     if (line.startsWith('<summary>')) value = line.slice(9, line.indexOf('<br>'));
-    else if (/src="(?:readme\/pictures\/|docs\/img\/banners\/)/.test(line)) value = line.match(/alt="([^"]+)"/)[1];
+    else if (/src="(?:docs\/readme\/pictures\/|docs\/img\/banners\/)/.test(line)) value = line.match(/alt="([^"]+)"/)[1];
     else continue;
   }
   const key = keys[byLine.size];
@@ -178,12 +178,14 @@ function relative(target, headings) {
     assert.ok(headings.has(target), 'unknown anchor ' + target);
     return headings.get(target);
   }
-  return /^(https?:|mailto:)/.test(target) ? target : '../' + target;
+  if (/^(https?:|mailto:)/.test(target)) return target;
+  const rel = path.posix.relative('docs/i18n', target);
+  return rel + (target.endsWith('/') && !rel.endsWith('/') ? '/' : '');
 }
 
 function languageBar(line, code) {
-  return line.replace('<b>English</b>', '<a href="../README.md">English</a>')
-    .replace(/<a href="i18n\/README\.([a-z]{2})\.md">([^<]+)<\/a>/g, (_, lang, label) =>
+  return line.replace('<b>English</b>', '<a href="../../README.md">English</a>')
+    .replace(/<a href="docs\/i18n\/README\.([a-z]{2})\.md">([^<]+)<\/a>/g, (_, lang, label) =>
       lang === code ? '<b>' + label + '</b>' : '<a href="README.' + lang + '.md">' + label + '</a>');
 }
 
@@ -215,7 +217,7 @@ export function outputs(code, locale) {
   assert.ok(codes.includes(code));
   validate(code, locale);
   const alt = altText(locale);
-  const results = new Map([['i18n/README.' + code + '.md', page(code, locale, alt)]]);
+  const results = new Map([['docs/i18n/README.' + code + '.md', page(code, locale, alt)]]);
   for (const [name,svg] of templates) {
     const content = picture(name, svg, code, locale.artwork, alt[name.split('.')[0]]);
     results.set('docs/img/readme/' + code + '/' + name, content);
@@ -226,7 +228,7 @@ export function outputs(code, locale) {
 export function build(check) {
   const changed = [];
   for (const code of codes) {
-    const locale = JSON.parse(read('readme/locales/' + code + '.json'));
+    const locale = JSON.parse(read('docs/readme/locales/' + code + '.json'));
     for (const [file, content] of outputs(code, locale)) {
       const dest = path.join(root, file);
       if (fs.existsSync(dest) && read(file) === content) continue;

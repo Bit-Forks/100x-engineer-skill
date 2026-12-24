@@ -55,7 +55,7 @@ test('the name of unslop-design is only in the log, the test of the old install 
 test('there is no design command, no pinned copy, no pin and no audit file for unslop-design', () => {
   assert.equal(commandNames.includes('design'), false);
   assert.equal(fs.existsSync(path.join(ROOT, 'vendor', 'unslop-design')), false);
-  assert.equal('unslop-design' in JSON.parse(fs.readFileSync(path.join(ROOT, 'companions.json'), 'utf8')), false);
+  assert.equal('unslop-design' in JSON.parse(fs.readFileSync(path.join(ROOT, 'vendor', 'companions.json'), 'utf8')), false);
   assert.equal(fs.existsSync(path.join(ROOT, 'lib', 'audits.mjs')), false);
 });
 

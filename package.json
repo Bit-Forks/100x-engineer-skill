@@ -37,9 +37,8 @@
     "vendor",
     "evals",
     "scripts/install.sh",
-    "companions.json",
     "NOTICE.md",
-    "UPSTREAM.md"
+    "docs/upstream.md"
   ],
   "keywords": [
     "agent-skills",

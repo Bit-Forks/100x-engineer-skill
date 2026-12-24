@@ -5,7 +5,7 @@ import test from 'node:test';
 import { ROOT } from './helpers.mjs';
 
 const read = (file) => fs.readFileSync(path.join(ROOT, file), 'utf8');
-const FILES = ['README.md', ...fs.readdirSync(path.join(ROOT, 'i18n')).filter((name) => /^README\.[a-z]{2}\.md$/.test(name)).sort().map((name) => `i18n/${name}`)];
+const FILES = ['README.md', ...fs.readdirSync(path.join(ROOT, 'docs/i18n')).filter((name) => /^README\.[a-z]{2}\.md$/.test(name)).sort().map((name) => `docs/i18n/${name}`)];
 
 test('the title is written with a plain x, in the README and in each translation', () => {
   assert.equal(FILES.length, 20, 'the README and the 19 translations');

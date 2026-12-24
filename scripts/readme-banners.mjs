@@ -10,11 +10,11 @@
 // The sponsor card is the one exception, on purpose: it is taller, its title is large and runs over two lines, and the panel is amber with a dark
 // block, so it is the first thing the eye lands on. It keeps the square corners, the label, the line and the sign.
 //
-// The translated READMEs in i18n/ use the same cards in their language, drawn from scripts/readme-banners.i18n.json into
+// The translated READMEs in docs/i18n/ use the same cards in their language, drawn from scripts/readme-banners.i18n.json into
 // docs/img/banners/<code>/. A right-to-left language turns the card around and its → becomes ←.
 //
 //   node scripts/readme-banners.mjs                    (needs Playwright: 100x browsers)
-//   node scripts/readme-banners.mjs --only sponsors    draws sponsor cards, skipping English when readme.spec.json owns it
+//   node scripts/readme-banners.mjs --only sponsors    draws sponsor cards, skipping English when docs/readme/readme.spec.json owns it
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -103,7 +103,7 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   };
   await draw(OUT, BANNERS, false);
   // A studio build owns the English banner alongside the README.
-  if (wanted(SPONSOR[0]) && !fs.existsSync(path.join(ROOT, 'readme.spec.json'))) await drawSponsor(OUT, SPONSOR, false);
+  if (wanted(SPONSOR[0]) && !fs.existsSync(path.join(ROOT, 'docs/readme/readme.spec.json'))) await drawSponsor(OUT, SPONSOR, false);
   const translations = fs.existsSync(TRANSLATIONS) ? JSON.parse(fs.readFileSync(TRANSLATIONS, 'utf8')) : {};
   for (const [code, cards] of Object.entries(translations)) {
     await draw(path.join(OUT, code), BANNERS.map(([name, , , , sign]) => [name, cards[name].label, cards[name].title, cards[name].line, sign]), RTL.has(code));

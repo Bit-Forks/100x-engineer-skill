@@ -1,6 +1,6 @@
 name: fuzz
 
-# Runs the fuzz targets in fuzz/ with ClusterFuzzLite (https://google.github.io/clusterfuzzlite/), which drives them with Jazzer.js.
+# Runs the fuzz targets in test/fuzz/ with ClusterFuzzLite (https://google.github.io/clusterfuzzlite/), which drives them with Jazzer.js.
 # Each target feeds one parser that reads text this repository did not write (a SKILL.md, a reviewer's findings, a skills.sh answer, a deadline
 # typed by the owner) with whatever bytes the fuzzer makes, and fails on a throw or on an answer that breaks what the tool relies on.
 # A pull request gets a short run on the code it changes, and the week gets a longer one. This is not one of the jobs ci-green waits for:
@@ -10,7 +10,7 @@ on:
     paths:
       - 'lib/**'
       - 'scripts/**'
-      - 'fuzz/**'
+      - 'test/fuzz/**'
       - '.clusterfuzzlite/**'
       - '.github/workflows/fuzz.yml'
   schedule:

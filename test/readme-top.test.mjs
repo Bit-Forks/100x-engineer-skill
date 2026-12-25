@@ -21,7 +21,10 @@ test('every language shows the build and sponsor buttons over two rows of tiles 
     const text = read(file);
     assert.doesNotMatch(text, /upstar|gitnova|img\.shields\.io/i);
     const top = text.split('# 100x ENGINEER SKILL\n\n')[1].split('\n\n')[0];
-    const rows = top.split('<br>').map(row => [...new Set([...row.matchAll(/\/([a-z]+)\.svg\?row=lg/g)].map(m => m[1]))]);
+    const [award, ...tiles] = top.split('<br>');
+    assert.match(award, /trendshift\.io\/repositories\/378317[^"]*"[^>]*rel="noopener noreferrer"/, `${file}: the award links to Trendshift`);
+    assert.match(award, /<img src="[^"]*trendshift\.webp" alt="DeadInternetStudios\/100x-engineer-skill \| Trendshift" width="250" height="55"\s*\/?>/, `${file}: the award is the attached picture`);
+    const rows = tiles.map(row => [...new Set([...row.matchAll(/\/([a-z]+)\.svg\?row=lg/g)].map(m => m[1]))]);
     assert.deepEqual(rows, [['build','sponsor'],['release','node','license','stars'],['reviews','security','scorecard']], file);
     assert.equal((text.match(/deadinternet\.com\/badges\//g) || []).length, 27, file);
     assert.equal((top.match(/<source media="\(max-width: 540px\)" srcset="[^"]+row=lg&v=2"/g) || []).length, 9, `${file}: every badge is large on a phone`);

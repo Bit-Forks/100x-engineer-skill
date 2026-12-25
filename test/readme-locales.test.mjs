@@ -22,7 +22,7 @@ test('each translation retains the example, release instructions, results and ev
     const md = read(file);
     assert.deepEqual(commands(md), commands(english), file);
     assert.deepEqual(literal(md), literal(english), file);
-    for (const claim of ['pstack', 'dollarflow-home.webp', 'dollarflow-valuation.webp', '18', 'Cursor/SpaceXSI', '77', '95', '$53.90', '$44.10', 'SHA-256', '73', '23']) {
+    for (const claim of ['pstack', 'dollarflow-home.webp', 'dollarflow-valuation.webp', '18', 'Cursor/SpaceXSI', '77', '95', '$53.90', '$44.10', 'SHA-256', '72', '23']) {
       assert.ok(md.includes(claim), file + ': ' + claim);
     }
     const local = new Set([...md.matchAll(/(?:srcset="|src="|\]\()(\.\.\/[^"\s)]+\.(?:png|svg|jpe?g|webp))(?=[")])/gi)].map(m => m[1]));

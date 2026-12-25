@@ -92,7 +92,7 @@ GitHub stops a scheduled workflow after 60 days without activity in the reposito
 
 `npm run trust` runs `skill-lint`, the live audit read and the Scorecard local check on your checkout, each with the script CI runs (`scripts/trust.mjs`). Scorecard needs its `scorecard` command on your PATH, or `SCORECARD_BIN`. A check that cannot run, or an audit read that says NOT VERIFIED, is reported as not confirmed, and the headline then says NOT COMPLETE, never PASS. `npm run trust -- --only audit-status` prints one check in full. CodeRabbit is not in it, because it reviews a pull request. The exit code is 1 only when a check failed, so read the first line: NOT COMPLETE exits 0 on purpose, since a skill you just changed shows NOT VERIFIED until skills.sh scans it again, and that is not your failure.
 
-All 20 README pages use two rows of four badges hosted at deadinternet.com. The Security count covers Trust Hub and Socket. See the [audit links](readme/checks.md) for what each report measures. Run `node scripts/trust-badges.mjs --check` to check the English badges and all localized pages. [Translation instructions](../CONTRIBUTING.md#translate-the-readme) explain how to refresh the files.
+All 20 README pages put the Trendshift award picture above the two rows of badges hosted at deadinternet.com. The award is a local picture that links to the live Trendshift page. The Security count covers Trust Hub and Socket. See the [audit links](readme/checks.md) for what each report measures. Run `node scripts/trust-badges.mjs --check` to check the English badges and all localized pages. [Translation instructions](../CONTRIBUTING.md#translate-the-readme) explain how to refresh the files.
 
 ## Make a release
 

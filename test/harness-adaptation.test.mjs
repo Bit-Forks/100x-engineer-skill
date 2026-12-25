@@ -215,12 +215,12 @@ test('--project-apps copies into the folder an app reads inside a repository, an
   const box = sandbox();
   const project = path.join(box.dir, 'repo2');
   fs.mkdirSync(project);
-  const first = install(options(box, { project, projectApps: ['claude', 'windsurf'] }));
+  const first = install(options(box, { project, projectApps: ['claude', 'devin'] }));
   assert.equal(first.ok, true);
-  for (const dir of [path.join(project, '.claude', 'skills'), path.join(project, '.windsurf', 'skills')]) {
+  for (const dir of [path.join(project, '.claude', 'skills'), path.join(project, '.devin', 'skills')]) {
     assert.ok(fs.existsSync(path.join(dir, '100x', 'SKILL.md')), dir + ' holds the router');
   }
-  const second = install(options(box, { project, projectApps: ['claude', 'windsurf'] }));
+  const second = install(options(box, { project, projectApps: ['claude', 'devin'] }));
   assert.equal(second.events.filter((e) => e.kind === 'copy' && e.status !== 'unchanged').length, 0, 'a second run copies nothing again');
   assert.throws(() => install(options(box, { project, projectApps: ['kimi'] })), /names no folder inside a repository/);
   assert.throws(() => install(options(box, { project, projectApps: ['nope'] })), /apps in docs\/harnesses\.md/);

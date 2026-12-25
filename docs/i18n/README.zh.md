@@ -14,6 +14,8 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
+<a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
+<br>
 <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="main 分支的构建状态"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="main 分支的构建状态"></picture></a>
 <a href="https://github.com/sponsors/DeadInternetStudios" title="在 GitHub 上赞助 100x"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="在 GitHub 上赞助 100x"></picture></a>
 <br>
@@ -154,7 +156,7 @@ Stop if the checksum does not match
 /100x-cook a booking app for my barbershop
 ```
 
-Codex 用 `$100x-setup` 和 `$100x`。Pi 用 `/skill:100x-setup` 和 `/skill:100x`。OpenCode 和 Windsurf 用 `@100x-setup` 和 `@100x`。[找到你的智能体](../harnesses.md)。
+Codex 用 `$100x-setup` 和 `$100x`。Pi 用 `/skill:100x-setup` 和 `/skill:100x`。OpenCode 用 `@100x-setup` 和 `@100x`。[找到你的智能体](../harnesses.md)。
 
 **一个完整的应用要花上几个小时。** 想在大约 15 分钟内先看一眼，就用 `/100x-mockup`。它会跳过独立评审。[要花多少钱](#要花多少钱) · [它会动哪些东西](#它会动哪些东西)
 
@@ -284,7 +286,7 @@ npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
 /100x 让我能在自己的股市研究应用里，把任意一只股票和标普 500 做对比
 ```
 
-Claude Code、Cursor、Grok、Gemini CLI 和 GitHub Copilot 用 `/` 来启动技能。Codex 用 `$`，比如 `$100x-setup` 和 `$100x`；Pi 用 `/skill:`，比如 `/skill:100x-setup` 和 `/skill:100x`；OpenCode 和 Windsurf 则用 `@` 来提及技能，比如 `@100x`。每个应用的调用方式和写明这一点的页面都在 [docs/harnesses.md](../harnesses.md) 里。要做完整的产品就用 `/100x-cook`，晚上要离开时用 `/100x-overnight`，想先看一眼就用 `/100x-mockup`。在 Pi 上则是 `/skill:100x-overnight` 和 `/skill:100x-mockup`。
+Claude Code、Cursor、Grok、Gemini CLI 和 GitHub Copilot 用 `/` 来启动技能。Codex 用 `$`，比如 `$100x-setup` 和 `$100x`；Pi 用 `/skill:`，比如 `/skill:100x-setup` 和 `/skill:100x`；OpenCode 则用 `@` 来提及技能，比如 `@100x`。每个应用的调用方式和写明这一点的页面都在 [docs/harnesses.md](../harnesses.md) 里。要做完整的产品就用 `/100x-cook`，晚上要离开时用 `/100x-overnight`，想先看一眼就用 `/100x-mockup`。在 Pi 上则是 `/skill:100x-overnight` 和 `/skill:100x-mockup`。
 
 <details>
 <summary>从克隆的仓库安装并检查结果<br>&nbsp;</summary>
@@ -303,7 +305,7 @@ Claude Code、Cursor、Grok、Gemini CLI 和 GitHub Copilot 用 `/` 来启动技
 <!-- harnesses:start -->
 ## 支持你的智能体
 
-100x 是一个普通的 `SKILL.md` 技能，所以只要支持技能的地方它都能运行。安装程序认识 73 个应用，从 Claude Code、Cursor、Codex 和 Grok，到 Windsurf、Gemini CLI、GitHub Copilot 和 Qwen Code。`lib/apps.mjs` 里的一张表记录了每个应用的文件夹和调用方式。
+100x 是一个普通的 `SKILL.md` 技能，所以只要支持技能的地方它都能运行。安装程序认识 72 个应用，从 Claude Code、Cursor、Codex 和 Grok，到 Devin Desktop、Gemini CLI、GitHub Copilot 和 Qwen Code。`lib/apps.mjs` 里的一张表记录了每个应用的文件夹和调用方式。
 
 - **有 23 个应用读取共享文件夹 `~/.agents/skills`**：Codex、Cursor、Grok、OpenCode、Pi、Gemini CLI 等等。`100x install` 写一次，它们就都能找到这些技能。
 - **其余应用有自己的文件夹。** `100x install --also <id>` 链接其中一个，`100x install --also all` 则链接本机上存在其文件夹的所有应用。

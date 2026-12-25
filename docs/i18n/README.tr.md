@@ -14,6 +14,8 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
+<a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
+<br>
 <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="main dalının derleme durumu"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="main dalının derleme durumu"></picture></a>
 <a href="https://github.com/sponsors/DeadInternetStudios" title="GitHub'da 100x'e sponsor olun"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="GitHub'da 100x'e sponsor olun"></picture></a>
 <br>
@@ -154,7 +156,7 @@ Ya da bırakın pişirsin.
 /100x-cook a booking app for my barbershop
 ```
 
-Codex, `$100x-setup` ve `$100x` kullanır. Pi, `/skill:100x-setup` ve `/skill:100x` kullanır. OpenCode ve Windsurf, `@100x-setup` ve `@100x` kullanır. [Ajanınızı bulun](../harnesses.md).
+Codex, `$100x-setup` ve `$100x` kullanır. Pi, `/skill:100x-setup` ve `/skill:100x` kullanır. OpenCode, `@100x-setup` ve `@100x` kullanır. [Ajanınızı bulun](../harnesses.md).
 
 **Tam bir uygulama saatler sürer.** Yaklaşık 15 dakikada ilk bakış için `/100x-mockup` kullanın. Bağımsız incelemeyi atlar. [Maliyeti](#maliyeti-ne) · [Neye dokunur](#neye-dokunur)
 
@@ -284,7 +286,7 @@ Hangi planda olduğunuzu sorar (Claude Pro, Max ya da Ultra veya OpenAI Go, Plus
 /100x Borsa araştırma uygulamamda herhangi bir hisseyi S&P 500 ile karşılaştırabileyim
 ```
 
-Claude Code, Cursor, Grok, Gemini CLI ve GitHub Copilot bir beceriyi `/` ile başlatır. Codex, `$100x-setup` ve `$100x` örneklerinde olduğu gibi `$` kullanır; Pi, `/skill:100x-setup` ve `/skill:100x` örneklerinde olduğu gibi `/skill:` kullanır; OpenCode ve Windsurf ise `@100x` örneğinde olduğu gibi `@` ile anar. Her uygulamanın çağrı biçimi ve bunu belirten sayfa [docs/harnesses.md](../harnesses.md) içindedir. Bütün bir ürün için `/100x-cook`, gece çıkarken `/100x-overnight`, ilk bakış içinse `/100x-mockup` kullanın. Pi'de `/skill:100x-overnight` ve `/skill:100x-mockup`.
+Claude Code, Cursor, Grok, Gemini CLI ve GitHub Copilot bir beceriyi `/` ile başlatır. Codex, `$100x-setup` ve `$100x` örneklerinde olduğu gibi `$` kullanır; Pi, `/skill:100x-setup` ve `/skill:100x` örneklerinde olduğu gibi `/skill:` kullanır; OpenCode ise `@100x` örneğinde olduğu gibi `@` ile anar. Her uygulamanın çağrı biçimi ve bunu belirten sayfa [docs/harnesses.md](../harnesses.md) içindedir. Bütün bir ürün için `/100x-cook`, gece çıkarken `/100x-overnight`, ilk bakış içinse `/100x-mockup` kullanın. Pi'de `/skill:100x-overnight` ve `/skill:100x-mockup`.
 
 <details>
 <summary>Bir klondan kurun ve sonucu kontrol edin<br>&nbsp;</summary>
@@ -303,7 +305,7 @@ Kurulum yalnızca kısayollar (sembolik bağlantılar), birkaç küçük dosya v
 <!-- harnesses:start -->
 ## Ajanınızla çalışır
 
-100x sade bir `SKILL.md` becerisidir; bu yüzden becerilerin çalıştığı her yerde çalışır. Kurulum 73 uygulama tanır: Claude Code, Cursor, Codex ve Grok'tan Windsurf, Gemini CLI, GitHub Copilot ve Qwen Code'a kadar. `lib/apps.mjs` içindeki tek bir tablo her uygulamanın klasörünü ve çağrı biçimini tutar.
+100x sade bir `SKILL.md` becerisidir; bu yüzden becerilerin çalıştığı her yerde çalışır. Kurulum 72 uygulama tanır: Claude Code, Cursor, Codex ve Grok'tan Devin Desktop, Gemini CLI, GitHub Copilot ve Qwen Code'a kadar. `lib/apps.mjs` içindeki tek bir tablo her uygulamanın klasörünü ve çağrı biçimini tutar.
 
 - **23 uygulama `~/.agents/skills` klasörünü okur**: Codex, Cursor, Grok, OpenCode, Pi, Gemini CLI ve geri kalanlar. `100x install` oraya bir kez yazar, hepsi becerileri bulur.
 - **Diğerlerinin kendi klasörü vardır.** `100x install --also <id>` birini bağlar, `100x install --also all` ise klasörü bu makinede bulunan her uygulamayı bağlar.

@@ -14,6 +14,8 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
+<a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
+<br>
 <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="main ブランチのビルド状況"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="main ブランチのビルド状況"></picture></a>
 <a href="https://github.com/sponsors/DeadInternetStudios" title="GitHub で 100x のスポンサーになる"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="GitHub で 100x のスポンサーになる"></picture></a>
 <br>
@@ -154,7 +156,7 @@ Stop if the checksum does not match
 /100x-cook a booking app for my barbershop
 ```
 
-Codex は `$100x-setup` と `$100x` を使います。Pi は `/skill:100x-setup` と `/skill:100x` を使います。OpenCode と Windsurf は `@100x-setup` と `@100x` を使います。[エージェントを探す](../harnesses.md)。
+Codex は `$100x-setup` と `$100x` を使います。Pi は `/skill:100x-setup` と `/skill:100x` を使います。OpenCode は `@100x-setup` と `@100x` を使います。[エージェントを探す](../harnesses.md)。
 
 **本格的なアプリには数時間かかります。** まず約 15 分で概要を見るには、`/100x-mockup` を使ってください。独立したレビューは省略されます。[費用](#費用) · [触れる範囲](#触れる範囲)
 
@@ -284,7 +286,7 @@ npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
 /100x 私の株式リサーチアプリで、どの銘柄でも S&P 500 と比較できるようにして
 ```
 
-Claude Code、Cursor、Grok、Gemini CLI、GitHub Copilot は `/` でスキルを開始します。Codex は `$` を使い、`$100x-setup` や `$100x` のように入力します。Pi は `/skill:` を使い、`/skill:100x-setup` や `/skill:100x` のように入力します。OpenCode と Windsurf は `@` で呼び出し、`@100x` のように入力します。各アプリの呼び出し方法と、それを明記したページは [docs/harnesses.md](../harnesses.md) にあります。製品全体を作るなら `/100x-cook`、夜に席を離れるときは `/100x-overnight`、まず見てみたいときは `/100x-mockup` を使ってください。Pi では `/skill:100x-overnight` と `/skill:100x-mockup` です。
+Claude Code、Cursor、Grok、Gemini CLI、GitHub Copilot は `/` でスキルを開始します。Codex は `$` を使い、`$100x-setup` や `$100x` のように入力します。Pi は `/skill:` を使い、`/skill:100x-setup` や `/skill:100x` のように入力します。OpenCode は `@` で呼び出し、`@100x` のように入力します。各アプリの呼び出し方法と、それを明記したページは [docs/harnesses.md](../harnesses.md) にあります。製品全体を作るなら `/100x-cook`、夜に席を離れるときは `/100x-overnight`、まず見てみたいときは `/100x-mockup` を使ってください。Pi では `/skill:100x-overnight` と `/skill:100x-mockup` です。
 
 <details>
 <summary>クローンからインストールして結果を確認する<br>&nbsp;</summary>
@@ -303,7 +305,7 @@ Claude Code、Cursor、Grok、Gemini CLI、GitHub Copilot は `/` でスキル�
 <!-- harnesses:start -->
 ## お使いのエージェントに対応
 
-100x は標準の `SKILL.md` スキルなので、スキルが動く場所ならどこでも動きます。インストールは Claude Code、Cursor、Codex、Grok から Windsurf、Gemini CLI、GitHub Copilot、Qwen Code まで、73 個のアプリを認識します。`lib/apps.mjs` のひとつの表に、各アプリのフォルダーと呼び出し方法がまとめられています。
+100x は標準の `SKILL.md` スキルなので、スキルが動く場所ならどこでも動きます。インストールは Claude Code、Cursor、Codex、Grok から Devin Desktop、Gemini CLI、GitHub Copilot、Qwen Code まで、72 個のアプリを認識します。`lib/apps.mjs` のひとつの表に、各アプリのフォルダーと呼び出し方法がまとめられています。
 
 - **`~/.agents/skills` を読み込むアプリが 23 個**あり、これが共有フォルダーです。Codex、Cursor、Grok、OpenCode、Pi、Gemini CLI などが含まれます。`100x install` は一度書き込むだけで、すべてのアプリがスキルを見つけられます。
 - **ほかのアプリは独自のフォルダーを持っています。** `100x install --also <id>` でひとつをリンクでき、`100x install --also all` で、このマシン上にフォルダーがあるすべてのアプリをリンクできます。

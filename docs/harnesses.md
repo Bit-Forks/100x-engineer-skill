@@ -1,9 +1,9 @@
 # Harnesses
 
 100x is skill folders plus one command line tool, so it runs in any app that loads `SKILL.md` folders and can run shell commands.
-This page lists the 73 apps this repo installs into. It is generated from `lib/apps.mjs`, so a row cannot say one thing while the table says another.
+This page lists the 72 apps this repo installs into. It is generated from `lib/apps.mjs`, so a row cannot say one thing while the table says another.
 
-Every one of them is reached by `100x install`: 23 read `~/.agents/skills`, which every install writes, and the other 50 take a link in their own folder with `--also <id>` or `--also all`.
+Every one of them is reached by `100x install`: 23 read `~/.agents/skills`, which every install writes, and the other 49 take a link in their own folder with `--also <id>` or `--also all`.
 
 ## What compatibility means here
 
@@ -59,7 +59,6 @@ The ids are the ones in the tables below. `100x install --dry-run` prints what i
 | Cortex (`cortex`) | not stated by a source | `~/.snowflake/cortex/skills` | the shared table |
 | Crush (`crush`) | not stated by a source | `~/.config/crush/skills` | the shared table |
 | Deep Agents (`deepagents`) | not stated by a source | `~/.deepagents/agent/skills` | the shared table |
-| Devin for Terminal (`devin`) | not stated by a source | `~/.config/devin/skills` | the shared table |
 | Firebender (`firebender`) | not stated by a source | `~/.firebender/skills` | the shared table |
 | ForgeCode (`forge`) | not stated by a source | `~/.forge/skills` | the shared table |
 | Hermes Agent (`hermes`) | not stated by a source | `~/.hermes/skills` | the shared table |
@@ -103,6 +102,7 @@ These need no flag: every install writes that folder, and the tool says at the e
 | Cline (`cline`) | [`/100x`](https://docs.cline.bot/customization/skills) | `~/.agents/skills` | the shared table |
 | Codex (`codex`) | [`$100x`](https://learn.chatgpt.com/docs/build-skills) | `~/.agents/skills` | its own docs |
 | Cursor (`cursor`) | [`/100x`](https://cubic.dev/blog/cursor-skills) | `~/.agents/skills` | its own docs |
+| Devin Desktop and CLI (`devin`) | [`/100x`](https://docs.devin.ai/desktop/devin-local/customizations) | `~/.agents/skills` | its own docs |
 | Dexto (`dexto`) | not stated by a source | `~/.agents/skills` | the shared table |
 | Droid (`droid`) | not stated by a source | `~/.agents/skills` | the shared table |
 | fx (`fx`) | not stated by a source | `~/.agents/skills` | the shared table |
@@ -119,7 +119,6 @@ These need no flag: every install writes that folder, and the tool says at the e
 | Qwen Code (`qwen`) | [`/100x`](https://github.com/QwenLM/qwen-code/blob/main/docs/users/features/skills.md) | `~/.agents/skills` | the shared table |
 | Sarvam Code (`sarvam`) | not stated by a source | `~/.agents/skills` | the shared table |
 | Warp (`warp`) | not stated by a source | `~/.agents/skills` | the shared table |
-| Windsurf (`windsurf`) | [`@100x`](https://docs.windsurf.com/de/windsurf/cascade/skills) | `~/.agents/skills` | the shared table |
 | Zed (`zed`) | [`/100x`](https://github.com/zed-industries/zed/blob/main/docs/src/ai/skills.md) | `~/.agents/skills` | the shared table |
 | Zencoder and Zenflow (`zencoder`) | not stated by a source | `~/.agents/skills` | the shared table |
 
@@ -131,7 +130,7 @@ Eve and PromptScript are project-only. Their row in the shared table has no glob
 
 The skills CLI names some of these apps differently from this table. `--also` takes either spelling, so `--also claude-code` and `--also claude` link the same folder. When a page you found names an app by its skills CLI id, one of these is the row: `claude-code` for Claude Code, `gemini-cli` for Gemini CLI, `github-copilot` for GitHub Copilot, `qwen-code` for Qwen Code, `kiro-cli` for Kiro CLI, `mistral-vibe` for Mistral Vibe, `aider-desk` for AiderDesk, `tabnine-cli` for Tabnine CLI, `minimax-code` for MiniMax Code, `posit-assistant` for Posit Assistant, and the rest are in `lib/apps.mjs`.
 
-A repository folder is the shared one for 13 of them. The other 54 read a folder of their own inside a checkout, and 8 name no repository folder at all. `--project` writes the shared folder; `--project --project-apps <id,...>` writes the folder that app reads as well, and `--project-apps all` writes every folder that is not the shared one.
+A repository folder is the shared one for 13 of them. The other 53 read a folder of their own inside a checkout, and 8 name no repository folder at all. `--project` writes the shared folder; `--project --project-apps <id,...>` writes the folder that app reads as well, and `--project-apps all` writes every folder that is not the shared one.
 
 ## What is not claimed
 
@@ -141,7 +140,7 @@ A repository folder is the shared one for 13 of them. The other 54 read a folder
 
 ## Sources
 
-The 8 rows marked "its own docs" were read from that app's own page. The rest come from the shared table, checked against the compatibility matrix where it has a row. All of them were read on 9 December 2026:
+The 9 rows marked "its own docs" were read from that app's own page. The rest come from the shared table, checked against the compatibility matrix where it has a row. All of them were read on 9 December 2026:
 
 - https://raw.githubusercontent.com/vercel-labs/skills/main/docs/agents.md, the per-app folder table: every row not marked "its own docs"
 - https://agentskills.io/specification, the `SKILL.md` contract every row depends on

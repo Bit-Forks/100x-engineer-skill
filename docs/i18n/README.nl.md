@@ -14,6 +14,8 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
+<a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
+<br>
 <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="Buildstatus van de main-branch"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="Buildstatus van de main-branch"></picture></a>
 <a href="https://github.com/sponsors/DeadInternetStudios" title="Sponsor 100x op GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="Sponsor 100x op GitHub"></picture></a>
 <br>
@@ -154,7 +156,7 @@ Of laat het draaien.
 /100x-cook a booking app for my barbershop
 ```
 
-Codex gebruikt `$100x-setup` en `$100x`. Pi gebruikt `/skill:100x-setup` en `/skill:100x`. OpenCode en Windsurf gebruiken `@100x-setup` en `@100x`. [Vind je agent](../harnesses.md).
+Codex gebruikt `$100x-setup` en `$100x`. Pi gebruikt `/skill:100x-setup` en `/skill:100x`. OpenCode gebruikt `@100x-setup` en `@100x`. [Vind je agent](../harnesses.md).
 
 **Een volledige app duurt uren.** Voor een eerste indruk in ongeveer 15 minuten gebruik je `/100x-mockup`. Die slaat onafhankelijke review over. [Wat het kost](#wat-het-kost) · [Wat het aanraakt](#wat-het-aanraakt)
 
@@ -284,7 +286,7 @@ Het vraagt welk abonnement je hebt (Claude Pro, Max of Ultra, of OpenAI Go, Plus
 /100x Laat me in mijn app voor aandelenonderzoek elk aandeel vergelijken met de S&P 500
 ```
 
-Claude Code, Cursor, Grok, Gemini CLI en GitHub Copilot starten een vaardigheid met `/`. Codex gebruikt `$`, zoals in `$100x-setup` en `$100x`, Pi gebruikt `/skill:`, zoals in `/skill:100x-setup` en `/skill:100x`, en OpenCode en Windsurf noemen het met `@`, zoals in `@100x`. De oproepvorm van elke app, en de pagina die hem vermeldt, staat in [docs/harnesses.md](../harnesses.md). Gebruik `/100x-cook` voor een volledig product, `/100x-overnight` als je voor de nacht weggaat, of `/100x-mockup` voor een eerste blik. Op Pi: `/skill:100x-overnight` en `/skill:100x-mockup`.
+Claude Code, Cursor, Grok, Gemini CLI en GitHub Copilot starten een vaardigheid met `/`. Codex gebruikt `$`, zoals in `$100x-setup` en `$100x`, Pi gebruikt `/skill:`, zoals in `/skill:100x-setup` en `/skill:100x`, en OpenCode noemt het met `@`, zoals in `@100x`. De oproepvorm van elke app, en de pagina die hem vermeldt, staat in [docs/harnesses.md](../harnesses.md). Gebruik `/100x-cook` voor een volledig product, `/100x-overnight` als je voor de nacht weggaat, of `/100x-mockup` voor een eerste blik. Op Pi: `/skill:100x-overnight` en `/skill:100x-mockup`.
 
 <details>
 <summary>Installeer vanuit een kloon en controleer het resultaat<br>&nbsp;</summary>
@@ -303,7 +305,7 @@ Het installatieprogramma maakt alleen snelkoppelingen (symbolische links), een p
 <!-- harnesses:start -->
 ## Werkt met je agent
 
-100x is een gewone `SKILL.md`-vaardigheid en werkt dus overal waar vaardigheden werken. Het installatieprogramma kent 73 apps, van Claude Code, Cursor, Codex en Grok tot Windsurf, Gemini CLI, GitHub Copilot en Qwen Code. Eén tabel in `lib/apps.mjs` bevat elke appmap en oproepvorm.
+100x is een gewone `SKILL.md`-vaardigheid en werkt dus overal waar vaardigheden werken. Het installatieprogramma kent 72 apps, van Claude Code, Cursor, Codex en Grok tot Devin Desktop, Gemini CLI, GitHub Copilot en Qwen Code. Eén tabel in `lib/apps.mjs` bevat elke appmap en oproepvorm.
 
 - **23 apps lezen `~/.agents/skills`**, de gedeelde map: Codex, Cursor, Grok, OpenCode, Pi, Gemini CLI en de rest. `100x install` schrijft die één keer en ze vinden allemaal de vaardigheden.
 - **De anderen hebben een eigen map.** `100x install --also <id>` koppelt er één en `100x install --also all` koppelt elke app waarvan de map op deze machine staat.

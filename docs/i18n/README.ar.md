@@ -14,6 +14,8 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
+<a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
+<br>
 <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="حالة بناء الفرع main"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="حالة بناء الفرع main"></picture></a>
 <a href="https://github.com/sponsors/DeadInternetStudios" title="ادعم 100x على GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="ادعم 100x على GitHub"></picture></a>
 <br>
@@ -154,7 +156,7 @@ Stop if the checksum does not match
 /100x-cook a booking app for my barbershop
 ```
 
-يستخدم Codex الأمرين `$100x-setup` و`$100x`. ويستخدم Pi الأمرين `/skill:100x-setup` و`/skill:100x`. ويستخدم OpenCode وWindsurf الأمرين `@100x-setup` و`@100x`. [ابحث عن وكيلك](../harnesses.md).
+يستخدم Codex الأمرين `$100x-setup` و`$100x`. ويستخدم Pi الأمرين `/skill:100x-setup` و`/skill:100x`. ويستخدم OpenCode الأمرين `@100x-setup` و`@100x`. [ابحث عن وكيلك](../harnesses.md).
 
 **التطبيق الكامل يستغرق ساعات.** لنظرة أولى في نحو 15 دقيقة، استخدم `/100x-mockup`. فهو يتجاوز المراجعة المستقلة. [التكلفة](#كم-يكلّف) · [ما يلمسه](#ما-يلمسه)
 
@@ -284,7 +286,7 @@ npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
 /100x دعني أقارن أي سهم بمؤشر S&P 500 في تطبيق أبحاث سوق الأسهم الخاص بي
 ```
 
-Claude Code وCursor وGrok وGemini CLI وGitHub Copilot يبدؤون المهارة بـ `/`. ويستخدم Codex الرمز `$`، كما في `$100x-setup` و`$100x`، ويستخدم Pi السلسلة `/skill:`، كما في `/skill:100x-setup` و`/skill:100x`، ويذكرها OpenCode وWindsurf بالرمز `@`، كما في `@100x`. صيغة الاستدعاء لكل تطبيق، والصفحة التي تنص عليها، في [docs/harnesses.md](../harnesses.md). استخدم `/100x-cook` لمنتج كامل، أو `/100x-overnight` عندما تغادر ليلًا، أو `/100x-mockup` لنظرة أولى. وعلى Pi، `/skill:100x-overnight` و`/skill:100x-mockup`.
+Claude Code وCursor وGrok وGemini CLI وGitHub Copilot يبدؤون المهارة بـ `/`. ويستخدم Codex الرمز `$`، كما في `$100x-setup` و`$100x`، ويستخدم Pi السلسلة `/skill:`، كما في `/skill:100x-setup` و`/skill:100x`، ويذكرها OpenCode بالرمز `@`، كما في `@100x`. صيغة الاستدعاء لكل تطبيق، والصفحة التي تنص عليها، في [docs/harnesses.md](../harnesses.md). استخدم `/100x-cook` لمنتج كامل، أو `/100x-overnight` عندما تغادر ليلًا، أو `/100x-mockup` لنظرة أولى. وعلى Pi، `/skill:100x-overnight` و`/skill:100x-mockup`.
 
 <details>
 <summary>التثبيت من مستنسخ والتحقق من النتيجة<br>&nbsp;</summary>
@@ -303,7 +305,7 @@ Claude Code وCursor وGrok وGemini CLI وGitHub Copilot يبدؤون المه�
 <!-- harnesses:start -->
 ## يعمل مع وكيلك
 
-إن 100x مهارة عادية بصيغة `SKILL.md`، لذا يعمل حيثما تعمل المهارات. يعرف المثبّت 73 تطبيقًا، من Claude Code وCursor وCodex وGrok إلى Windsurf وGemini CLI وGitHub Copilot وQwen Code. جدول واحد في `lib/apps.mjs` يحمل مجلد كل تطبيق وصيغة استدعائه.
+إن 100x مهارة عادية بصيغة `SKILL.md`، لذا يعمل حيثما تعمل المهارات. يعرف المثبّت 72 تطبيقًا، من Claude Code وCursor وCodex وGrok إلى Devin Desktop وGemini CLI وGitHub Copilot وQwen Code. جدول واحد في `lib/apps.mjs` يحمل مجلد كل تطبيق وصيغة استدعائه.
 
 - **23 تطبيقًا يقرأ `~/.agents/skills`**، المجلد المشترك: Codex وCursor وGrok وOpenCode وPi وGemini CLI والبقية. يكتبه `100x install` مرة واحدة فيجدونه كلهم.
 - **للبقية مجلد خاص بها.** يربط `100x install --also <id>` واحدًا، ويربط `100x install --also all` كل تطبيق مجلده موجود على هذا الجهاز.

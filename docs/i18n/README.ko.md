@@ -14,6 +14,8 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
+<a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
+<br>
 <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="main 브랜치 빌드 상태"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="main 브랜치 빌드 상태"></picture></a>
 <a href="https://github.com/sponsors/DeadInternetStudios" title="GitHub에서 100x 후원하기"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="GitHub에서 100x 후원하기"></picture></a>
 <br>
@@ -154,7 +156,7 @@ Stop if the checksum does not match
 /100x-cook a booking app for my barbershop
 ```
 
-Codex는 `$100x-setup`과 `$100x`를 씁니다. Pi는 `/skill:100x-setup`과 `/skill:100x`를 씁니다. OpenCode와 Windsurf는 `@100x-setup`과 `@100x`를 씁니다. [내 에이전트 찾기](../harnesses.md).
+Codex는 `$100x-setup`과 `$100x`를 씁니다. Pi는 `/skill:100x-setup`과 `/skill:100x`를 씁니다. OpenCode는 `@100x-setup`과 `@100x`를 씁니다. [내 에이전트 찾기](../harnesses.md).
 
 **앱 전체를 만들려면 몇 시간이 걸립니다.** 약 15분 안에 먼저 둘러보려면 `/100x-mockup`을 사용하세요. 이 모드는 독립적인 검토를 건너뜁니다. [비용](#비용) · [건드리는 것](#건드리는-것)
 
@@ -284,7 +286,7 @@ npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
 /100x 내 주식 시장 리서치 앱에서 아무 종목이나 S&P 500과 비교할 수 있게 해 줘
 ```
 
-Claude Code, Cursor, Grok, Gemini CLI, GitHub Copilot는 `/`로 스킬을 시작합니다. Codex는 `$100x-setup`, `$100x`처럼 `$`를 씁니다. Pi는 `/skill:100x-setup`, `/skill:100x`처럼 `/skill:`를 씁니다. OpenCode와 Windsurf는 `@100x`처럼 `@`로 언급합니다. 모든 앱의 호출 형식과 이를 설명한 페이지는 [docs/harnesses.md](../harnesses.md)에 있습니다. 제품 전체를 맡기려면 `/100x-cook`, 밤에 떠나려면 `/100x-overnight`, 먼저 둘러보려면 `/100x-mockup`을 쓰세요. Pi에서는 `/skill:100x-overnight`와 `/skill:100x-mockup`입니다.
+Claude Code, Cursor, Grok, Gemini CLI, GitHub Copilot는 `/`로 스킬을 시작합니다. Codex는 `$100x-setup`, `$100x`처럼 `$`를 씁니다. Pi는 `/skill:100x-setup`, `/skill:100x`처럼 `/skill:`를 씁니다. OpenCode는 `@100x`처럼 `@`로 언급합니다. 모든 앱의 호출 형식과 이를 설명한 페이지는 [docs/harnesses.md](../harnesses.md)에 있습니다. 제품 전체를 맡기려면 `/100x-cook`, 밤에 떠나려면 `/100x-overnight`, 먼저 둘러보려면 `/100x-mockup`을 쓰세요. Pi에서는 `/skill:100x-overnight`와 `/skill:100x-mockup`입니다.
 
 <details>
 <summary>클론에서 설치하고 결과 확인<br>&nbsp;</summary>
@@ -303,7 +305,7 @@ Claude Code, Cursor, Grok, Gemini CLI, GitHub Copilot는 `/`로 스킬을 시작
 <!-- harnesses:start -->
 ## 쓰고 있는 에이전트와 함께 작동
 
-100x는 일반 `SKILL.md` 스킬이므로 스킬을 읽는 곳이면 어디서든 작동합니다. 설치 프로그램은 Claude Code, Cursor, Codex, Grok부터 Windsurf, Gemini CLI, GitHub Copilot, Qwen Code까지 73개 앱을 압니다. 앱별 폴더와 호출 형식은 `lib/apps.mjs`의 표 하나에 담겨 있습니다.
+100x는 일반 `SKILL.md` 스킬이므로 스킬을 읽는 곳이면 어디서든 작동합니다. 설치 프로그램은 Claude Code, Cursor, Codex, Grok부터 Devin Desktop, Gemini CLI, GitHub Copilot, Qwen Code까지 72개 앱을 압니다. 앱별 폴더와 호출 형식은 `lib/apps.mjs`의 표 하나에 담겨 있습니다.
 
 - **23개 앱이 공유 폴더 `~/.agents/skills`를 읽습니다**: Codex, Cursor, Grok, OpenCode, Pi, Gemini CLI 등입니다. `100x install`이 한 번 기록하면 모두가 스킬을 찾습니다.
 - **나머지 앱은 자체 폴더가 있습니다.** `100x install --also <id>`로 하나를 연결하고, `100x install --also all`로 이 컴퓨터에 폴더가 있는 모든 앱을 연결합니다.

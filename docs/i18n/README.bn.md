@@ -14,6 +14,8 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
+<a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
+<br>
 <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="main শাখার বিল্ডের অবস্থা"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="main শাখার বিল্ডের অবস্থা"></picture></a>
 <a href="https://github.com/sponsors/DeadInternetStudios" title="GitHub-এ 100x স্পনসর করুন"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="GitHub-এ 100x স্পনসর করুন"></picture></a>
 <br>
@@ -154,7 +156,7 @@ Stop if the checksum does not match
 /100x-cook a booking app for my barbershop
 ```
 
-Codex ব্যবহার করে `$100x-setup` আর `$100x`। Pi ব্যবহার করে `/skill:100x-setup` আর `/skill:100x`। OpenCode আর Windsurf ব্যবহার করে `@100x-setup` আর `@100x`। [আপনার এজেন্ট খুঁজুন](../harnesses.md)।
+Codex ব্যবহার করে `$100x-setup` আর `$100x`। Pi ব্যবহার করে `/skill:100x-setup` আর `/skill:100x`। OpenCode ব্যবহার করে `@100x-setup` আর `@100x`। [আপনার এজেন্ট খুঁজুন](../harnesses.md)।
 
 **পুরো একটা অ্যাপে ঘণ্টার পর ঘণ্টা লাগে।** প্রায় 15 মিনিটে প্রথম ঝলক দেখতে `/100x-mockup` ব্যবহার করুন। এটি স্বাধীন পর্যালোচনা বাদ দেয়। [খরচ কত](#খরচ-কত) · [কী ছোঁয়](#কী-ছোঁয়)
 
@@ -284,7 +286,7 @@ npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
 /100x আমার স্টক মার্কেট রিসার্চ অ্যাপে যেকোনো স্টকের সঙ্গে S&P 500 তুলনা করতে দাও
 ```
 
-Claude Code, Cursor, Grok, Gemini CLI আর GitHub Copilot একটি স্কিল শুরু করে `/` দিয়ে। Codex ব্যবহার করে `$`, যেমন `$100x-setup` আর `$100x`; Pi ব্যবহার করে `/skill:`, যেমন `/skill:100x-setup` আর `/skill:100x`; আর OpenCode ও Windsurf এটাকে ডাকে `@` দিয়ে, যেমন `@100x`। প্রতিটা অ্যাপের কলের রূপ, আর যে পাতা সেটা জানায়, তা আছে [docs/harnesses.md](../harnesses.md)-এ। পুরো একটা প্রোডাক্টের জন্য `/100x-cook`, রাতে বেরিয়ে যাওয়ার সময় `/100x-overnight`, বা প্রথম ঝলকের জন্য `/100x-mockup` ব্যবহার করুন। Pi-তে `/skill:100x-overnight` আর `/skill:100x-mockup`।
+Claude Code, Cursor, Grok, Gemini CLI আর GitHub Copilot একটি স্কিল শুরু করে `/` দিয়ে। Codex ব্যবহার করে `$`, যেমন `$100x-setup` আর `$100x`; Pi ব্যবহার করে `/skill:`, যেমন `/skill:100x-setup` আর `/skill:100x`; আর OpenCode এটাকে ডাকে `@` দিয়ে, যেমন `@100x`। প্রতিটা অ্যাপের কলের রূপ, আর যে পাতা সেটা জানায়, তা আছে [docs/harnesses.md](../harnesses.md)-এ। পুরো একটা প্রোডাক্টের জন্য `/100x-cook`, রাতে বেরিয়ে যাওয়ার সময় `/100x-overnight`, বা প্রথম ঝলকের জন্য `/100x-mockup` ব্যবহার করুন। Pi-তে `/skill:100x-overnight` আর `/skill:100x-mockup`।
 
 <details>
 <summary>ক্লোন থেকে ইনস্টল করুন আর ফলাফল যাচাই করুন<br>&nbsp;</summary>
@@ -303,7 +305,7 @@ Claude Code, Cursor, Grok, Gemini CLI আর GitHub Copilot একটি স্�
 <!-- harnesses:start -->
 ## আপনার এজেন্টের সঙ্গে কাজ করে
 
-100x হলো সাধারণ একটা `SKILL.md` স্কিল, তাই স্কিল যেখানে চলে সেখানেই এটা চলে। ইনস্টল 73টা অ্যাপ চেনে, Claude Code, Cursor, Codex আর Grok থেকে Windsurf, Gemini CLI, GitHub Copilot আর Qwen Code পর্যন্ত। `lib/apps.mjs`-এর একটা টেবিলে প্রতিটা অ্যাপের ফোল্ডার আর কলের রূপ আছে।
+100x হলো সাধারণ একটা `SKILL.md` স্কিল, তাই স্কিল যেখানে চলে সেখানেই এটা চলে। ইনস্টল 72টা অ্যাপ চেনে, Claude Code, Cursor, Codex আর Grok থেকে Devin Desktop, Gemini CLI, GitHub Copilot আর Qwen Code পর্যন্ত। `lib/apps.mjs`-এর একটা টেবিলে প্রতিটা অ্যাপের ফোল্ডার আর কলের রূপ আছে।
 
 - **23টা অ্যাপ `~/.agents/skills` পড়ে**, এই শেয়ার করা ফোল্ডারটা: Codex, Cursor, Grok, OpenCode, Pi, Gemini CLI আর বাকিরা। `100x install` একবারই এটি লেখে আর সবাই স্কিলগুলো পেয়ে যায়।
 - **বাকিদের নিজেদের ফোল্ডার আছে।** `100x install --also <id>` একটা লিংক করে, আর `100x install --also all` এই মেশিনে যে সব অ্যাপের ফোল্ডার আছে সেগুলোর সবগুলোকে লিংক করে।

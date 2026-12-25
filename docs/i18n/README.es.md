@@ -14,6 +14,8 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
+<a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
+<br>
 <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="Estado de la compilación de la rama main"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="Estado de la compilación de la rama main"></picture></a>
 <a href="https://github.com/sponsors/DeadInternetStudios" title="Patrocina 100x en GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="Patrocina 100x en GitHub"></picture></a>
 <br>
@@ -154,7 +156,7 @@ O déjalo cocinar.
 /100x-cook a booking app for my barbershop
 ```
 
-Codex usa `$100x-setup` y `$100x`. Pi usa `/skill:100x-setup` y `/skill:100x`. OpenCode y Windsurf usan `@100x-setup` y `@100x`. [Encuentra tu agente](../harnesses.md).
+Codex usa `$100x-setup` y `$100x`. Pi usa `/skill:100x-setup` y `/skill:100x`. OpenCode usa `@100x-setup` y `@100x`. [Encuentra tu agente](../harnesses.md).
 
 **Una app completa lleva horas.** Para un primer vistazo en unos 15 minutos, usa `/100x-mockup`. Se salta la revisión independiente. [Lo que cuesta](#lo-que-cuesta) · [Qué toca](#qué-toca)
 
@@ -284,7 +286,7 @@ Te pregunta qué plan tienes (Claude Pro, Max o Ultra, u OpenAI Go, Plus o Pro) 
 /100x Déjame comparar cualquier acción con el S&P 500 en mi app de análisis bursátil
 ```
 
-Claude Code, Cursor, Grok, Gemini CLI y GitHub Copilot inician una skill con `/`. Codex usa `$`, como en `$100x-setup` y `$100x`; Pi usa `/skill:`, como en `/skill:100x-setup` y `/skill:100x`, y OpenCode y Windsurf la mencionan con `@`, como en `@100x`. La forma de llamada de cada app y la página que la indica están en [docs/harnesses.md](../harnesses.md). Usa `/100x-cook` para todo un producto, `/100x-overnight` cuando te vas por la noche o `/100x-mockup` para un primer vistazo. En Pi, `/skill:100x-overnight` y `/skill:100x-mockup`.
+Claude Code, Cursor, Grok, Gemini CLI y GitHub Copilot inician una skill con `/`. Codex usa `$`, como en `$100x-setup` y `$100x`; Pi usa `/skill:`, como en `/skill:100x-setup` y `/skill:100x`, y OpenCode la menciona con `@`, como en `@100x`. La forma de llamada de cada app y la página que la indica están en [docs/harnesses.md](../harnesses.md). Usa `/100x-cook` para todo un producto, `/100x-overnight` cuando te vas por la noche o `/100x-mockup` para un primer vistazo. En Pi, `/skill:100x-overnight` y `/skill:100x-mockup`.
 
 <details>
 <summary>Instalar desde un clon y comprobar el resultado<br>&nbsp;</summary>
@@ -303,7 +305,7 @@ El instalador solo crea accesos directos (enlaces simbólicos), unos pocos archi
 <!-- harnesses:start -->
 ## Agentes compatibles
 
-100x es una skill sencilla en formato `SKILL.md`, así que funciona donde funcionan las skills. El instalador reconoce 73 apps, desde Claude Code, Cursor, Codex y Grok hasta Windsurf, Gemini CLI, GitHub Copilot y Qwen Code. Una sola tabla en `lib/apps.mjs` guarda la carpeta y la forma de llamada de cada app.
+100x es una skill sencilla en formato `SKILL.md`, así que funciona donde funcionan las skills. El instalador reconoce 72 apps, desde Claude Code, Cursor, Codex y Grok hasta Devin Desktop, Gemini CLI, GitHub Copilot y Qwen Code. Una sola tabla en `lib/apps.mjs` guarda la carpeta y la forma de llamada de cada app.
 
 - **23 leen `~/.agents/skills`**, la carpeta compartida: Codex, Cursor, Grok, OpenCode, Pi, Gemini CLI y el resto. `100x install` la escribe una vez y todas encuentran las skills.
 - **Las demás tienen su propia carpeta.** `100x install --also <id>` enlaza una, y `100x install --also all` enlaza todas las apps cuya carpeta está en esta máquina.

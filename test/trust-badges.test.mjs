@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { ANCHOR, AUDITS, BADGES, BADGES_RAW, COPIES, OPENSSF_PROJECT, REPORT_PAGES, REPORTS, RETIRED_BADGES, ROWS, SLUG, SONAR_KEY, STUDIO_ROWS, REPORT_LINKS, studioHolds, holds, rowOf, withBadges } from '../scripts/trust-badges.mjs';
+import { ANCHOR, AUDITS, BADGES, BADGES_RAW, COPIES, OPENSSF_PROJECT, REPORT_PAGES, REPORTS, RETIRED_BADGES, ROWS, SLUG, SONAR_KEY, STUDIO_ROWS, REPORT_LINKS, TRENDSHIFT, studioHolds, holds, rowOf, withBadges } from '../scripts/trust-badges.mjs';
 import { ROOT } from './helpers.mjs';
 
 const CI = `${ANCHOR}https://github.com/${SLUG}/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/${SLUG}/actions/workflows/ci.yml)`;
@@ -17,6 +17,7 @@ test('two buttons and two rows under the English title preserve the reports and 
   const reports = fs.readFileSync(path.join(ROOT, 'docs/readme/checks.md'), 'utf8');
   assert.ok(studioHolds(text, reports), 'check the studio sources, links and layout in docs/readme/readme.spec.json');
   assert.deepEqual(STUDIO_ROWS.map((row) => row.length), [2, 4, 3]);
+  assert.ok(text.includes(TRENDSHIFT));
   for (const { markdown } of rowOf('security')) {
     const href = markdown.slice(markdown.lastIndexOf('](') + 2, -1);
     assert.ok(text.includes('href="' + href + '"') || REPORT_LINKS.includes(href), href);

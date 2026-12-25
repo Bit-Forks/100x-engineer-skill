@@ -14,6 +14,8 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
+<a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
+<br>
 <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="Стан збірки гілки main"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="Стан збірки гілки main"></picture></a>
 <a href="https://github.com/sponsors/DeadInternetStudios" title="Підтримати 100x на GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="Підтримати 100x на GitHub"></picture></a>
 <br>
@@ -154,7 +156,7 @@ Stop if the checksum does not match
 /100x-cook a booking app for my barbershop
 ```
 
-Codex використовує `$100x-setup` і `$100x`. Pi використовує `/skill:100x-setup` і `/skill:100x`. OpenCode і Windsurf використовують `@100x-setup` і `@100x`. [Знайдіть свого агента](../harnesses.md).
+Codex використовує `$100x-setup` і `$100x`. Pi використовує `/skill:100x-setup` і `/skill:100x`. OpenCode використовує `@100x-setup` і `@100x`. [Знайдіть свого агента](../harnesses.md).
 
 **Повний застосунок займає години.** Щоб поглянути на нього приблизно за 15 хвилин, використайте `/100x-mockup`. Він пропускає незалежну перевірку. [Скільки це коштує](#скільки-це-коштує) · [Чого він торкається](#чого-він-торкається)
 
@@ -284,7 +286,7 @@ npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
 /100x Дайте мені змогу порівнювати будь-яку акцію з S&P 500 у моєму застосунку для дослідження фондового ринку
 ```
 
-Claude Code, Cursor, Grok, Gemini CLI і GitHub Copilot запускають навичку через `/`. Codex використовує `$`, як у `$100x-setup` і `$100x`, Pi використовує `/skill:`, як у `/skill:100x-setup` і `/skill:100x`, а OpenCode і Windsurf згадують її через `@`, як у `@100x`. Форма виклику кожної програми й сторінка, де її описано, є в [docs/harnesses.md](../harnesses.md). Використовуйте `/100x-cook` для цілого продукту, `/100x-overnight`, коли ви йдете на ніч, або `/100x-mockup`, щоб подивитися вперше. На Pi — `/skill:100x-overnight` і `/skill:100x-mockup`.
+Claude Code, Cursor, Grok, Gemini CLI і GitHub Copilot запускають навичку через `/`. Codex використовує `$`, як у `$100x-setup` і `$100x`, Pi використовує `/skill:`, як у `/skill:100x-setup` і `/skill:100x`, а OpenCode згадує її через `@`, як у `@100x`. Форма виклику кожної програми й сторінка, де її описано, є в [docs/harnesses.md](../harnesses.md). Використовуйте `/100x-cook` для цілого продукту, `/100x-overnight`, коли ви йдете на ніч, або `/100x-mockup`, щоб подивитися вперше. На Pi — `/skill:100x-overnight` і `/skill:100x-mockup`.
 
 <details>
 <summary>Встановіть із клону й перевірте результат<br>&nbsp;</summary>
@@ -303,7 +305,7 @@ Claude Code, Cursor, Grok, Gemini CLI і GitHub Copilot запускають н�
 <!-- harnesses:start -->
 ## Працює з вашим агентом
 
-100x — це звичайна навичка `SKILL.md`, тож вона працює всюди, де працюють навички. Інсталятор знає 73 програми — від Claude Code, Cursor, Codex і Grok до Windsurf, Gemini CLI, GitHub Copilot і Qwen Code. Одна таблиця в `lib/apps.mjs` містить папку й форму виклику кожної програми.
+100x — це звичайна навичка `SKILL.md`, тож вона працює всюди, де працюють навички. Інсталятор знає 72 програми — від Claude Code, Cursor, Codex і Grok до Devin Desktop, Gemini CLI, GitHub Copilot і Qwen Code. Одна таблиця в `lib/apps.mjs` містить папку й форму виклику кожної програми.
 
 - **23 читають `~/.agents/skills`**, спільну папку: Codex, Cursor, Grok, OpenCode, Pi, Gemini CLI та решта. `100x install` записує її один раз, і всі вони знаходять навички.
 - **Інші мають власну папку.** `100x install --also <id>` зв’язує одну, а `100x install --also all` — кожну програму, чия папка є на цій машині.

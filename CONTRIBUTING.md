@@ -86,7 +86,7 @@ By contributing, you agree that your work is released under the [MIT license](LI
 
 ## Change the English README
 
-Edit [readme.spec.json](docs/readme/readme.spec.json). The English README, three local fallback badges and the SVGs in `docs/img/readme` are generated. All three sizes of the two buttons and the eight tiles come from deadinternet.com. Readers without picture support see the checked-in release, Node and license badges. Use a separate local checkout of the studio's `github-readmes-system` project beside this repository. The generator is not distributed through a package registry.
+Edit [readme.spec.json](docs/readme/readme.spec.json). The English README, three local fallback badges, the Trendshift award picture `docs/img/badges/trendshift.webp` and the SVGs in `docs/img/readme` are generated. All three sizes of the two buttons and the eight tiles come from deadinternet.com. Readers without picture support see the checked-in release, Node and license badges. Use a separate local checkout of the studio's `github-readmes-system` project beside this repository. The generator is not distributed through a package registry.
 
 ```sh
 node ../github-readmes-system/scripts/studio-build.mjs .

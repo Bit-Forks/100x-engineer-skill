@@ -14,6 +14,8 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
+<a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
+<br>
 <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="Status build cabang main"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="Status build cabang main"></picture></a>
 <a href="https://github.com/sponsors/DeadInternetStudios" title="Sponsori 100x di GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="Sponsori 100x di GitHub"></picture></a>
 <br>
@@ -154,7 +156,7 @@ Atau biarkan ia memasak.
 /100x-cook a booking app for my barbershop
 ```
 
-Codex memakai `$100x-setup` dan `$100x`. Pi memakai `/skill:100x-setup` dan `/skill:100x`. OpenCode dan Windsurf memakai `@100x-setup` dan `@100x`. [Temukan agen Anda](../harnesses.md).
+Codex memakai `$100x-setup` dan `$100x`. Pi memakai `/skill:100x-setup` dan `/skill:100x`. OpenCode memakai `@100x-setup` dan `@100x`. [Temukan agen Anda](../harnesses.md).
 
 **Aplikasi lengkap membutuhkan waktu berjam-jam.** Untuk melihat versi awal dalam sekitar 15 menit, gunakan `/100x-mockup`. Mode ini melewati tinjauan independen. [Berapa biayanya](#berapa-biayanya) · [Apa saja yang disentuh](#apa-yang-disentuh)
 
@@ -284,7 +286,7 @@ Ia bertanya paket apa yang Anda gunakan (Claude Pro, Max atau Ultra, atau OpenAI
 /100x Biar saya bandingkan saham apa pun dengan S&P 500 di aplikasi riset pasar saham saya
 ```
 
-Claude Code, Cursor, Grok, Gemini CLI, dan GitHub Copilot memulai skill dengan `/`. Codex memakai `$`, seperti pada `$100x-setup` dan `$100x`, Pi memakai `/skill:`, seperti pada `/skill:100x-setup` dan `/skill:100x`, sedangkan OpenCode dan Windsurf menyebutnya dengan `@`, seperti pada `@100x`. Bentuk pemanggilan setiap aplikasi, beserta halaman yang menyatakannya, ada di [docs/harnesses.md](../harnesses.md). Gunakan `/100x-cook` untuk produk lengkap, `/100x-overnight` saat Anda hendak pergi semalaman, atau `/100x-mockup` untuk melihat versi awalnya. Di Pi, `/skill:100x-overnight` dan `/skill:100x-mockup`.
+Claude Code, Cursor, Grok, Gemini CLI, dan GitHub Copilot memulai skill dengan `/`. Codex memakai `$`, seperti pada `$100x-setup` dan `$100x`, Pi memakai `/skill:`, seperti pada `/skill:100x-setup` dan `/skill:100x`, sedangkan OpenCode menyebutnya dengan `@`, seperti pada `@100x`. Bentuk pemanggilan setiap aplikasi, beserta halaman yang menyatakannya, ada di [docs/harnesses.md](../harnesses.md). Gunakan `/100x-cook` untuk produk lengkap, `/100x-overnight` saat Anda hendak pergi semalaman, atau `/100x-mockup` untuk melihat versi awalnya. Di Pi, `/skill:100x-overnight` dan `/skill:100x-mockup`.
 
 <details>
 <summary>Instal dari klon dan periksa hasilnya<br>&nbsp;</summary>
@@ -303,7 +305,7 @@ Penginstal hanya membuat pintasan (tautan simbolik), beberapa file kecil, dan fo
 <!-- harnesses:start -->
 ## Bekerja dengan agen Anda
 
-100x adalah skill `SKILL.md` biasa, jadi ia berjalan di mana pun skill berjalan. Bagian instalasi mengenali 73 aplikasi, dari Claude Code, Cursor, Codex, dan Grok hingga Windsurf, Gemini CLI, GitHub Copilot, dan Qwen Code. Satu tabel di `lib/apps.mjs` menyimpan folder dan bentuk pemanggilan setiap aplikasi.
+100x adalah skill `SKILL.md` biasa, jadi ia berjalan di mana pun skill berjalan. Bagian instalasi mengenali 72 aplikasi, dari Claude Code, Cursor, Codex, dan Grok hingga Devin Desktop, Gemini CLI, GitHub Copilot, dan Qwen Code. Satu tabel di `lib/apps.mjs` menyimpan folder dan bentuk pemanggilan setiap aplikasi.
 
 - **23 aplikasi membaca `~/.agents/skills`**, folder bersama: Codex, Cursor, Grok, OpenCode, Pi, Gemini CLI, dan lainnya. `100x install` menulisnya sekali dan semuanya menemukan skill.
 - **Aplikasi lainnya punya folder sendiri.** `100x install --also <id>` menautkan satu, dan `100x install --also all` menautkan setiap aplikasi yang foldernya ada di mesin ini.

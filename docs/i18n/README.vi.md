@@ -14,6 +14,8 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
+<a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
+<br>
 <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="Trạng thái bản dựng của nhánh main"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="Trạng thái bản dựng của nhánh main"></picture></a>
 <a href="https://github.com/sponsors/DeadInternetStudios" title="Tài trợ 100x trên GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="Tài trợ 100x trên GitHub"></picture></a>
 <br>
@@ -154,7 +156,7 @@ Hoặc để nó tự làm.
 /100x-cook a booking app for my barbershop
 ```
 
-Codex dùng `$100x-setup` và `$100x`. Pi dùng `/skill:100x-setup` và `/skill:100x`. OpenCode và Windsurf dùng `@100x-setup` và `@100x`. [Tìm tác nhân của bạn](../harnesses.md).
+Codex dùng `$100x-setup` và `$100x`. Pi dùng `/skill:100x-setup` và `/skill:100x`. OpenCode dùng `@100x-setup` và `@100x`. [Tìm tác nhân của bạn](../harnesses.md).
 
 **Một ứng dụng hoàn chỉnh mất hàng giờ.** Để xem nhanh lần đầu trong khoảng 15 phút, hãy dùng `/100x-mockup`. Nó bỏ qua vòng đánh giá độc lập. [Chi phí](#chi-phí) · [Nó tác động tới gì](#nó-tác-động-tới-gì)
 
@@ -284,7 +286,7 @@ Nó hỏi bạn đang dùng gói nào (Claude Pro, Max hoặc Ultra, hay OpenAI 
 /100x Cho tôi so sánh bất kỳ cổ phiếu nào với S&P 500 trong ứng dụng nghiên cứu chứng khoán của tôi
 ```
 
-Claude Code, Cursor, Grok, Gemini CLI và GitHub Copilot bắt đầu một kỹ năng bằng `/`. Codex dùng `$`, như trong `$100x-setup` và `$100x`, Pi dùng `/skill:`, như trong `/skill:100x-setup` và `/skill:100x`, còn OpenCode và Windsurf nhắc đến nó bằng `@`, như trong `@100x`. Cách gọi của từng ứng dụng, cùng trang nêu rõ điều đó, nằm trong [docs/harnesses.md](../harnesses.md). Dùng `/100x-cook` cho một sản phẩm hoàn chỉnh, `/100x-overnight` khi bạn rời đi qua đêm, hoặc `/100x-mockup` để xem lần đầu. Trên Pi, `/skill:100x-overnight` và `/skill:100x-mockup`.
+Claude Code, Cursor, Grok, Gemini CLI và GitHub Copilot bắt đầu một kỹ năng bằng `/`. Codex dùng `$`, như trong `$100x-setup` và `$100x`, Pi dùng `/skill:`, như trong `/skill:100x-setup` và `/skill:100x`, còn OpenCode nhắc đến nó bằng `@`, như trong `@100x`. Cách gọi của từng ứng dụng, cùng trang nêu rõ điều đó, nằm trong [docs/harnesses.md](../harnesses.md). Dùng `/100x-cook` cho một sản phẩm hoàn chỉnh, `/100x-overnight` khi bạn rời đi qua đêm, hoặc `/100x-mockup` để xem lần đầu. Trên Pi, `/skill:100x-overnight` và `/skill:100x-mockup`.
 
 <details>
 <summary>Cài từ một bản sao kho mã và kiểm tra kết quả<br>&nbsp;</summary>
@@ -303,7 +305,7 @@ Trình cài đặt chỉ tạo lối tắt (liên kết tượng trưng), vài t
 <!-- harnesses:start -->
 ## Tương thích với tác nhân của bạn
 
-100x là một kỹ năng `SKILL.md` thuần, nên nó chạy ở bất cứ đâu kỹ năng chạy được. Trình cài đặt biết 73 ứng dụng, từ Claude Code, Cursor, Codex và Grok đến Windsurf, Gemini CLI, GitHub Copilot và Qwen Code. Một bảng trong `lib/apps.mjs` lưu thư mục và cách gọi của từng ứng dụng.
+100x là một kỹ năng `SKILL.md` thuần, nên nó chạy ở bất cứ đâu kỹ năng chạy được. Trình cài đặt biết 72 ứng dụng, từ Claude Code, Cursor, Codex và Grok đến Devin Desktop, Gemini CLI, GitHub Copilot và Qwen Code. Một bảng trong `lib/apps.mjs` lưu thư mục và cách gọi của từng ứng dụng.
 
 - **23 ứng dụng đọc `~/.agents/skills`**, thư mục dùng chung: Codex, Cursor, Grok, OpenCode, Pi, Gemini CLI và những ứng dụng còn lại. `100x install` ghi nó một lần và tất cả đều tìm thấy các kỹ năng.
 - **Những ứng dụng khác có thư mục riêng.** `100x install --also <id>` liên kết một ứng dụng, và `100x install --also all` liên kết mọi ứng dụng có thư mục trên máy này.

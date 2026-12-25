@@ -14,6 +14,8 @@
 # 100x ENGINEER SKILL
 
 <p align="center">
+<a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
+<br>
 <a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="สถานะบิลด์ของแบรนช์ main"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="สถานะบิลด์ของแบรนช์ main"></picture></a>
 <a href="https://github.com/sponsors/DeadInternetStudios" title="สนับสนุน 100x บน GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="สนับสนุน 100x บน GitHub"></picture></a>
 <br>
@@ -154,7 +156,7 @@ Stop if the checksum does not match
 /100x-cook a booking app for my barbershop
 ```
 
-Codex ใช้ `$100x-setup` และ `$100x` Pi ใช้ `/skill:100x-setup` และ `/skill:100x` OpenCode และ Windsurf ใช้ `@100x-setup` และ `@100x` [ค้นหาเอเจนต์ของคุณ](../harnesses.md)
+Codex ใช้ `$100x-setup` และ `$100x` Pi ใช้ `/skill:100x-setup` และ `/skill:100x` OpenCode ใช้ `@100x-setup` และ `@100x` [ค้นหาเอเจนต์ของคุณ](../harnesses.md)
 
 **แอปเต็มรูปแบบใช้เวลาหลายชั่วโมง** ถ้าอยากดูคร่าวๆ ในราว 15 นาที ให้ใช้ `/100x-mockup` ซึ่งจะข้ามการรีวิวอิสระ [ค่าใช้จ่าย](#ค่าใช้จ่าย) · [สิ่งที่มันแตะต้อง](#สิ่งที่มันแตะต้อง)
 
@@ -284,7 +286,7 @@ npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
 /100x ให้ฉันเปรียบเทียบหุ้นตัวใดก็ได้กับ S&P 500 ในแอปวิจัยตลาดหุ้นของฉัน
 ```
 
-Claude Code, Cursor, Grok, Gemini CLI และ GitHub Copilot เริ่มสกิลด้วย `/` Codex ใช้ `$` เช่น `$100x-setup` และ `$100x` Pi ใช้ `/skill:` เช่น `/skill:100x-setup` และ `/skill:100x` ส่วน OpenCode และ Windsurf เรียกด้วย `@` เช่น `@100x` รูปแบบการเรียกของทุกแอปและหน้าที่ยืนยันเรื่องนี้อยู่ใน [docs/harnesses.md](../harnesses.md) ใช้ `/100x-cook` เมื่อต้องการผลิตภัณฑ์ทั้งชิ้น ใช้ `/100x-overnight` เมื่อคุณจะออกไปพักผ่อนตอนกลางคืน หรือใช้ `/100x-mockup` เพื่อดูคร่าวๆ ก่อน บน Pi ใช้ `/skill:100x-overnight` และ `/skill:100x-mockup`
+Claude Code, Cursor, Grok, Gemini CLI และ GitHub Copilot เริ่มสกิลด้วย `/` Codex ใช้ `$` เช่น `$100x-setup` และ `$100x` Pi ใช้ `/skill:` เช่น `/skill:100x-setup` และ `/skill:100x` ส่วน OpenCode เรียกด้วย `@` เช่น `@100x` รูปแบบการเรียกของทุกแอปและหน้าที่ยืนยันเรื่องนี้อยู่ใน [docs/harnesses.md](../harnesses.md) ใช้ `/100x-cook` เมื่อต้องการผลิตภัณฑ์ทั้งชิ้น ใช้ `/100x-overnight` เมื่อคุณจะออกไปพักผ่อนตอนกลางคืน หรือใช้ `/100x-mockup` เพื่อดูคร่าวๆ ก่อน บน Pi ใช้ `/skill:100x-overnight` และ `/skill:100x-mockup`
 
 <details>
 <summary>ติดตั้งจากโคลนและตรวจสอบผลลัพธ์<br>&nbsp;</summary>
@@ -303,7 +305,7 @@ Claude Code, Cursor, Grok, Gemini CLI และ GitHub Copilot เริ่ม�
 <!-- harnesses:start -->
 ## ใช้ได้กับเอเจนต์ของคุณ
 
-100x เป็นสกิล `SKILL.md` ธรรมดา จึงรันได้ทุกที่ที่รันสกิลได้ ตัวติดตั้งรู้จักแอป 73 แอป ตั้งแต่ Claude Code, Cursor, Codex และ Grok ไปจนถึง Windsurf, Gemini CLI, GitHub Copilot และ Qwen Code ตารางเดียวใน `lib/apps.mjs` เก็บโฟลเดอร์และรูปแบบการเรียกของแต่ละแอป
+100x เป็นสกิล `SKILL.md` ธรรมดา จึงรันได้ทุกที่ที่รันสกิลได้ ตัวติดตั้งรู้จักแอป 72 แอป ตั้งแต่ Claude Code, Cursor, Codex และ Grok ไปจนถึง Devin Desktop, Gemini CLI, GitHub Copilot และ Qwen Code ตารางเดียวใน `lib/apps.mjs` เก็บโฟลเดอร์และรูปแบบการเรียกของแต่ละแอป
 
 - **23 แอปอ่าน `~/.agents/skills`** โฟลเดอร์ร่วม: Codex, Cursor, Grok, OpenCode, Pi, Gemini CLI และอื่นๆ `100x install` เขียนครั้งเดียวแล้วทุกแอปก็เจอสกิล
 - **แอปอื่นๆ มีโฟลเดอร์ของตัวเอง** `100x install --also <id>` ลิงก์โฟลเดอร์หนึ่ง ส่วน `100x install --also all` ลิงก์ทุกแอปที่มีโฟลเดอร์อยู่ในเครื่องนี้

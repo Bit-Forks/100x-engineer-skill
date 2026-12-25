@@ -99,6 +99,9 @@ const pin = (alt, href, large, small, fallback) => {
   return '<a href="' + href + '" title="' + alt + '"><picture>' + desktop + phone + mobile + img + '</picture></a>';
 };
 const live = (kind, alt, href) => pin(alt, href, ...['lg', 'sm'].map((row) => 'https://deadinternet.com/badges/100x-engineer-skill/' + kind + '.svg?row=' + row + (row === 'lg' ? '&v=2' : '')));
+// The Trendshift award is one picture of its own, kept in the repository so it shows
+// the day this project reached the top; the link is the live count on Trendshift.
+export const TRENDSHIFT = '<a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="docs/img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>';
 export const STUDIO_ROWS = [
   [
     live('build', 'Build status of the main branch', 'https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain'),
@@ -136,7 +139,7 @@ export function studioHolds(text, checks) {
   const [cover, rest, extra] = text.split(title);
   if (!rest || extra !== undefined || !/^<!--[^>]+-->\n\n<p align="center">\s*<picture>\s*(?:<source [^>]+>\s*)*<img [^>]+>\s*<\/picture>\s*<\/p>\n\n$/.test(cover)) return false;
   const [top, ...body] = rest.split('\n\n');
-  const expected = '<p align="center">' + STUDIO_ROWS.map((row) => row.join('')).join('<br>') + '</p>';
+  const expected = '<p align="center">' + TRENDSHIFT + '<br>' + STUDIO_ROWS.map((row) => row.join('')).join('<br>') + '</p>';
   if (top.replace(/>\s+</g, '><') !== expected) return false;
   const outside = cover + body.join('\n\n');
   if (/docs\/img\/badges\/|deadinternet\.com\/badges\/|## Project health|upstar\.dev\/badge\/|gitnova\.dev\/badge\//i.test(outside)) return false;

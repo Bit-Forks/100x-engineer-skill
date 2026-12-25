@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/pl/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/pl/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/pl/100x.lg.svg">
-    <img src="../img/readme/pl/100x.sm.svg" alt="100x Engineer Skill · Jedno zdanie na wejściu, gotowy produkt na wyjściu · 18 miesięcy badań i rozwoju w Cursor/SpaceXSI · Maska Guya Fawkesa nad niebieskim miastem nocą">
+    <img src="../img/readme/pl/100x.sm.svg" width="100%" alt="100x Engineer Skill · Jedno zdanie na wejściu, gotowy produkt na wyjściu · 18 miesięcy badań i rozwoju w Cursor/SpaceXSI · Maska Guya Fawkesa nad niebieskim miastem nocą">
   </picture>
 </p>
 

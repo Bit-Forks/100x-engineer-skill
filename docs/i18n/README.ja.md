@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/ja/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/ja/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/ja/100x.lg.svg">
-    <img src="../img/readme/ja/100x.sm.svg" alt="100x Engineer Skill · 一文を伝えれば完成品が手に入る · Cursor/SpaceXSI で 18 か月間の研究開発 · 夜の青い街の上に浮かぶガイ・フォークス・マスク">
+    <img src="../img/readme/ja/100x.sm.svg" width="100%" alt="100x Engineer Skill · 一文を伝えれば完成品が手に入る · Cursor/SpaceXSI で 18 か月間の研究開発 · 夜の青い街の上に浮かぶガイ・フォークス・マスク">
   </picture>
 </p>
 

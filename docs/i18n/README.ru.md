@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/ru/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/ru/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/ru/100x.lg.svg">
-    <img src="../img/readme/ru/100x.sm.svg" alt="100x Engineer Skill · Одно предложение на входе — готовый продукт на выходе · 18 месяцев НИОКР в Cursor/SpaceXSI · Маска Гая Фокса над синим городом ночью">
+    <img src="../img/readme/ru/100x.sm.svg" width="100%" alt="100x Engineer Skill · Одно предложение на входе — готовый продукт на выходе · 18 месяцев НИОКР в Cursor/SpaceXSI · Маска Гая Фокса над синим городом ночью">
   </picture>
 </p>
 

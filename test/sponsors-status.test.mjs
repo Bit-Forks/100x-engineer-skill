@@ -61,7 +61,9 @@ test('all 20 pages link one sponsor button to GitHub Sponsors, beside the build 
   assert.equal(COPIES.length, 20);
   for (const file of COPIES) {
     const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
-    const first = text.split('<br>')[0].trimEnd().split('\n');
+    const [award, buttons] = text.split('<br>');
+    assert.match(award, /trendshift\.webp/, `${file}: the award sits above the buttons`);
+    const first = buttons.trimEnd().split('\n');
     const sponsors = first.at(-1);
     const build = first.at(-2);
     assert.ok(build.includes('/actions/workflows/ci.yml?query=branch%3Amain"') && build.includes('/build.svg?row=sm"'));

@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/es/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/es/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/es/100x.lg.svg">
-    <img src="../img/readme/es/100x.sm.svg" alt="100x Engineer Skill · Entra una frase, sale un producto terminado · 18 meses de I+D en Cursor/SpaceXSI · Máscara de Guy Fawkes sobre una ciudad azul de noche">
+    <img src="../img/readme/es/100x.sm.svg" width="100%" alt="100x Engineer Skill · Entra una frase, sale un producto terminado · 18 meses de I+D en Cursor/SpaceXSI · Máscara de Guy Fawkes sobre una ciudad azul de noche">
   </picture>
 </p>
 

@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/zh/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/zh/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/zh/100x.lg.svg">
-    <img src="../img/readme/zh/100x.sm.svg" alt="100x Engineer Skill · 一句话进去，成品出来 · 在 Cursor/SpaceXSI 研发了 18 个月 · Guy Fawkes 面具悬在夜晚的蓝色城市上空">
+    <img src="../img/readme/zh/100x.sm.svg" width="100%" alt="100x Engineer Skill · 一句话进去，成品出来 · 在 Cursor/SpaceXSI 研发了 18 个月 · Guy Fawkes 面具悬在夜晚的蓝色城市上空">
   </picture>
 </p>
 

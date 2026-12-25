@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/tr/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/tr/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/tr/100x.lg.svg">
-    <img src="../img/readme/tr/100x.sm.svg" alt="100x Engineer Skill · Tek cümle girin, tamamlanmış ürün çıksın · Cursor/SpaceXSI'da 18 aylık Ar-Ge · Gece, mavi bir şehrin üzerinde Guy Fawkes maskesi">
+    <img src="../img/readme/tr/100x.sm.svg" width="100%" alt="100x Engineer Skill · Tek cümle girin, tamamlanmış ürün çıksın · Cursor/SpaceXSI'da 18 aylık Ar-Ge · Gece, mavi bir şehrin üzerinde Guy Fawkes maskesi">
   </picture>
 </p>
 

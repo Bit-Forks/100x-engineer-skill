@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/th/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/th/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/th/100x.lg.svg">
-    <img src="../img/readme/th/100x.sm.svg" alt="100x Engineer Skill · ใส่ประโยคเดียว ออกมาเป็นผลิตภัณฑ์ที่เสร็จสมบูรณ์ · วิจัยและพัฒนาที่ Cursor/SpaceXSI นาน 18 เดือน · Guy Fawkes หน้ากากเหนือเมืองสีฟ้าในเวลากลางคืน">
+    <img src="../img/readme/th/100x.sm.svg" width="100%" alt="100x Engineer Skill · ใส่ประโยคเดียว ออกมาเป็นผลิตภัณฑ์ที่เสร็จสมบูรณ์ · วิจัยและพัฒนาที่ Cursor/SpaceXSI นาน 18 เดือน · Guy Fawkes หน้ากากเหนือเมืองสีฟ้าในเวลากลางคืน">
   </picture>
 </p>
 

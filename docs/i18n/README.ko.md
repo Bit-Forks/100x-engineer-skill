@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/ko/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/ko/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/ko/100x.lg.svg">
-    <img src="../img/readme/ko/100x.sm.svg" alt="100x Engineer Skill · 문장 하나를 넣으면 완성된 제품이 나옵니다 · Cursor/SpaceXSI에서 18개월 연구 개발 · 밤에 푸른 도시 위에 있는 Guy Fawkes 마스크">
+    <img src="../img/readme/ko/100x.sm.svg" width="100%" alt="100x Engineer Skill · 문장 하나를 넣으면 완성된 제품이 나옵니다 · Cursor/SpaceXSI에서 18개월 연구 개발 · 밤에 푸른 도시 위에 있는 Guy Fawkes 마스크">
   </picture>
 </p>
 

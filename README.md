@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="docs/img/readme/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="docs/img/readme/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="docs/img/readme/100x.lg.svg">
-    <img src="docs/img/readme/100x.sm.svg" alt="100x Engineer Skill. One sentence in, finished product out. 18 months of R&amp;D at Cursor/SpaceXSI. The Guy Fawkes mask above a blue city at night.">
+    <img src="docs/img/readme/100x.sm.svg" width="100%" alt="100x Engineer Skill. One sentence in, finished product out. 18 months of R&amp;D at Cursor/SpaceXSI. The Guy Fawkes mask above a blue city at night.">
   </picture>
 </p>
 

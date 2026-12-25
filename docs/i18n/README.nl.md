@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/nl/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/nl/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/nl/100x.lg.svg">
-    <img src="../img/readme/nl/100x.sm.svg" alt="100x Engineer Skill · Eén zin erin, eindproduct eruit · 18 maanden R&amp;D bij Cursor/SpaceXSI · Guy Fawkes-masker boven een blauwe stad 's nachts">
+    <img src="../img/readme/nl/100x.sm.svg" width="100%" alt="100x Engineer Skill · Eén zin erin, eindproduct eruit · 18 maanden R&amp;D bij Cursor/SpaceXSI · Guy Fawkes-masker boven een blauwe stad 's nachts">
   </picture>
 </p>
 

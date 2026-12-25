@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/id/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/id/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/id/100x.lg.svg">
-    <img src="../img/readme/id/100x.sm.svg" alt="100x Engineer Skill · Satu kalimat masuk, produk jadi keluar · 18 bulan riset dan pengembangan di Cursor/SpaceXSI · Topeng Guy Fawkes di atas kota biru pada malam hari">
+    <img src="../img/readme/id/100x.sm.svg" width="100%" alt="100x Engineer Skill · Satu kalimat masuk, produk jadi keluar · 18 bulan riset dan pengembangan di Cursor/SpaceXSI · Topeng Guy Fawkes di atas kota biru pada malam hari">
   </picture>
 </p>
 

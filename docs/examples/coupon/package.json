@@ -1,0 +1,9 @@
+{
+  "name": "100x-coupon-example",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node scripts/start.mjs",
+    "test": "node --test checks/cart.mjs"
+  }
+}

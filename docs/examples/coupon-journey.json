@@ -1,0 +1,17 @@
+{
+  "title": "Use a discount at checkout",
+  "steps": [
+    { "expect": { "label": "Start with a $49.00 cart", "selector": "#total", "text": "$49.00" } },
+    { "fill": ["#coupon", "SAVE10"] },
+    { "tap": "button" },
+    { "expect": { "label": "SAVE10 takes $4.90 off", "selector": "#total", "text": "$44.10" } },
+    { "reload": true },
+    { "expect": { "label": "The discount survives a reload", "selector": "#total", "text": "$44.10" } },
+    { "fill": ["#coupon", "HALF"] },
+    { "tap": "button" },
+    { "expect": { "label": "HALF brings the total to $24.50", "selector": "#total", "text": "$24.50" } },
+    { "fill": ["#coupon", ""] },
+    { "tap": "button" },
+    { "expect": { "label": "Removing the coupon restores $49.00", "selector": "#total", "text": "$49.00" } }
+  ]
+}

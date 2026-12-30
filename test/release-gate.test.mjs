@@ -198,6 +198,33 @@ test('CodeRabbit must be genuine, successful and linked to this PR head before m
   await assert.rejects(f.verify(), /changes requested/);
 });
 
+test('a clean CodeRabbit review can link its exact PR in the check details', async () => {
+  const f = fixture();
+  f.check.pull_requests = [];
+  const details = `https://app.coderabbit.ai/change-stack/Studio/Tool/pull/${PR}?scope=review`;
+  f.check.details_url = details;
+  await f.verify();
+
+  for (const url of [
+    '',
+    details.replace('https:', 'http:'),
+    details.replace('app.coderabbit.ai', 'app.coderabbit.ai.example.org'),
+    details.replace('app.coderabbit.ai', 'user@app.coderabbit.ai'),
+    details.replace('Studio/Tool', 'another/tool'),
+    details.replace(`/pull/${PR}`, `/pull/${PR}0`),
+  ]) {
+    f.check.details_url = url;
+    await assert.rejects(f.verify(), /Missing a real CodeRabbit check/);
+  }
+
+  f.check.details_url = details;
+  f.check.pull_requests = [{ number: 12, head: { sha: HEAD } }];
+  await assert.rejects(f.verify(), /Missing a real CodeRabbit check/);
+  f.check.pull_requests = [];
+  f.check.app.slug = 'imitation';
+  await assert.rejects(f.verify(), /Missing a real CodeRabbit check/);
+});
+
 test('the latest code-owner approval needs the final head, premerge date and current write access', async () => {
   const f = fixture();
   for (const patch of [{ commit_id: OTHER }, { submitted_at: LATER }, { state: 'DISMISSED' }, { user: AUTHOR }, { user: { login: 'guest', type: 'User' } }, { user: { ...OWNER, type: 'Bot' } }]) {

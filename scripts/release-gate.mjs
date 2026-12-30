@@ -162,6 +162,13 @@ async function ownerApproval(api, pull, owners, reviews, requiredCount) {
   return approved;
 }
 
+function codeRabbitPullLink(check, pull) {
+  if (typeof check.details_url !== 'string') return false;
+  const url = URL.parse(check.details_url);
+  return url?.origin === 'https://app.coderabbit.ai' && !url.username && !url.password &&
+    url.pathname.toLowerCase() === `/change-stack/${repository(pull.base.repo)}/pull/${pull.number}`;
+}
+
 async function verifyReviews(api, revision, pull) {
   const [owners, reviews, allChecks, rules] = await Promise.all([
     codeOwners(api, revision, pull),
@@ -172,14 +179,16 @@ async function verifyReviews(api, revision, pull) {
   const ownerRules = rules.filter((rule) => rule?.type === 'pull_request' && rule.parameters?.require_code_owner_review === true);
   const requiredCount = Math.max(0, ...ownerRules.map((rule) => rule.parameters.required_approving_review_count));
   requireEvidence(gitHubId(requiredCount), 'Main has no active ruleset requiring code-owner approval.');
-  // GitHub can omit the check run's PR association for forks. A submitted review by the app on this PR and head is also evidence.
+  // GitHub can omit the check run's PR association. A review on this head
+  // or the genuine check's own link to this PR establishes the association.
   const botReview = reviews.some((review) => account(review?.user) === 'coderabbitai[bot]' && review.user.type === 'Bot'
     && review.commit_id === pull.head.sha && Date.parse(review.submitted_at) <= Date.parse(pull.merged_at)
     && ['APPROVED', 'CHANGES_REQUESTED', 'COMMENTED'].includes(review.state));
   const checkRuns = allChecks.filter((run) => run?.name === 'CodeRabbit' && run.app?.slug === 'coderabbitai' && run.head_sha === pull.head.sha);
   const latest = checkRuns.sort((a, b) => (b.id ?? 0) - (a.id ?? 0))[0];
   const linked = latest?.pull_requests?.some((entry) => entry?.number === pull.number && entry.head?.sha === pull.head.sha);
-  requireEvidence(gitHubId(latest?.id) && (linked || (latest.pull_requests?.length === 0 && botReview)),
+  const appLinked = latest?.pull_requests?.length === 0 && (botReview || codeRabbitPullLink(latest, pull));
+  requireEvidence(gitHubId(latest?.id) && (linked || appLinked),
     'Missing a real CodeRabbit check linked to the pull request and its final head.');
   const verdict = judgeCodeRabbit({ checkRuns: [latest], reviews });
   requireEvidence(verdict.state === 'passed' && Date.parse(latest.completed_at) <= Date.parse(pull.merged_at),

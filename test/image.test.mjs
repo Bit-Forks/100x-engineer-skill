@@ -35,6 +35,14 @@ test('every PNG row filter decodes to the pixels that went in', () => {
   }
 });
 
+test('a valid PNG decodes but a bad chunk checksum is refused', () => {
+  const png = gradientPng(32, 24);
+  assert.equal(decodePng(png).pixels.length, 32 * 24 * 4);
+  const changed = Buffer.from(png);
+  changed[changed.length - 1] ^= 1;
+  assert.deepEqual(decodePng(changed), { width: 32, height: 24, problem: 'has damaged PNG data' });
+});
+
 test('a page that was never up shows as a blank image', () => {
   const info = inspectImage(save('blank.png', blankPng()));
   assert.match(info.problems.join(' '), /looks blank/);

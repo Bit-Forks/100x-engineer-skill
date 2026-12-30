@@ -5,8 +5,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { checkPin, pinOnPage } from '../scripts/release-pin.mjs';
+import { checkPin } from '../scripts/release-pin.mjs';
 import { ROOT } from './helpers.mjs';
+import { assertInstallPin } from './readme-install-policy.mjs';
 
 const DIR = path.join(ROOT, '.github', 'workflows');
 const files = () => fs.readdirSync(DIR).filter((name) => name.endsWith('.yml')).sort();
@@ -58,6 +59,8 @@ const jobBlock = (text, job) => {
   return lines.slice(at, end).join('\n');
 };
 const listOf = (text) => text.split(',').map((item) => item.trim()).filter(Boolean).sort();
+const conditionOf = (job) => /^ {4}if: (.*)$/m.exec(job)?.[1];
+const pushedTag = "github.event_name == 'push' && github.ref_type == 'tag'";
 
 const writes = (permissions) => (permissions && typeof permissions === 'object' ? Object.entries(permissions).filter(([, level]) => level === 'write').map(([name]) => name) : permissions === 'write-all' ? ['all'] : []);
 
@@ -91,6 +94,8 @@ function problemsOf(name, text) {
     if (!/^concurrency:\n {2}group: ci-\$\{\{ github\.event\.pull_request\.number \|\| github\.sha \}\}\n {2}cancel-in-progress: true$/m.test(code)) out.push('ci.yml: no concurrency group that cancels an older pull request run and spares every run of main');
     if (names.includes('coderabbit') && !/PR_DRAFT: \$\{\{ github\.event\.pull_request\.draft \}\}/.test(jobBlock(text, 'coderabbit'))) out.push('ci.yml: the coderabbit job does not pass whether the pull request is a draft');
     if (names.includes('scorecard') && !/sha256sum -c -/.test(jobBlock(text, 'scorecard'))) out.push('ci.yml: the scorecard job downloads the binary without checking its SHA-256');
+    if (!/^ {6}- run: node scripts\/test-packed-install\.mjs$/m.test(jobBlock(code, 'test'))) out.push('ci.yml: the test matrix does not run the packed install check');
+    if (/^\s*continue-on-error:/m.test(code)) out.push('ci.yml: a required CI result can hide a failure');
   }
   if (name === 'scorecard.yml') {
     const names = jobNames(text);
@@ -114,21 +119,32 @@ function problemsOf(name, text) {
     if (!/persist-credentials: false/.test(code)) out.push('audit-status.yml: the checkout keeps the token in the clone');
   }
   if (name === 'release.yml') {
-    if (!/^on:\n {2}push:\n {4}tags: \['v\*'\]/m.test(text)) out.push('release.yml: does not run on a v* tag');
+    const gate = jobBlock(text, 'gate');
+    const build = jobBlock(text, 'build');
+    const publish = jobBlock(text, 'publish');
+    const npm = jobBlock(text, 'npm');
+    if (!/^on:\n {2}push:\n {4}tags: \['v\*'\]\n {2}workflow_dispatch:$/m.test(text)) out.push('release.yml: must run for pushed v* tags and dispatch');
+    if (JSON.stringify(Object.entries(jobs.gate ?? {}).sort()) !== JSON.stringify([['actions', 'read'], ['checks', 'read'], ['contents', 'read'], ['pull-requests', 'read']])) out.push('release.yml: gate must have only the read permissions needed for release evidence');
+    if (conditionOf(gate) !== pushedTag || !/ref: refs\/heads\/main/.test(gate) || !/run: node scripts\/release-gate\.mjs/.test(gate)) out.push('release.yml: the gate must verify pushed tags with the script from main');
+    if (!/^ {4}needs: gate$/m.test(build) || conditionOf(build) !== "${{ !cancelled() && ((" + pushedTag + " && needs.gate.result == 'success') || (github.event_name == 'workflow_dispatch' && needs.gate.result == 'skipped')) }}") out.push('release.yml: a pushed tag must pass the gate before building, and manual dispatch must build');
+    if (!/ref: \$\{\{ needs\.gate\.outputs\.revision \|\| github\.sha \}\}/.test(build)) out.push('release.yml: the build must use the exact verified revision for a tag');
+    if (conditionOf(publish) !== pushedTag || !/^ {4}needs: \[gate, build\]$/m.test(publish)) out.push('release.yml: GitHub publishing requires a successful tag gate and build');
     if (!/^ {2}publish:/m.test(text) || !jobs.publish) out.push('release.yml: no publish job with its own permissions');
     else if (JSON.stringify(Object.entries(jobs.publish).sort()) !== JSON.stringify([['attestations', 'write'], ['contents', 'write'], ['id-token', 'write']])) out.push('release.yml: publish asks for something other than contents, id-token and attestations write');
-    if (jobs.build && writes(jobs.build).length) out.push('release.yml: the build job grants write');
+    if (JSON.stringify(jobs.build) !== JSON.stringify({ contents: 'read' })) out.push('release.yml: the build job does not hold contents: read only');
     if (!jobs.npm || JSON.stringify(Object.entries(jobs.npm).sort()) !== JSON.stringify([['contents', 'read'], ['id-token', 'write']])) out.push('release.yml: the npm job must hold contents read and id-token write, and nothing else');
-    if (!/^ {4}if: github\.event_name == 'push' && github\.ref_type == 'tag' && vars\.NPM_PUBLISH == 'true'$/m.test(jobBlock(text, 'npm'))) out.push('release.yml: the npm job runs on something other than a tag the owner turned publishing on for');
-    if (!/npm publish dist\/\*\.tgz --provenance/.test(jobBlock(text, 'npm'))) out.push('release.yml: npm gets something other than the checked file, or no provenance');
-    if (!/case "\$VERSION_TAG" in \*-\*\) tag=next ;; esac/.test(jobBlock(text, 'npm')) || !/--tag "\$tag"/.test(jobBlock(text, 'npm'))) out.push('release.yml: the npm job publishes a prerelease without the next tag');
-    if (!jobs.build || jobs.build.contents !== 'read') out.push('release.yml: the build job does not hold contents: read only');
+    if (conditionOf(npm) !== pushedTag + " && vars.NPM_PUBLISH == 'true' && needs.publish.result == 'success'" || !/^ {4}needs: publish$/m.test(npm)) out.push('release.yml: npm requires an enabled tag and successful GitHub publication');
+    if (!/artifact-ids: \$\{\{ needs\.build\.outputs\.artifact-id \}\}/.test(publish) || !/artifact-ids: \$\{\{ needs\.publish\.outputs\.artifact-id \}\}/.test(npm)
+      || !/SHA256: \$\{\{ needs\.publish\.outputs\.sha256 \}\}/.test(npm)) out.push('release.yml: npm must download the exact artifact and checksum used by GitHub publication');
+    if (!/npm publish "\$archive" --provenance --ignore-scripts/.test(npm) || !/sha256sum --strict --check/.test(npm)) out.push('release.yml: npm gets something other than the checked file, or no provenance');
+    if (!/case "\$VERSION_TAG" in \*-\*\) tag=next ;; esac/.test(npm) || !/--tag "\$tag"/.test(npm)) out.push('release.yml: the npm job publishes a prerelease without the next tag');
+    if (/\b(?:NPM_TOKEN|NODE_AUTH_TOKEN)\b/.test(npm)) out.push('release.yml: npm must authenticate with OIDC');
     const attest = /uses:\s*actions\/attest-build-provenance@[0-9a-f]{40}[^\n]*\n\s+with:\n\s+subject-path:\s*\|\n((?: {12}\S.*\n)+)/.exec(text);
     if (!attest) out.push('release.yml: no attest-build-provenance step with a subject-path');
-    else if (!/\*\.tgz/.test(attest[1]) || !/SHA256SUMS/.test(attest[1])) out.push('release.yml: the attestation does not cover the file and SHA256SUMS');
+    else if (!/\$\{\{ steps\.checked\.outputs\.archive \}\}/.test(attest[1]) || !/SHA256SUMS/.test(attest[1])) out.push('release.yml: the attestation does not cover the checked file and SHA256SUMS');
     if (!/- id: attest\n\s+uses:\s*actions\/attest-build-provenance@/.test(text)) out.push('release.yml: the attestation step has no id, so nothing can publish its bundle');
     if (!/BUNDLE: \$\{\{ steps\.attest\.outputs\.bundle-path \}\}/.test(text) || !/\.intoto\.jsonl"/.test(text)) out.push('release.yml: the attestation is not copied to a *.intoto.jsonl file');
-    if (!/gh release upload [^\n]*dist\/SHA256SUMS "\$provenance"\n/.test(text)) out.push('release.yml: the *.intoto.jsonl file is not uploaded with the release');
+    if (!/gh release create "\$TAG" "\$ARCHIVE" dist\/SHA256SUMS "\$provenance"/.test(publish)) out.push('release.yml: the *.intoto.jsonl file is not uploaded with the release');
     if (!/npm pack/.test(text) || !/sha256sum/.test(text)) out.push('release.yml: does not build with npm pack and write a checksum');
     if (!/scripts\/release-pin\.mjs/.test(text)) out.push('release.yml: does not compare the build with the install page');
     if (/pull_request_target/.test(text)) out.push('release.yml: runs on pull_request_target');
@@ -149,7 +165,7 @@ test('the release workflow builds in one job with read access, and publishes and
   assert.deepEqual(top, {}, 'nothing by default');
   assert.deepEqual(jobs.build, { contents: 'read' });
   assert.deepEqual(jobs.publish, { contents: 'write', 'id-token': 'write', attestations: 'write' });
-  assert.match(text, /publish:\n(?: {4}.*\n)*? {4}needs: build/, 'publish waits for the build');
+  assert.match(text, /publish:\n(?: {4}.*\n)*? {4}needs: \[gate, build\]/, 'publish waits for the gate and build');
   assert.match(text, /publish:\n(?: {4}.*\n)*? {4}if: github\.event_name == 'push' && github\.ref_type == 'tag'/, 'a run started by hand publishes nothing, on a tag as well');
   assert.match(text, /IS_TAG: \$\{\{ github\.event_name == 'push' && github\.ref_type == 'tag' \}\}/, 'a run started by hand only reports the checksum, on a tag as well');
   assert.match(text, /The tag and package\.json name the same version\n {8}if: github\.event_name == 'push' && github\.ref_type == 'tag'/, 'the tag check runs for a pushed tag');
@@ -168,13 +184,13 @@ test('planted: a tag that moves, a missing attestation and write access at the t
   assert.match(problemsOf('release.yml', noAttest).join('\n'), /no attest-build-provenance step/);
   assert.match(problemsOf('release.yml', release.replace('permissions: {}', 'permissions:\n  contents: write')).join('\n'), /workflow level grants write \(contents\)/);
   assert.match(problemsOf('release.yml', release.replace('      - id: attest\n', '      - ')).join('\n'), /the attestation step has no id/);
-  const noUpload = release.replace('dist/SHA256SUMS "$provenance"\n', 'dist/SHA256SUMS\n');
+  const noUpload = release.replace('dist/SHA256SUMS "$provenance" --repo', 'dist/SHA256SUMS --repo');
   assert.notEqual(noUpload, release, 'the plant changed the file');
   assert.match(problemsOf('release.yml', noUpload).join('\n'), /file is not uploaded with the release/);
   const wrongName = release.replaceAll('.intoto.jsonl', '.json');
   assert.notEqual(wrongName, release, 'the plant changed the file');
   assert.match(problemsOf('release.yml', wrongName).join('\n'), /not copied to a \*\.intoto\.jsonl file/);
-  assert.match(problemsOf('release.yml', release.replace('dist/SHA256SUMS\n      - name: Publish', 'dist/other\n      - name: Publish')).join('\n'), /does not cover the file and SHA256SUMS/);
+  assert.match(problemsOf('release.yml', release.replace('dist/SHA256SUMS\n      - name: Publish', 'dist/other\n      - name: Publish')).join('\n'), /does not cover the checked file and SHA256SUMS/);
   assert.match(problemsOf('release.yml', release.replace('      id-token: write\n', '')).join('\n'), /publish asks for something other than/);
   assert.match(problemsOf('release.yml', `${release}\n# ${'${{ secrets.NPM_TOKEN }}'}\n`).join('\n'), /reads a secret/);
 });
@@ -239,13 +255,12 @@ test('the command exits 1 on a difference, and --report prints the checksum to p
 });
 
 test('the install page pins a version and a checksum that the check can read, and npm pack names its file the way the workflow expects', () => {
-  const page = pinOnPage(fs.readFileSync(path.join(ROOT, 'docs', 'install.md'), 'utf8'));
   const { version } = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
-  assert.equal(page.version, version);
-  assert.match(page.sha256, /^[0-9a-f]{64}$/);
+  const page = assertInstallPin(fs.readFileSync(path.join(ROOT, 'docs', 'install.md'), 'utf8'), version, { releaseCandidate: process.env.X100_RELEASE_CANDIDATE === '1' });
   const packed = spawnSync('npm', ['pack', '--dry-run', '--json', '--ignore-scripts'], { cwd: ROOT, encoding: 'utf8', shell: process.platform === 'win32' });
   assert.equal(packed.status, 0, packed.stderr);
-  const [info] = JSON.parse(packed.stdout);
+  const report = JSON.parse(packed.stdout);
+  const [info] = Array.isArray(report) ? report : Object.values(report);
   assert.equal(info.filename, `100x-engineer-skill-${version}.tgz`, 'the one file the release publishes');
   const holdsPin = info.files.filter((file) => fs.readFileSync(path.join(ROOT, file.path)).includes(page.sha256));
   assert.deepEqual(holdsPin.map((file) => file.path), [], 'no file inside the release file names the checksum of the release file, so the pin does not chase itself');
@@ -259,6 +274,8 @@ test('planted: ci-green that can be skipped, a job it does not wait for, and a w
   assert.match(problemsOf('ci.yml', `${ci}\n  extra:\n    runs-on: ubuntu-latest\n    steps:\n      - run: true\n`).join('\n'), /ci-green needs/);
   assert.match(problemsOf('ci.yml', ci.replace('      checks: read\n', '')).join('\n'), /coderabbit job does not hold checks: read/);
   assert.match(problemsOf('ci.yml', ci.replace('sha256sum -c -', 'cat')).join('\n'), /downloads the binary without checking its SHA-256/);
+  assert.match(problemsOf('ci.yml', ci.replace('      - run: node scripts/test-packed-install.mjs\n', '')).join('\n'), /does not run the packed install check/);
+  assert.match(problemsOf('ci.yml', ci.replace('      - run: node scripts/test-packed-install.mjs\n', '      - run: node scripts/test-packed-install.mjs\n        continue-on-error: true\n')).join('\n'), /required CI result can hide a failure/);
   assert.match(problemsOf('ci.yml', `${ci}\n      - run: gh workflow run audit-status.yml\n`).join('\n'), /refers to the audit-status workflow/);
 });
 
@@ -306,8 +323,20 @@ test('a workflow that runs a script which does not exist is a problem, in any of
 test('the npm job publishes only the checked release file, with provenance, on a tag, once the owner turns it on', () => {
   const release = read('release.yml');
   assert.deepEqual(problemsOf('release.yml', release), []);
-  assert.match(problemsOf('release.yml', release.replace(" && vars.NPM_PUBLISH == 'true'", '')).join('\n'), /the npm job runs on something other than a tag/);
-  assert.match(problemsOf('release.yml', release.replace('npm publish dist/*.tgz --provenance', 'npm publish')).join('\n'), /npm gets something other than the checked file/);
+  assert.match(problemsOf('release.yml', release.replace(" && vars.NPM_PUBLISH == 'true'", '')).join('\n'), /npm requires an enabled tag and successful GitHub publication/);
+  assert.match(problemsOf('release.yml', release.replace('    needs: publish\n', '    needs: build\n')).join('\n'), /npm requires an enabled tag and successful GitHub publication/);
+  assert.match(problemsOf('release.yml', release.replace('npm publish "$archive" --provenance', 'npm publish')).join('\n'), /npm gets something other than the checked file/);
+  assert.match(problemsOf('release.yml', release.replace('artifact-ids: ${{ needs.publish.outputs.artifact-id }}', 'name: release')).join('\n'), /npm must download the exact artifact/);
   assert.match(problemsOf('release.yml', release.replace(' --tag "$tag"', '')).join('\n'), /prerelease without the next tag/);
   assert.match(problemsOf('release.yml', release.replace('      contents: read\n      id-token: write\n    steps:\n      - uses: actions/download-artifact', '      contents: write\n      id-token: write\n    steps:\n      - uses: actions/download-artifact')).join('\n'), /the npm job must hold contents read and id-token write/);
+});
+
+test('a tag cannot bypass release evidence, and dispatch cannot publish even when it runs on a tag', () => {
+  const release = read('release.yml');
+  assert.match(problemsOf('release.yml', release.replace('ref: refs/heads/main', 'ref: ${{ github.ref }}')).join('\n'), /gate must verify pushed tags with the script from main/);
+  assert.match(problemsOf('release.yml', release.replace("needs.gate.result == 'success'", "needs.gate.result != 'cancelled'")).join('\n'), /pushed tag must pass the gate before building/);
+  assert.match(problemsOf('release.yml', release.replace('needs: [gate, build]', 'needs: build')).join('\n'), /GitHub publishing requires a successful tag gate and build/);
+  const dispatchPublishes = release.replace(`  publish:\n    if: ${pushedTag}`, "  publish:\n    if: github.ref_type == 'tag'");
+  assert.match(problemsOf('release.yml', dispatchPublishes).join('\n'), /GitHub publishing requires a successful tag gate and build/);
+  assert.match(problemsOf('release.yml', release.replace(" || (github.event_name == 'workflow_dispatch' && needs.gate.result == 'skipped')", '')).join('\n'), /manual dispatch must build/);
 });

@@ -10,7 +10,7 @@ Skip when `core.enabled` is false, or the brief is a big change with a clear spe
 
 Take it from `## Riskiest unknown` in `project.md` when the prompt names one, and build the slice that answers its questions. Otherwise name it now. One sentence. The thing that, if false, makes the project not worth finishing. A core loop that is not fun, data that does not exist, a layout that cannot work on a phone, a number that cannot be right. When the brief holds several, take the one that is cheapest to test and most expensive to be wrong about.
 
-Then, when `project.md` has `Read first` lines marked `(not read)`, open the ones the slice needs and rewrite each to say what you took.
+Then, when `project.md` has `Read first` lines marked `(not read)`, open only the in-project sources authorized for the slice and rewrite each to say what you took.
 
 ## 2. Choose the look before you build
 
@@ -21,7 +21,7 @@ The core stage is where the visual thesis is born. Write it under Moment in `pro
 - Two type choices, display and body, that load without a network. System fonts or font files in the repo.
 - One concrete visual world the product lives in. A ship's instrument panel, a field notebook, an arcade cabinet. It tells you shape, texture and motion.
 
-Start from a world in `references/looks.md`. List them with `100x ref looks contents`, then print the rules and the one you pick, `100x ref looks "how to use"` and `100x ref looks "deep sea"`. It has thirteen with palettes, type stacks, shapes, motion and a signature moment, and every palette passes contrast. Invent a new world only at the same level of detail. When the project has no screen, such as a command line tool or an API, the look is the first run. Decide the help text voice, the output format and the first command that delights.
+Start from a world in `references/looks.md`. Read How to use it and the section for your choice, such as Deep sea. It has thirteen with palettes, type stacks, shapes, motion and a signature moment, and every palette passes contrast. Invent a new world only at the same level of detail. When the project has no screen, such as a command line tool or an API, the look is the first run. Decide the help text voice, the output format and the first command that delights.
 
 The median AI app is the thing to beat. Purple to blue gradients, a sans serif on white, piles of rounded cards, emoji for icons, a centered hero with two buttons.
 
@@ -31,7 +31,7 @@ Real stack, real looking visuals, real data shape or a believable fixture. No te
 
 ## 4. Score it
 
-Run `100x shots <url> --label core --matrix standard`, open `contact-sheet.png` and look. Three tests, scored 0 to 2.
+For a screen, follow `references/shots.md` with label `core` and the standard matrix. Inspect the contact sheet. With no screen, judge the first real output. Three tests, scored 0 to 2.
 
 | Test | 0 | 1 | 2 |
 |---|---|---|---|
@@ -48,6 +48,6 @@ Total 5 or 6 is ready to ship. 3 or 4 is fine. 0 to 2 needs work. Score honestly
 - **needs work.** Pivot. A pivot changes the idea, the mechanic or the visual world, never the polish. At most two pivots. Each is a `pivot` row naming what changed and why it should score higher.
 - **Still needs work after two pivots.** Use `polish.dudPasses` for this run. Build only what shows the idea honestly. Finish with the needs-work verdict, the reason, and the single change most likely to fix it. A truthful needs-work verdict saves the owner an hour.
 
-The stored word for needs work is `dud`. Write `dud` in the log row and in `100x run set verdict`; the report and the gallery show it to the owner as "Needs work".
+The stored word for needs work is `dud`. Write `dud` in the log row and in `100x claude run set verdict`; the report shows it to the owner as "Needs work".
 
-Log it. `100x log core "<verdict> <score> of 6 on <assumption>" "<why this slice>" "<tests, screenshots>" "<ship|fine|dud>"`.
+Log it. `100x claude log core "<verdict> <score> of 6 on <assumption>" "<why this slice>" "<tests, screenshots>" "<ship|fine|dud>"`.

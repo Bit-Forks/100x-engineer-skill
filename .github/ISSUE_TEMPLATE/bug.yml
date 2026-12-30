@@ -5,50 +5,42 @@ body:
   - type: markdown
     attributes:
       value: |
-        Take out anything private first, such as keys, client names or paths.
-        Found a security problem? Don't open an issue. [Report it in private](https://github.com/DeadInternetStudios/100x-engineer-skill/security/advisories/new).
+        Issues are public: omit secrets, private data and raw transcripts
+        Share captures only with permission from everyone shown
+        Found a security problem? [Report it privately](https://github.com/DeadInternetStudios/100x-engineer-skill/security/advisories/new)
   - type: input
     id: typed
     attributes:
       label: What did you type?
-      description: The line you gave your agent, or the command you ran
-      placeholder: /100x-cook a booking app for my barbershop
+      description: A sanitized command or a short description
+      placeholder: /100x-cook a booking app
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
       label: What did you expect?
-      description: One or two sentences is enough
     validations:
       required: true
   - type: textarea
     id: happened
     attributes:
       label: What happened instead?
-      description: Paste the error or the final message if there was one
+      description: Describe the error without a raw transcript
     validations:
       required: true
   - type: input
     id: agent
     attributes:
       label: Agent and model
-      description: For example Claude Code with Opus, Cursor, Codex, Pi or OpenCode
+      description: For example Claude Code with Opus, Cursor or Codex
     validations:
       required: true
   - type: textarea
     id: doctor
     attributes:
-      label: Output of 100x doctor
-      description: It names your version and what is missing
-      render: text
-    validations:
-      required: true
-  - type: textarea
-    id: state
-    attributes:
-      label: For a run that went wrong
-      description: The contents of .100x/STATE.md in that project
+      label: Sanitized 100x doctor excerpt
+      description: Optional, remove secrets, private data and paths before sharing
       render: text
     validations:
       required: false

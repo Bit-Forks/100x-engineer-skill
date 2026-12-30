@@ -203,7 +203,14 @@ test('the router and the README list exactly the skills in skills/, and the numb
   const folders = skillFolders().filter((name) => /^100x(-|$)/.test(name));
   assert.ok(folders.length >= 9, `the router and each mode are skills: ${folders.join(', ')}`);
   assert.deepEqual(called(routerFile), folders, 'the router lists every skill, and only skills that exist');
-  assert.deepEqual(called(path.join(ROOT, 'README.md'), '| Type this |'), folders, 'the README lists every skill, and only skills that exist');
+  const page = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
+  const section = page.slice(page.indexOf('| Type this |'));
+  const [visible, folded] = section.split('<details>');
+  const names = (text) => [...text.matchAll(/^\| `\/(100x(?:-[a-z]+)?)` \|/gm)].map((match) => match[1]);
+  assert.deepEqual(names(visible), ['100x', '100x-cook', '100x-mockup']);
+  const extra = names(folded.split('</details>')[0]);
+  assert.equal(extra.length, 11);
+  assert.deepEqual([...names(visible), ...extra].sort(), folders, 'the README lists every skill exactly once across both tables');
   // The phrases are the same in both. The README says what each does in its own plain words.
   const phrases = (file) => table(file, '| You write |').slice(2).map((row) => row.split('|')[1].trim());
   assert.deepEqual(phrases(routerFile), phrases(path.join(ROOT, 'README.md')));
@@ -253,14 +260,27 @@ test('the skill asks back when it cannot tell what the owner wants, and never wh
   for (const file of docs()) assert.doesNotMatch(fs.readFileSync(file, 'utf8'), /only question (100x asks|is a missing brief)|That is the only question|Nobody answers questions at night/, `${path.relative(ROOT, file)} still says 100x asks one question only`);
 });
 
+// A temporary directory prefix can look like a skill. Ignore it only at the
+// point of creation, so the same spelling in a user-facing hint still fails.
+function skillReferences(source) {
+  const code = source.replace(/fs\.mkdtempSync\(path\.join\((?:os\.tmpdir\(\)|path\.dirname\(file\)), '\.?100x-[a-z]+-'\)\)/g, '');
+  return code.match(/\b100x-[a-z][a-z-]*/g) ?? [];
+}
+
+test('a temporary folder does not hide a misspelled skill in an instruction', () => {
+  const creation = "fs.mkdtempSync(path.join(os.tmpdir(), '100x-journey-'))";
+  assert.deepEqual(skillReferences(creation), []);
+  assert.deepEqual(skillReferences(creation + "; log('Call 100x-journey- or 100x-facts-')"), ['100x-journey-', '100x-facts-']);
+  assert.deepEqual(skillReferences("log('Call 100x-journey')"), ['100x-journey']);
+});
+
 test('every skill the code tells the owner to call is a skill in this repository', () => {
   const folders = new Set(skillFolders());
-  // Names that start with 100x- and are not skills: temporary folders, and the Claude plugin, which holds all of them.
-  const temp = new Set(['100x-shots', '100x-readme-stamp', '100x-facts-', PLUGIN_NAME]);
+  const otherNames = new Set(['100x-shots', '100x-readme-stamp', PLUGIN_NAME, JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).name]);
   const walk = (dir) => fs.readdirSync(dir, { withFileTypes: true }).flatMap((entry) => (entry.isDirectory() ? walk(path.join(dir, entry.name)) : entry.name.endsWith('.mjs') ? [path.join(dir, entry.name)] : []));
   const named = new Map();
   for (const file of [...walk(path.join(ROOT, 'lib')), ...walk(path.join(ROOT, 'bin'))]) {
-    for (const [name] of fs.readFileSync(file, 'utf8').matchAll(/\b100x-[a-z][a-z-]*/g)) if (!temp.has(name)) named.set(name, path.relative(ROOT, file));
+    for (const name of skillReferences(fs.readFileSync(file, 'utf8'))) if (!otherNames.has(name)) named.set(name, path.relative(ROOT, file));
   }
   assert.ok(named.size >= 5, 'the code names the skills it points the owner to');
   for (const [name, file] of named) assert.ok(folders.has(name), `${file} tells the owner to call ${name}, and there is no such skill`);
@@ -273,8 +293,7 @@ test('the grind skill, the router and the README name the words the command prin
   for (const words of printed) assert.ok(skill.includes(words.split('.')[0]), `the skill reads "${words.split('.')[0]}", which is what 100x triage prints`);
   assert.ok(skill.includes('"Not green yet."'), 'the skill knows how triage says another round is planned');
   const stall = { 3: 'three', 4: 'four', 5: 'five' }[GRIND_STALL];
-  // The README says it in plain words, "reviews", where the skills say "ship tests".
-  for (const [name, text, said] of [['skill', skill, 'ship tests'], ['router', read('skills', '100x', 'SKILL.md'), 'ship tests'], ['README', read('README.md'), 'reviews']]) {
+  for (const [name, text, said] of [['skill', skill, 'ship tests'], ['router', read('skills', '100x', 'SKILL.md'), 'ship tests'], ['README', read('README.md'), 'ship tests']]) {
     assert.ok(text.includes(`${stall} ${said} in a row`), `${name} says a stall is ${stall} ${said} in a row, as the code counts them`);
     assert.ok(text.includes(`${GRIND_LIMIT} rounds`), `${name} says the round limit is ${GRIND_LIMIT}, as the code counts it`);
   }

@@ -4,17 +4,11 @@ Thanks for helping. Bug reports, fixes, new checks, clearer docs and translation
 
 ## Report a bug
 
-A security problem is not a bug report. Do not open a public issue for it. [SECURITY.md](SECURITY.md) says how to report it privately.
+For a security problem, use the private route in [SECURITY.md](SECURITY.md). Do not open a public issue with details.
 
-[Open an issue](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new/choose) and include:
+[Choose an issue form](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new/choose) for a bug, a failed run or something you built. Describe what happened and include a minimal example if you can.
 
-- the line you typed, for example `/100x Let me compare any stock with the S&P 500`
-- your agent and model (Claude Code, Cursor, Codex, Pi, OpenCode, Grok or any other app in [docs/harnesses.md](docs/harnesses.md))
-- the output of `100x doctor`
-- what you expected, and what happened instead
-- for a run that went wrong: the final message and `.100x/STATE.md` from the project
-
-Take out anything private first, such as keys, client names or paths you don't want public.
+Issues are public. Omit secrets, private data and raw transcripts. You may include short, sanitized excerpts from `100x doctor` or `.100x/STATE.md` if useful; remove private paths and other sensitive details first. Share captures only with permission from everyone shown, and share third-party information only if you have permission.
 
 ## Suggest a change
 
@@ -41,7 +35,7 @@ The linter is development only: nothing 100x runs at any time needs it, and the 
 Before you open a pull request:
 
 ```bash
-npm test                           # every test, including the browser ones
+npm test                           # CLI, browser and static README checks
 npm run lint                       # the JavaScript against eslint.config.mjs
 node bin/100x.mjs validate --prose # skill structure, links, command names, prose
 ```
@@ -56,7 +50,7 @@ Then open a pull request. Keep it to one change and say how you checked it. CI r
 | `lib/`, `bin/100x.mjs` | The `100x` command line tool: clock, screenshots, judge, proof checks, report. |
 | `test/` | Tests, run with `node --test`. New behaviour needs a test. |
 | `docs/` | The longer docs the README links to. |
-| `plugins/100x/` | The Claude plugin, as listed in Anthropic's plugin directory. A copy of `skills/` with a manifest, written by `npm run plugin`. Only its `README.md` and icon are edited by hand. |
+| `plugins/100x/` | The Claude plugin. Edit its README and icon here. Adaptations live in `scripts/claude-plugin/`, `lib/claude-plugin-edits.mjs` and `lib/claude-guide-edits.json`. Run `npm run plugin` to rebuild from the reviewed skills. |
 | `vendor/` | A pinned copy of `unslop-text`. Don't edit it here. |
 
 More detail: [inside the skills, and verifying the repo](docs/contributing.md), [CLI and file layout](docs/cli.md), [design notes](docs/design.md).
@@ -66,7 +60,7 @@ More detail: [inside the skills, and verifying the repo](docs/contributing.md), 
 - The README's mode table and number phrases match the skills. Add or rename a mode and the tests tell you what else to update.
 - The final message shown in the README is the one the code prints.
 - Each skill's license and metadata come from `package.json`. After you change them, run `npm run stamp`.
-- `plugins/100x/` matches `skills/`, `package.json`, `LICENSE` and `NOTICE.md`, and keeps to the plugin directory's limits. After you change any of them, run `npm run plugin`.
+- The [directory edition](docs/contributing.md#the-claude-plugin) matches its reviewed sources, package metadata and notices. Run `npm run plugin`, `node scripts/build-claude-plugin.mjs --check` and `claude plugin validate --profile directory --strict plugins/100x` after a change.
 - The report picture in the README is drawn from the current report page. If you change the report, the test failure tells you how to redraw it.
 
 - `skill-lint`, the Scorecard floors, the CodeRabbit gate and the `ci-green` job each have tests with planted failures. What each check proves is in [Inside the skills, and verifying the repo](docs/contributing.md#the-trust-checks). Require `ci-green` in branch protection, and nothing else.
@@ -86,16 +80,41 @@ By contributing, you agree that your work is released under the [MIT license](LI
 
 ## Change the English README
 
-Edit [readme.spec.json](docs/readme/readme.spec.json). The English README, three local fallback badges, the Trendshift award picture `docs/img/badges/trendshift.webp` and the SVGs in `docs/img/readme` are generated. All three sizes of the two buttons and the eight tiles come from deadinternet.com. Readers without picture support see the checked-in release, Node and license badges. Use a separate local checkout of the studio's `github-readmes-system` project beside this repository. The generator is not distributed through a package registry.
+To change the cart exercise, edit [the coupon files](docs/examples/coupon/). Run `node scripts/coupon-download.mjs` to rebuild the ZIP and checksum. Run `node scripts/coupon-download.mjs --check` and `node --test test/coupon*.test.mjs` before committing the source and both download files together. Keep the failing cart in its own temporary copy when trying the fix.
+
+
+Edit [readme.spec.json](docs/readme/readme.spec.json). The English README, three local fallback badges, the Trendshift award picture `docs/img/badges/trendshift.webp` and the SVGs in `docs/img/readme` are generated. The two buttons and seven tiles have two responsive sizes from deadinternet.com. Readers without picture support see the checked-in release, Node and license badges. Use a separate local checkout of the studio's `github-readmes-system` project beside this repository. The generator is not distributed through a package registry.
 
 ```sh
-node ../github-readmes-system/scripts/studio-build.mjs .
-node scripts/readme-tidy.mjs
-node ../github-readmes-system/bin/github-readmes.mjs claims docs/readme/readme.spec.json
+npm run harnesses
+node scripts/readme-build.mjs
+node scripts/readme-locales.mjs --source
 node --test test/readme*.test.mjs
 ```
 
-Check the small and wide pictures, including reduced motion. Leave final periods off display lines. Keep evidence, commands and direct quotes verbatim. Keep the sponsor banner together with the language links. Sponsorship inquiries go to [numbers@deadinternet.com](mailto:numbers@deadinternet.com), the address checked in `test/sponsors.test.mjs`.
+The wrapper checks the generated harness block, supplies the studio with a temporary root spec, draws the storefront and the paired cards, tidies the output and checks claims from the project root. [The storefront source](scripts/readme-storefront.mjs) uses the studio lettering and mask. The [card layout](scripts/readme-cards.mjs) keeps the text at its original size while matching each pair of heights. If the harness block changed, bring the install block of the spec into sync with `renderSection()` in `lib/harness-docs.mjs`. Review the English export and update translations before running the full README tests. Check the small and wide pictures, including reduced motion. Leave final periods off display lines. Keep evidence, commands and direct quotes verbatim. Keep the sponsor banner after the opening links and the language list after the job examples. Sponsorship inquiries go to [numbers@deadinternet.com](mailto:numbers@deadinternet.com), the address checked in `test/sponsors.test.mjs`.
+
+## Check the README and share cards
+
+Run these commands from the repository root. The first two prepare development dependencies and Chromium.
+
+```sh
+npm ci --ignore-scripts
+node node_modules/playwright/cli.js install chromium --only-shell
+npm run test:readme
+```
+
+The fast suite checks the opening against the install registry and the three [share cards](docs/img/share/) against their reviewed hashes. The browser checks run separately in CI. They render every language at 320, 360, 390, 430, 768 and 1280 pixels in light and dark themes. They check image loading, overflow, the client line, setup commands and reduced motion. The renderer uses GitHub-style CSS and offline badge fixtures. It also measures the lettering in each SVG. Set `README_SCREENSHOT_DIR` to an empty directory outside this checkout for full-page captures. Check live badge values and GitHub rendering separately after publishing.
+
+The street is a 320 × 160 Pixelcore scene. To change it, use [friday.mjs](scripts/art/friday.mjs) as the entry point of a Pixelcore still project with its engine alongside. Render frame zero at native resolution. Run `node scripts/art/index-frame.mjs path/to/frame.png` to refresh the lossless grid. The importer uses the PNG reader in this repository. A normal build reads [the grid](scripts/art/friday.txt) without the engine.
+
+The [Night Shift scene](scripts/art/night-shift.mjs) uses a 240 × 112 frame. The first 80 rows hold the bay. The train sits below it on the same sheet. Run `node scripts/art/index-frame.mjs path/to/frame.png night-shift`. The [railway layout](scripts/art/rail.mjs) produces both the moving train and a separate still for readers who prefer reduced motion.
+
+The sponsor sign uses [the desktop layout](docs/img/readme/sponsor.lg.svg) and [the phone layout](docs/img/readme/sponsor.sm.svg). Both link to the sponsorship details in the same README. The two example slots, [arcade](docs/img/readme/arcade.svg) and [desk](docs/img/readme/desk.svg), stay unlinked until the apps are ready. To redraw them, render [showrooms.mjs](scripts/art/showrooms.mjs) at 192 × 152 with the same Pixelcore setup. Import it with `node scripts/art/index-frame.mjs path/to/frame.png showrooms`. The [layout](scripts/art/showcase.mjs) adds the captions and crops out the gap between the scenes.
+
+With a sibling `github-readmes-system` checkout, rebuild the English cards with `node scripts/readme-build.mjs`, then run `node scripts/readme-locales.mjs`. For the five banner sets, run `node scripts/readme-banners.mjs`. The two live badge renderer files are [tiles.mjs](scripts/art/tiles.mjs) and [enamel.mjs](scripts/art/enamel.mjs). Changes here affect offline previews and local fallback tiles. The hosted service has its own release process.
+
+For an intentional share card change, edit [the composition](scripts/art/share.mjs), run `node scripts/art/share.mjs` to rebuild the SVG masters and run `node scripts/export-share-cards.mjs`. Inspect the PNGs in the printed temporary folder at full size and phone size. Fonts can vary across machines. Copy the approved PNGs into `docs/img/share/` and their matching entries from the generated `cards.json` into `test/visual/cards.json`. Rerun `npm run test:readme`. A changed hash calls for review. The browser also measures the face in both formats and checks the lettering for clipping and overlap.
 
 ## Translate the README
 

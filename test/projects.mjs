@@ -8,6 +8,12 @@ import { gradientPng } from './png.mjs';
 
 export const PNG = gradientPng();
 
+export function writeShot(root, label) {
+  const file = path.join(root, '.100x', 'shots', label, 'custom-400x300-1x__initial.png');
+  write(file, PNG);
+  return file;
+}
+
 export const matrixJson = ({ broken = 0, weak = 2, startedAt = new Date().toISOString(), matrix = 'all-rotate', viewports = 15, target = 'http://localhost:5173' } = {}) => ({
   tool: '100x shots',
   target,
@@ -177,7 +183,10 @@ export function makeProject(box, { run = runJson(), projectMd = PROJECT_MD, root
     write(path.join(loop, 'judge.md'), 'Judged by: looking at the screenshots\nDrifting: no\nBetter: yes\n');
     write(path.join(loop, 'answers.md'), 'Answered each finding.\n');
     // A project with a screen shot the pass as well.
-    if (matrix) write(path.join(root, '.100x', 'shots', `pass-${pass}`, 'texts.txt'), 'a line the page showed\n');
+    if (matrix) {
+      write(path.join(root, '.100x', 'shots', `pass-${pass}`, 'texts.txt'), 'a line the page showed\n');
+      writeShot(root, `pass-${pass}`);
+    }
   }
   for (const [kind, text] of Object.entries(checkFiles)) write(path.join(root, '.100x', 'must-not-break', `${kind}.txt`), text);
   fs.writeFileSync(path.join(root, '.100x', 'run.json'), JSON.stringify(run, null, 2));

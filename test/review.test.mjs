@@ -4,7 +4,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { parseFindings, parseTriage } from '../lib/review.mjs';
 import { cli, sandbox } from './helpers.mjs';
-import { FINDINGS, makeProject, runJson } from './projects.mjs';
+import { FINDINGS, makeProject, matrixJson, PNG, runJson } from './projects.mjs';
 
 const triage = (box, ...args) => cli(['triage', ...args], { cwd: box.project, env: box.env });
 
@@ -140,6 +140,28 @@ test('finish refuses a reviewed run whose findings are not all triaged', () => {
   box.cleanup();
 });
 
+test('a brief names the sheet actually produced by each capture and ignores stale images', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  makeProject(box, { matrix: null, loops: false });
+  for (const label of ['only-html', 'old-image', 'both', 'neither']) {
+    const dir = path.join(box.project, '.100x', 'shots', label);
+    fs.mkdirSync(dir, { recursive: true });
+    const data = matrixJson();
+    if (label === 'old-image') data.sheetPng = false;
+    fs.writeFileSync(path.join(dir, 'matrix.json'), JSON.stringify(data));
+    if (label !== 'neither') fs.writeFileSync(path.join(dir, 'contact-sheet.html'), '<p>sheet</p>');
+    if (['both', 'old-image'].includes(label)) fs.writeFileSync(path.join(dir, 'contact-sheet.png'), PNG);
+  }
+  const result = cli(['brief'], { cwd: box.project, env: box.env });
+  assert.equal(result.code, 0, result.err);
+  const text = fs.readFileSync(path.join(box.project, '.100x', 'review', 'brief.md'), 'utf8');
+  assert.match(text, /only-html[\\/]contact-sheet\.html/);
+  assert.match(text, /old-image[\\/]contact-sheet\.html/);
+  assert.match(text, /both[\\/]contact-sheet\.png/);
+  assert.doesNotMatch(text, /neither[\\/]contact-sheet|(?:only-html|old-image)[\\/]contact-sheet\.png/);
+});
+
 test('brief collects the asks, moment, how to run, history, tools and the findings format', () => {
   const box = sandbox();
   makeProject(box);
@@ -177,6 +199,47 @@ test('a project with no detectable run command says so instead of pointing at it
   assert.match(text, /Open: no address was detected/);
   assert.doesNotMatch(text, /see project\.md/);
   box.cleanup();
+});
+
+test('a brief omits the stack default address when a different run command is recorded', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  fs.writeFileSync(path.join(box.project, 'index.html'), '<h1>Glow</h1>');
+  const notes = 'Start with `node server.mjs`, then visit http://127.0.0.1:46112.';
+  makeProject(box, {
+    projectMd: `# Glow\n\n## Stack and run\n${notes}\n`,
+    run: runJson({ runCmd: 'node server.mjs', url: undefined }),
+    matrix: null,
+    loops: false,
+  });
+  const result = cli(['brief'], { cwd: box.project, env: box.env });
+  assert.equal(result.code, 0, result.err);
+  const text = fs.readFileSync(path.join(box.project, '.100x', 'review', 'brief.md'), 'utf8');
+  assert.match(text, /^Run: `node server\.mjs` in .+$/m);
+  assert.equal(text.match(/^Open: .*$/m)?.[0], 'Open: no address was detected. See the notes below.');
+  assert.ok(text.includes(notes));
+});
+
+test('a brief uses a recorded address and keeps the address for the default command', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const run = runJson({ runCmd: undefined, url: undefined });
+  fs.writeFileSync(path.join(box.project, 'index.html'), '<h1>Glow</h1>');
+  makeProject(box, { run, matrix: null, loops: false });
+  const runFile = path.join(box.project, '.100x', 'run.json');
+  const briefFile = path.join(box.project, '.100x', 'review', 'brief.md');
+  const cases = [
+    { fields: {}, address: 'http://localhost:8000' },
+    { fields: { runCmd: 'python3 -m http.server 8000' }, address: 'http://localhost:8000' },
+    { fields: { runCmd: 'node server.mjs', url: 'http://127.0.0.1:46112' }, address: 'http://127.0.0.1:46112' },
+  ];
+  for (const { fields, address } of cases) {
+    fs.writeFileSync(runFile, JSON.stringify({ ...run, ...fields }));
+    const result = cli(['brief'], { cwd: box.project, env: box.env });
+    assert.equal(result.code, 0, result.err);
+    const text = fs.readFileSync(briefFile, 'utf8');
+    assert.equal(text.match(/^Open: (.*)$/m)?.[1], address, fields.runCmd);
+  }
 });
 
 test('review-call prints the subagent tool arguments for the configured reviewer', () => {

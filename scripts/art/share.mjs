@@ -36,6 +36,7 @@ function draw(w, h) {
 <rect width="1280" height="${base}" fill="${fade}"/>${stars}${mark}${title}${copy}</svg>\n`;
 }
 
+fs.mkdirSync(new URL('../../docs/img/share/', import.meta.url), { recursive: true });
 for (const [w,h] of [[1280,640],[1200,630],[1080,1080]]) {
   fs.writeFileSync(new URL('../../docs/img/share/100x-' + w + 'x' + h + '.svg', import.meta.url), draw(w,h));
 }

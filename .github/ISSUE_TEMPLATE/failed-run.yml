@@ -1,0 +1,45 @@
+name: Failed run
+description: A 100x run stopped or did not finish as expected
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public: omit secrets, private data and raw transcripts
+        Share captures only with permission from everyone shown
+        Found a security problem? [Report it privately](https://github.com/DeadInternetStudios/100x-engineer-skill/security/advisories/new)
+  - type: textarea
+    id: goal
+    attributes:
+      label: What was the run meant to do?
+      description: A short description is enough
+    validations:
+      required: true
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened and where did it stop?
+      description: Summarize the result without a raw transcript
+    validations:
+      required: true
+  - type: input
+    id: agent
+    attributes:
+      label: Agent and model
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce it?
+      description: Share a minimal example if you can
+    validations:
+      required: false
+  - type: textarea
+    id: diagnostics
+    attributes:
+      label: Sanitized diagnostic excerpts
+      description: Optional excerpts from 100x doctor or .100x/STATE.md, with secrets, private data and paths removed
+      render: text
+    validations:
+      required: false

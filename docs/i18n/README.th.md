@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/th/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/th/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/th/100x.lg.svg">
-    <img src="../img/readme/th/100x.sm.svg" width="100%" alt="100x Engineer Skill · ใส่ประโยคเดียว ออกมาเป็นผลิตภัณฑ์ที่เสร็จสมบูรณ์ · วิจัยและพัฒนาที่ Cursor/SpaceXSI นาน 18 เดือน · Guy Fawkes หน้ากากเหนือเมืองสีฟ้าในเวลากลางคืน">
+    <img src="../img/readme/th/100x.sm.svg" width="840" alt="100x Engineer Skill · เริ่มแล้วทำให้จบ · วิจัยและพัฒนาที่ Cursor/SpaceXSI นาน 18 เดือน · ร้านตัดผมที่เปิดไฟสว่างและหน้ากาก Guy Fawkes บนถนนในเมืองยามค่ำคืน">
   </picture>
 </p>
 
@@ -13,158 +13,128 @@
 
 # 100x ENGINEER SKILL
 
+**ผลิตภัณฑ์ที่เสร็จแล้วหนึ่งชิ้น ดีกว่าเดโม 100 ชิ้น**
+
+เดโมของคุณให้ฉันจองคิวตัดผมสุดท้ายของวันศุกร์ได้ แล้วคุณก็จองคิวเดียวกันได้ด้วย
+
+Claude Code · Codex · อีก 70+ รายการ<br>100x เป็นสกิลและ CLI ที่ช่วยให้เอเจนต์ของคุณทำแอปที่เริ่มไว้จนเสร็จ
+
+**เอเจนต์ของคุณบอกว่าแก้บั๊กได้แล้ว 100x รันการตรวจสอบและแสดงให้เห็นว่าอะไรเปลี่ยนไป** · [หลักฐานการแก้บั๊กคูปอง](../examples/fix-receipt.md#historical-receipt)
+
+**Node 22+ · Git** · [ตรวจสอบ SHA-256 แล้วติดตั้ง](../install.md#install-a-pinned-release)<br>CLI · `100x install --also claude`<br>Claude · `/100x-setup`<br>Codex · `$100x-setup`
+
+**[ทำแอปของฉันให้เสร็จ](#ปล่อยให้มันลงมือทำ)** · [ลองแก้บั๊ก](#เริ่มต้นอย่างรวดเร็ว) · [ติดตั้ง](#ติดตั้ง) · [โหมด](#โหมด) · [เอกสาร](#เอกสาร)
+
+**ผลทดสอบแรกจะเผยแพร่ในสัปดาห์นี้**
+
+<p align="center">
+  <a href="#กำลังมองหาผู้สนับสนุน"><picture><source media="(min-width: 760px)" srcset="../img/readme/th/sponsor.lg.svg"><img src="../img/readme/th/sponsor.sm.svg" width="840" alt="ผู้สนับสนุน · [แบนเนอร์ของคุณที่นี่]"></picture></a>
+</p>
+
 <p align="center">
 <a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
 <br>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="สถานะบิลด์ของแบรนช์ main"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="สถานะบิลด์ของแบรนช์ main"></picture></a>
-<a href="https://github.com/sponsors/DeadInternetStudios" title="สนับสนุน 100x บน GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="สนับสนุน 100x บน GitHub"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="สถานะบิลด์ของแบรนช์ main"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2" width="284"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="สถานะบิลด์ของแบรนช์ main"></picture></a>
+<a href="https://github.com/sponsors/DeadInternetStudios" title="สนับสนุน 100x บน GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2" width="284"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="สนับสนุน 100x บน GitHub"></picture></a>
 <br>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="เวอร์ชัน: 0.2.0 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../img/badges/release.svg" alt="เวอร์ชัน: 0.2.0 · beta"></picture></a>
-<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../img/badges/node.svg" alt="node: ≥ 22"></picture></a>
-<a href="../../LICENSE" title="ใบอนุญาต: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../img/badges/license.svg" alt="ใบอนุญาต: MIT"></picture></a>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="ดาวบน GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="ดาวบน GitHub"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="เวอร์ชัน: 0.2.1 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2" width="140"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../img/badges/release.svg" alt="เวอร์ชัน: 0.2.1 · beta"></picture></a>
+<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2" width="140"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../img/badges/node.svg" alt="node: ≥ 22"></picture></a>
+<a href="../../LICENSE" title="ใบอนุญาต: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2" width="140"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../img/badges/license.svg" alt="ใบอนุญาต: MIT"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="ดาวบน GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="ดาวบน GitHub"></picture></a>
 <br>
-<a href="https://coderabbit.ai" title="การตรวจโค้ดโดย CodeRabbit"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="การตรวจโค้ดโดย CodeRabbit"></picture></a>
-<a href="../readme/checks.md" title="การตรวจสอบความปลอดภัยโดย Trust Hub และ Socket"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="การตรวจสอบความปลอดภัยโดย Trust Hub และ Socket"></picture></a>
-<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
+<a href="https://coderabbit.ai" title="การตรวจโค้ดโดย CodeRabbit"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="การตรวจโค้ดโดย CodeRabbit"></picture></a>
+<a href="../readme/checks.md" title="การตรวจสอบความปลอดภัยโดย Trust Hub และ Socket"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="การตรวจสอบความปลอดภัยโดย Trust Hub และ Socket"></picture></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
 </p>
-
-*100x ช่วยให้เอเจนต์เขียนโค้ดของคุณทำงานจนเสร็จ*
 
 </div>
 
-เอเจนต์ของคุณบอกว่าเสร็จแล้ว คุณคลิกปุ่มใหม่ แต่ไม่มีอะไรเกิดขึ้น
+## เริ่มต้นอย่างรวดเร็ว
 
-**100x ทำให้เอเจนต์ต้องพิสูจน์ว่าทำเสร็จแล้วจริงๆ** มันคือสกิลสำหรับเอเจนต์เขียนโค้ดที่คุณใช้อยู่แล้ว มันสร้างสิ่งที่คุณขอ ใช้งานแบบเดียวกับที่คุณจะใช้ และจะไม่บอกว่า “เสร็จแล้ว” จนกว่าจะแสดงให้คุณดูได้
+ทำตาม[คู่มือติดตั้งเวอร์ชันที่ระบุ](../install.md#install-a-pinned-release) รันคำสั่งถัดไปเมื่อคำสั่งก่อนหน้าสำเร็จแล้วเท่านั้น เปิดเซสชันใหม่ แล้วส่งเพียง `/100x-setup` ใน Claude Code หรือ `$100x-setup` ใน Codex จากนั้นตรวจสอบว่าตัวเลือกของคุณได้รับการบันทึกแล้ว
 
-*100x พัฒนาต่อจาก [pstack](https://github.com/cursor/plugins/tree/main/pstack) ของ Lauren Tan*
+**[ดาวน์โหลดตะกร้าสินค้าที่มีบั๊ก](../examples/100x-coupon.zip?raw=1)** · [Checksum ของ ZIP](../examples/100x-coupon.zip.sha256)
 
-**[ปล่อยให้มันลงมือทำ](#ปล่อยให้มันลงมือทำ)** · [เริ่มต้นอย่างรวดเร็ว](#เริ่มต้นอย่างรวดเร็ว) · [ติดตั้ง](#ติดตั้ง) · [โหมด](#โหมด) · [เอกสาร](#เอกสาร)
+แตกไฟล์ ZIP ลงในโฟลเดอร์ชั่วคราวที่สร้างใหม่ [ทำตามแบบฝึกหัด](../examples/coupon/README.md) เพื่อรัน `git init -q` และ `node --test checks/cart.mjs` ในโฟลเดอร์นั้น การทดสอบครั้งแรกควรล้มเหลว เปิดสำเนานั้นในเอเจนต์แล้วส่งข้อความหนึ่งบรรทัด
+
+```text
+/100x คูปองในหน้าตะกร้าทำให้ยอดรวมเพิ่มขึ้นแทนที่จะลดลง
+```
+
+`SAVE10` ทำให้ยอดในตะกร้าเพิ่มจาก $49.00 เป็น $53.90 หลังแก้บั๊กแล้ว ยอดควรเป็น $44.10 รัน `100x proof show` ในสำเนาเพื่อดูหลักฐานและดูว่าส่วนไหนยังไม่ได้ตรวจ
 
 ## ปล่อยให้มันลงมือทำ
+
+ส่งแอปที่ทำค้างไว้หรือไอเดียใหม่ให้ Cook โดย Cook จะมองหาสิ่งที่ลูกค้าต้องการ สร้างส่วนที่ขาด แล้วลองทำตาม README บนสำเนาใหม่
+
+Cook อาจใช้เวลาหลายชั่วโมงและใช้โควตาจากแพ็กเกจของคุณไปมาก ตามค่าเริ่มต้นจะปรับหน้าตาและประสบการณ์ใช้งาน 3 รอบโดยมีผู้ประเมิน และรีวิวตามปกติได้สูงสุด 5 รอบ คุณปรับจำนวนรอบเหล่านี้ได้ในการตั้งค่า
+
+การรีวิวรวมกันได้สูงสุด 15 รอบ โดยจะหยุดเมื่อผลงานพร้อมปล่อย เมื่อทดสอบความพร้อมก่อนปล่อย 3 ครั้งติดกันแล้วไม่ดีขึ้น หรือเมื่อเหลือเวลาน้อยเกินไป ถ้าไม่ได้กำหนดเส้นตาย Cook จะไม่เริ่มจับเวลา
+
+เมื่อใช้สกิลแบบแยก หากลงชื่อเข้าใช้บริการโฮสต์ไว้ ระบบอาจเผยแพร่พรีวิวให้อัตโนมัติ ปลั๊กอิน Claude เก็บงานสร้างไว้ในเครื่อง หากต้องการปิดพรีวิวเป็นค่าเริ่มต้น ให้รัน `100x config set deploy.preview off --global` จากนั้นรัน `100x config get deploy.preview` ในโปรเจกต์เพื่อตรวจค่าที่ใช้งานจริง การเผยแพร่ขึ้นระบบจริงต้องได้รับอนุญาตจากคุณอย่างชัดเจน
+
+**เริ่มทำไว้แล้ว?** [เปิดสำเนาโปรเจกต์ที่สะอาด](../finish-an-app.md) ใน Claude Code ให้ส่งเฉพาะคำสั่ง ส่วน Codex ให้ใช้ `$100x-cook`
+
+```text
+/100x-cook
+```
+
+**เริ่มจากศูนย์?** เปิดโปรเจกต์ใหม่ที่ยังว่างอยู่ ใช้ `/100x-mockup` เพื่อดูตัวอย่างแรกในราว 15 นาทีโดยไม่มีการรีวิวจากผู้ตรวจอิสระ หรือส่งข้อความนี้เพื่อสร้างแบบเต็ม
 
 ```text
 /100x-cook a booking app for my barbershop
 ```
 
-**บอกแค่ประโยคเดียว แล้วไปทำอย่างอื่นได้เลย**
-
-เอเจนต์ส่วนใหญ่หยุดอยู่ที่การเดโม ดูเหมือนถูกต้อง แล้วพังทันทีที่คนแปลกหน้ามาแตะครั้งแรก `/100x-cook` คิดหาว่าแอปจองคิวที่เสร็จสมบูรณ์ต้องมีอะไรบ้าง รวมถึงส่วนที่คุณไม่ได้นึกจะขอ แล้วสร้างให้ครบทั้งหมด
+สำหรับช่างตัดผม มีการทดสอบหนึ่งอย่างที่สำคัญก่อนวันศุกร์ หากสองคนพยายามจองคิวสุดท้ายพร้อมกัน ควรมีเพียงคนเดียวที่จองได้ [สิ่งที่ตรวจ](../../skills/100x/references/product.md) · [ค่าใช้จ่าย](#ค่าใช้จ่าย) · [สิทธิ์](#สิ่งที่มันแตะต้อง)
 
 <p align="center">
   <img src="../img/readme/th/asked.svg" width="400" align="top" alt="สิ่งที่คุณพิมพ์ · แอปจองคิว · สำหรับร้านตัดผมของฉัน">
   <img src="../img/readme/th/needed.svg" width="400" align="top" alt="สิ่งที่มันต้องรองรับด้วย · สองคน ช่องเดียว — มีเพียงคนเดียวที่ได้ · สัญญาณที่หลุด — ไม่มีอะไรที่พิมพ์ไว้สูญหาย · การจองของคนอื่น — ไม่มีใครอ่านหรือแก้ไขได้ · รหัสผ่านที่ลืม — มีทางกลับเข้าไปได้ · ลูกค้าใหม่บนโทรศัพท์ — เห็นชัดว่าต้องทำอะไรก่อน · สำเนาโค้ดชุดใหม่ — README ทำให้มันรันขึ้นมาได้">
 </p>
 
-จากนั้นผู้ตัดสินแยกต่างหากจะพยายามหาจุดที่ทำให้มันพัง 100x แก้สิ่งที่ผู้ตัดสินพบ แล้วเชิญผู้ตัดสินคนใหม่มาอีกรอบ วนไปเรื่อยๆ จนกว่าจะมีคนหนึ่งบอกว่าพร้อมปล่อย
-
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/th/cook.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/th/cook.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/th/cook.lg.svg">
-    <img src="../img/readme/th/cook.sm.svg" alt="ระบุ — สิ่งที่แอปที่เสร็จสมบูรณ์ต้องมี · สร้าง — ทั้งหมด ไม่ใช่แค่เดโม · ทำลาย — ผู้ตัดสินคนใหม่ลงมือโจมตีมัน · ทำซ้ำ — จนกว่าผู้ตัดสินจะบอกว่าพร้อมปล่อย">
+    <img src="../img/readme/th/cook.sm.svg" alt="ระบุ — แอปที่เสร็จต้องมีอะไร · สร้าง — ลงมือตามรายการ · ตรวจ — ให้ผู้ตรวจคนใหม่ดู · ทำซ้ำ — ไม่เกินรอบที่กำหนด">
   </picture>
 </p>
 
-**มันจะออกมาเมื่อพร้อมแล้วเท่านั้น** ถ้ามันติดขัด มันจะหยุดและบอกคุณว่าขาดอะไร แทนที่จะบอกว่าเสร็จแล้ว ไม่มีอะไรขึ้นใช้งานจริงจนกว่าคุณจะอนุญาต [ความหมายของ “เสร็จแล้ว”](../../skills/100x/references/product.md)
+ดูผลตัดสินและเหตุผลใน `.100x/REPORT.html` หากการรีวิวรอบล่าสุดไม่เสร็จ รายงานจะแสดง `UNREVIEWED` ผู้ประเมินอาจตรวจรอบก่อนหน้านั้นไปแล้ว
 
-<!-- benchmark: your three apps go here, same prompt with and without 100x. The section to paste is in docs/readme/benchmark.md -->
+## ตัวอย่างแอป
 
-## หรือมอบหมายงานเดียวให้มัน
+<p align="center">
+  <img src="../img/readme/th/arcade.svg" width="400" align="top" alt="01 · [เร็ว ๆ นี้]">
+  <img src="../img/readme/th/desk.svg" width="400" align="top" alt="02 · [เร็ว ๆ นี้]">
+</p>
+
+## ทำทีละงาน
 
 `/100x` จะประเมินว่างานนี้ใหญ่แค่ไหน แล้วทำเท่าที่จำเป็นเท่านั้น
 
 | คุณพิมพ์ | สิ่งที่คุณได้ |
 |---|---|
-| `/100x the coupon on the cart page adds money instead of taking it off` | **การแก้บั๊ก** มันแสดงบั๊กให้คุณดู แก้ที่ต้นเหตุ แล้วรันขั้นตอนเดิมซ้ำอีกครั้ง |
-| `/100x show a message when the coupon code doesn’t exist` | **ฟีเจอร์ใหม่** มันสร้างตามแบบที่โปรเจกต์ของคุณทำอยู่แล้ว ลองใช้งาน และให้โมเดลอีกตัวมาตรวจดูอีกครั้ง |
-| `/100x an invoice app for freelancers` | **แอปเต็มรูปแบบ** การรันเต็มรูปแบบ พร้อมรีวิวและรายงานที่คุณเปิดดูได้ |
+| `/100x the coupon on the cart page adds money instead of taking it off` | **การแก้บั๊ก** · แสดงบั๊กให้ดู แก้ที่ต้นเหตุ แล้วรันขั้นตอนเดิมซ้ำ |
+| `/100x show a message when the coupon code doesn’t exist` | **ฟีเจอร์** · สร้างตามแนวทางเดิมของโปรเจกต์ ลองใช้งาน แล้วให้ตรวจทานอีกครั้ง |
+| `/100x an invoice app for freelancers` | **แอป** · สร้างแอปพร้อมรายงานว่าได้ทดสอบและรีวิวอะไรไปบ้าง |
 
-### หลักฐานการทำงาน ไม่ใช่แค่คำสัญญา
+### หลักฐานการแก้บั๊กบอกอะไร
 
-กรณีนี้เป็นของจริง เราใส่บั๊กไว้ในร้านทดสอบขนาดเล็ก แล้วส่งประโยคแรกนั้นให้เอเจนต์ตัวใหม่
+[การรันครั้งก่อน](../examples/fix-receipt.md) ใช้บั๊กที่จงใจใส่ไว้ในร้านค้าทดลองขนาดเล็ก แบบฝึกหัดใหม่ตรวจตะกร้าผ่าน HTTP ส่วนการแสดงผลในเบราว์เซอร์และตัวฟอร์มยังไม่ได้ตรวจ
 
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/th/receipt.still.svg">
-    <img src="../img/readme/th/receipt.svg" width="400" align="top" alt="คูปองที่คิดย้อนทาง · SAVE10 ทำให้ตะกร้าราคา $49.00 กลายเป็น $53.90 · the output lacks &quot;$44.10&quot; · แก้ไข · src/cart.mjs · SAVE10 ทำให้ตะกร้าเดิมกลายเป็น $44.10">
+    <img src="../img/readme/th/receipt.svg" width="400" align="top" alt="คูปองที่คิดย้อนทาง · SAVE10 ทำให้ตะกร้าราคา $49.00 กลายเป็น $53.90 · ผลลัพธ์ไม่มี $44.10 · แก้ไข · src/cart.mjs · SAVE10 ทำให้ตะกร้าเดิมกลายเป็น $44.10">
   </picture>
-  <img src="../img/readme/th/norules.svg" width="400" align="top" alt="คุณจะไม่ได้บันทึกหลักฐานถ้า · ไม่เคยแสดงบั๊กให้เห็น — การแก้บั๊กที่ไม่มีใครเห็นไม่พิสูจน์อะไรเลย · ยังมีบางอย่างไม่ผ่าน — การตรวจสอบที่ไม่ผ่านเพียงข้อเดียวก็เพียงพอ · โค้ดเปลี่ยนไปแล้วหลังจากนั้น — ต้องลองใหม่อีกครั้ง">
+  <img src="../img/readme/th/norules.svg" width="400" align="top" alt="ไม่มีบันทึกหลักฐานถ้า · ไม่เคยแสดงบั๊กให้เห็น — แก้บั๊กที่ไม่เคยเห็นก็พิสูจน์ไม่ได้ · ยังมีบางอย่างไม่ผ่าน — ไม่ผ่านข้อเดียวก็พอ · โค้ดเปลี่ยนไปแล้วหลังจากนั้น — ต้องลองใหม่อีกครั้ง">
 </p>
 
-100x รันคำสั่งด้วยตัวเองและบันทึกว่าเกิดอะไรขึ้น นอกจากนี้ยังบอกคุณด้วยว่าสิ่งใดที่ไม่มีใครตรวจ [อ่านบันทึกหลักฐานฉบับเต็ม](../examples/fix-receipt.md)
-
-## เอเจนต์ของคุณ แต่ทำงานจนเสร็จ
-
-| เอเจนต์ของคุณเอง | เมื่อใช้ 100x |
-|---|---|
-| สร้างตามที่คุณพิมพ์ | คิดออกว่าคุณลืมพิมพ์อะไรไปบ้าง |
-| บอกว่าใช้ได้ | แสดงให้เห็นว่าใช้ได้ ทั้งก่อนและหลัง |
-| ตรวจงานของตัวเอง | ผู้ตัดสินแยกต่างหากพยายามทำให้มันพัง |
-| หยุดเมื่อคิดว่าเสร็จแล้ว | `/100x-cook` หยุดเมื่อผู้ตัดสินบอกว่าพร้อม |
-
-คุณยังใช้เอเจนต์ โมเดล และแผนของคุณเหมือนเดิม 100x ทำงานอยู่ใน Claude Code, Cursor, Codex, OpenCode, Pi และ[อีกมากมาย](../harnesses.md)
-
-### สร้างด้วย 100x
-
-ผมใช้ 100x ช่วยสร้าง [**dollarflow.com**](https://dollarflow.com/) ซึ่งคุณเปรียบเทียบราคาหุ้นกับมูลค่ายุติธรรมโดยประมาณได้
-
-<p align="center">
-  <img src="../readme/pictures/dollarflow-home.webp" width="398" alt="หน้าแรกของ DollarFlow แสดงการประเมินมูลค่าของ Apple เทียบกับประวัติของตัวเอง กลุ่มบริษัทที่ใกล้เคียงที่สุด และตลาดทั้งหมด">
-  <img src="../readme/pictures/dollarflow-valuation.webp" width="398" alt="กราฟ DollarFlow เปรียบเทียบราคาหุ้นของ Apple กับมูลค่ายุติธรรมโดยประมาณในช่วงเวลาหนึ่ง">
-</p>
-
-<details>
-<summary>โครงการเพิ่มเติมที่สร้างด้วย 100x<br>&nbsp;</summary>
-
-| ผลิตภัณฑ์ | สร้างด้วย 100x |
-|---|---|
-| [Gold Trader Desk](https://goldtraderdesk.com/)<br>แอปซื้อขายทองคำ | ทั้งหมด<br>[ภาพหน้าจอ](../built-with.md#gold-trader-desk) |
-| Phantom<br>การวิเคราะห์ลายมือทางนิติวิทยาศาสตร์ | บางส่วน<br>[ภาพหน้าจอ](../built-with.md#phantom) |
-| OptionsFlow<br>ห่วงโซ่ออปชันแบบเรียลไทม์ | บางส่วน<br>[ภาพหน้าจอ](../built-with.md#optionsflow) |
-| Skynet<br>การจัดการโปรเจกต์ | บางส่วน<br>[ภาพหน้าจอ](../built-with.md#skynet) |
-| Boneworks<br>ตัวละคร 3D จากข้อความ | บางส่วน<br>[ภาพหน้าจอ](../built-with.md#boneworks) |
-
-</details>
-
-## เริ่มต้นอย่างรวดเร็ว
-
-[ติดตั้งรีลีสที่ปักหมุดเวอร์ชัน](../install.md#install-a-pinned-release) สำหรับ macOS, Linux หรือ Windows คำสั่งจะตรวจสอบไฟล์ที่ดาวน์โหลดก่อนติดตั้ง หรือจะวางข้อความนี้ในเอเจนต์ของคุณแล้วให้มันทำงานแทนก็ได้
-
-```text
-Install 100x and link it for the app you run in. Follow "Install a pinned release" in
-https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md
-Stop if the checksum does not match
-```
-
-จากนั้นเปิดโปรเจกต์ของคุณในเอเจนต์ แล้วรันขั้นตอนตั้งค่าหนึ่งครั้ง
-
-```text
-/100x-setup
-```
-
-จากนั้นมอบหมายงานให้มัน
-
-```text
-/100x ให้ฉันเปรียบเทียบหุ้นตัวใดก็ได้กับ S&P 500 ในแอปวิจัยตลาดหุ้นของฉัน
-```
-
-หรือปล่อยให้มันลงมือทำก็ได้
-
-```text
-/100x-cook a booking app for my barbershop
-```
-
-Codex ใช้ `$100x-setup` และ `$100x` Pi ใช้ `/skill:100x-setup` และ `/skill:100x` OpenCode ใช้ `@100x-setup` และ `@100x` [ค้นหาเอเจนต์ของคุณ](../harnesses.md)
-
-**แอปเต็มรูปแบบใช้เวลาหลายชั่วโมง** ถ้าอยากดูคร่าวๆ ในราว 15 นาที ให้ใช้ `/100x-mockup` ซึ่งจะข้ามการรีวิวอิสระ [ค่าใช้จ่าย](#ค่าใช้จ่าย) · [สิ่งที่มันแตะต้อง](#สิ่งที่มันแตะต้อง)
+<!-- benchmark: keep hidden until the owner approves the records -->
 
 <div align="center">
-
-<p align="center">
-  <a href="#กำลังมองหาผู้สนับสนุน"><img src="../img/banners/th/sponsors.png" width="760" alt="ผู้สนับสนุน: กำลังมองหาผู้สนับสนุน แบนเนอร์บริษัทของคุณบนสกิลทั้งหมดของฉัน คลิกเพื่อดูรายละเอียด"></a>
-</p>
 
 <sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">中文</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ko.md">한국어</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.bn.md">বাংলা</a> · <a href="README.it.md">Italiano</a> · <a href="README.pl.md">Polski</a> · <b>ไทย</b> · <a href="README.uk.md">Українська</a> · <a href="README.nl.md">Nederlands</a></sub>
 
@@ -172,13 +142,9 @@ Codex ใช้ `$100x-setup` และ `$100x` Pi ใช้ `/skill:100x-setup`
 
 ## สิ่งที่คุณจะได้
 
-คุณจะกลับมาพบหน้าหนึ่งที่เปิดดูได้ ไม่ใช่ข้อความแชทท่วมหน้าจอ เปิด `.100x/REPORT.html` ลองใช้สิ่งที่ถูกสร้าง ดูภาพหน้าจอ ดูว่าการตรวจสอบใดรันไปบ้าง และอ่านสิ่งที่ผู้ตรวจสอบทักท้วง รายงานด้านล่างใช้โปรเจกต์ตัวอย่าง
+สำหรับแอป ให้เปิด `.100x/REPORT.html` เพื่อดูขั้นตอนเริ่มใช้งาน ภาพหน้าจอ รายการตรวจสอบ และผลรีวิว [ดูหน้ารายงานตัวอย่าง](../readme/pictures/morning-gallery.jpg)
 
-<p align="center">
-  <img src="../readme/pictures/morning-gallery.jpg" width="840" alt="แกลเลอรีรายงานตัวอย่าง แสดงตัวอย่างโปรเจกต์สามโปรเจกต์ ผลตัดสิน และวิธีลองใช้แต่ละโปรเจกต์">
-</p>
-
-ระหว่างที่คุณไม่อยู่ เอเจนต์จะ[บันทึกการตัดสินใจของตัวเอง](../pipeline.md) และเก็บรายการตรวจสอบไว้ใน `verify/ledger.tsv` การตรวจสอบแต่ละรายการต้องล้มเหลวกับบั๊กที่จงใจใส่ไว้ก่อนจึงจะนับผล ถ้าคุณเปลี่ยนโค้ดที่มันครอบคลุม รายการนั้นก็จะเก่าตกรุ่นไป
+เอเจนต์[บันทึกการตัดสินใจ](../pipeline.md) ส่วน `verify/ledger.tsv` เป็นรายการตรวจสอบและหลักฐาน การตรวจแต่ละรายการต้องจับบั๊กที่จงใจใส่ไว้ได้ ถ้าโค้ดเปลี่ยนหลังจากตรวจแล้ว ให้ตรวจซ้ำก่อนนำผลไปใช้
 
 <details>
 <summary>การตรวจสอบเชิงรูปนัยครอบคลุมอะไรบ้าง<br>&nbsp;</summary>
@@ -191,9 +157,15 @@ Codex ใช้ `$100x-setup` และ `$100x` Pi ใช้ `/skill:100x-setup`
 
 </details>
 
+ฉันใช้ 100x ช่วยสร้าง [DollarFlow](https://dollarflow.com/) [หน้าแรก](../readme/pictures/dollarflow-home.webp) · [กราฟมูลค่าประเมิน](../readme/pictures/dollarflow-valuation.webp) · [โปรเจกต์อื่น ๆ](../built-with.md)
+
 ## ทำไมเอเจนต์ถึงหยุดอยู่ที่ "เกือบใช้ได้"
 
-ลองนึกถึงกราฟหุ้นจากหัวข้อเริ่มต้นอย่างรวดเร็ว นี่คือตัวอย่างที่ทำเสร็จแล้วสำหรับแอปสมมติ
+ลองใช้คำขอนี้กับแอปวิเคราะห์หุ้น ตัวอย่างด้านล่างเป็นเรื่องสมมติ
+
+```text
+/100x ให้ฉันเปรียบเทียบหุ้นตัวใดก็ได้กับ S&P 500 ในแอปวิจัยตลาดหุ้นของฉัน
+```
 
 ### 1. ไม่มีใครเขียนไว้ว่า "ใช้ได้" หมายถึงอะไรกันแน่
 
@@ -239,79 +211,56 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 
 ## ค่าใช้จ่าย
 
-`/100x-cook` คือโหมดใหญ่ ใช้เวลาหลายชั่วโมงและกินโควตาในแผนของคุณไปพอสมควร เพราะมันขัดเกลางานหลายรอบและเชิญผู้ตัดสินคนใหม่มาทุกรอบ มันจะจบเมื่อผู้ตัดสินตอบว่าใช่ หลังการรีวิวสามครั้งติดต่อกันที่ไม่พบอะไรดีขึ้น หรือเมื่อครบ 15 รอบ คุณกำหนดขีดจำกัดได้ด้วย เช่น `by 6am`
+งานนี้ใช้โควตาตามแพ็กเกจเอเจนต์ของคุณ ยิ่งเพิ่มรอบรีวิวก็ยิ่งใช้โควตามากขึ้น จำกัดเวลาที่ Cook ใช้ได้ด้วยเส้นตาย เช่น `by 6am`
 
-การรันแอปแบบปกติเบากว่า: ขัดเกลารอบเดียว และให้โมเดลตัวที่สองมาดูหนึ่งถึงสองครั้ง ฟีเจอร์ได้ดูหนึ่งครั้ง ส่วนการแก้บั๊กข้ามการรีวิวไปเลย
+ตามค่าเริ่มต้น การสร้างแอปแบบปกติจะมีรอบปรับหน้าตาและประสบการณ์ใช้งาน 1 รอบและรีวิวสูงสุด 2 รอบ การเพิ่มฟีเจอร์มีรีวิว 1 รอบ ส่วนการแก้บั๊กใช้การตรวจซ้ำด้วยขั้นตอนเดิม
 
-ถ้าใช้แผนที่เล็กกว่า `100x config preset lite --global` จะช่วยให้การรันยาวๆ เบาเบาเช่นกัน [แผนและการตั้งค่า](../plans-and-setup.md)
+ใช้ `100x config preset lite --global` เพื่อให้รอบปกติเบาลง โหมด Grind ยังเพิ่มรอบได้ [แพ็กเกจและการตั้งค่า](../plans-and-setup.md)
 
 ## สิ่งที่มันแตะต้อง
 
 100x รันคำสั่งของโปรเจกต์ด้วยสิทธิ์ของคุณเอง อ่าน `verify/ledger.tsv` ก่อนรันการตรวจสอบในที่เก็บของคนอื่น งานจะอยู่ที่ `.100x/` และ `verify/` ตัวติดตั้งยังสร้างไฟล์และลิงก์ไว้ใต้โฮมไดเรกทอรีของคุณด้วย
 
-เอเจนต์และผู้ตรวจสอบของคุณจะส่งงานไปยังผู้ให้บริการโมเดลของพวกเขา 100x ไม่มีการวิเคราะห์หรือเซิร์ฟเวอร์ของตัวเอง โปรเจกต์ที่ตั้งค่าไว้สามารถดีพลอยพรีวิวอัตโนมัติได้เมื่อคุณลงชื่อเข้าใช้ ส่วนโปรดักชันต้องมีคำขอที่ชัดเจนจากคุณ [ไฟล์ สิทธิ์ และการดาวน์โหลด](../../SECURITY.md#what-the-tool-does-on-your-machine)
+เมื่อใช้สกิลแบบแยก เอเจนต์และผู้ตรวจสอบของคุณจะส่งงานไปยังผู้ให้บริการโมเดลของพวกเขา 100x ไม่มีการวิเคราะห์หรือเซิร์ฟเวอร์ของตัวเอง สกิลแบบแยกสามารถดีพลอยพรีวิวอัตโนมัติได้เมื่อคุณลงชื่อเข้าใช้ ปลั๊กอิน Claude ให้คุณเป็นผู้ส่งพรีวิวและโปรดักชันเอง ส่วนโปรดักชันต้องมีคำขอที่ชัดเจนจากคุณ [ไฟล์ สิทธิ์ และการดาวน์โหลด](../../SECURITY.md#what-the-tool-does-on-your-machine)
 
 ## ติดตั้ง
 
-คุณต้องมีเอเจนต์ที่โหลดสกิลรูปแบบ `SKILL.md` ได้ เช่น Claude Code, Cursor, Codex, Pi, OpenCode หรือ Grok และ Node.js เวอร์ชัน 22 ขึ้นไป
+ต้องมี Node 22+, Git และเอเจนต์ที่โหลดไฟล์ `SKILL.md` ได้ [ตรวจสอบรุ่นที่กำหนดไว้และค่า SHA-256](../install.md#install-a-pinned-release) ให้หยุดทันทีหากมีข้อผิดพลาด
 
-**1. ติดตั้งเครื่องมือและสกิล**
+ใช้ `100x install` กับแอปที่ใช้โฟลเดอร์ร่วมกัน หรือใช้ `100x install --also claude` กับ Claude Code ตรวจไฟล์ด้วย `100x doctor` แล้วเปิดเซสชันใหม่เพื่อยืนยันว่าเอเจนต์พบสกิล
 
-ค้นหาแอปของคุณใน [docs/harnesses.md](../harnesses.md) ถ้ามันอ่าน `~/.agents/skills` การใช้ `100x install` ก็เพียงพอ ถ้ามันมีโฟลเดอร์ของตัวเอง `100x install --also <id>` จะลิงก์โฟลเดอร์นั้นด้วย
+[ปลั๊กอิน Claude](../../plugins/100x/README.md) มีชื่อว่า `100x-engineer` ให้ใช้ `/100x-engineer:100x-setup` ติดตั้ง CLI แยกต่างหาก ปลั๊กอินใช้ `100x claude` และบันทึกการตั้งค่าเฉพาะใน `.100x/claude-config.json` ของโปรเจกต์นี้ โดยไม่สร้างลิงก์สกิลร่วมและใช้ Claude เท่านั้นในการตรวจสอบที่ร้องขอ ทั้ง[วิธีติดตั้งเฉพาะสกิล](../install.md#with-skillssh) และปลั๊กอินยังต้องใช้เครื่องมือบรรทัดคำสั่ง
 
-เครื่องมือมาจากรีลีสที่ปักหมุดไว้ที่เวอร์ชันเดียวและ SHA-256 เดียว คำสั่งที่ดาวน์โหลด ตรวจสอบเช็กซัม และติดตั้งหลังจากนั้นอยู่ใน [ติดตั้งรีลีสที่ปักหมุดเวอร์ชัน](../install.md#install-a-pinned-release) สำหรับ macOS, Linux และ Windows รันคำสั่งเหล่านั้น คำสั่งสุดท้าย `100x install` จะลิงก์สกิลไปที่ `~/.agents/skills` ซึ่งมีแอป 23 แอปอ่าน OpenCode อ่านโฟลเดอร์นั้นอยู่แล้ว ดังนั้น `100x install --also opencode` จึงเพียงเพิ่มโฟลเดอร์ของตัวเองเข้าไปด้วย
-
-หน้านี้ไม่มีคำสั่งติดตั้งของตัวเอง มันเป็นส่วนหนึ่งของไฟล์รีลีส จึงไม่สามารถมีเช็กซัมของไฟล์นั้นได้ และถ้ามีคำสั่งติดตั้งมาวางไว้ที่นี่ คำสั่งนั้นจะรันโดยไม่ผ่านการตรวจสอบ
-
-ถ้าจะรับสกิลผ่าน skills.sh ให้ติดตั้งเครื่องมือด้วยคำสั่งเหล่านั้นก่อน แล้วรัน:
-
-```bash
-npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
-100x install
-```
-
-เครื่องมือ `skills` คัดลอกเฉพาะสกิล ดังนั้นเครื่องมือ `100x` ยังมาจากรีลีสเหมือนเดิม จากนั้น `100x install` จะเห็นสำเนาเหล่านี้และปล่อยไว้ตามเดิม อัปเดตด้วย `npx skills update -g`
-
-**2. ตั้งค่าในเอเจนต์ของคุณ**
-
-```text
-/100x-setup
-```
-
-มันจะถามว่าคุณใช้แผนไหน (Claude Pro, Max หรือ Ultra หรือ OpenAI Go, Plus หรือ Pro) แล้วเลือกว่าโมเดลไหนสร้างและโมเดลไหนตัดสิน ถ้าเป็นแผนเล็ก บอกไปเลย มันจะเปิดพรีเซ็ต lite ให้ ดูเพิ่มเติม: [docs/plans-and-setup.md](../plans-and-setup.md)
-
-**3. มอบหมายงานให้มัน**
-
-```text
-/100x ให้ฉันเปรียบเทียบหุ้นตัวใดก็ได้กับ S&P 500 ในแอปวิจัยตลาดหุ้นของฉัน
-```
+ส่งคำสั่งตั้งค่าเพียงอย่างเดียว เลือกว่าโมเดลใดจะสร้างและโมเดลใดจะรีวิว ตรวจว่าตัวเลือกทั้ง 5 ข้อและขอบเขตตรงกับที่คุณขอ [การตั้งค่าและแพ็กเกจ](../plans-and-setup.md)
 
 Claude Code, Cursor, Grok, Gemini CLI และ GitHub Copilot เริ่มสกิลด้วย `/` Codex ใช้ `$` เช่น `$100x-setup` และ `$100x` Pi ใช้ `/skill:` เช่น `/skill:100x-setup` และ `/skill:100x` ส่วน OpenCode เรียกด้วย `@` เช่น `@100x` รูปแบบการเรียกของทุกแอปและหน้าที่ยืนยันเรื่องนี้อยู่ใน [docs/harnesses.md](../harnesses.md) ใช้ `/100x-cook` เมื่อต้องการผลิตภัณฑ์ทั้งชิ้น ใช้ `/100x-overnight` เมื่อคุณจะออกไปพักผ่อนตอนกลางคืน หรือใช้ `/100x-mockup` เพื่อดูคร่าวๆ ก่อน บน Pi ใช้ `/skill:100x-overnight` และ `/skill:100x-mockup`
 
 <details>
-<summary>ติดตั้งจากโคลนและตรวจสอบผลลัพธ์<br>&nbsp;</summary>
+<summary>ติดตั้งจากสำเนา Git ที่เชื่อถือได้<br>&nbsp;</summary>
 
 ```bash
-./scripts/install.sh --dry-run   # preview
-./scripts/install.sh
+./scripts/install.sh --also claude --dry-run
+./scripts/install.sh --also claude
 ```
 
-100x มีสองส่วน: สกิลที่เอเจนต์ของคุณอ่าน และเครื่องมือบรรทัดคำสั่ง `100x` เครื่องมือนี้ทำสิ่งที่โมเดลทำเองได้ไม่น่าเชื่อถือ มันจับเวลา ถ่ายภาพหน้าจอ รันผู้ตัดสิน ตรวจสอบหลักฐาน และเขียนรายงาน ภาพหน้าจอใช้ Playwright ถ้ายังไม่มี `100x browsers` จะติดตั้งให้
+ตรวจเส้นทางไฟล์และรันคำสั่งที่สองเมื่อคำสั่งพรีวิวทำงานสำเร็จเท่านั้น ถ้าต้องการจับภาพหน้าจอ `100x browsers` จะติดตั้ง Playwright
 
-ตัวติดตั้งสร้างเพียงทางลัด (symlink) ไฟล์เล็กๆ ไม่กี่ไฟล์ และโฟลเดอร์ของไฟล์เหล่านั้น มันไม่เคยเขียนทับไฟล์จริง `100x doctor` ตรวจสอบผลลัพธ์ และ `./scripts/install.sh --uninstall` จะลบออก ทุกไฟล์ที่มันแตะ: [docs/cli.md](../cli.md)
+`100x install --uninstall` ลบลิงก์ที่บันทึกไว้ ดูว่า[มีอะไรเหลืออยู่บ้าง](../install.md#resolve-an-install-conflict)
 
 </details>
 
 <!-- harnesses:start -->
 ## ใช้ได้กับเอเจนต์ของคุณ
 
-100x เป็นสกิล `SKILL.md` ธรรมดา จึงรันได้ทุกที่ที่รันสกิลได้ ตัวติดตั้งรู้จักแอป 72 แอป ตั้งแต่ Claude Code, Cursor, Codex และ Grok ไปจนถึง Devin Desktop, Gemini CLI, GitHub Copilot และ Qwen Code ตารางเดียวใน `lib/apps.mjs` เก็บโฟลเดอร์และรูปแบบการเรียกของแต่ละแอป
+100x รองรับเป้าหมายการติดตั้งระดับผู้ใช้ 72 รายการ และแบบเฉพาะโปรเจกต์ 2 รายการ
 
-- **23 แอปอ่าน `~/.agents/skills`** โฟลเดอร์ร่วม: Codex, Cursor, Grok, OpenCode, Pi, Gemini CLI และอื่นๆ `100x install` เขียนครั้งเดียวแล้วทุกแอปก็เจอสกิล
-- **แอปอื่นๆ มีโฟลเดอร์ของตัวเอง** `100x install --also <id>` ลิงก์โฟลเดอร์หนึ่ง ส่วน `100x install --also all` ลิงก์ทุกแอปที่มีโฟลเดอร์อยู่ในเครื่องนี้
-- **เอเจนต์บนคลาวด์หรือในแซนด์บ็อกซ์** จะได้สำเนาไว้ในที่เก็บด้วย `100x install --project` ใน `<dir>/.agents/skills` แอปที่เปิดจากเช็กเอาต์และอ่านโฟลเดอร์ของตัวเองที่นั่นให้ใช้ `--project --project-apps <id>`
+- **23 เป้าหมายใช้โฟลเดอร์ร่วมกัน** · `100x install` สร้างลิงก์ใน `~/.agents/skills` ให้แอปอย่าง Codex, Cursor, Grok, OpenCode, Pi และ Gemini CLI
+- **49 เป้าหมายต้องใช้ลิงก์เฉพาะแอป** · ใช้ `100x install --also claude` สำหรับ Claude Code หรือ `100x install --also <id>` สำหรับเป้าหมายอื่น ส่วน `100x install --also all` ใช้โฟลเดอร์แอปที่มีอยู่และอาจสร้างลิงก์ให้หลายแอป
+- **โฟลเดอร์ที่กำหนดเองและโปรเจกต์** · ใช้ `100x install --also-dir <folder>` สำหรับเส้นทางที่กำหนดเอง หรือ `100x install --project` เพื่อติดตั้งลงในสำเนาของรีโพซิทอรี เพิ่ม `--project-apps <id>` เพื่อใช้โฟลเดอร์เฉพาะแอปในสำเนานั้น
+- **OpenCode** · ถ้าต้องการลิงก์โฟลเดอร์สกิลเฉพาะของ OpenCode ให้ใช้ `100x install --also opencode` เรียกสกิลด้วย `@100x`
+- **DeepSeek Harness** · ติดตั้ง[ชุด DSH](../dsh.md)
 
-ทุกแถว โฟลเดอร์ รูปแบบการเรียก และที่มาของข้อมูล: [docs/harnesses.md](../harnesses.md) การทดสอบจะเทียบหน้านั้นกับตาราง แอปจึงถูกเพิ่มเข้าโค้ดโดยที่หน้าไม่ขยับไม่ได้
+[ดูโฟลเดอร์สกิลและวิธีเรียกใช้ของเอเจนต์คุณ](../harnesses.md)
 <!-- harnesses:end -->
 
 ## โหมด
@@ -320,20 +269,28 @@ Claude Code, Cursor, Grok, Gemini CLI และ GitHub Copilot เริ่ม�
 
 | พิมพ์สิ่งนี้ | ใช้สำหรับ | สิ่งที่มันทำ |
 |---|---|---|
-| `/100x` | สร้าง | การแก้บั๊ก ฟีเจอร์ หรือแอป มันประเมินขนาดของงานและแสดงหลักฐานตอนท้าย |
-| `/100x-cook` | สร้าง | ใส่ประโยคเดียว ออกมาเป็นผลิตภัณฑ์ที่เสร็จสมบูรณ์ สร้างสิ่งที่ผลิตภัณฑ์ต้องมีและแก้เรื่อยๆ จนผู้ตัดสินคนใหม่บอกว่าพร้อมปล่อย |
-| `/100x-mockup` | สร้าง | ให้ดูคร่าวๆ อย่างรวดเร็วในราว 15 นาที เฉพาะช่วงเวลาสำคัญใช้งานได้ ไม่มีการรีวิว และมันบอกไว้เช่นนั้น (UNREVIEWED) |
-| `/100x-overnight` | สร้าง | สำหรับเมื่อคุณจะไม่อยู่ รันไอเดียเดียวหรือหลายไอเดียตามเวลาที่กำหนด และคอยกระตุ้นเอเจนต์ถ้ามันค้าง |
-| `/100x-wrapup` | สร้าง | สำหรับงานมีเดดไลน์ ทำให้เส้นทางหลักใช้งานได้ และซ่อนส่วนที่เหลือ |
-| `/100x-solo` | สร้าง | รันทั้งหมดในแชทเดียว โดยไม่มีซับเอเจนต์ ไม่มีผู้ช่วย และไม่มีโมเดลตัวที่สอง มันตัดสินงานของตัวเองเป็นลายลักษณ์อักษรจากอีกมุมหนึ่ง และรายงานระบุว่าไม่มีใครอื่นตรวจ |
-| `/100x-judge` | รีวิว | รีวิวสิ่งที่สร้างไว้แล้ว ไม่สร้างอะไรใหม่ |
-| `/100x-grind` | รีวิว | รีวิว แก้ แล้วรีวิวซ้ำจนผู้ตัดสินบอกว่าพร้อมปล่อย หยุดถ้าการรีวิวสามครั้งติดกันไม่พบอะไรที่ดีขึ้น ครบ 15 รอบ หรือเมื่อหมดเวลา |
-| `/100x-status` | การรัน | การรันไปถึงไหนแล้ว ภายในไม่เกินหกบรรทัด |
-| `/100x-continue` | การรัน | รันต่อจากการรันที่หยุดไป เช่น หยุดเพราะถึงขีดจำกัดการใช้งาน |
-| `/100x-report` | การรัน | แสดงทุกอย่างที่ทำเสร็จ เรียงจากดีที่สุดก่อน ไม่สร้างอะไร |
-| `/100x-adhd` | วางแผน | คุยไปมาสั้นๆ ทีละคำถาม เพื่อเปลี่ยนไอเดียลางๆ ให้เป็นแผน ไม่มีอะไรถูกสร้างจนกว่าคุณจะบอกให้ลงมือ |
-| `/100x-setup` | ตั้งค่า | ถามคำถามเดียวเกี่ยวกับแผนของคุณ แล้วกำหนดว่าโมเดลไหนรับหน้าที่อะไร |
-| `/100x-bakeoff` | ทดสอบ 100x | ทดสอบตัว 100x เอง: เอเจนต์ตัวเดียวกันสร้างไอเดียเดียวกันทั้งแบบมีและไม่มี แล้วผู้ตัดสินแบบไม่รู้ตัวเปรียบเทียบผล ไม่สร้างอะไร |
+| `/100x` | สร้าง | แก้บั๊ก เพิ่มฟีเจอร์ หรือสร้างแอป โดยประเมินขนาดงานและแสดงหลักฐานตอนท้าย |
+| `/100x-cook` | สร้าง | วางแผนและสร้างผลิตภัณฑ์ ทดสอบจากสำเนาใหม่ แล้วแก้สิ่งที่พบในการรีวิวภายในข้อจำกัดที่กำหนด |
+| `/100x-mockup` | สร้าง | ตั้งเป้าให้เห็นหน้าตาเบื้องต้นใน 15 นาที ทำให้ส่วนสำคัญใช้งานได้ และข้ามขั้นตอนรีวิวตามที่ออกแบบไว้ |
+
+<details>
+<summary>แสดงอีก 11 โหมด<br>&nbsp;</summary>
+
+| พิมพ์สิ่งนี้ | ใช้สำหรับ | สิ่งที่มันทำ |
+|---|---|---|
+| `/100x-overnight` | สร้าง | สำหรับเมื่อคุณจะไม่อยู่ ทำงานตามไอเดียเดียวหรือหลายไอเดียในเวลาที่กำหนด และกระตุ้นเอเจนต์เมื่อหยุดค้าง |
+| `/100x-wrapup` | สร้าง | สำหรับงานใกล้ถึงเส้นตาย ทำให้ขั้นตอนหลักใช้งานได้และซ่อนส่วนที่เหลือ |
+| `/100x-solo` | สร้าง | ทำงานทั้งหมดในแชทเดียวโดยไม่มีซับเอเจนต์ ผู้ช่วย หรือโมเดลที่สอง ประเมินงานตัวเองเป็นลายลักษณ์อักษรจากอีกมุมมอง และระบุในรายงานว่าไม่มีผู้ตรวจคนอื่น |
+| `/100x-judge` | รีวิว | รีวิวสิ่งที่สร้างไว้แล้วโดยไม่สร้างงานใหม่ |
+| `/100x-grind` | รีวิว | รีวิว แก้ แล้วรีวิวซ้ำจนผู้ประเมินเห็นว่าพร้อมปล่อย หยุดเมื่อทดสอบความพร้อมก่อนปล่อย 3 ครั้งติดกันโดยไม่พบว่าดีขึ้น เมื่อครบ 15 รอบ หรือเมื่อหมดเวลา |
+| `/100x-status` | การรัน | บอกว่าการรันไปถึงไหนแล้วภายใน 6 บรรทัด |
+| `/100x-continue` | การรัน | รันต่อจากจุดที่หยุดไป เช่น เมื่อถึงขีดจำกัดการใช้งาน |
+| `/100x-report` | การรัน | แสดงทุกอย่างที่ทำเสร็จโดยเรียงรายการที่ดีที่สุดไว้ก่อน และไม่สร้างงานเพิ่ม |
+| `/100x-adhd` | วางแผน | คุยสั้น ๆ ทีละคำถามเพื่อเปลี่ยนไอเดียคร่าว ๆ ให้เป็นแผน เริ่มสร้างเมื่อคุณสั่งให้ลงมือ |
+| `/100x-setup` | ตั้งค่า | ถามคำถามเดียวเกี่ยวกับแพ็กเกจของคุณ แล้วกำหนดว่าโมเดลไหนรับหน้าที่อะไร |
+| `/100x-bakeoff` | ทดสอบ 100x | ให้เอเจนต์ตัวเดียวกันสร้างตามชุดไอเดียเดียวกันทั้งแบบใช้และไม่ใช้ 100x แล้วให้ผู้ประเมินที่ไม่รู้ว่าผลงานมาจากแบบไหนเปรียบเทียบผล โหมดนี้ไม่สร้างงานเอง |
+
+</details>
 
 ### วลีเกี่ยวกับตัวเลข
 
@@ -341,10 +298,10 @@ Claude Code, Cursor, Grok, Gemini CLI และ GitHub Copilot เริ่ม�
 
 | คุณเขียน | เกิดอะไรขึ้น |
 |---|---|
-| `3 versions` | สร้างไอเดียนั้น 3 เวอร์ชัน แล้วทำเวอร์ชันที่ดีที่สุดให้เสร็จ ใช้ตัวเลขใดก็ได้ |
-| `for 10 hours`, `for 2 days`, `until 6am` | ใช้เวลาจนหมดนั้น การรันจะไม่จบก่อนกำหนด |
+| `3 versions` | สร้างไอเดียนั้น 3 เวอร์ชัน แล้วทำเวอร์ชันที่ดีที่สุดให้เสร็จ เลือกได้ตั้งแต่ 1 ถึง 12 เวอร์ชัน |
+| `for 10 hours`, `for 2 days`, `until 6am` | ใช้เวลาที่กำหนดทั้งหมด การรันจะไม่จบก่อนกำหนด |
 | `5 rounds of judging` | รันรอบรีวิวตามจำนวนนั้น |
-| `max 5 subagents` | ซับเอเจนต์พร้อมกันสูงสุด 5 ตัว ค่าเริ่มต้นคือ 1 |
+| `max 5 subagents` | ใช้ซับเอเจนต์พร้อมกันได้สูงสุด 5 ตัว ค่าเริ่มต้นคือผู้ช่วย 1 ตัว |
 
 ```text
 /100x-overnight 3 versions of a farming game, for 8 hours, max 3 subagents
@@ -352,7 +309,7 @@ Claude Code, Cursor, Grok, Gemini CLI และ GitHub Copilot เริ่ม�
 
 ทุกการรันจะเริ่มด้วยการแสดงรายการวลีที่มันเข้าใจ เพื่อให้คุณเห็นได้ถ้ามันอ่านผิด
 
-ให้เวลามัน แล้วมันจะทำงานเป็นรอบๆ จนหมดเวลา แต่ละรอบจะมองโปรเจกต์ในมุมใหม่ เก็บการเปลี่ยนแปลงไว้ถ้าช่วยได้ และย้อนกลับถ้าไม่ช่วย โมเดลตัวที่สองตัวใหม่จะตรวจทุกรอบ
+ให้เวลามัน แล้วมันจะทำงานเป็นรอบๆ จนหมดเวลา แต่ละรอบจะมองโปรเจกต์ในมุมใหม่ เก็บการเปลี่ยนแปลงไว้ถ้าช่วยได้ และย้อนกลับถ้าไม่ช่วย
 
 ## ข้อผิดพลาดที่การทดสอบพลาดไป
 
@@ -377,7 +334,9 @@ node skills/100x/assets/property-checker.mjs
 
 ## คำถามที่พบบ่อย
 
-**เอเจนต์ของฉันรันได้หลายชั่วโมงอยู่แล้ว ทำไมต้องใช้สิ่งนี้?** การรันนานขึ้นแค่ทำให้โมเดลยุ่งอยู่ มันไม่ได้บอกว่าเสร็จแล้วหมายถึงอะไร และโมเดลยังคงตรวจงานของตัวเอง `/100x-cook` เพิ่มทั้งสองอย่าง: รายการสิ่งที่ผลิตภัณฑ์ต้องมี และผู้ตัดสินแยกต่างหากที่ต้องตอบว่าใช่
+**ใช้ 100x กับแอปที่เริ่มด้วย vibe coding ได้ไหม?** ได้ [เลือกว่าจะมอบงานให้มากแค่ไหน](../finish-an-app.md) ใช้ `/100x` สำหรับบั๊กหรือฟีเจอร์หนึ่งอย่าง Cook ยังช่วยตัดสินใจได้ว่าผลิตภัณฑ์ต้องมีอะไรอีก
+
+**เอเจนต์ของฉันรันได้หลายชั่วโมงอยู่แล้ว ทำไมต้องใช้โหมดนี้?** `/100x-cook` ระบุว่าต้องสร้างอะไรและจะตรวจอย่างไร การรีวิวแยกอีกครั้งอาจช่วยเจอข้อผิดพลาดที่เอเจนต์ผู้สร้างมองข้าม
 
 **ถ้าการรันหยุดกลางคันจะทำอย่างไร?** ใช้ `/100x-continue` ในโฟลเดอร์เดิมหลังจากขีดจำกัดการใช้งานของคุณรีเซ็ตแล้ว ความคืบหน้าของคุณอยู่ใน `.100x/STATE.md`
 
@@ -394,7 +353,7 @@ node skills/100x/assets/property-checker.mjs
 | [การติดตั้งแบบละเอียด](../install.md) | ทุกตัวเลือกการติดตั้ง และทุกไฟล์ที่ตัวติดตั้งแตะ |
 | [แอปที่รองรับ](../harnesses.md) | ทุกแอปที่โหลด `SKILL.md` โฟลเดอร์สกิลของมัน และวิธีเรียกสกิล |
 | [การใช้ 100x](../using.md) | คืนที่คุณไม่อยู่ หน้ารายงาน และสกิลผู้ช่วย |
-| [การตรวจสอบเชิงรูปนัย](../verification.md) | คุณสมบัติทั้งหก สมุดบัญชี ความหมายของคำว่าตรวจสอบแล้ว และวิธีที่บล็อกประกอบกันเป็นระบบ |
+| [การตรวจสอบเชิงรูปนัย](../verification.md) | คุณสมบัติทั้งหก รายการตรวจสอบและหลักฐาน ความหมายของการผ่านการตรวจสอบ และวิธีประกอบแต่ละส่วนเป็นระบบ |
 | [ไปป์ไลน์และข้อความสุดท้าย](../pipeline.md) | ทุกขั้นตอนแบบละเอียด และสิ่งที่ `100x finish` ตรวจสอบ |
 | [การตั้งค่าและแผน](../plans-and-setup.md) | การตั้งค่า Claude Code ที่แนะนำ พรีเซ็ต lite และการตั้งค่าสำหรับแต่ละแผน |
 | [การตั้งค่า](../settings.md) | ทุกคีย์การตั้งค่า |
@@ -412,12 +371,12 @@ node skills/100x/assets/property-checker.mjs
 
 100x เป็นโอเพนซอร์สฟรีและสร้างโดยคนคนเดียว การรันมันไม่ฟรี และฉันกำลังมองหาผู้สนับสนุนเพื่อช่วยออกค่าใช้จ่าย
 
-ค่าใช้จ่ายเหล่านี้มาจากการรักษาความตรงไปตรงมาของสกิล:
+เงินสนับสนุนใช้ทำอะไรบ้าง
 
-- **การอนุมาน** ทุกรอบของผู้ตัดสินจะเรียกโมเดลแนวหน้าตัวที่สอง และการ bake-off ทุกครั้ง ซึ่งเป็นการทดสอบแบบไม่รู้ตัวของสกิลเทียบกับเอเจนต์เดียวกันที่ไม่มีสกิล ก็เช่นกัน
-- **การทดสอบ** ทุก pull request รันบน macOS, Linux และ Windows และบน Node สองเวอร์ชัน โดยตัวแยกวิเคราะห์ถูกทำ fuzz test ทุกสัปดาห์
-- **CI/CD.** ไปป์ไลน์ที่สแกน สร้าง และเผยแพร่รีลีส เพื่อให้ติดตามรีลีสกลับไปยังคอมมิตที่มัน berasal ได้
-- **ส่วนที่เหลือ** ทุกอย่างอื่นที่ต้องใช้เพื่อตามให้ทันโมเดลใหม่และแอปเอเจนต์ใหม่แต่ละตัว
+- **การประมวลผลของโมเดล** · การเรียกใช้โมเดลระหว่างรีวิวและการทดสอบแบบควบคุม
+- **การทดสอบ** · งานบิลด์ 5 งานบน Node 2 เวอร์ชัน และการตรวจตัวแยกวิเคราะห์เป็นประจำ
+- **CI/CD** · การสแกนความปลอดภัย การบิลด์รีลีส และการตรวจย้อนไฟล์แพ็กเกจแต่ละไฟล์ไปยังแหล่งที่มา
+- **การดูแลรักษา** · ดูแลสกิลให้ทันการเปลี่ยนแปลงของโมเดลและแอปเอเจนต์
 
 ### สิ่งที่ผู้สนับสนุนได้รับ
 
@@ -431,8 +390,10 @@ node skills/100x/assets/property-checker.mjs
 
 ## เครดิต
 
+*100x พัฒนาต่อจาก [pstack](https://github.com/cursor/plugins/tree/main/pstack) ของ Lauren Tan*
+
 ฉันเคยเป็นวิศวกรที่ Cursor [สิ่งที่เปลี่ยนแปลงจาก pstack](../../NOTICE.md) · [ต้นทาง](../upstream.md) · [ใบอนุญาต MIT](../../LICENSE)
 
 <p align="center">
-  <img src="../img/readme/th/star.svg" width="400" alt="ติดดาวที่เก็บนี้ไว้เพื่อหาพบอีกครั้ง">
+  <img src="../img/readme/th/star.svg" width="400" alt="ติดดาวไว้ จะได้หาเจออีก">
 </p>

@@ -124,7 +124,10 @@ test('the skills of this repo carry the stamp, fit the spec, and say what they n
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const slug = /github\.com\/([^/]+\/[^/.]+)/.exec(pkg.repository.url)[1];
   const readme = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
-  assert.ok(readme.includes(`npx skills add ${slug}`), 'the README install line names the repository package.json names');
+  assert.ok(readme.includes('(docs/install.md#with-skillssh)'), 'the README links the separate skills-only instructions');
+  const install = fs.readFileSync(path.join(ROOT, 'docs', 'install.md'), 'utf8');
+  assert.match(install, /^### With skills\.sh$/m);
+  assert.ok(install.includes(`npx skills add ${slug}`), 'the linked instructions name the repository package.json names');
   assert.ok(readme.includes(`href="https://github.com/${slug}"`) && readme.includes(`src="https://deadinternet.com/badges/${slug.split('/')[1]}/stars.svg?row=sm"`), 'the stars badge names it too');
 });
 

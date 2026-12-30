@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { ANCHOR, AUDITS, BADGES, BADGES_RAW, COPIES, OPENSSF_PROJECT, REPORT_PAGES, REPORTS, RETIRED_BADGES, ROWS, SLUG, SONAR_KEY, STUDIO_ROWS, REPORT_LINKS, TRENDSHIFT, studioHolds, holds, rowOf, withBadges } from '../scripts/trust-badges.mjs';
+import { ANCHOR, AUDITS, BADGES, BADGES_RAW, BENCHMARK_NOTICE, COPIES, OPENSSF_PROJECT, REPORT_PAGES, REPORTS, RETIRED_BADGES, ROWS, SLUG, SONAR_KEY, STUDIO_ROWS, REPORT_LINKS, TRENDSHIFT, studioHolds, holds, rowOf, withBadges } from '../scripts/trust-badges.mjs';
 import { ROOT } from './helpers.mjs';
 
 const CI = `${ANCHOR}https://github.com/${SLUG}/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/${SLUG}/actions/workflows/ci.yml)`;
@@ -12,7 +12,7 @@ const MAIN = { alt: 'Main one', row: 'main', markdown: '[![Main one](https://exa
 const SIDE = { alt: 'Side one', row: 'security', markdown: '[![Side one](https://example.com/s.svg)](https://example.com/s)' };
 const TWO = [MAIN, SIDE];
 
-test('two buttons and two rows under the English title preserve the reports and both responsive sizes', () => {
+test('two buttons and two rows after the first actions preserve the reports and both responsive sizes', () => {
   const text = fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8');
   const reports = fs.readFileSync(path.join(ROOT, 'docs/readme/checks.md'), 'utf8');
   assert.ok(studioHolds(text, reports), 'check the studio sources, links and layout in docs/readme/readme.spec.json');
@@ -31,7 +31,22 @@ test('two buttons and two rows under the English title preserve the reports and 
   }
   for (const href of REPORT_LINKS) assert.equal(studioHolds(text, reports.replace(href, 'https://example.com')), false);
   assert.equal(studioHolds(text.replace('<br>', ''), reports), false);
+  const breaks = [...text.slice(0, text.indexOf('</div>')).matchAll(/<br>/g)];
+  assert.equal(breaks.length, 7);
+  for (const { index } of breaks) {
+    const remove = text.slice(0, index) + text.slice(index + 4);
+    assert.equal(studioHolds(remove, reports), false, 'missing break at ' + index);
+    const duplicate = text.slice(0, index) + '<br>' + text.slice(index);
+    assert.equal(studioHolds(duplicate, reports), false, 'extra break at ' + index);
+  }
   assert.equal(studioHolds(text.replace('1100px', '720px'), reports), false);
+  assert.equal(studioHolds(text.replace(`${BENCHMARK_NOTICE}\n\n`, ''), reports), false, 'missing benchmark notice');
+  assert.equal(studioHolds(text.replace(BENCHMARK_NOTICE, '**Benchmark 2 coming this week**'), reports), false, 'changed benchmark notice');
+  assert.equal(studioHolds(text.replace('#sponsors-wanted', '#quick-start'), reports), false);
+  assert.equal(studioHolds(text.replace('sponsor.lg.svg', 'sponsor.sm.svg'), reports), false);
+  assert.equal(studioHolds(text.replace('sponsor.sm.svg', 'sponsor.lg.svg'), reports), false);
+  assert.equal(studioHolds(text.replace('width="140"', 'width="260"'), reports), false);
+  assert.equal(studioHolds(text.replace('width="284"', 'width="120"'), reports), false);
   assert.equal(studioHolds(text.replace('# 100x ENGINEER SKILL', '$&\n\nOther text'), reports), false);
   assert.equal(studioHolds('<details>\n\n' + text + '\n\n</details>', reports), false);
 });
@@ -41,7 +56,10 @@ test('all localized badge links, image sources and row breaks match English', ()
   // folder below root and English at root; now they sit at docs/i18n and English at root.
   const pins = (file) => {
     const base = path.posix.dirname(file.replaceAll('\\', '/'));
-    return fs.readFileSync(path.join(ROOT, file), 'utf8').split('# 100x ENGINEER SKILL\n\n')[1].split('\n\n')[0]
+    const groups = fs.readFileSync(path.join(ROOT, file), 'utf8').split('\n\n')
+      .filter(block => block.includes('deadinternet.com/badges/100x-engineer-skill/'));
+    assert.equal(groups.length, 1, file + ' includes all the live badges in one paragraph');
+    return groups[0]
       .replace(/((?:href|src)=")([^"]+)"/g, (whole, attr, url) => {
         if (url.startsWith('#') || /^[a-z][a-z0-9+.-]*:/i.test(url)) return whole;
         return attr + path.posix.normalize(path.posix.join(base, url)) + '"';

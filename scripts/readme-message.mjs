@@ -15,6 +15,7 @@ const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 // Each file and the made-up run whose message it shows. The block is the text fence that starts with the run's title and a colon.
 export const COPIES = [
   { file: 'README.md', run: SAMPLE },
+  { file: 'docs/examples/stock-comparison-prompt.md', run: SAMPLE },
   ...fs.readdirSync(path.join(ROOT, 'docs', 'i18n')).filter((name) => name.endsWith('.md')).sort().map((name) => ({ file: path.join('docs', 'i18n', name), run: SAMPLE })),
   { file: path.join('docs', 'pipeline.md'), run: LEDGERLINE },
 ];

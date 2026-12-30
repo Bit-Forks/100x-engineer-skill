@@ -61,11 +61,17 @@ test('all 20 pages link one sponsor button to GitHub Sponsors, beside the build 
   assert.equal(COPIES.length, 20);
   for (const file of COPIES) {
     const text = fs.readFileSync(path.join(ROOT, file), 'utf8');
-    const [award, buttons] = text.split('<br>');
+    // The setup commands also have line breaks. Inspect the complete badge group.
+    const groups = text.split('\n\n').filter((block) => block.includes('/badges/100x-engineer-skill/'));
+    assert.equal(groups.length, 1, file);
+    const [group] = groups;
+    const lines = group.split('\n');
+    assert.equal(lines.shift(), '<p align="center">', file);
+    assert.equal(lines.pop(), '</p>', file);
+    const rows = lines.join('\n').split('\n<br>\n').map((row) => row.split('\n'));
+    assert.deepEqual(rows.map((row) => row.length), [1, 2, 4, 3], file);
+    const [[award], [build, sponsors]] = rows;
     assert.match(award, /trendshift\.webp/, `${file}: the award sits above the buttons`);
-    const first = buttons.trimEnd().split('\n');
-    const sponsors = first.at(-1);
-    const build = first.at(-2);
     assert.ok(build.includes('/actions/workflows/ci.yml?query=branch%3Amain"') && build.includes('/build.svg?row=sm"'));
     assert.ok(sponsors.startsWith('<a href="' + SPONSORS + '"'));
     assert.ok(sponsors.includes('/sponsor.svg?row=lg&v=2"') && sponsors.includes('/sponsor.svg?row=sm"'));

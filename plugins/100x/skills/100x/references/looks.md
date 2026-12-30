@@ -26,9 +26,9 @@ A menu of thirteen specific looks. The owner's most repeated correction is that 
 3. Derive tints and shades from the palette. A new hue is allowed only for status colors.
 4. One accent color per screen. Use it for the primary action and the signature moment.
 5. Break one rule of the world on purpose, so the result looks like this product and not like the menu.
-6. Fonts. The system stacks below load without a network. For a bolder voice, bundle an open font from `@fontsource/<name>` and keep the system stack as the fallback.
+6. Fonts. The system stacks below load without a network. Use a font already licensed and bundled with the project when it fits. Keep the system stack as a fallback.
 
-Each palette meets these contrast limits, and `test/looks.test.mjs` enforces them. Ink on the background is at least 10 to 1. Mute text is at least 4.5 to 1 on the background and the panel. The accent is at least 3 to 1 on both, which is enough for fills, icons and large text. For small accent text, darken the accent until its contrast ratio on the background is 4.5 to 1.
+Check every palette against these contrast limits. Ink on the background is at least 10 to 1. Mute text is at least 4.5 to 1 on the background and the panel. The accent is at least 3 to 1 on both, which is enough for fills, icons and large text. For small accent text, darken the accent until its contrast ratio on the background is 4.5 to 1.
 
 ## 1. Instrument panel
 

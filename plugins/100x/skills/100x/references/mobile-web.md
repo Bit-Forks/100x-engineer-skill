@@ -1,6 +1,6 @@
 # Phone-first web
 
-Read this before the first screen when the target is a phone, a touch screen or a game. `100x shots` finds these defects after the fact. This list prevents them, because retrofitting scaling costs more than starting right.
+Read this before the first screen when the target is a phone, a touch screen or a game. `100x claude shots` finds these defects after the fact. This list prevents them, because retrofitting scaling costs more than starting right.
 
 ## Layout
 
@@ -33,4 +33,4 @@ Read this before the first screen when the target is a phone, a touch screen or 
 
 ## Sizes to check
 
-`100x shots --matrix phone` runs 320x568, 360x640, 390x844, 430x932 and the landscape sizes 844x390 and 640x360. `--matrix all` adds a 280 wide folded phone, two tablet sizes and six desktop sizes up to 3440x1440. `all-rotate` is `all` plus a rotation test that checks the layout again after the viewport rotates without a reload. `100x-must-not-break` runs `all-rotate` for the `screen-sizes` kind.
+`100x claude shots http://127.0.0.1:5173 --label phone --matrix phone` runs 320x568, 360x640, 390x844, 430x932 and the landscape sizes 844x390 and 640x360. `--matrix all` adds a 280 wide folded phone, two tablet sizes and six desktop sizes up to 3440x1440. `all-rotate` is `all` plus a rotation test that checks the layout again after the viewport rotates without a reload. The screen check uses `all-rotate` for the `screen-sizes` kind.

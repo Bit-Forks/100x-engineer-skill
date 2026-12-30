@@ -4,6 +4,14 @@ More on a normal run, a night away and the report page. Back to the [README](../
 
 ## Try it
 
+On Pi, use `/skill:100x-setup`, then `/skill:100x`. You can also use `/skill:100x-mockup` or `/skill:100x-overnight`.
+
+The first three modes on the [mode list](../README.md#modes) cover ordinary work, a product build and a mockup. Open the other 11 modes for a specific job, such as a review or a handoff.
+
+First install the CLI from the [verified release](install.md#install-a-pinned-release). For Claude Code, make sure the install succeeds and includes `100x install --also claude`. Open a fresh session, call `/100x-setup` on its own, and confirm the settings it saves before starting work.
+
+A project with hosting configured and a signed-in hosting service can get an online preview automatically. To turn that off by default before a long run, use `100x config set deploy.preview off --global`. A project-specific setting can override the global setting, so check `100x config get deploy.preview` in the project. Production deployment requires your permission.
+
 ```text
 /100x the coupon on the cart page adds money instead of taking it off
 /100x add dark mode to my settings page
@@ -19,14 +27,14 @@ More on a normal run, a night away and the report page. Back to the [README](../
 `/100x` sizes the job first.
 
 - **A fix.** It shows the bug on the old code, fixes the cause, and shows the same steps working. No judge and no pipeline.
-- **A feature.** It builds one thing the way your project already does things, uses it like a user would, and gets one look from a second model.
+- **A feature.** It builds one thing the way your project already does things, uses it like a user would, and asks a configured judge for a look.
 - **An app.** The full run: a prompt, the riskiest part first, polish, one careful test, the judge and a report page.
 
 A fix and a feature end with a receipt you can paste into a pull request. `100x proof` ran each command in it, so "works" is something that happened. Pictures are the agent's own, and the receipt says so. It also lists what was not checked. The files are in `.100x/proof/`, which git ignores.
 
-`/100x-cook` is for the finished product. It takes one sentence, writes down what a product of that kind needs ([the list](../skills/100x/references/product.md)), builds that, tries it from an empty folder, and keeps fixing until a fresh judge says it is ready to ship. It stops when it is done. It also stops after three ship tests in a row that bring nothing better, at 15 rounds, or at a time limit you gave, and then it says what is missing. Nothing goes live unless you say so. It can take hours and a good part of a plan, and it has not been timed or compared with anything yet.
+`/100x-cook` is for the finished product. It takes one sentence, writes down what a product of that kind needs ([the list](../skills/100x/references/product.md)), builds that, tries it from an empty folder, and keeps fixing until a fresh judge says it is ready to ship. It stops when it is done. It also stops after three ship tests in a row that bring nothing better, at 15 rounds, or at a time limit you gave, and then it says what is missing. Production deployment needs your permission. It can take hours and a good part of your usage quota, and it has not been timed or compared with anything yet. Without a deadline there is no clock or watchdog.
 
-A full run can take hours. Most of it is building and checking, with one or two looks by another model at the end. A grind and an overnight run add polish passes and judge rounds, each another model at work. `/100x-mockup` is the fast way: about fifteen minutes, and no judge looks at it. `100x helper run` writes each helper's tokens to `.100x/helpers.jsonl`, and `100x status` adds them up and says when a helper reported none. A helper started another way is not counted. The caps are time (`for 10 hours`), polish passes (`polish.passes`), parallel helpers (`max 3 subagents`) and, when you set it, tokens (`budget.tokens`). Past those, the limit is your app's own, so set it before a long run.
+A full run can take hours. An ordinary run has up to two final review rounds when a judge is available. By default, a grind and an overnight run add polish passes and judge rounds. Explicit lite or custom settings are kept. `/100x-mockup` is the fast way: about fifteen minutes, and no judge looks at it. `100x helper run` writes each helper's tokens to `.100x/helpers.jsonl`, and `100x status` adds them up and says when a helper reported none. A helper started another way is not counted. The caps are time (`for 10 hours`), polish passes (`polish.passes`), parallel helpers (`max 3 subagents`) and, when you set it, tokens (`budget.tokens`). Past those, the limit is your app's own, so set it before a long run.
 
 For a run where nobody else may touch the work, call `/100x-solo`. It is the same pipeline in one chat: no subagents, no helpers, no second model. Every look another model would give, the model in this chat gives its own work instead, in writing and from another chair. It writes down what could be wrong before it checks, names the command or screenshot that shows each one, and looks again when it finds nothing. `100x finish` refuses a solo run with a missing challenge, a round or loop without its list, or any helper in the log. It is weaker than a second model, because a model cannot see all of its own blind spots, so the report and the card say "solo run, no other model looked". `100x solo check` lists what a run still owes.
 
@@ -34,7 +42,11 @@ For a night, call `/100x-overnight`. One brief runs unattended in this thread. S
 
 To make it work for a set time, say so: "work for 10 hours", "work for 2 days", "until 6am". The run then uses all of it. `100x finish` refuses until the work time is over, and the time goes to rounds of testing and polish, each with one question and a before and after, and a judge in every round. The watchdog nudges the thread if it stops early. `100x clock stop "<reason>"` is the only way out, and the report shows it.
 
+A final `UNREVIEWED (no completed final review recorded)` means no completed final review is recorded. Earlier polish or its reviews may still have happened. A mockup says `UNREVIEWED (skipped by design)` because it skips review by design. See [setup and plans](plans-and-setup.md#on-a-small-plan) for judge configuration and limits.
+
 When you come back, call `/100x-report`. The agent prints the ranking and opens the report page. Each run gets a line on what it is, and a run the judge held back lists the judge's reasons, with what became of each. Runs that have begun and not finished are listed under the ranking, with where each stands and the line that picks it up, and one nobody has touched for 90 minutes is marked idle. A page opened from a file cannot start anything, so there a card copies the command that runs its prototype. The page the agent serves has a Run button. It starts a prototype's dev server, opens it, and has a Stop button. A command line tool has no address to open, so its card still copies the command and says so. If an older gallery server is still running, the same command restarts it so you get the new page, and says what to stop first when a prototype is running in it. If something else already answers at a prototype's address, the card says it did not start the run and opens nothing, and a link opens that address anyway for when you know it is the one. A run whose record is damaged is left out, and the page says how many.
+
+The report page runs on `127.0.0.1` with a random token in its URL. It is available on this machine while the server runs, not on another device. Its static copy is `~/.100x/morning/index.html`. Each project keeps its trail in `.100x/REPORT.html` and `.100x/REPORT.md`. To export the reports, copy both files and any linked contact sheets and screenshots. Keep each sheet at `shots/<label>/contact-sheet.html` relative to the copied reports, with its screenshots in their original relative locations. Delete the copies or project records you no longer want. The local report needs no hosting service. An online preview uses the configured hosting service and its account. Its URL, visibility, stored data, access from other devices, export and deletion depend on that service and project settings. Check the provider before sharing a preview link, and delete the deployment there when it is no longer needed. Deleting local reports does not delete an online preview.
 
 ## Long runs and context
 
@@ -63,3 +75,7 @@ Every mode answers in the same short shape: the result on line 1, one idea per l
 `unslop-design` is a separate skill in [its own repository](https://github.com/DeadInternetStudios/unslop-design). 100x does not ship it or run it. Install it from there if you want it.
 
 After the helper skill changes, run `node scripts/vendor-companions.mjs` to pin its new commit. `--check` says whether `vendor/` still matches `vendor/companions.json`.
+
+### Local state and version control
+
+In a Git checkout, `100x init` normally excludes untracked files under `.100x/` through `.git/info/exclude`. Files already tracked by Git stay tracked, and committed copies are included in clones. Run `git ls-files -- .100x/` to check for tracked files before relying on the exclusion. Review files for private details before copying them.

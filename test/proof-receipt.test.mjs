@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { setTimeout as sleep } from 'node:timers/promises';
 import zlib from 'node:zlib';
 import { cli, sandbox } from './helpers.mjs';
 
@@ -201,13 +202,231 @@ test('pictures have to be new, real and different', () => {
   box.cleanup();
 });
 
-test('a command that never started is not evidence, and one that hangs is stopped', () => {
-  const { box, proof } = repo();
+test('a command that never started is not evidence, and one that hangs is stopped', (t) => {
+  const { box, proof, at, fix } = repo();
+  t.after(box.cleanup);
   proof('start', 'fix', 'discount');
   refuses(proof('try', 'x', '--before', '--run', 'no-such-command-here'), /did not start/);
-  const slow = proof('try', 'x', '--before', '--timeout', '1', '--run', 'node -e "setTimeout(() => {}, 60000)"');
+  const files = at('.100x/proof/fix-discount');
+  assert.deepEqual(JSON.parse(fs.readFileSync(path.join(files, 'proof.json'), 'utf8')).tries, []);
+  assert.equal(fs.readdirSync(files).some((name) => name.startsWith('try-')), false);
+
+  const command = 'node -e "setTimeout(() => {}, 10000)"';
+  const slow = proof('try', 'x', '--before', '--timeout', '1', '--run', command);
   assert.match(slow.out, /never ended\. That shows the bug/);
-  box.cleanup();
+  assert.equal(tried(proof, '--before').code, 0);
+  fix();
+  assert.equal(tried(proof).code, 0);
+  const again = proof('try', 'x', '--timeout', '1', '--run', command);
+  assert.equal(again.code, 1, again.out);
+  assert.match(again.out, /never ended/);
+  refuses(proof('done', '--not-checked', 'nothing'), /"x" still fails \(never ended\)/);
+});
+
+test('a command that ignores the stop signal is killed, with what it started', { skip: process.platform === 'win32' && 'taskkill /F cannot be ignored' }, async (t) => {
+  const { box, proof, at } = repo();
+  t.after(box.cleanup);
+  fs.writeFileSync(at('stubborn.mjs'), "import fs from 'node:fs';\nprocess.on('SIGTERM', () => {});\nfs.writeFileSync(process.argv[2], String(process.pid));\nsetTimeout(() => {}, 15000);\n");
+  proof('start', 'fix', 'discount');
+  const stopped = async (name) => {
+    const pid = Number(fs.readFileSync(path.join(box.dir, name), 'utf8'));
+    assert.ok(Number.isInteger(pid) && pid > 0);
+    // The OS may still have the stopped child as a zombie while its adoptive parent reaps it.
+    for (let attempt = 0; attempt < 20; attempt += 1) {
+      const state = spawnSync('ps', ['-o', 'stat=', '-p', String(pid)], { encoding: 'utf8' });
+      assert.ifError(state.error);
+      if (state.status === 1 || state.stdout.trim().startsWith('Z')) return;
+      await sleep(20);
+    }
+    assert.fail(name + ' still runs');
+  };
+  const direct = proof('try', 'x', '--timeout', '2', '--run', 'exec node stubborn.mjs "' + path.join(box.dir, 'one') + '"');
+  assert.equal(direct.code, 1);
+  assert.match(direct.out, /never ended/);
+  await stopped('one');
+  // The shell ends on the signal and its pipes close, and the program it started stays.
+  const child = proof('try', 'y', '--timeout', '2', '--run', 'node stubborn.mjs "' + path.join(box.dir, 'two') + '" >/dev/null 2>&1 & sleep 15');
+  assert.equal(child.code, 1);
+  assert.match(child.out, /never ended/);
+  await stopped('two');
+});
+
+test('a try does not count when the files changed while it ran', (t) => {
+  const { box, proof, fix, at } = repo();
+  t.after(box.cleanup);
+  proof('start', 'fix', 'discount');
+  tried(proof, '--before');
+  fix();
+  // The command reads the good file, and then somebody edits it before the command ends.
+  const edit = "import fs from 'node:fs';\nconst f = process.argv[2];\nif (!fs.existsSync(f)) { fs.writeFileSync(f, ''); fs.appendFileSync('cart.mjs', '// edited\\n'); }\n";
+  fs.writeFileSync(path.join(box.dir, 'edit.mjs'), edit);
+  const run = CART + ' && node "' + path.join(box.dir, 'edit.mjs') + '" "' + path.join(box.dir, 'once') + '"';
+  const mixed = proof('try', 'and once more', '--run', run);
+  assert.equal(mixed.code, 1);
+  assert.match(mixed.out, /files changed while it ran \(cart\.mjs\)/);
+  tried(proof);
+  refuses(proof('done', '--not-checked', 'nothing'), /Files changed while "and once more" ran \(cart\.mjs\)/);
+  assert.equal(proof('again').code, 0);
+  assert.equal(proof('done', '--not-checked', 'nothing').code, 0);
+  assert.match(fs.readFileSync(at('cart.mjs'), 'utf8'), /edited/);
+});
+
+test('a command that writes the same file each time counts from its second run', (t) => {
+  const { box, proof, fix } = repo();
+  t.after(box.cleanup);
+  proof('start', 'fix', 'discount');
+  tried(proof, '--before');
+  fix();
+  proof('try', 'take 5 off a 20 cart', '--run', CART, '--expect', 'total 15');
+  assert.equal(proof('try', 'the build', '--check', '--run', 'node cart.mjs 1 1 > built.txt').code, 1);
+  refuses(proof('done', '--not-checked', 'nothing'), /Files changed while "the build" ran \(built\.txt\)/);
+  assert.equal(proof('again').code, 0);
+  assert.equal(proof('done', '--not-checked', 'nothing').code, 0);
+});
+
+test('a failing try that edits files cannot show the old bug', (t) => {
+  const { box, proof, fix } = repo();
+  t.after(box.cleanup);
+  proof('start', 'fix', 'discount');
+  const run = CART + ' && node -e "require(\'node:fs\').writeFileSync(\'built.txt\', \'stable\')"';
+  const red = proof('try', 'take 5 off a 20 cart', '--before', '--run', run, '--expect', 'total 15');
+  assert.equal(red.code, 1);
+  assert.match(red.out, /files changed while it ran \(built\.txt\)/);
+  fix();
+  assert.equal(proof('try', 'take 5 off a 20 cart', '--run', run, '--expect', 'total 15').code, 0);
+  refuses(proof('done', '--not-checked', 'nothing'), /Nothing shows the bug and then shows it gone/);
+});
+
+test('a command that exits zero after the Git index breaks must be retried', (t) => {
+  const { box, at, proof, run, fix } = repo();
+  t.after(box.cleanup);
+  // Keep the same cached stat data after the same-size edit, regardless of timestamp resolution.
+  run('config', 'core.checkStat', 'minimal');
+  run('config', 'core.trustctime', 'false');
+  const cartTime = Math.floor(fs.statSync(at('cart.mjs')).mtimeMs / 1000);
+  const indexFile = at('.git/index');
+  fs.utimesSync(indexFile, cartTime, cartTime);
+  const index = fs.readFileSync(indexFile);
+  const helper = path.join(box.dir, 'break-index.mjs');
+  fs.writeFileSync(helper, `import fs from 'node:fs';
+const once = new URL('./once', import.meta.url);
+if (!fs.existsSync(once)) {
+  fs.writeFileSync(once, '');
+  fs.writeFileSync('.git/index', 'broken index');
+}
+`);
+  proof('start', 'fix', 'discount');
+  tried(proof, '--before');
+  fix();
+  fs.utimesSync(at('cart.mjs'), cartTime, cartTime);
+  assert.equal(tried(proof).code, 0);
+  const result = proof('try', 'use the fixed cart', '--run', CART + ' && node "' + helper + '"');
+  assert.equal(result.code, 1, result.out + result.err);
+  assert.match(result.out, /Git comparison unavailable[\s\S]*100x proof again/);
+  assert.doesNotMatch(result.out, /files changed/i);
+  const dir = at('.100x/proof/fix-discount');
+  const recorded = JSON.parse(fs.readFileSync(path.join(dir, 'proof.json'), 'utf8')).tries.at(-1);
+  assert.equal(recorded.passed, false);
+  assert.match(fs.readFileSync(path.join(dir, recorded.output), 'utf8'), /total 15\n[\s\S]*\[exit 0\]/);
+  fs.writeFileSync(indexFile, index);
+  fs.utimesSync(indexFile, cartTime + 1, cartTime + 1);
+  const done = proof('done', '--not-checked', 'nothing');
+  refuses(done, /Git comparison unavailable for "use the fixed cart"[\s\S]*100x proof again/);
+  assert.doesNotMatch(done.err, /files changed/i);
+  assert.equal(proof('again').code, 0);
+  assert.equal(proof('done', '--not-checked', 'nothing').code, 0);
+});
+
+test('a before try still needs its initial Git snapshot when the command repairs the index', (t) => {
+  const { box, at, proof, fix } = repo();
+  t.after(box.cleanup);
+  proof('start', 'fix', 'discount');
+  fs.renameSync(at('.git/index'), path.join(box.dir, 'index'));
+  fs.mkdirSync(at('.git/index'));
+  const helper = path.join(box.dir, 'restore-index.mjs');
+  fs.writeFileSync(helper, `import fs from 'node:fs';
+if (fs.statSync('.git/index').isDirectory()) {
+  fs.rmdirSync('.git/index');
+  fs.copyFileSync(new URL('./index', import.meta.url), '.git/index');
+}
+`);
+  const run = 'node "' + helper + '" && ' + CART;
+  const attempt = (...extra) => proof('try', 'apply the discount', '--run', run, '--expect', 'total 15', ...extra);
+  const red = attempt('--before');
+  assert.equal(red.code, 1, red.out + red.err);
+  assert.match(red.out, /Git comparison unavailable[\s\S]*100x proof try with --before/);
+  assert.doesNotMatch(red.out, /files changed|That shows the bug/i);
+  assert.ok(fs.statSync(at('.git/index')).isFile(), 'the command ran and repaired the index');
+  fix();
+  assert.equal(attempt().code, 0);
+  refuses(proof('done', '--not-checked', 'nothing'), /Nothing shows the bug and then shows it gone/);
+  fs.writeFileSync(at('cart.mjs'), BUGGY);
+  assert.equal(attempt('--before').code, 0);
+  fix();
+  assert.equal(attempt().code, 0);
+  assert.equal(proof('done', '--not-checked', 'nothing').code, 0);
+});
+
+test('a lost Git repository at finalization leaves the proof open until Git is restored', (t) => {
+  const { box, at, proof, fix } = repo();
+  t.after(box.cleanup);
+  proof('start', 'fix', 'discount');
+  tried(proof, '--before');
+  fix();
+  tried(proof);
+  const gitDir = path.join(box.dir, 'git-backup');
+  fs.renameSync(at('.git'), gitDir);
+  const done = proof('done', '--not-checked', 'nothing');
+  refuses(done, /Git comparison unavailable[\s\S]*100x proof done again/);
+  assert.doesNotMatch(done.err, /files changed/i);
+  assert.match(proof('list').out, /^open/);
+  assert.ok(!fs.existsSync(at('.100x/proof/fix-discount/RECEIPT.md')));
+  fs.renameSync(gitDir, at('.git'));
+  assert.equal(proof('done', '--not-checked', 'nothing').code, 0);
+});
+
+test('a proof that started without Git cannot lose a Git snapshot once a try has one', (t) => {
+  const { box, at, proof, run, fix } = repo({ git: false });
+  t.after(box.cleanup);
+  proof('start', 'feature', 'discount');
+  run('init', '-q');
+  fs.writeFileSync(at('.git/info/exclude'), '.100x/\n');
+  fix();
+  const helper = path.join(box.dir, 'move-git.mjs');
+  fs.writeFileSync(helper, "import fs from 'node:fs';\nfs.renameSync('.git', new URL('./git-backup', import.meta.url));\n");
+  const lost = proof('try', 'apply the discount', '--run', CART + ' && node "' + helper + '"');
+  assert.equal(lost.code, 1, lost.out + lost.err);
+  assert.match(lost.out, /Git comparison unavailable/);
+  const subsequent = tried(proof);
+  assert.equal(subsequent.code, 1, subsequent.out + subsequent.err);
+  assert.match(subsequent.out, /Git comparison unavailable/);
+  refuses(proof('done', '--not-checked', 'nothing', '--no-review', 'fixture'), /Git comparison unavailable/);
+});
+
+test('pictures distinguish Git comparison failures from actual file changes', (t) => {
+  const { box, at, proof, fix } = repo();
+  t.after(box.cleanup);
+  proof('start', 'feature', 'discount');
+  fix();
+  const shot = path.join(box.dir, 'cart.png');
+  png(shot, 9);
+  const record = () => proof('try', 'cart page', '--shot', shot);
+  assert.equal(record().code, 0);
+  const index = fs.readFileSync(at('.git/index'));
+  fs.writeFileSync(at('.git/index'), 'broken index');
+  const again = proof('again');
+  assert.equal(again.code, 1, again.out + again.err);
+  assert.match(again.out, /Git comparison unavailable[\s\S]*100x proof again/);
+  assert.doesNotMatch(again.out, /files changed/i);
+  const unknown = record();
+  assert.equal(unknown.code, 1, unknown.out + unknown.err);
+  assert.match(unknown.out, /Git comparison unavailable[\s\S]*take the picture again/);
+  fs.writeFileSync(at('.git/index'), index);
+  const done = () => proof('done', '--not-checked', 'nothing', '--no-review', 'fixture');
+  refuses(done(), /Git comparison unavailable for "cart page"[\s\S]*take the picture again/);
+  png(shot, 19);
+  assert.equal(record().code, 0);
+  assert.equal(done().code, 0);
 });
 
 test('a proof edited by hand proves nothing', () => {
@@ -232,12 +451,16 @@ test('two open proofs need an id, and a dropped one is out of the way', () => {
 test('without git the receipt says what it cannot know', () => {
   const { box, proof, fix } = repo({ git: false });
   assert.match(proof('start', 'fix', 'discount').out, /git cannot compare the files here/);
-  tried(proof, '--before');
+  const before = tried(proof, '--before');
+  assert.equal(before.code, 0, before.err);
+  assert.match(before.out, /Git comparison unavailable/);
   fix();
-  tried(proof);
+  const after = tried(proof);
+  assert.equal(after.code, 0, after.err);
+  assert.match(after.out, /Git comparison unavailable/);
   const done = proof('done', '--not-checked', 'nothing');
   assert.equal(done.code, 0, done.err);
-  assert.match(done.out, /\*\*Changed:\*\* not known/);
+  assert.match(done.out, /\*\*Changed:\*\* not known[\s\S]*Git comparison unavailable/);
   box.cleanup();
 });
 

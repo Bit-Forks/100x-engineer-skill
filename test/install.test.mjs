@@ -2,10 +2,11 @@ import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import test from 'node:test';
 import { launcherState, writeLauncher } from '../lib/links.mjs';
 import { runProgram } from '../lib/proc.mjs';
-import { BASH, cli, noFileLinks, ROOT, sandbox, symlink, write } from './helpers.mjs';
+import { BASH, cli, fakeBin, noFileLinks, ROOT, sandbox, symlink, write } from './helpers.mjs';
 
 const WINDOWS = process.platform === 'win32';
 
@@ -30,8 +31,9 @@ function fakeCheckout(box, name) {
 const install = (box, ...args) => cli(['install', '--no-unslop', ...args], { env: box.env });
 const entries = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).sort() : []);
 
-test('the closing line names the apps a default install does not reach, and the command that reaches them', () => {
+test('the closing line names the apps a default install does not reach, and the command that reaches them', (t) => {
   const box = sandbox();
+  t.after(box.cleanup);
   fs.mkdirSync(path.join(box.home, '.claude'), { recursive: true });
   fs.mkdirSync(path.join(box.home, '.config', 'opencode'), { recursive: true });
   const plain = install(box);
@@ -41,17 +43,18 @@ test('the closing line names the apps a default install does not reach, and the 
   assert.ok(SKILLS.length >= 9 && SKILLS.includes('100x-status'), 'the repo has the router and each mode as a skill');
   // The machine the tests run on has app folders of its own. The sandbox home has only the two this test made, so the closing
   // line names those and counts nothing else.
-  assert.match(plain.out, /Claude Code is on this machine and reads its own skills folder, not ~\/\.agents\/skills\. Run `100x install --also claude` to link the skills there too\./);
-  assert.match(plain.out, /OpenCode is on this machine and reads ~\/\.agents\/skills, so this install reaches it already\./);
+  assert.match(plain.out, /Found a folder for Claude Code\. Run `100x install --also claude` to link the skills there too\./);
+  assert.match(plain.out, /Found a folder for OpenCode\. It reads the shared skills in ~\/\.agents\/skills\./);
   const linked = install(box, '--also', 'claude');
   assert.match(linked.out, /Installed\. Call the 100x skill with a brief in a new thread\. `\/100x` in Claude Code\.\n/);
-  assert.match(linked.out, /OpenCode is on this machine and reads ~\/\.agents\/skills[^\n]*/);
-  assert.doesNotMatch(linked.out, /Claude Code (and|is)/ , 'a linked app is not listed as missing');
+  assert.match(linked.out, /Found a folder for OpenCode\. It reads the shared skills in ~\/\.agents\/skills\./);
+  assert.doesNotMatch(linked.out, /Found a folder for Claude Code/, 'a linked app is not listed as missing');
   const alone = sandbox();
+  t.after(alone.cleanup);
   const bare = install(alone).out;
-  assert.doesNotMatch(bare, /is on this machine|are on this machine/, 'no app folder, nothing to say about one');
-  assert.match(bare, new RegExp(`Installed\\. Call the 100x skill with a brief in a new thread of your agent app\\.\\n${MODES_LINE}\\nNo agent app was found here\\.`));
-  assert.match(bare, /No agent app was found here\. If yours does not read ~\/\.agents\/skills, run `100x install --also all`, or name its folder with `--also-dir`\./);
+  assert.doesNotMatch(bare, /Found a folder for/, 'no app folder, nothing to say about one');
+  assert.match(bare, new RegExp(`Installed\\. Call the 100x skill with a brief in a new thread of your agent app\\.\\n${MODES_LINE}\\nNo known agent app folder was found here\\.`));
+  assert.match(bare, /No known agent app folder was found here\. For Claude Code, run `100x install --also claude`/);
   const grok = sandbox();
   const groked = install(grok, '--also', 'grok').out;
   assert.match(groked, /Installed\. Call the 100x skill with a brief in a new thread\. `\/100x` in Grok\.\n/, 'Grok starts a skill with a slash, so it is named like Claude Code and Cursor');
@@ -60,10 +63,8 @@ test('the closing line names the apps a default install does not reach, and the 
   const cursor = sandbox();
   const named = install(cursor, '--also', 'cursor').out;
   assert.match(named, /Installed\. Call the 100x skill with a brief in a new thread\. `\/100x` in Cursor\.\n/);
-  assert.doesNotMatch(named, /No agent app was found/);
+  assert.doesNotMatch(named, /No known agent app folder was found/);
   cursor.cleanup();
-  alone.cleanup();
-  box.cleanup();
 });
 
 test('a fresh install links every skill, the CLI and the PATH entry, and the linked CLI runs', () => {
@@ -87,6 +88,150 @@ test('a fresh install links every skill, the CLI and the PATH entry, and the lin
   assert.equal(version.status, 0, version.stderr);
   assert.ok(version.stdout.trim().startsWith(JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')).version), 'the linked CLI prints the package number first, then the commit it is at');
   box.cleanup();
+});
+
+test('a sandbox removes the host CLI and retains Node from its PATH directory', (t) => {
+  const outer = sandbox();
+  t.after(outer.cleanup);
+  const shared = path.join(outer.dir, 'shared tools');
+  fs.mkdirSync(shared);
+  if (WINDOWS) fs.copyFileSync(process.execPath, path.join(shared, 'node.exe'));
+  else fs.symlinkSync(process.execPath, path.join(shared, 'node'));
+  fakeBin(shared, '100x', 'throw new Error("host CLI should never run")');
+  const box = sandbox(shared);
+  t.after(box.cleanup);
+  assert.ok(!box.env.PATH.split(path.delimiter).includes(shared));
+  const result = runProgram('node', ['--version'], { cwd: box.project, env: { ...process.env, ...box.env }, encoding: 'utf8' });
+  assert.equal(result.status, 0, result.stderr);
+  assert.equal(result.stdout.trim(), process.version);
+});
+
+test('retry after an interrupted first install records only installer-owned entries', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const { global, skills, bin } = layout(box);
+  const config = path.join(global, 'config.json');
+  const userSkill = path.join(skills, '100x-status');
+  write(config, '{}\n');
+  fs.mkdirSync(skills, { recursive: true });
+  symlink(path.join(ROOT, 'skills', '100x-status'), userSkill);
+  const stopped = path.join(box.dir, 'stop-before-manifest.mjs');
+  write(stopped, `
+    import fs from 'node:fs';
+    const rename = fs.renameSync;
+    fs.renameSync = (from, to) => {
+      if (to === process.env.X100_TEST_MANIFEST) process.exit(71);
+      return rename(from, to);
+    };
+  `);
+  const manifest = path.join(global, 'install.json');
+  const env = { ...box.env, NODE_OPTIONS: `--import=${pathToFileURL(stopped).href}`, X100_TEST_MANIFEST: manifest };
+  const first = cli(['install', '--json', '--no-unslop'], { env });
+  assert.equal(first.code, 71, first.out + first.err);
+  assert.ok(fs.existsSync(path.join(skills, '100x-cook', 'SKILL.md')));
+  assert.ok(!fs.existsSync(manifest));
+
+  const retry = install(box, '--json');
+  assert.equal(retry.code, 0, retry.out + retry.err);
+  const owned = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+  assert.ok(owned.links.some((record) => record.path === path.join(skills, '100x-cook')));
+  assert.ok(owned.files.some((record) => record.path === path.join(global, 'repo')));
+  assert.ok(owned.links.every((record) => record.path !== userSkill));
+  assert.ok(owned.files.every((record) => record.path !== config));
+  for (const dir of [global, skills, bin]) assert.ok(entries(dir).every((name) => !name.startsWith('.100x.install-')));
+  const removed = install(box, '--uninstall', '--json');
+  assert.equal(removed.code, 0, removed.out + removed.err);
+  assert.deepEqual(entries(skills), ['100x-status']);
+  assert.deepEqual(entries(global), ['config.json']);
+});
+
+test('a destination created during staging is preserved and earlier edits roll back', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const { global, skills, bin } = layout(box);
+  fs.mkdirSync(skills, { recursive: true });
+  const target = path.join(skills, '100x-cook');
+  const fault = path.join(box.dir, 'create-destination-during-staging.mjs');
+  write(fault, `
+    import fs from 'node:fs';
+    import path from 'node:path';
+    const write = fs.writeFileSync;
+    fs.writeFileSync = (file, content, ...options) => {
+      write(file, content, ...options);
+      if (typeof file === 'string' && path.basename(file) === 'target' && JSON.parse(content)[0] === process.env.X100_TEST_DEST) {
+        write(process.env.X100_TEST_DEST, 'The owner created this file.', { flag: 'wx' });
+      }
+    };
+  `);
+  const env = { ...box.env, NODE_OPTIONS: `--import=${pathToFileURL(fault).href}`, X100_TEST_DEST: target };
+  const result = cli(['install', '--no-unslop', '--json'], { env });
+  assert.equal(result.code, 1, result.out + result.err);
+  const { events } = JSON.parse(result.out);
+  assert.ok(events.some(({ status, path: file, detail }) => status === 'failed' && file === target && detail.includes('destination changed')));
+  assert.ok(events.every(({ status }) => status !== 'rollback error'));
+  assert.equal(fs.readFileSync(target, 'utf8'), 'The owner created this file.');
+  assert.deepEqual(entries(skills), ['100x-cook']);
+  assert.deepEqual(entries(global), []);
+  assert.deepEqual(entries(bin), []);
+});
+
+test('retry and uninstall recover a process stopped before a staged link was ready', (t) => {
+  for (const followup of [[], ['--uninstall']]) {
+    const box = sandbox();
+    t.after(box.cleanup);
+    const { global, skills } = layout(box);
+    fs.mkdirSync(skills, { recursive: true });
+    const owner = path.join(box.dir, 'owner-skill');
+    fs.mkdirSync(owner);
+    const replaced = path.join(skills, '100x');
+    const concurrent = path.join(skills, '100x-cook');
+    symlink(owner, replaced);
+    const fault = path.join(box.dir, 'stop-during-stage.mjs');
+    write(fault, `
+      import fs from 'node:fs';
+      import path from 'node:path';
+      const link = fs.symlinkSync;
+      fs.symlinkSync = (target, staged, type) => {
+        link(target, staged, type);
+        if (path.basename(staged) !== 'new') return;
+        const marker = fs.readFileSync(path.join(path.dirname(staged), 'target'), 'utf8');
+        if (marker === process.env.X100_TEST_DEST || (marker.startsWith('[') && JSON.parse(marker)[0] === process.env.X100_TEST_DEST)) {
+          fs.writeFileSync(process.env.X100_TEST_DEST, 'The owner created this file.', { flag: 'wx' });
+          process.exit(71);
+        }
+      };
+    `);
+    const env = { ...box.env, NODE_OPTIONS: `--import=${pathToFileURL(fault).href}`, X100_TEST_DEST: concurrent };
+    const args = ['install', '--no-unslop', '--force', '--json'];
+    const stopped = cli(args, { env });
+    assert.equal(stopped.code, 71, stopped.out + stopped.err);
+    assert.equal(fs.realpathSync(replaced), fs.realpathSync(path.join(ROOT, 'skills', '100x')));
+    const result = cli([...args, ...followup], { env: box.env });
+    assert.equal(result.code, followup.length ? 0 : 1, result.out + result.err);
+    assert.equal(fs.realpathSync(replaced), owner);
+    assert.equal(fs.readFileSync(concurrent, 'utf8'), 'The owner created this file.');
+    assert.deepEqual(entries(skills), ['100x', '100x-cook']);
+    assert.ok(!fs.existsSync(path.join(global, 'install.pending')));
+  }
+});
+
+test('retry refreshes the recorded hash of an owned file that already has the desired content', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  assert.equal(install(box, '--json').code, 0);
+  const { global } = layout(box);
+  const manifest = path.join(global, 'install.json');
+  const pointer = path.join(global, 'repo');
+  const owned = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+  const repo = owned.files.find((record) => record.path === pointer);
+  const sha256 = repo.sha256;
+  repo.sha256 = '0'.repeat(64);
+  fs.writeFileSync(manifest, JSON.stringify(owned));
+  const retry = install(box, '--json');
+  assert.equal(retry.code, 0, retry.out + retry.err);
+  assert.equal(JSON.parse(fs.readFileSync(manifest, 'utf8')).files.find((record) => record.path === pointer).sha256, sha256);
+  assert.equal(install(box, '--uninstall', '--json').code, 0);
+  assert.ok(!fs.existsSync(pointer));
 });
 
 test('running it again changes nothing and says so', () => {
@@ -124,33 +269,35 @@ test('a dry run ends the way a real install does, marked as a preview, with the 
   assert.match(dry.out, /Dry run\. Nothing changed\.\nA real install ends with a check of the result \(it runs after the changes, so not now\) and these lines:\n/);
   assert.match(dry.out, /\n {2}Installed\. Call the 100x skill with a brief in a new thread\. `\/100x` in Cursor\./);
   assert.match(dry.out, new RegExp(`\\n  ${MODES_LINE}\\n`), 'the preview names the mode skills too');
-  assert.match(dry.out, /\n {2}Claude Code is on this machine and reads its own skills folder[^\n]*--also claude`/);
+  assert.match(dry.out, /\n {2}Found a folder for Claude Code[^\n]*--also claude`/);
   assert.doesNotMatch(dry.out, /\nDoctor\n/, 'the check runs after the changes, so a dry run does not run it');
   assert.deepEqual(entries(box.home), before, 'nothing was written');
   const real = install(box, '--also', 'cursor');
-  assert.match(real.out, new RegExp(`\\nInstalled\\. Call the 100x skill with a brief in a new thread\\. \`/100x\` in Cursor\\.\\n${MODES_LINE}\\nClaude Code is on this machine`), 'the real ending is the same three lines');
+  assert.match(real.out, new RegExp(`\\nInstalled\\. Call the 100x skill with a brief in a new thread\\. \`/100x\` in Cursor\\.\\n${MODES_LINE}\\nFound a folder for Claude Code`), 'the real ending is the same three lines');
   const gone = install(box, '--uninstall', '--dry-run');
   assert.match(gone.out, /A real uninstall ends with this line:\n {2}Uninstalled\. Your data in the 100x home folder/);
   box.cleanup();
 });
 
-test('a real folder in the way is never replaced, even with --force, and the rest still installs', () => {
+test('a real folder in a required destination blocks the entire install, even with --force', (t) => {
   const box = sandbox();
+  t.after(box.cleanup);
   const where = layout(box);
   write(path.join(where.skills, '100x', 'notes.txt'), 'mine');
   const result = install(box, '--force');
   assert.equal(result.code, 1);
   assert.match(result.out, /blocked/);
-  assert.match(result.out, /Not finished\.\nReal files or folders in the way: 1\. They are never replaced, even with `--force`\./);
+  assert.match(result.out, /Not finished\.\nNothing changed\.\n.*`--dry-run`/);
   assert.doesNotMatch(result.out, /Installed\./, 'an install that left a core link alone does not say it installed');
   assert.equal(fs.readFileSync(path.join(where.skills, '100x', 'notes.txt'), 'utf8'), 'mine');
-  if (WINDOWS) assert.ok(fs.existsSync(path.join(where.global, 'bin', '100x.cmd')));
-  else assert.ok(fs.lstatSync(path.join(where.global, 'bin', '100x')).isSymbolicLink());
-  box.cleanup();
+  assert.equal(fs.existsSync(where.global), false);
+  assert.equal(fs.existsSync(where.bin), false);
+  assert.deepEqual(entries(where.skills), ['100x']);
 });
 
-test('a link that points elsewhere is a conflict until --force, and uninstall restores it', () => {
+test('a link that points elsewhere is a conflict until --force, and uninstall restores it', (t) => {
   const box = sandbox();
+  t.after(box.cleanup);
   const where = layout(box);
   const other = path.join(box.dir, 'other-setup');
   write(path.join(other, 'SKILL.md'), 'other');
@@ -160,9 +307,10 @@ test('a link that points elsewhere is a conflict until --force, and uninstall re
   const refused = install(box);
   assert.equal(refused.code, 1);
   assert.match(refused.out, /already points to .*other-setup/);
-  assert.match(refused.out, /Not finished\.\nLinks that point somewhere else, such as a clone or an older install: 1\. They were left as they were\. Run the same command again with `--force`/);
+  assert.match(refused.out, /Not finished\.\nNothing changed\.\n.*`--dry-run`/);
   assert.doesNotMatch(refused.out, /Installed\./, 'a conflict is not an install');
   assert.equal(fs.realpathSync(path.join(where.skills, '100x')), fs.realpathSync(other));
+  assert.equal(fs.existsSync(where.global), false);
   const row = JSON.parse(cli(['doctor', '--json'], { cwd: box.project, env: box.env }).out).find((c) => c.name === 'skill 100x');
   assert.equal(row.status, 'fail');
   assert.match(row.fix, /^Run `100x install --force`\./, 'the plain command would only repeat the conflict');
@@ -174,7 +322,6 @@ test('a link that points elsewhere is a conflict until --force, and uninstall re
   const removed = cli(['install', '--uninstall'], { env: box.env });
   assert.equal(removed.code, 0, removed.err);
   assert.equal(fs.realpathSync(path.join(where.skills, '100x')), fs.realpathSync(other));
-  box.cleanup();
 });
 
 test('uninstall removes only what the installer made and keeps edited files and data', () => {
@@ -351,21 +498,23 @@ test('scripts/install.sh forwards to the CLI, including --help and --dry-run', (
   box.cleanup();
 });
 
-test('a symlink planted where install writes a small file is left alone, and so is what it points at', { skip: noFileLinks }, () => {
+test('a symlink at the repo pointer blocks the install and leaves its target intact', { skip: noFileLinks }, (t) => {
   const box = sandbox();
+  t.after(box.cleanup);
   const where = layout(box);
   const precious = path.join(box.dir, 'precious.txt');
   fs.writeFileSync(precious, 'PRECIOUS DO NOT OVERWRITE\n');
   fs.mkdirSync(where.global, { recursive: true });
   symlink(precious, path.join(where.global, 'repo'));
   const result = cli(['install', '--no-unslop', '--json'], { env: box.env });
-  assert.equal(result.code, 0, result.out + result.err);
+  assert.equal(result.code, 1, result.out + result.err);
   assert.equal(fs.readFileSync(precious, 'utf8'), 'PRECIOUS DO NOT OVERWRITE\n');
   const repoEvent = JSON.parse(result.out).events.find((e) => e.path === path.join(where.global, 'repo'));
-  assert.equal(repoEvent.status, 'kept');
+  assert.equal(repoEvent.status, 'blocked');
   assert.match(repoEvent.detail, /is a symlink, so nothing is written through it/);
   assert.equal(fs.lstatSync(path.join(where.global, 'repo')).isSymbolicLink(), true);
-  box.cleanup();
+  assert.deepEqual(entries(where.global), ['repo']);
+  assert.equal(fs.existsSync(where.bin), false);
 });
 
 test('an install record that is a symlink stops the install before anything changes', { skip: noFileLinks }, () => {
@@ -403,6 +552,104 @@ test('--also links the skills into other apps folders too, and uninstall removes
   for (const dir of [['.claude', 'skills'], ['.codex', 'skills'], ['.pi', 'agent', 'skills']]) assert.deepEqual(entries(path.join(box.home, ...dir)), []);
   assert.deepEqual(entries(mine), [], 'uninstall takes the links out of a folder the record knows');
   box.cleanup();
+});
+
+test('a named app is required while an app found via all is best effort', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const where = layout(box);
+  assert.equal(install(box).code, 0);
+  const claude = path.join(box.home, '.claude', 'skills');
+  const collision = path.join(claude, '100x-setup');
+  write(collision, 'my content');
+  const snapshot = () => ({
+    record: fs.readFileSync(path.join(where.global, 'install.json'), 'utf8'),
+    repo: fs.readFileSync(path.join(where.global, 'repo'), 'utf8'),
+    claude: entries(claude),
+    content: fs.readFileSync(collision, 'utf8'),
+  });
+  const before = snapshot();
+  for (const flags of [[], ['--dry-run'], ['--force']]) {
+    const refused = install(box, '--also', 'all,CLAUDE-CODE', ...flags);
+    assert.equal(refused.code, 1, refused.out + refused.err);
+    assert.ok(refused.out.includes(collision));
+    assert.match(refused.out, /Nothing changed\.\n.*`--dry-run`/);
+    assert.doesNotMatch(refused.out, /Installed\.|`\/100x` in Claude Code/);
+    assert.deepEqual(snapshot(), before);
+  }
+  const broad = install(box, '--also', 'all');
+  assert.equal(broad.code, 0, broad.out + broad.err);
+  assert.ok(broad.out.includes(collision));
+  assert.doesNotMatch(broad.out, /`\/100x` in Claude Code/);
+  assert.equal(fs.readFileSync(collision, 'utf8'), before.content);
+  fs.unlinkSync(collision);
+  const done = install(box, '--also', 'claude-code');
+  assert.equal(done.code, 0, done.out + done.err);
+  assert.match(done.out, /`\/100x` in Claude Code/);
+  for (const name of SKILLS) assert.equal(fs.realpathSync(path.join(claude, name)), fs.realpathSync(path.join(ROOT, 'skills', name)));
+  assert.equal(install(box, '--uninstall').code, 0);
+  assert.deepEqual(entries(claude), []);
+});
+
+test('a stale skill copy blocks a named app and an identical unowned copy survives uninstall', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const where = layout(box);
+  const claude = path.join(box.home, '.claude', 'skills');
+  const copy = path.join(claude, '100x-setup');
+  const source = path.join(ROOT, 'skills', '100x-setup');
+  fs.cpSync(source, copy, { recursive: true });
+  const skill = path.join(copy, 'SKILL.md');
+  const original = fs.readFileSync(skill, 'utf8');
+  fs.appendFileSync(skill, '\nA previous version.\n');
+  const rejected = install(box, '--also', 'claude', '--force', '--json');
+  assert.equal(rejected.code, 1, rejected.out + rejected.err);
+  const blocked = JSON.parse(rejected.out).events.find((event) => event.path === copy);
+  assert.equal(blocked.status, 'conflict');
+  assert.match(blocked.detail, /a copy that differs/);
+  assert.equal(fs.existsSync(where.global), false);
+  assert.deepEqual(entries(claude), ['100x-setup']);
+  assert.match(fs.readFileSync(skill, 'utf8'), /A previous version\./);
+  fs.writeFileSync(skill, original);
+  assert.equal(install(box, '--also', 'claude').code, 0);
+  assert.equal(install(box, '--uninstall').code, 0);
+  assert.deepEqual(entries(claude), ['100x-setup']);
+  assert.equal(fs.readFileSync(skill, 'utf8'), original);
+});
+
+test('a shadowing CLI blocks installation unless the intended executable will come first on PATH', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const where = layout(box);
+  const foreign = path.join(box.dir, 'other-bin');
+  const program = fakeBin(foreign, '100x', 'throw new Error("never run this executable");');
+  const existingPath = box.env.PATH ?? process.env.PATH;
+  const env = { ...box.env, PATH: [foreign, where.bin, existingPath].join(path.delimiter) };
+  const blocked = cli(['install', '--also', 'claude', '--force', '--json'], { env });
+  assert.equal(blocked.code, 1, blocked.out + blocked.err);
+  const conflict = JSON.parse(blocked.out).events.find(({ kind, status }) => kind === 'path' && status === 'conflict');
+  assert.ok(conflict);
+  assert.equal(conflict.path.toLowerCase(), program.toLowerCase());
+  assert.deepEqual(entries(box.home), []);
+  env.PATH = [where.bin, foreign, existingPath].join(path.delimiter);
+  const done = cli(['install', '--also', 'claude'], { env });
+  assert.equal(done.code, 0, done.out + done.err);
+});
+
+test('another 100x home cannot take ownership of existing links, even from the same checkout', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const where = layout(box);
+  const other = path.join(box.dir, 'other-home');
+  assert.equal(install(box, '--also', 'claude').code, 0);
+  const file = path.join(where.global, 'install.json');
+  const before = fs.readFileSync(file, 'utf8');
+  const blocked = install(box, '--home', other, '--also', 'claude', '--no-bin', '--force', '--json');
+  assert.equal(blocked.code, 1, blocked.out + blocked.err);
+  const conflicts = JSON.parse(blocked.out).events.filter(({ status }) => status === 'conflict');
+  assert.ok(conflicts.some(({ path: file, detail }) => file === path.join(box.home, '.claude', 'skills', '100x') && detail.includes(where.global)));
+  assert.equal(fs.existsSync(other), false);
+  assert.equal(fs.readFileSync(file, 'utf8'), before);
 });
 
 // A folder reached twice, once by its own path and once through a symlink, used to be linked twice: the record of the second pass lost the link it

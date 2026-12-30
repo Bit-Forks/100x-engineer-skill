@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/vi/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/vi/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/vi/100x.lg.svg">
-    <img src="../img/readme/vi/100x.sm.svg" width="100%" alt="100x Engineer Skill · Một câu, ra sản phẩm hoàn chỉnh · 18 tháng R&amp;D tại Cursor/SpaceXSI · Mặt nạ Guy Fawkes phía trên thành phố xanh vào ban đêm">
+    <img src="../img/readme/vi/100x.sm.svg" width="840" alt="100x Engineer Skill · Hoàn thành điều bạn đã bắt đầu · 18 tháng R&amp;D tại Cursor/SpaceXSI · Tiệm cắt tóc sáng đèn và mặt nạ Guy Fawkes trên đường phố về đêm">
   </picture>
 </p>
 
@@ -13,158 +13,128 @@
 
 # 100x ENGINEER SKILL
 
+**Một sản phẩm hoàn thiện đáng giá hơn 100 bản demo**
+
+Trong bản demo của bạn, tôi đặt được lịch cắt tóc cuối cùng của ngày thứ Sáu. Bạn cũng đặt được đúng giờ đó.
+
+Claude Code · Codex · 70+ công cụ khác<br>100x là một skill và CLI giúp tác nhân hoàn thiện ứng dụng bạn đã bắt đầu.
+
+**Tác nhân của bạn nói lỗi đã được sửa. 100x chạy kiểm tra và cho bạn thấy điều gì đã thay đổi** · [Biên nhận sửa lỗi mã giảm giá](../examples/fix-receipt.md#historical-receipt)
+
+**Node 22+ · Git** · [Kiểm tra SHA-256 và cài đặt](../install.md#install-a-pinned-release)<br>CLI · `100x install --also claude`<br>Claude · `/100x-setup`<br>Codex · `$100x-setup`
+
+**[Hoàn thiện ứng dụng của tôi](#để-nó-tự-làm)** · [Thử sửa lỗi](#bắt-đầu-nhanh) · [Cài đặt](#cài-đặt) · [Chế độ](#các-chế-độ) · [Tài liệu](#tài-liệu)
+
+**Bài đo hiệu năng đầu tiên sẽ có trong tuần này**
+
+<p align="center">
+  <a href="#tìm-nhà-tài-trợ"><picture><source media="(min-width: 760px)" srcset="../img/readme/vi/sponsor.lg.svg"><img src="../img/readme/vi/sponsor.sm.svg" width="840" alt="Nhà tài trợ · [Banner của bạn ở đây]"></picture></a>
+</p>
+
 <p align="center">
 <a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
 <br>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="Trạng thái bản dựng của nhánh main"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="Trạng thái bản dựng của nhánh main"></picture></a>
-<a href="https://github.com/sponsors/DeadInternetStudios" title="Tài trợ 100x trên GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="Tài trợ 100x trên GitHub"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="Trạng thái bản dựng của nhánh main"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2" width="284"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="Trạng thái bản dựng của nhánh main"></picture></a>
+<a href="https://github.com/sponsors/DeadInternetStudios" title="Tài trợ 100x trên GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2" width="284"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="Tài trợ 100x trên GitHub"></picture></a>
 <br>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="Phiên bản: 0.2.0 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../img/badges/release.svg" alt="Phiên bản: 0.2.0 · beta"></picture></a>
-<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../img/badges/node.svg" alt="node: ≥ 22"></picture></a>
-<a href="../../LICENSE" title="Giấy phép: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../img/badges/license.svg" alt="Giấy phép: MIT"></picture></a>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="Số sao trên GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="Số sao trên GitHub"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="Phiên bản: 0.2.1 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2" width="140"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../img/badges/release.svg" alt="Phiên bản: 0.2.1 · beta"></picture></a>
+<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2" width="140"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../img/badges/node.svg" alt="node: ≥ 22"></picture></a>
+<a href="../../LICENSE" title="Giấy phép: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2" width="140"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../img/badges/license.svg" alt="Giấy phép: MIT"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="Số sao trên GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="Số sao trên GitHub"></picture></a>
 <br>
-<a href="https://coderabbit.ai" title="Lượt đánh giá mã của CodeRabbit"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="Lượt đánh giá mã của CodeRabbit"></picture></a>
-<a href="../readme/checks.md" title="Kiểm tra an ninh bởi Trust Hub và Socket"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="Kiểm tra an ninh bởi Trust Hub và Socket"></picture></a>
-<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
+<a href="https://coderabbit.ai" title="Lượt đánh giá mã của CodeRabbit"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="Lượt đánh giá mã của CodeRabbit"></picture></a>
+<a href="../readme/checks.md" title="Kiểm tra an ninh bởi Trust Hub và Socket"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="Kiểm tra an ninh bởi Trust Hub và Socket"></picture></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
 </p>
-
-*100x giúp tác nhân lập trình của bạn hoàn thành công việc*
 
 </div>
 
-Tác nhân báo đã xong. Bạn nhấn nút mới. Không có gì xảy ra.
+## Bắt đầu nhanh
 
-**100x bắt nó chứng minh điều đó.** Đây là một kỹ năng dành cho tác nhân lập trình mà bạn đang dùng. Nó xây thứ bạn yêu cầu, dùng thử theo cách bạn sẽ dùng, và không nói “xong” cho đến khi có thể cho bạn xem.
+Làm theo [hướng dẫn cài đặt phiên bản chỉ định](../install.md#install-a-pinned-release). Chỉ chạy lệnh tiếp theo khi lệnh trước đã thành công. Mở phiên mới và chỉ gửi `/100x-setup` trong Claude Code hoặc `$100x-setup` trong Codex. Kiểm tra xem các lựa chọn đã được lưu chưa.
 
-*100x là một bước tiến hóa từ [pstack](https://github.com/cursor/plugins/tree/main/pstack) của Lauren Tan*
+**[Tải giỏ hàng bị lỗi](../examples/100x-coupon.zip?raw=1)** · [Checksum của ZIP](../examples/100x-coupon.zip.sha256)
 
-**[Để nó tự làm](#để-nó-tự-làm)** · [Bắt đầu nhanh](#bắt-đầu-nhanh) · [Cài đặt](#cài-đặt) · [Chế độ](#các-chế-độ) · [Tài liệu](#tài-liệu)
+Giải nén ZIP vào một thư mục tạm mới. [Làm theo bài tập](../examples/coupon/README.md) để chạy `git init -q` và `node --test checks/cart.mjs` tại đó. Lần chạy kiểm thử đầu tiên sẽ thất bại. Mở bản sao đó bằng tác nhân rồi gửi một dòng.
+
+```text
+/100x mã giảm giá trên trang giỏ hàng làm tăng tổng tiền thay vì giảm
+```
+
+`SAVE10` làm tổng tiền trong giỏ tăng từ $49.00 lên $53.90. Sau khi sửa lỗi, tổng tiền phải là $44.10. Chạy `100x proof show` trong bản sao để tìm biên nhận và xem phần nào chưa được kiểm tra.
 
 ## Để nó tự làm
+
+Đưa cho Cook một ứng dụng đang làm dở hoặc một ý tưởng mới. Cook tìm những gì khách hàng cần, xây phần còn thiếu rồi thử làm theo README trên một bản sao mới.
+
+Cook có thể mất nhiều giờ và dùng một phần đáng kể hạn mức trong gói của bạn. Theo mặc định, Cook yêu cầu 3 lượt chỉnh giao diện và trải nghiệm sử dụng có đánh giá, cùng tối đa 5 vòng đánh giá thông thường. Bạn có thể chỉnh các con số này trong phần thiết lập.
+
+Việc đánh giá có thể kéo dài tối đa 15 vòng. Cook dừng khi công việc đã sẵn sàng phát hành, khi 3 lượt kiểm tra trước khi phát hành liên tiếp không mang lại cải thiện, hoặc khi còn quá ít thời gian. Nếu bạn không đặt thời hạn, Cook không bắt đầu đếm giờ.
+
+Khi dùng các kỹ năng độc lập, dịch vụ lưu trữ có thể tự động xuất bản bản xem trước nếu bạn đã đăng nhập. Plugin Claude giữ các bản dựng trên máy. Để tắt bản xem trước theo mặc định, chạy `100x config set deploy.preview off --global`. Trong dự án, chạy `100x config get deploy.preview` để kiểm tra cài đặt đang áp dụng. Việc triển khai lên môi trường chính thức cần được bạn cho phép rõ ràng.
+
+**Đã bắt đầu rồi?** [Mở một bản sao sạch của dự án](../finish-an-app.md). Trong Claude Code, chỉ gửi lệnh. Trong Codex, dùng `$100x-cook`.
+
+```text
+/100x-cook
+```
+
+**Bắt đầu từ đầu?** Mở một dự án mới, còn trống. Dùng `/100x-mockup` để xem bản đầu tiên sau khoảng 15 phút mà không qua đánh giá độc lập, hoặc gửi dòng này để xây dựng bản đầy đủ.
 
 ```text
 /100x-cook a booking app for my barbershop
 ```
 
-**Một câu, rồi đi làm việc khác**
-
-Hầu hết tác nhân dừng ở bản demo. Trông thì ổn, rồi đổ sụp ngay lần đầu người lạ chạm vào. `/100x-cook` xác định một ứng dụng đặt lịch hoàn chỉnh cần những gì, kể cả phần bạn không nghĩ tới mà yêu cầu, rồi xây toàn bộ.
+Với người thợ cắt tóc, có một phép thử quan trọng trước thứ Sáu. Nếu hai người cùng đặt lịch cuối cùng, chỉ một người được đặt thành công. [Các bước kiểm tra](../../skills/100x/references/product.md) · [Chi phí](#chi-phí) · [Quyền hạn](#nó-tác-động-tới-gì)
 
 <p align="center">
   <img src="../img/readme/vi/asked.svg" width="400" align="top" alt="Những gì bạn gõ · Một ứng dụng đặt lịch · Cho tiệm cắt tóc của tôi">
   <img src="../img/readme/vi/needed.svg" width="400" align="top" alt="Những gì ứng dụng còn phải xử lý · Hai người, một khung giờ — Chỉ một người đặt được · Mất tín hiệu — Không mất những gì họ đã nhập · Đặt lịch của người khác — Không ai đọc hay sửa được · Mật khẩu bị quên — Vẫn có đường vào lại · Khách mới dùng điện thoại — Rõ việc cần làm đầu tiên · Bản sao mã mới — README chạy được nó">
 </p>
 
-Sau đó, một giám khảo riêng cố gắng phá nó. 100x sửa những gì giám khảo tìm ra và mời một người mới, qua từng vòng, cho đến khi có người nói sẵn sàng phát hành.
-
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/vi/cook.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/vi/cook.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/vi/cook.lg.svg">
-    <img src="../img/readme/vi/cook.sm.svg" alt="Liệt kê — Một ứng dụng hoàn chỉnh cần gì · Xây dựng — Toàn bộ, không chỉ bản demo · Phá — Một giám khảo mới tấn công nó · Lặp lại — Đến khi giám khảo nói phát hành">
+    <img src="../img/readme/vi/cook.sm.svg" alt="Liệt kê — Ứng dụng cần những gì · Xây dựng — Làm theo danh sách · Kiểm tra — Nhờ giám khảo mới · Lặp lại — Trong giới hạn số vòng">
   </picture>
 </p>
 
-**Nó ra lò khi đã sẵn sàng.** Nếu bị kẹt, nó dừng lại và cho bạn biết còn thiếu gì thay vì báo đã xong. Không gì được đưa lên chạy trừ khi bạn đồng ý. [“Hoàn chỉnh” nghĩa là gì](../../skills/100x/references/product.md)
+Xem kết luận và lý do trong `.100x/REPORT.html`. Nếu lượt đánh giá cuối chưa hoàn tất, báo cáo ghi `UNREVIEWED`. Giám khảo có thể đã xem một lượt trước đó.
 
-<!-- benchmark: your three apps go here, same prompt with and without 100x. The section to paste is in docs/readme/benchmark.md -->
+## Ứng dụng mẫu
 
-## Hoặc giao cho nó một việc
+<p align="center">
+  <img src="../img/readme/vi/arcade.svg" width="400" align="top" alt="01 · [Sắp ra mắt]">
+  <img src="../img/readme/vi/desk.svg" width="400" align="top" alt="02 · [Sắp ra mắt]">
+</p>
+
+## Mỗi lần một việc
 
 `/100x` xác định công việc lớn cỡ nào và không làm quá những gì cần thiết.
 
 | Bạn gõ | Bạn nhận được |
 |---|---|
-| `/100x the coupon on the cart page adds money instead of taking it off` | **Sửa lỗi.** Nó cho bạn thấy lỗi, sửa nguyên nhân, rồi chạy lại đúng các bước đó |
-| `/100x show a message when the coupon code doesn’t exist` | **Một tính năng.** Nó xây theo cách dự án của bạn vốn làm, dùng thử nó, và được xem lại thêm một lần |
-| `/100x an invoice app for freelancers` | **Một ứng dụng.** Toàn bộ lượt chạy, có đánh giá và một báo cáo bạn có thể mở |
+| `/100x the coupon on the cart page adds money instead of taking it off` | **Sửa lỗi** · Chỉ ra lỗi, sửa nguyên nhân rồi chạy lại đúng các bước đó |
+| `/100x show a message when the coupon code doesn’t exist` | **Tính năng** · Làm theo cách dự án đang dùng, chạy thử tính năng và đưa đi đánh giá thêm một lượt |
+| `/100x an invoice app for freelancers` | **Ứng dụng** · Ứng dụng hoàn chỉnh và báo cáo về các lần kiểm tra, đánh giá đã thực hiện |
 
-### Biên lai, không phải lời hứa
+### Biên nhận cho biết điều gì
 
-Cái này là thật. Chúng tôi gài một lỗi vào một cửa hàng thử nhỏ và đưa tác nhân mới dòng đầu tiên đó.
+[Lần chạy trước đây](../examples/fix-receipt.md) dùng một cửa hàng nhỏ có lỗi được cài sẵn. Bài tập mới kiểm tra giỏ hàng qua HTTP. Phần hiển thị trên trình duyệt và bản thân biểu mẫu chưa được kiểm tra.
 
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/vi/receipt.still.svg">
-    <img src="../img/readme/vi/receipt.svg" width="400" align="top" alt="Mã giảm giá chạy ngược · SAVE10 đưa giỏ $49.00 lên $53.90 · the output lacks &quot;$44.10&quot; · Sửa · src/cart.mjs · SAVE10 đưa cùng giỏ đó về $44.10">
+    <img src="../img/readme/vi/receipt.svg" width="400" align="top" alt="Mã giảm giá chạy ngược · SAVE10 đưa giỏ $49.00 lên $53.90 · Kết quả thiếu $44.10 · Sửa · src/cart.mjs · SAVE10 đưa cùng giỏ đó về $44.10">
   </picture>
   <img src="../img/readme/vi/norules.svg" width="400" align="top" alt="Bạn không nhận được biên lai nếu · Lỗi chưa từng được chỉ ra — Sửa một lỗi không ai thấy thì chẳng chứng minh được gì · Vẫn còn lỗi — Chỉ một bước kiểm tra hỏng là đủ · Mã đã thay đổi từ đó — Phải thử lại">
 </p>
 
-100x tự chạy các lệnh và ghi lại những gì đã xảy ra. Nó cũng cho bạn biết phần không ai kiểm tra. [Đọc toàn bộ biên lai](../examples/fix-receipt.md)
-
-## Tác nhân của bạn, nhưng làm đến cùng
-
-| Tác nhân của bạn tự làm | Với 100x |
-|---|---|
-| Xây đúng những gì bạn gõ | Tìm ra những gì bạn quên gõ |
-| Nói là chạy được | Cho thấy nó chạy, trước và sau |
-| Tự kiểm tra việc của mình | Một giám khảo riêng cố phá nó |
-| Dừng khi nó nghĩ đã xong | `/100x-cook` dừng khi giám khảo nói đã sẵn sàng |
-
-Bạn vẫn giữ tác nhân, mô hình và gói của mình. 100x chạy trong Claude Code, Cursor, Codex, OpenCode, Pi và [nhiều ứng dụng khác](../harnesses.md).
-
-### Được xây bằng 100x
-
-Tôi đã dùng 100x để góp phần xây [**dollarflow.com**](https://dollarflow.com/), nơi bạn có thể so sánh giá cổ phiếu với giá trị hợp lý ước tính của nó.
-
-<p align="center">
-  <img src="../readme/pictures/dollarflow-home.webp" width="398" alt="Trang chủ DollarFlow hiển thị định giá của Apple so với lịch sử của chính nó, các công ty tương đồng nhất và toàn bộ thị trường">
-  <img src="../readme/pictures/dollarflow-valuation.webp" width="398" alt="Biểu đồ DollarFlow so sánh giá cổ phiếu Apple với giá trị hợp lý ước tính của nó theo thời gian">
-</p>
-
-<details>
-<summary>Thêm các dự án được xây bằng 100x<br>&nbsp;</summary>
-
-| Sản phẩm | Được xây bằng 100x |
-|---|---|
-| [Gold Trader Desk](https://goldtraderdesk.com/)<br>Ứng dụng giao dịch vàng | Toàn bộ<br>[Ảnh chụp màn hình](../built-with.md#gold-trader-desk) |
-| Phantom<br>Phân tích chữ viết tay pháp y | Một phần<br>[Ảnh chụp màn hình](../built-with.md#phantom) |
-| OptionsFlow<br>Chuỗi quyền chọn theo thời gian thực | Một phần<br>[Ảnh chụp màn hình](../built-with.md#optionsflow) |
-| Skynet<br>Quản lý dự án | Một phần<br>[Ảnh chụp màn hình](../built-with.md#skynet) |
-| Boneworks<br>Nhân vật 3D từ văn bản | Một phần<br>[Ảnh chụp màn hình](../built-with.md#boneworks) |
-
-</details>
-
-## Bắt đầu nhanh
-
-[Cài bản phát hành được ghim](../install.md#install-a-pinned-release) cho macOS, Linux hoặc Windows. Các lệnh kiểm tra bản tải xuống trước khi cài đặt. Hoặc dán đoạn này vào tác nhân của bạn và để nó làm.
-
-```text
-Install 100x and link it for the app you run in. Follow "Install a pinned release" in
-https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md
-Stop if the checksum does not match
-```
-
-Sau đó mở dự án của bạn trong tác nhân và chạy thiết lập một lần.
-
-```text
-/100x-setup
-```
-
-Rồi giao cho nó một việc.
-
-```text
-/100x Cho tôi so sánh bất kỳ cổ phiếu nào với S&P 500 trong ứng dụng nghiên cứu chứng khoán của tôi
-```
-
-Hoặc để nó tự làm.
-
-```text
-/100x-cook a booking app for my barbershop
-```
-
-Codex dùng `$100x-setup` và `$100x`. Pi dùng `/skill:100x-setup` và `/skill:100x`. OpenCode dùng `@100x-setup` và `@100x`. [Tìm tác nhân của bạn](../harnesses.md).
-
-**Một ứng dụng hoàn chỉnh mất hàng giờ.** Để xem nhanh lần đầu trong khoảng 15 phút, hãy dùng `/100x-mockup`. Nó bỏ qua vòng đánh giá độc lập. [Chi phí](#chi-phí) · [Nó tác động tới gì](#nó-tác-động-tới-gì)
+<!-- benchmark: keep hidden until the owner approves the records -->
 
 <div align="center">
-
-<p align="center">
-  <a href="#tìm-nhà-tài-trợ"><img src="../img/banners/vi/sponsors.png" width="760" alt="Tài trợ: đang tìm nhà tài trợ. Biểu ngữ công ty bạn trên tất cả kỹ năng của tôi. Nhấp để xem chi tiết."></a>
-</p>
 
 <sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">中文</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ko.md">한국어</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.tr.md">Türkçe</a> · <b>Tiếng Việt</b> · <a href="README.bn.md">বাংলা</a> · <a href="README.it.md">Italiano</a> · <a href="README.pl.md">Polski</a> · <a href="README.th.md">ไทย</a> · <a href="README.uk.md">Українська</a> · <a href="README.nl.md">Nederlands</a></sub>
 
@@ -172,13 +142,9 @@ Codex dùng `$100x-setup` và `$100x`. Pi dùng `/skill:100x-setup` và `/skill:
 
 ## Bạn nhận được gì
 
-Bạn quay lại với một trang có thể xem, không phải một bức tường tin nhắn. Mở `.100x/REPORT.html`, dùng thử thứ đã được xây, xem ảnh chụp màn hình, xem những kiểm tra nào đã chạy và đọc những gì người đánh giá phản đối. Báo cáo dưới đây dùng các dự án mẫu.
+Với ứng dụng, mở `.100x/REPORT.html` để xem cách khởi động, ảnh chụp màn hình, các bước kiểm tra và kết quả đánh giá. [Xem trang báo cáo mẫu](../readme/pictures/morning-gallery.jpg)
 
-<p align="center">
-  <img src="../readme/pictures/morning-gallery.jpg" width="840" alt="Thư viện báo cáo mẫu hiển thị bản xem trước của ba dự án, kết luận và cách thử từng dự án">
-</p>
-
-Trong lúc bạn vắng mặt, tác nhân [ghi lại các quyết định của nó](../pipeline.md). Nó lưu các kiểm tra trong `verify/ledger.tsv`. Mỗi kiểm tra phải thất bại trên một lỗi được gài vào thì mới được tính. Thay đổi mã mà kiểm tra bao phủ, mục đó sẽ hết hiệu lực.
+Tác nhân [ghi lại các quyết định](../pipeline.md). Tệp `verify/ledger.tsv` liệt kê các phép kiểm tra và bằng chứng. Mỗi phép kiểm tra phải phát hiện được lỗi cài sẵn. Nếu mã đã thay đổi sau lần kiểm tra, hãy chạy lại trước khi dựa vào kết quả.
 
 <details>
 <summary>Kiểm chứng hình thức bao phủ những gì<br>&nbsp;</summary>
@@ -191,9 +157,15 @@ Giả sử ứng dụng của bạn chia hóa đơn nhà hàng. Một quy tắc 
 
 </details>
 
+Tôi đã dùng 100x để góp phần xây dựng [DollarFlow](https://dollarflow.com/). [Trang chủ](../readme/pictures/dollarflow-home.webp) · [Biểu đồ định giá](../readme/pictures/dollarflow-valuation.webp) · [Các dự án khác](../built-with.md)
+
 ## Vì sao tác nhân dừng ở mức "gần như chạy được"
 
-Lấy biểu đồ cổ phiếu trong phần bắt đầu nhanh. Đây là ví dụ minh họa cho một ứng dụng hư cấu.
+Hãy thử yêu cầu này trong một ứng dụng nghiên cứu chứng khoán. Ví dụ dưới đây là hư cấu.
+
+```text
+/100x Cho tôi so sánh bất kỳ cổ phiếu nào với S&P 500 trong ứng dụng nghiên cứu chứng khoán của tôi
+```
 
 ### 1. Không ai viết ra "chạy được" thực sự nghĩa là gì
 
@@ -239,79 +211,56 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 
 ## Chi phí
 
-`/100x-cook` là chế độ lớn. Nó có thể mất hàng giờ và một phần đáng kể gói của bạn, vì nó trau chuốt qua nhiều lượt và mời một giám khảo mới ở mỗi vòng. Nó kết thúc khi giám khảo nói đồng ý, sau ba vòng đánh giá liên tiếp không tìm thấy gì tốt hơn, hoặc ở vòng thứ 15. Bạn cũng có thể đặt giới hạn, như `by 6am`.
+Công việc dùng hạn mức trong gói tác nhân của bạn. Mỗi lượt đánh giá thêm sẽ tốn thêm hạn mức. Đặt thời hạn cho Cook, chẳng hạn `by 6am`, để giới hạn thời gian chạy.
 
-Một lượt chạy ứng dụng thông thường nhẹ hơn: một lượt trau chuốt và một hoặc hai lần xem xét từ mô hình thứ hai. Một tính năng được xem một lần. Một bản sửa lỗi bỏ qua bước đánh giá.
+Theo mặc định, một ứng dụng thông thường có một lượt chỉnh giao diện và trải nghiệm sử dụng, cùng tối đa hai vòng đánh giá. Một tính năng có một lượt đánh giá. Bản sửa lỗi chạy lại cùng phép kiểm tra.
 
-Trên gói nhỏ hơn, `100x config preset lite --global` cũng giữ các lượt chạy dài ở mức nhẹ. [Các gói và thiết lập](../plans-and-setup.md).
+`100x config preset lite --global` giúp các lượt chạy thông thường nhẹ hơn. Chế độ Grind vẫn có thể thêm vòng. [Gói và cách thiết lập](../plans-and-setup.md)
 
 ## Nó tác động tới gì
 
 100x chạy các lệnh của dự án bạn với quyền của bạn. Hãy đọc `verify/ledger.tsv` trước khi chạy kiểm tra trong kho mã của người khác. Công việc nằm trong `.100x/` và `verify/`. Trình cài đặt cũng tạo tệp và liên kết trong thư mục cá nhân của bạn.
 
-Tác nhân và người đánh giá của bạn gửi công việc đến nhà cung cấp mô hình của họ. 100x không có hệ thống phân tích hay máy chủ riêng. Một dự án đã được cấu hình có thể tự động triển khai bản xem trước khi bạn đã đăng nhập. Việc triển khai lên production cần yêu cầu rõ ràng từ bạn. [Tệp, quyền và bản tải xuống](../../SECURITY.md#what-the-tool-does-on-your-machine).
+Với các kỹ năng độc lập, Tác nhân và người đánh giá của bạn gửi công việc đến nhà cung cấp mô hình của họ. 100x không có hệ thống phân tích hay máy chủ riêng. Các kỹ năng độc lập có thể tự động triển khai bản xem trước khi bạn đã đăng nhập. Plugin Claude để bạn tự tải bản xem trước và production lên. Việc triển khai lên production cần yêu cầu rõ ràng từ bạn. [Tệp, quyền và bản tải xuống](../../SECURITY.md#what-the-tool-does-on-your-machine).
 
 ## Cài đặt
 
-Bạn cần một tác nhân nạp được kỹ năng `SKILL.md`, như Claude Code, Cursor, Codex, Pi, OpenCode hoặc Grok, và Node.js 22 trở lên.
+Cần Node 22+, Git và một tác nhân có thể tải tệp `SKILL.md`. [Kiểm tra bản phát hành đã ghim và mã SHA-256](../install.md#install-a-pinned-release). Dừng lại nếu gặp lỗi.
 
-**1. Cài công cụ và các kỹ năng**
+Dùng `100x install` cho ứng dụng dùng thư mục chung hoặc `100x install --also claude` cho Claude Code. `100x doctor` kiểm tra các tệp. Mở phiên mới để xác nhận tác nhân nhận ra kỹ năng.
 
-Tìm ứng dụng của bạn trong [docs/harnesses.md](../harnesses.md). Nếu nó đọc `~/.agents/skills`, chỉ `100x install` là đủ. Nếu nó có thư mục riêng, `100x install --also <id>` cũng liên kết thư mục đó.
+[Plugin Claude](../../plugins/100x/README.md) có tên `100x-engineer`. Hãy dùng `/100x-engineer:100x-setup`. Cài CLI riêng. Plugin dùng `100x claude` và chỉ lưu cài đặt trong `.100x/claude-config.json` của dự án này. Plugin không tạo liên kết kỹ năng chung và chỉ dùng Claude cho các lượt đánh giá được yêu cầu. Cả [cách cài riêng kỹ năng](../install.md#with-skillssh) và plugin đều cần công cụ dòng lệnh.
 
-Công cụ đến từ một bản phát hành được ghim vào một phiên bản và một mã SHA-256. Các lệnh tải nó xuống, kiểm tra checksum rồi mới cài đặt nằm trong [Cài bản phát hành được ghim](../install.md#install-a-pinned-release), cho macOS, Linux và Windows. Hãy chạy chúng. Lệnh cuối cùng, `100x install`, liên kết các kỹ năng vào `~/.agents/skills`, thư mục mà 23 ứng dụng đọc. OpenCode đã đọc thư mục đó, nên `100x install --also opencode` chỉ thêm thư mục riêng của nó.
-
-Trang này không chứa lệnh cài đặt riêng. Nó là một phần của tệp phát hành, nên không thể mang checksum của tệp đó, và một bản sao các lệnh ở đây sẽ chạy mà không qua bước kiểm tra.
-
-Để lấy các kỹ năng qua skills.sh, trước tiên hãy cài công cụ bằng các lệnh đó, rồi chạy:
-
-```bash
-npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
-100x install
-```
-
-Công cụ `skills` chỉ sao chép các kỹ năng, còn công cụ `100x` vẫn đến từ bản phát hành. Khi đó `100x install` sẽ thấy các bản sao và để nguyên chúng. Cập nhật chúng bằng `npx skills update -g`.
-
-**2. Thiết lập, ngay trong tác nhân của bạn**
-
-```text
-/100x-setup
-```
-
-Nó hỏi bạn đang dùng gói nào (Claude Pro, Max hoặc Ultra, hay OpenAI Go, Plus hoặc Pro) và chọn mô hình nào xây, mô hình nào chấm. Nếu dùng gói nhỏ, cứ nói ra và nó sẽ bật preset lite. Thêm: [docs/plans-and-setup.md](../plans-and-setup.md).
-
-**3. Giao cho nó một việc**
-
-```text
-/100x Cho tôi so sánh bất kỳ cổ phiếu nào với S&P 500 trong ứng dụng nghiên cứu chứng khoán của tôi
-```
+Chỉ gửi lệnh thiết lập. Chọn mô hình nào xây dựng và mô hình nào đánh giá. Xác nhận năm lựa chọn và phạm vi khớp với yêu cầu của bạn. [Thiết lập và các gói](../plans-and-setup.md)
 
 Claude Code, Cursor, Grok, Gemini CLI và GitHub Copilot bắt đầu một kỹ năng bằng `/`. Codex dùng `$`, như trong `$100x-setup` và `$100x`, Pi dùng `/skill:`, như trong `/skill:100x-setup` và `/skill:100x`, còn OpenCode nhắc đến nó bằng `@`, như trong `@100x`. Cách gọi của từng ứng dụng, cùng trang nêu rõ điều đó, nằm trong [docs/harnesses.md](../harnesses.md). Dùng `/100x-cook` cho một sản phẩm hoàn chỉnh, `/100x-overnight` khi bạn rời đi qua đêm, hoặc `/100x-mockup` để xem lần đầu. Trên Pi, `/skill:100x-overnight` và `/skill:100x-mockup`.
 
 <details>
-<summary>Cài từ một bản sao kho mã và kiểm tra kết quả<br>&nbsp;</summary>
+<summary>Cài đặt từ bản sao kho mã đáng tin cậy<br>&nbsp;</summary>
 
 ```bash
-./scripts/install.sh --dry-run   # preview
-./scripts/install.sh
+./scripts/install.sh --also claude --dry-run
+./scripts/install.sh --also claude
 ```
 
-100x gồm hai phần: các kỹ năng mà tác nhân của bạn đọc, và công cụ dòng lệnh `100x`. Công cụ làm những việc mà một mô hình không thể tự làm một cách đáng tin cậy. Nó canh giờ, chụp màn hình, chạy giám khảo, kiểm tra bằng chứng và viết báo cáo. Ảnh chụp màn hình dùng Playwright. Nếu thiếu nó, `100x browsers` sẽ cài vào.
+Kiểm tra các đường dẫn và chỉ chạy lệnh thứ hai nếu lệnh chạy thử thành công. Để chụp ảnh màn hình, `100x browsers` cài Playwright.
 
-Trình cài đặt chỉ tạo lối tắt (liên kết tượng trưng), vài tệp nhỏ và thư mục của chúng. Nó không bao giờ ghi đè lên một tệp thật. `100x doctor` kiểm tra kết quả, còn `./scripts/install.sh --uninstall` sẽ gỡ bỏ. Mọi tệp nó chạm tới: [docs/cli.md](../cli.md).
+`100x install --uninstall` xóa các liên kết đã ghi lại. Xem [những gì còn lại](../install.md#resolve-an-install-conflict).
 
 </details>
 
 <!-- harnesses:start -->
 ## Tương thích với tác nhân của bạn
 
-100x là một kỹ năng `SKILL.md` thuần, nên nó chạy ở bất cứ đâu kỹ năng chạy được. Trình cài đặt biết 72 ứng dụng, từ Claude Code, Cursor, Codex và Grok đến Devin Desktop, Gemini CLI, GitHub Copilot và Qwen Code. Một bảng trong `lib/apps.mjs` lưu thư mục và cách gọi của từng ứng dụng.
+100x hỗ trợ 72 đích cài đặt ở cấp người dùng và 2 đích chỉ cài trong dự án.
 
-- **23 ứng dụng đọc `~/.agents/skills`**, thư mục dùng chung: Codex, Cursor, Grok, OpenCode, Pi, Gemini CLI và những ứng dụng còn lại. `100x install` ghi nó một lần và tất cả đều tìm thấy các kỹ năng.
-- **Những ứng dụng khác có thư mục riêng.** `100x install --also <id>` liên kết một ứng dụng, và `100x install --also all` liên kết mọi ứng dụng có thư mục trên máy này.
-- **Tác nhân trên đám mây hoặc trong hộp cát** nhận một bản sao ngay trong kho mã bằng `100x install --project`, tại `<dir>/.agents/skills`. Một ứng dụng mở trên bản sao mà đọc thư mục riêng của nó ở đó sẽ dùng `--project --project-apps <id>`.
+- **23 đích dùng thư mục chung** · `100x install` tạo liên kết trong `~/.agents/skills` cho các ứng dụng như Codex, Cursor, Grok, OpenCode, Pi và Gemini CLI
+- **49 đích cần liên kết riêng theo ứng dụng** · Dùng `100x install --also claude` cho Claude Code hoặc `100x install --also <id>` cho một đích khác. `100x install --also all` dùng các thư mục ứng dụng hiện có và có thể tạo liên kết cho nhiều ứng dụng
+- **Thư mục tùy chỉnh và dự án** · Dùng `100x install --also-dir <folder>` cho đường dẫn khác hoặc `100x install --project` để cài vào bản sao kho mã. Thêm `--project-apps <id>` để dùng thư mục riêng của ứng dụng trong bản sao đó
+- **OpenCode** · Để liên kết thêm thư mục kỹ năng riêng của OpenCode, dùng `100x install --also opencode`. Gọi kỹ năng bằng `@100x`
+- **DeepSeek Harness** · Cài [gói DSH](../dsh.md)
 
-Mọi hàng, thư mục, cách gọi và nguồn gốc của nó: [docs/harnesses.md](../harnesses.md). Một bài kiểm thử so sánh trang đó với bảng, nên không thể thêm ứng dụng vào mã mà không cập nhật trang.
+[Tìm thư mục kỹ năng và cách gọi kỹ năng cho tác nhân của bạn](../harnesses.md)
 <!-- harnesses:end -->
 
 ## Các chế độ
@@ -320,20 +269,28 @@ Mọi hàng, thư mục, cách gọi và nguồn gốc của nó: [docs/harnesse
 
 | Gõ điều này | Dùng cho | Nó làm gì |
 |---|---|---|
-| `/100x` | Xây dựng | Một bản sửa, tính năng hoặc ứng dụng. Nó xác định quy mô công việc và đưa ra bằng chứng ở cuối. |
-| `/100x-cook` | Xây dựng | Một câu đưa vào, một sản phẩm hoàn chỉnh ra lò. Xây những gì sản phẩm cần và tiếp tục sửa cho đến khi một giám khảo mới nói nó sẵn sàng phát hành. |
-| `/100x-mockup` | Xây dựng | Một bản xem nhanh đầu tiên trong khoảng 15 phút. Chỉ khoảnh khắc then chốt là hoạt động. Không đánh giá, và nó nói rõ điều đó (UNREVIEWED). |
-| `/100x-overnight` | Xây dựng | Dành cho khi bạn sắp rời đi. Chạy một hay nhiều ý tưởng, trong thời gian đặt sẵn, và thúc tác nhân nếu nó bị kẹt. |
-| `/100x-wrapup` | Xây dựng | Dành cho lúc sát hạn. Làm cho luồng chính hoạt động và ẩn phần còn lại. |
-| `/100x-solo` | Xây dựng | Toàn bộ lượt chạy trong một cuộc trò chuyện, không có tác nhân con, không có người hỗ trợ và không có mô hình thứ hai. Nó tự đánh giá công việc của mình bằng văn bản, từ một góc nhìn khác, và báo cáo nói rõ không ai khác đã xem. |
-| `/100x-judge` | Đánh giá | Đánh giá thứ đã được xây. Không xây gì mới. |
-| `/100x-grind` | Đánh giá | Đánh giá, sửa, đánh giá lại cho đến khi giám khảo nói sẵn sàng phát hành. Dừng nếu ba lần đánh giá liên tiếp không tìm ra gì tốt hơn, ở vòng thứ 15, hoặc khi hết thời gian. |
-| `/100x-status` | Lần chạy | Lần chạy đang ở đâu, trong sáu dòng hoặc ít hơn. |
-| `/100x-continue` | Lần chạy | Tiếp tục một lần chạy đã dừng, ví dụ khi chạm hạn mức sử dụng. |
-| `/100x-report` | Lần chạy | Hiển thị mọi thứ đã hoàn thành, tốt nhất xếp trước. Không xây gì. |
-| `/100x-adhd` | Lên kế hoạch | Một cuộc trao đổi ngắn, mỗi lần một câu hỏi, biến một ý tưởng mơ hồ thành kế hoạch. Không gì được xây cho đến khi bạn nói bắt đầu. |
-| `/100x-setup` | Thiết lập | Hỏi một câu về gói của bạn, rồi đặt mô hình nào làm việc nào. |
-| `/100x-bakeoff` | Kiểm thử 100x | Kiểm thử chính 100x: cùng một tác nhân xây cùng những ý tưởng khi có và không có nó, và một giám khảo mù so sánh chúng. Không xây gì. |
+| `/100x` | Xây dựng | Sửa lỗi, thêm tính năng hoặc làm ứng dụng. Xác định quy mô công việc và đưa ra bằng chứng ở cuối |
+| `/100x-cook` | Xây dựng | Lên kế hoạch và xây sản phẩm, kiểm thử trên bản sao mới rồi sửa các vấn đề phát hiện khi đánh giá trong giới hạn đã đặt |
+| `/100x-mockup` | Xây dựng | Hướng tới bản xem đầu tiên trong 15 phút. Chỉ cần thao tác quan trọng nhất hoạt động. Chế độ này chủ động bỏ qua bước đánh giá |
+
+<details>
+<summary>Hiện 11 chế độ còn lại<br>&nbsp;</summary>
+
+| Gõ điều này | Dùng cho | Nó làm gì |
+|---|---|---|
+| `/100x-overnight` | Xây dựng | Dùng khi bạn sắp rời đi. Thực hiện một hoặc nhiều ý tưởng trong thời gian đã đặt và nhắc tác nhân nếu nó bị kẹt |
+| `/100x-wrapup` | Xây dựng | Dành cho lúc sát hạn. Làm cho luồng chính hoạt động và ẩn phần còn lại |
+| `/100x-solo` | Xây dựng | Chạy trọn quy trình trong một cuộc trò chuyện, không có tác nhân con, trợ lý hay mô hình thứ hai. Tự đánh giá bằng văn bản từ góc nhìn khác và ghi rõ trong báo cáo rằng không có đánh giá bên ngoài |
+| `/100x-judge` | Đánh giá | Đánh giá những gì đã được xây mà không xây thêm |
+| `/100x-grind` | Đánh giá | Đánh giá, sửa rồi đánh giá lại cho đến khi giám khảo xác nhận sẵn sàng phát hành. Dừng nếu 3 lượt kiểm tra trước khi phát hành liên tiếp không mang lại cải thiện, khi đủ 15 vòng hoặc khi hết thời gian |
+| `/100x-status` | Lần chạy | Tiến độ hiện tại, tóm tắt trong tối đa 6 dòng |
+| `/100x-continue` | Lần chạy | Tiếp tục lượt chạy đã dừng, chẳng hạn vì chạm hạn mức sử dụng |
+| `/100x-report` | Lần chạy | Hiển thị mọi phần đã hoàn thành, xếp phần tốt nhất lên trước và không xây thêm |
+| `/100x-adhd` | Lên kế hoạch | Hỏi đáp ngắn, mỗi lần một câu, để biến ý tưởng sơ bộ thành kế hoạch. Chỉ bắt đầu xây dựng khi bạn đồng ý |
+| `/100x-setup` | Thiết lập | Hỏi một câu về gói bạn dùng rồi phân công công việc cho từng mô hình |
+| `/100x-bakeoff` | Kiểm thử 100x | Cho cùng một tác nhân xây dựng cùng các ý tưởng khi có và không có 100x. Giám khảo so sánh kết quả mà không biết bản nào dùng 100x. Chế độ này không tự xây gì |
+
+</details>
 
 ### Cụm từ chỉ số lượng
 
@@ -341,10 +298,10 @@ Thêm những cụm này vào tin nhắn để thay đổi một lần chạy. C
 
 | Bạn viết | Điều gì xảy ra |
 |---|---|
-| `3 versions` | Xây 3 phiên bản của ý tưởng và hoàn thiện bản tốt nhất. Số nào cũng được. |
-| `for 10 hours`, `for 2 days`, `until 6am` | Dùng hết khoảng thời gian đó. Lần chạy sẽ không kết thúc sớm. |
-| `5 rounds of judging` | Chạy đúng chừng ấy vòng đánh giá. |
-| `max 5 subagents` | Tối đa 5 tác nhân con cùng lúc. Mặc định là 1. |
+| `3 versions` | Tạo 3 phiên bản của ý tưởng, rồi hoàn thiện phiên bản tốt nhất. Có thể chọn từ 1 đến 12 phiên bản |
+| `for 10 hours`, `for 2 days`, `until 6am` | Dùng hết khoảng thời gian đã định. Lượt chạy không kết thúc sớm |
+| `5 rounds of judging` | Chạy đúng số vòng đánh giá đã ghi |
+| `max 5 subagents` | Tối đa 5 tác nhân con cùng lúc. Mặc định dùng 1 trợ lý |
 
 ```text
 /100x-overnight 3 versions of a farming game, for 8 hours, max 3 subagents
@@ -352,7 +309,7 @@ Thêm những cụm này vào tin nhắn để thay đổi một lần chạy. C
 
 Mỗi lần chạy bắt đầu bằng việc liệt kê những cụm từ nó đã hiểu, để bạn phát hiện chỗ đọc nhầm.
 
-Cho nó một khoảng thời gian và nó tiếp tục làm việc theo vòng cho đến khi hết giờ. Mỗi vòng nhìn dự án theo một cách mới, giữ thay đổi nếu có ích và hoàn tác nếu không. Một mô hình thứ hai mới tinh kiểm tra từng vòng.
+Cho nó một khoảng thời gian và nó tiếp tục làm việc theo vòng cho đến khi hết giờ. Mỗi vòng nhìn dự án theo một cách mới, giữ thay đổi nếu có ích và hoàn tác nếu không.
 
 ## Những gì các bài kiểm thử bỏ sót
 
@@ -377,7 +334,9 @@ Tạo một bản sao của tệp đó. Trong bản sao, hãy xóa `!Number.isIn
 
 ## Câu hỏi thường gặp
 
-**Tác nhân của tôi đã có thể chạy hàng giờ. Vì sao cần cái này?** Chạy lâu hơn chỉ giữ mô hình bận rộn. Nó không cho mô hình biết hoàn chỉnh nghĩa là gì, và mô hình vẫn tự chấm việc của mình. `/100x-cook` thêm cả hai thứ: danh sách những gì một sản phẩm cần, và một giám khảo riêng phải nói đồng ý.
+**Tôi có thể dùng 100x cho ứng dụng đã bắt đầu bằng vibe coding không?** Có. [Chọn mức độ bạn muốn giao việc](../finish-an-app.md). Dùng `/100x` cho một lỗi hoặc tính năng. Cook cũng có thể quyết định sản phẩm còn cần gì.
+
+**Tác nhân của tôi vốn đã chạy được nhiều giờ. Vì sao cần chế độ này?** `/100x-cook` ghi rõ cần xây gì và kiểm tra ra sao. Một lượt đánh giá riêng có thể phát hiện lỗi mà tác nhân xây dựng bỏ sót.
 
 **Nếu lần chạy dừng lại thì sao?** Dùng `/100x-continue` trong cùng thư mục sau khi hạn mức sử dụng của bạn được đặt lại. Tiến độ của bạn nằm trong `.100x/STATE.md`.
 
@@ -394,7 +353,7 @@ Tạo một bản sao của tệp đó. Trong bản sao, hãy xóa `!Number.isIn
 | [Cài đặt đầy đủ](../install.md) | mọi tùy chọn cài đặt, và mọi tệp trình cài đặt chạm tới |
 | [Các ứng dụng tương thích](../harnesses.md) | mọi ứng dụng nạp `SKILL.md`, thư mục kỹ năng của nó và cách nó gọi một kỹ năng |
 | [Dùng 100x](../using.md) | một đêm vắng nhà, trang báo cáo, kỹ năng trợ giúp |
-| [Kiểm chứng hình thức](../verification.md) | sáu thuộc tính, sổ cái, đã xác minh nghĩa là gì, và các khối cộng lại thành hệ thống ra sao |
+| [Kiểm chứng hình thức](../verification.md) | sáu thuộc tính, danh sách kiểm tra và bằng chứng, ý nghĩa của kết quả kiểm chứng và cách các khối hợp thành hệ thống |
 | [Quy trình và thông điệp cuối](../pipeline.md) | từng bước đầy đủ, và những gì `100x finish` kiểm tra |
 | [Thiết lập và các gói](../plans-and-setup.md) | thiết lập Claude Code khuyên dùng, preset lite, thiết lập cho từng gói |
 | [Cài đặt](../settings.md) | mọi khóa cấu hình |
@@ -412,12 +371,12 @@ Tạo một bản sao của tệp đó. Trong bản sao, hãy xóa `!Number.isIn
 
 100x miễn phí, mã nguồn mở và được xây bởi một người. Chạy nó không miễn phí, và tôi đang tìm nhà tài trợ giúp trang trải chi phí.
 
-Chi phí đến từ việc giữ các kỹ năng trung thực:
+Khoản tài trợ được dùng vào việc gì
 
-- **Suy luận.** Mỗi vòng giám khảo gọi một mô hình tiên tiến thứ hai, và mỗi bake-off, bài kiểm thử mù kỹ năng so với cùng tác nhân không có nó, cũng vậy.
-- **Kiểm thử.** Mỗi yêu cầu kéo chạy trên macOS, Linux và Windows và trên hai phiên bản Node, và các trình phân tích cú pháp được fuzz mỗi tuần.
-- **CI/CD.** Các quy trình quét, xây dựng và phát hành nó, để một bản phát hành có thể truy nguyên đến commit mà nó ra từ đó.
-- **Phần còn lại.** Mọi thứ khác cần thiết để theo kịp từng mô hình mới và từng ứng dụng tác nhân mới.
+- **Suy luận** · Gọi mô hình trong các lượt đánh giá và kiểm thử trong điều kiện được kiểm soát
+- **Kiểm thử** · 5 tác vụ dựng trên 2 phiên bản Node và kiểm tra trình phân tích cú pháp định kỳ
+- **CI/CD** · Quét bảo mật, dựng bản phát hành và đối chiếu từng tệp nén với nguồn của nó
+- **Bảo trì** · Cập nhật các kỹ năng khi mô hình và ứng dụng tác nhân thay đổi
 
 ### Nhà tài trợ nhận được gì
 
@@ -430,6 +389,8 @@ Gửi email cho tôi tại [numbers@deadinternet.com](mailto:numbers@deadinterne
 Nếu 100x đã giúp bạn tiết kiệm thời gian, đây là cách trực tiếp để tiếp tục duy trì nó. Cảm ơn bạn.
 
 ## Ghi công
+
+*100x là một bước tiến hóa từ [pstack](https://github.com/cursor/plugins/tree/main/pstack) của Lauren Tan*
 
 Tôi từng là kỹ sư tại Cursor. [Những gì thay đổi so với pstack](../../NOTICE.md) · [Dự án gốc](../upstream.md) · [Giấy phép MIT](../../LICENSE)
 

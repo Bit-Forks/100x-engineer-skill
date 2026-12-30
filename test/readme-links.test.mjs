@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { ROOT } from './helpers.mjs';
+import { ROOT, sandbox, write } from './helpers.mjs';
 
 // Every local link and picture in the README points at something that exists, spelled with the same case as on disk (GitHub is
 // case sensitive, a Mac is not), and every #anchor, here or in another markdown file, names a heading there.
@@ -24,8 +24,7 @@ export function localTargets(markdown) {
 // The path exists with exactly this spelling, one folder at a time.
 function exactly(root, relative) {
   let dir = root;
-  for (const part of relative.split('/').filter((p) => p && p !== '.')) {
-    if (part === '..') { dir = path.dirname(dir); continue; }
+  for (const part of relative.split(path.sep).filter(Boolean)) {
     if (!fs.existsSync(dir) || !fs.statSync(dir).isDirectory() || !fs.readdirSync(dir).includes(part)) return false;
     dir = path.join(dir, part);
   }
@@ -36,11 +35,32 @@ export function problems(markdown, root, from = root) {
   const here = headings(markdown);
   const out = [];
   for (const target of localTargets(markdown)) {
-    const [file, anchor] = target.split('#');
-    if (!file) { if (!here.has(anchor)) out.push(`no heading for #${anchor}`); continue; }
-    const relative = path.relative(root, path.resolve(from, decodeURIComponent(file))).split(path.sep).join('/');
-    if (!exactly(root, relative)) { out.push(`missing ${file}`); continue; }
-    if (anchor && file.endsWith('.md') && !headings(fs.readFileSync(path.join(root, relative), 'utf8')).has(anchor)) out.push(`no heading for ${target}`);
+    const [destination, anchor] = target.split('#');
+    if (!destination) { if (!here.has(anchor)) out.push(`no heading for #${anchor}`); continue; }
+    const [file, ...query] = destination.split('?');
+    let decoded;
+    try {
+      decoded = decodeURIComponent(file);
+    } catch {
+      out.push(`invalid path ${destination}`);
+      continue;
+    }
+    const raw = query.length > 0;
+    if (raw && (query.length !== 1 || query[0] !== 'raw=1' || !/\.zip$/i.test(decoded))) {
+      out.push(`invalid query for ${destination}`);
+      continue;
+    }
+    const resolved = path.resolve(from, decoded);
+    const relative = path.relative(root, resolved);
+    if (relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
+      out.push(`outside repository ${destination}`);
+      continue;
+    }
+    if (!exactly(root, relative) || (raw && !fs.statSync(resolved, { throwIfNoEntry: false })?.isFile())) {
+      out.push(`missing ${destination}`);
+      continue;
+    }
+    if (anchor && decoded.endsWith('.md') && !headings(fs.readFileSync(resolved, 'utf8')).has(anchor)) out.push(`no heading for ${target}`);
   }
   return out;
 }
@@ -53,6 +73,14 @@ test('every local link and picture in the README resolves, and every #anchor nam
   const waiting = !fs.existsSync(path.join(ROOT, 'docs/i18n')) && process.env.README_PUBLISH !== '1';
   const left = problems(readme, ROOT).filter((p) => !(waiting && /^missing docs\/i18n\/README\.[a-z-]+\.md$/.test(p)));
   assert.deepEqual(left, []);
+});
+
+test('links and headings work from each direct first-use page', () => {
+  for (const file of ['docs/finish-an-app.md', 'docs/readme/checks.md', 'docs/examples/coupon/README.md',
+    'docs/examples/fix-receipt.md', 'docs/journeys.md']) {
+    const source = path.join(ROOT, file);
+    assert.deepEqual(problems(fs.readFileSync(source, 'utf8'), ROOT, path.dirname(source)), [], file);
+  }
 });
 
 test('the check finds broken pictures and links in every form the README could use them', () => {
@@ -77,6 +105,55 @@ test('the check finds broken pictures and links in every form the README could u
     'missing docs/img/single.png',
     'no heading for #no-such-heading',
     'no heading for docs/pipeline.md#no-such-heading',
+  ]);
+});
+
+test('raw ZIP links resolve from the root, translations, and the examples folder', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const examples = path.join(box.project, 'docs', 'examples');
+  const translations = path.join(box.project, 'docs', 'i18n');
+  fs.mkdirSync(translations, { recursive: true });
+  write(path.join(examples, '100x-coupon.zip'), '');
+
+  assert.deepEqual(problems('[ZIP](docs/examples/100x-coupon.zip?raw=1)', box.project), []);
+  assert.deepEqual(problems('[ZIP](../examples/100x-coupon.zip?raw=1)', box.project, translations), []);
+  assert.deepEqual(problems('[ZIP](100x-coupon.zip?raw=1)', box.project, examples), []);
+});
+
+test('raw ZIP links report missing files, bad case, traversal, and malformed paths or queries', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  write(path.join(box.project, '100x-coupon.zip'), '');
+  write(path.join(box.project, 'README.md'), '# Real heading\n');
+  write(path.join(box.dir, 'outside.zip'), '');
+  fs.mkdirSync(path.join(box.project, 'folder.zip'));
+
+  const planted = [
+    '[missing](missing.zip?raw=1)',
+    '[case](100x-Coupon.zip?raw=1)',
+    '[directory](folder.zip?raw=1)',
+    '[outside](../outside.zip?raw=1)',
+    '[encoded outside](%2e%2e/outside.zip?raw=1)',
+    '[malformed path](100x-coupon%ZZ.zip?raw=1)',
+    '[wrong value](100x-coupon.zip?raw=10)',
+    '[extra parameter](100x-coupon.zip?raw=1&download=1)',
+    '[extra query](100x-coupon.zip?raw=1?raw=1)',
+    '[wrong file type](README.md?raw=1)',
+    '[heading](README.md#real-heading)',
+    '[plain ZIP](100x-coupon.zip)',
+  ].join('\n');
+  assert.deepEqual(problems(planted, box.project), [
+    'missing missing.zip?raw=1',
+    'missing 100x-Coupon.zip?raw=1',
+    'missing folder.zip?raw=1',
+    'outside repository ../outside.zip?raw=1',
+    'outside repository %2e%2e/outside.zip?raw=1',
+    'invalid path 100x-coupon%ZZ.zip?raw=1',
+    'invalid query for 100x-coupon.zip?raw=10',
+    'invalid query for 100x-coupon.zip?raw=1&download=1',
+    'invalid query for 100x-coupon.zip?raw=1?raw=1',
+    'invalid query for README.md?raw=1',
   ]);
 });
 

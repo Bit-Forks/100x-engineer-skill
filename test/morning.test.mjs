@@ -157,7 +157,7 @@ test('a registry row from before the verdict and moment words changed shows in t
   box.cleanup();
 });
 
-test('a mockup is named in the ranking and counted on its own, not as a run no judge looked at', () => {
+test('a mockup is named in the ranking and counted on its own', () => {
   const box = sandbox();
   finishedRuns(box, [['solid-one', {}], ['quick-idea', {}]]);
   const registry = path.join(box.home, '.100x', 'runs.jsonl');
@@ -171,7 +171,7 @@ test('a mockup is named in the ranking and counted on its own, not as a run no j
   assert.ok(out.indexOf('solid-one') < out.indexOf('quick-idea'), 'a mockup ranks after every run that was built and judged');
   assert.doesNotMatch(out, /to look at first|never checked/, 'a mockup has no judge by design, so it is not a run to look at first');
   assert.match(out, /quick-idea \(mockup\)\./);
-  assert.match(out, /a mockup, no judge by design/);
+  assert.match(out, /UNREVIEWED \(skipped by design\)/);
   assert.doesNotMatch(out, /solid-one \(mockup\)/);
   box.cleanup();
 });
@@ -208,6 +208,7 @@ test('the best five get four lines in the ranking and every run after them gets 
   assert.equal([...html.matchAll(/class="shot none"/g)].length, 1, 'the run whose picture is gone gets the tile');
   assert.equal([...html.matchAll(/<img /g)].length, 7, 'the others keep their picture');
   assert.match(html, /<details class="ranked"><summary>How 100x ranks them<\/summary>/);
+  assert.match(html, /runs with a completed final review or a passing must-not-break check go first/);
   box.cleanup();
 });
 
@@ -229,14 +230,15 @@ test('a card is the decision: the picture, the title, how far to trust it, the m
   });
   const result = cli(['morning', '--all'], { env: box.env });
   assert.equal(result.code, 0, result.err);
-  assert.match(result.out, /checks game economy passed\. UNREVIEWED\. screen sizes 0 broken 2 weak/);
+  assert.match(result.out, /checks game economy passed\. UNREVIEWED \(no completed final review recorded\)\. screen sizes 0 broken 2 weak/);
   const html = galleryHtml(box);
   const at = (needle) => html.indexOf(needle);
   assert.ok(at('class="trust') < at('class="momentline"') && at('class="momentline"') < at('class="actions"') && at('class="actions"') < at('class="cmd"'), 'the risk line and the moment come before the buttons, and the command comes last');
   assert.match(html, /<details class="cmd"><summary>The command<\/summary><code data-command>cd [^<]*lantern &amp;&amp; npm run dev<\/code><\/details>/);
   assert.doesNotMatch(html, /Try first|<dl class="facts"|<dt>Screen sizes|Why this verdict|Next likely asks/, 'the card leaves the facts to the report');
   assert.match(html, /1 prototype so far\. 1 to look at first\./);
-  assert.match(html, /<div class="pic"><a class="shot"[^>]*>.*?<\/a><span class="badge look warn">No judge<\/span><\/div>/s, 'the badge sits on the picture and says what is missing, in amber because nothing was found wrong, and it does not say ready to ship');
+  assert.match(html, /<div class="pic"><a class="shot"[^>]*>.*?<\/a><span class="badge look warn">No final review<\/span><\/div>/s, 'the badge sits on the picture and says what is missing, in amber');
+  assert.match(html, /<div class="trust warn"><p>UNREVIEWED \(no completed final review recorded\)<\/p><p>no judge was reachable<\/p>/, 'the card keeps the recorded reason');
   assert.doesNotMatch(html, /badge ship|<dt>Matrix|without a second-model review/);
   assert.match(result.out, /\n01 look lantern\./, 'the ranking uses the same word');
   box.cleanup();
@@ -262,9 +264,9 @@ test('every card says how far to trust its run in the same place, from its revie
   let html = galleryHtml(box);
   const lineOf = (title) => new RegExp(`<h2>${title}</h2>[\\s\\S]*?<div class="trust (\\w+)"><p>([^<]*(?:<b>[^<]*</b>)?[^<]*)</p>`).exec(html);
   assert.deepEqual(lineOf('solid').slice(1), ['ok', 'A judge looked at it, and the checks pass.']);
-  assert.deepEqual(lineOf('unjudged').slice(1), ['warn', 'No judge looked at it.'], 'a judge that is only missing is missing proof, which is amber');
+  assert.deepEqual(lineOf('unjudged').slice(1), ['warn', 'UNREVIEWED (no completed final review recorded)'], 'a missing final review is amber');
   assert.deepEqual(lineOf('refused').slice(1), ['bad', 'The judge said NOT ready to ship.'], 'a judge that said no is trouble found, which is red');
-  assert.deepEqual(lineOf('quick').slice(1), ['warn', 'A mockup, nobody judged it.']);
+  assert.deepEqual(lineOf('quick').slice(1), ['warn', 'UNREVIEWED (skipped by design)']);
   assert.deepEqual(lineOf('borrowed').slice(1), ['warn', 'The judge was the model that built it.']);
   assert.match(html, /5 prototypes so far, ranked by the builder&#39;s word\. 2 ready to ship, 2 to look at first, 1 mockup\./, 'each run is counted once, under the one word its card carries');
   const cardOf = (title) => {
@@ -275,7 +277,7 @@ test('every card says how far to trust its run in the same place, from its revie
   const builderSaid = (title) => />builder said ([^<]+)</.exec(cardOf(title))?.[1] ?? null;
   assert.deepEqual(badge('solid'), ['ship', 'Ready to ship']);
   assert.deepEqual(badge('refused'), ['look bad', 'Judge said no'], 'a ready to ship the judge refused does not wear the green badge, it says what the judge said, in red');
-  assert.deepEqual(badge('unjudged'), ['look warn', 'No judge'], 'a missing judge is amber');
+  assert.deepEqual(badge('unjudged'), ['look warn', 'No final review'], 'a missing final review is amber');
   assert.deepEqual(badge('quick'), ['mockup', 'Mockup'], 'a mockup says what it is, and does not wear a verdict nobody backed');
   assert.deepEqual(badge('borrowed'), ['ship', 'Ready to ship']);
   assert.deepEqual(['solid', 'refused', 'unjudged', 'quick', 'borrowed'].map(builderSaid), [null, 'ready to ship', 'ready to ship', 'ready to ship', null], 'where the badge no longer says the builder\'s word, the line under the picture does');
@@ -285,17 +287,26 @@ test('every card says how far to trust its run in the same place, from its revie
   };
   const blackButton = (title) => /<button type="button"( class="primary")? data-copy/.exec(wholeCardOf(title))[1] !== undefined;
   assert.deepEqual(['solid', 'refused', 'unjudged', 'quick', 'borrowed'].map(blackButton), [true, false, false, false, true], 'the black button is the one to press, so a run with something to look at first does not get it, and a mockup, which no judge backs, does not either');
-  // A mockup row from before runs carried a mode is still a mockup when its folder has the mockup's file, and a run no judge looked at when it has not.
+  // An old row can recover mockup mode from the file in its folder.
   rewriteRegistry(box, (row) => {
     delete row.mode;
   });
   cli(['morning', '--all'], { env: box.env });
   html = galleryHtml(box);
-  assert.deepEqual(lineOf('quick').slice(1), ['warn', 'No judge looked at it.']);
-  fs.writeFileSync(path.join(box.dir, 'quick', 'MOCKUP.md'), '# Quick idea\n');
+  assert.deepEqual(lineOf('quick').slice(1), ['warn', 'UNREVIEWED (no completed final review recorded)']);
+  const quickRoot = path.join(box.dir, 'quick');
+  const quickRunFile = path.join(quickRoot, '.100x', 'run.json');
+  const quickRun = JSON.parse(fs.readFileSync(quickRunFile, 'utf8'));
+  quickRun.review = { status: 'unreviewed', note: 'mockup mode, no judges by design' };
+  const saved = JSON.stringify(quickRun);
+  fs.writeFileSync(quickRunFile, saved);
+  fs.writeFileSync(path.join(quickRoot, 'MOCKUP.md'), '# Quick idea\n');
   cli(['morning', '--all'], { env: box.env });
   html = galleryHtml(box);
-  assert.deepEqual(lineOf('quick').slice(1), ['warn', 'A mockup, nobody judged it.']);
+  assert.deepEqual(lineOf('quick').slice(1), ['warn', 'UNREVIEWED (skipped by design)']);
+  const quickReport = fs.readFileSync(path.join(quickRoot, '.100x', 'REPORT.html'), 'utf8');
+  assert.ok(quickReport.includes('UNREVIEWED (skipped by design)'), 'the linked report recovers the old mode too');
+  assert.equal(fs.readFileSync(quickRunFile, 'utf8'), saved);
   box.cleanup();
 });
 
@@ -394,10 +405,17 @@ test('the gallery rebuilds the report page of each run it shows from the run fac
   const box = sandbox();
   const [root] = finishedRuns(box, [['aged', {}]]);
   const page = path.join(root, '.100x', 'REPORT.html');
+  const runFile = path.join(root, '.100x', 'run.json');
+  const run = JSON.parse(fs.readFileSync(runFile, 'utf8'));
+  run.review = { status: 'unreviewed', note: 'the clock ended after polish' };
+  const saved = JSON.stringify(run);
+  fs.writeFileSync(runFile, saved);
   fs.writeFileSync(page, '<!doctype html><title>old page</title><pre>| a | b |</pre>');
   assert.equal(cli(['morning', '--all'], { env: box.env }).code, 0);
   const fresh = fs.readFileSync(page, 'utf8');
   assert.match(fresh, /<h1>aged<\/h1>/);
+  assert.match(fresh, /UNREVIEWED \(no completed final review recorded\)<\/span>the clock ended after polish/);
+  assert.equal(fs.readFileSync(runFile, 'utf8'), saved, 'refresh uses the review as stored');
   assert.match(fresh, /data-copy="cd [^"]*aged &amp;&amp; npm run dev"/, 'the folder-named run command and its copy button, which the old page did not have');
   const previous = process.env.X100_HOME;
   process.env.X100_HOME = box.env.X100_HOME;
@@ -467,7 +485,7 @@ test('in a real browser a filter says how many runs it keeps, each keeps its own
     const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
     await page.goto(pathToFileURL(path.join(box.env.X100_HOME, 'morning', 'index.html')).href);
     const shown = page.locator('.shown');
-    assert.deepEqual(await page.$$eval('.filters button', (buttons) => buttons.map((button) => button.textContent)), ['All 3', 'No judge 1', 'Ready to ship 1', 'Mockup 1'], 'a button for each word a badge says');
+    assert.deepEqual(await page.$$eval('.filters button', (buttons) => buttons.map((button) => button.textContent)), ['All 3', 'No final review 1', 'Ready to ship 1', 'Mockup 1'], 'a button for each word a badge says');
     await page.click('[data-filter="no-judge"]');
     assert.equal(await shown.innerText(), 'Showing 1 of 3');
     assert.match(await page.$eval('.card:not([hidden]) .rank', (rank) => rank.textContent), /^No\. 02/, 'the run with no judge, and only that one');
@@ -661,7 +679,7 @@ test('in a real browser no title is broken in the middle of a word on the narrow
       const picture = card.querySelector('.pic').getBoundingClientRect();
       return { text: card.querySelector('.badge').textContent, inside: badge.left >= picture.left && badge.right <= picture.right };
     }).sort((a, b) => a.text.localeCompare(b.text)));
-    assert.deepEqual(badges, [{ text: 'Broken screens', inside: true }, { text: 'No judge', inside: true }], 'the longest badges fit inside the picture they sit on');
+    assert.deepEqual(badges, [{ text: 'Broken screens', inside: true }, { text: 'No final review', inside: true }], 'the longest badges fit inside the picture they sit on');
     const broken = await page.evaluate(() => [...document.querySelectorAll('.card h2')].filter((title) => {
       const probe = document.createElement('span');
       probe.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font:${getComputedStyle(title).font}`;
@@ -1211,10 +1229,10 @@ test('the ranking says in one line why the runs to look at first are there, the 
     if (row.title === 'unjudged') row.review = { status: 'unreviewed', note: 'no judge was reachable' };
   });
   const result = cli(['morning', '--all'], { env: box.env });
-  assert.match(result.out, /^Report\. 5 prototypes so far, ranked by the builder's word\. 1 ready to ship, 4 to look at first\.\nWhy, the worst reason of each run: the judge said no to 3, no judge looked at 1\.\n\d\d ship passed\. /);
+  assert.match(result.out, /^Report\. 5 prototypes so far, ranked by the builder's word\. 1 ready to ship, 4 to look at first\.\nWhy, the worst reason of each run: the judge said no to 3, no completed final review recorded for 1\.\n\d\d ship passed\. /);
   const html = galleryHtml(box);
   assert.match(html, /<p class="lede">5 prototypes so far, ranked by the builder&#39;s word\. 1 ready to ship, 4 to look at first\.<\/p><\/header>/, 'the page keeps the one line, and the reasons are the buttons under it');
-  assert.match(html, /<div class="filters" role="group" aria-label="Filter by what to look at first"><button type="button" data-filter="all" aria-pressed="true">All 5<\/button><button type="button" data-filter="judge-no" aria-pressed="false">Judge said no 3<\/button><button type="button" data-filter="no-judge" aria-pressed="false">No judge 1<\/button><button type="button" data-filter="ship" aria-pressed="false">Ready to ship 1<\/button><\/div>/, 'each button is a word a badge says, with its count, the biggest first');
+  assert.match(html, /<div class="filters" role="group" aria-label="Filter by what to look at first"><button type="button" data-filter="all" aria-pressed="true">All 5<\/button><button type="button" data-filter="judge-no" aria-pressed="false">Judge said no 3<\/button><button type="button" data-filter="no-judge" aria-pressed="false">No final review 1<\/button><button type="button" data-filter="ship" aria-pressed="false">Ready to ship 1<\/button><\/div>/, 'each button is a word a badge says, with its count, the biggest first');
   assert.equal((html.match(/data-verdict="judge-no"/g) ?? []).length, 3, 'and each card is filed under the word its badge says');
   assert.doesNotMatch(html, /Why, the worst/);
   const lone = sandbox();

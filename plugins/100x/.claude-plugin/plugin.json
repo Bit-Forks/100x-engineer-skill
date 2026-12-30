@@ -2,8 +2,8 @@
   "name": "100x-engineer",
   "displayName": "100x Engineer",
   "icon": "./.claude-plugin/icon.png",
-  "version": "0.2.0",
-  "description": "Makes your agent finish the job and show proof: a fix with the bug shown before and after, a feature that was used and reviewed, or one sentence cooked into a finished product. Needs the separate 100x command line tool.",
+  "version": "0.2.1",
+  "description": "Reproduce a bug, check the fix and keep a receipt. For larger tasks, track each request through tests, screenshots and an optional Claude review. Requires the separate 100x CLI.",
   "author": {
     "name": "Dead Internet Studios",
     "url": "https://github.com/DeadInternetStudios"
@@ -12,14 +12,11 @@
   "repository": "https://github.com/DeadInternetStudios/100x-engineer-skill",
   "license": "MIT",
   "keywords": [
-    "agent-skills",
-    "skills",
-    "cursor",
     "claude-code",
-    "formal-verification",
-    "prototype",
-    "ai-agents",
-    "deepseek-harness",
-    "dsh-plugin"
+    "software-testing",
+    "code-review",
+    "debugging",
+    "screenshots",
+    "project-planning"
   ]
 }

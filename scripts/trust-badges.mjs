@@ -93,7 +93,9 @@ export const COPIES = [
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const pin = (alt, href, large, small, fallback) => {
   const desktop = '<source media="(min-width: 1100px)" srcset="' + large + '">';
-  const phone = '<source media="(max-width: 540px)" srcset="' + large + '">';
+  // Two tiles plus the Markdown space fit in the 288px column of a 320px phone.
+  const width = /\/(build|sponsor)\.svg\?/.test(large) ? 284 : 140;
+  const phone = '<source media="(max-width: 540px)" srcset="' + large + '" width="' + width + '">';
   const mobile = fallback ? '<source media="(min-width: 0px)" srcset="' + small + '">' : '';
   const img = '<img src="' + (fallback || small) + '" alt="' + alt + '">';
   return '<a href="' + href + '" title="' + alt + '"><picture>' + desktop + phone + mobile + img + '</picture></a>';
@@ -134,14 +136,28 @@ export const REPORT_LINKS = [
   'https://www.skills.sh/deadinternetstudios/100x-engineer-skill/100x/security/socket',
 ];
 
+export const BENCHMARK_NOTICE = '**Benchmark 1 coming this week**';
+
 export function studioHolds(text, checks) {
   const title = '<div align="center">\n\n# 100x ENGINEER SKILL\n\n';
   const [cover, rest, extra] = text.split(title);
   if (!rest || extra !== undefined || !/^<!--[^>]+-->\n\n<p align="center">\s*<picture>\s*(?:<source [^>]+>\s*)*<img [^>]+>\s*<\/picture>\s*<\/p>\n\n$/.test(cover)) return false;
-  const [top, ...body] = rest.split('\n\n');
+  // Keep the sponsor sign separate from the award and the three live rows.
+  const [hook, story, purpose, claim, setup, nav, notice, sponsor, top, ...body] = rest.split('\n\n');
+  if (!top || !/^\*\*[^*<>]+\*\*$/.test(hook) || notice !== BENCHMARK_NOTICE) return false;
+  const opening = [hook, story, purpose, claim, setup, nav, notice].join('\n\n');
+  if (/[<>]/.test(opening.replaceAll('<br>', '')) ||
+      !/^[^<>]+<br>[^<>]+$/.test(purpose) || setup.split('<br>').length !== 4 ||
+      !claim.includes('](docs/examples/fix-receipt.md#historical-receipt)') ||
+      !nav.includes('](#let-it-cook)') || !nav.includes('](#quick-start)') || body[0] !== '</div>') return false;
+  const sign = '<p align="center"><a href="#sponsors-wanted"><picture>'
+    + '<source media="(min-width: 760px)" srcset="docs/img/readme/sponsor.lg.svg">'
+    + '<img src="docs/img/readme/sponsor.sm.svg" width="840" alt="Sponsors · [your banner here]"></picture></a></p>';
+  if (sponsor.replace(/>\s+</g, '><') !== sign) return false;
   const expected = '<p align="center">' + TRENDSHIFT + '<br>' + STUDIO_ROWS.map((row) => row.join('')).join('<br>') + '</p>';
   if (top.replace(/>\s+</g, '><') !== expected) return false;
-  const outside = cover + body.join('\n\n');
+  const outside = cover + opening + body.join('\n\n');
+  if (/\/readme\/sponsor\.(?:lg|sm)\.svg/i.test(outside)) return false;
   if (/docs\/img\/badges\/|deadinternet\.com\/badges\/|## Project health|upstar\.dev\/badge\/|gitnova\.dev\/badge\//i.test(outside)) return false;
   const old = ['ci', 'Stars', 'GitHub Sponsors', 'Sponsor on GitHub', ...BADGES.concat(RETIRED_BADGES).map(({ alt }) => alt)];
   if (old.some((alt) => outside.includes('![' + alt + '](') || outside.includes('alt="' + alt + '"'))) return false;

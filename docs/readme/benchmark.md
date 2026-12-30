@@ -1,33 +1,16 @@
-# The benchmark section
+# When comparison evidence is available
 
-The README has a hidden marker under "Let it cook" for the owner's comparison: three apps, each built twice from the same prompt, once with 100x and once with the same agent without it.
+Until the operator has signed and cleared records, keep the `benchmark` marker hidden in the [README source](readme.spec.json). The [coupon receipt](../examples/fix-receipt.md) is a separate historical example.
 
-To fill it in:
+The [method](../examples/benchmark-7-apps.md) covers three approaches, three excluded rehearsals and 18 planned scored sessions. The operator runs and grades every attempt. Keep the protocol and all operator tools away from builders.
 
-1. Put the pictures in `docs/readme/pictures/`, 800 px wide or less, WebP or JPEG, about 20 KB each. The page and everything it links may weigh 600 KB.
-2. Paste the section below into the `markdown` of the block named `benchmark` in `docs/readme/readme.spec.json`, in place of the marker, with the real words and numbers.
-3. Build the README, then add a key for each new line to `scripts/readme-locales.mjs`.
+## Prepare a kit
 
-Say what was the same (model, effort, prompt, app), what each run cost, and where 100x was not better. A table with one honest loss is believed more than a clean sweep.
+Review a clean committed checkout and its tested archive first. On a private POSIX machine run `node scripts/benchmark/kit.mjs <tested-archive.tgz> <new-private-directory-outside-Git>`. Keep the returned digest separately. Open `START-HERE.md` there and check the listed related examples manually. The generator and the kit have no client, upload or grading action. Verify the reset image, clean discovery, tools, quotas and timekeeping with the owner before scoring.
 
-## The section to paste
+## Publish from a reviewed export
 
-```markdown
-## Same prompt, with and without
-
-Three apps, each built twice by <agent and model> from the same sentence. The only difference is 100x.
-
-| The prompt | Without 100x | With 100x |
-|---|---|---|
-| \`<prompt 1>\` | <img src="docs/readme/pictures/bench-1-without.webp" width="260" alt="<what it shows>"><br><what a user hits first> | <img src="docs/readme/pictures/bench-1-with.webp" width="260" alt="<what it shows>"><br><what a user hits first> |
-| \`<prompt 2>\` | | |
-| \`<prompt 3>\` | | |
-
-| | Without 100x | With 100x |
-|---|---|---|
-| Time | | |
-| Share of the plan used | | |
-| Things that broke when we tried to break them | | |
-
-[Both versions of all three apps, and every prompt](<link>)
-```
+1. Have the operator verify every attempt, approve it with a date and clear a separate public description. The offline tool writes only reviewed fields into a new export. Withhold questionable material. Keep originals, raw recordings and machine information private.
+2. Check the source commit, package digest, attempt links, missing cells, configuration mismatches and both primary denominators. Give losses the same space as wins. Use the first four groups for an interim summary only if all twelve cells qualify. Otherwise show individual observations until all six groups qualify.
+3. Review the export's `docs/comparison.md`, `docs/examples/benchmark-7-apps/` and the frozen method. Include the first failure, main task, second task, checklist outcomes, time, interventions, cost coverage, deviations and limitations. Give every number a path to an approved record. Do not attribute an outcome to the judge.
+4. Insert the approved compact `README-block.md` into the source block. Keep one direct link to the comparison. Update the claims corpus and locale keys. Run `node scripts/readme-build.mjs`, inspect `node scripts/readme-locales.mjs --source`, update the 19 sources and run `node scripts/readme-locales.mjs`. Verify links, counts, responsive rendering and the 600 KiB limit on all 20 pages before the owner publishes.

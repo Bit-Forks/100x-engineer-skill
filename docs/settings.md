@@ -25,7 +25,7 @@ Layers, lowest to highest: built-in defaults, `~/.100x/config.json`, `<project>/
 | `polish.judge` | `false` | `true` has another model judge every polish pass, and `100x finish` refuses a pass without its judge. The medium and full presets turn it on. |
 | `depth.predictedFollowups`, `depth.max` | `true`, `0` | Build the likely next asks, at most this many. At 0 they are listed and not built. |
 | `variants.count` | `1` | Default number of variants. |
-| `subagents.atOnce` | `1` | At most this many children at the same time, for a night, for parallel versions and for the routing runner. Set by the `max N subagents` phrase. Judges run one at a time, so this never blocks a judge, and the cap does not count judges or the thread itself. |
+| `subagents.atOnce` | `1` | By default, 1 helper at a time for overnight work, parallel versions and the routing runner. Set by the `max N subagents` phrase. Judges run one at a time, so this never blocks a judge, and the cap does not count judges or the thread itself. |
 | `helper.only` | none | Global config only. `"<model id> <parameter>=<value> ..."`, for example `claude-opus-5-5 reasoning_effort=max context=300k`. Locks every helper on this machine to that one selection: `100x helper run` refuses any other, and `review-call`, `review-run` and `night next` refuse a Cursor target that is not it. A project file cannot set it. |
 | `helper.ceiling` | none | Global config only. Holds `subagents.atOnce`, `night --parallel` and the routing runner at or under this number, whatever a project or a brief asks for. It is a limit on the number asked for, not a count of live sessions. |
 | `test.budget` | `after-polish` | Or `quick-only`, or `full`. |

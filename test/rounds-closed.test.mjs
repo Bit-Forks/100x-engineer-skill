@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
+import { withClaude } from '../lib/claude-scope.mjs';
 import { checkTriage } from '../lib/review.mjs';
 import { closeRound, editedAfterClose, findingsFile, readState, roundDir, roundStatus, startRound, triageFile } from '../lib/rounds.mjs';
 import { cli, sandbox } from './helpers.mjs';
@@ -52,6 +53,44 @@ test('an edit to the open findings of a round that closed early does not mint th
   assert.equal(closeRound(root, TOTAL, checkTriage(root)), null);
   assert.deepEqual(slots(box), [1]);
   box.cleanup();
+});
+
+test('a Claude review round remains pending and retryable when an archive copy fails', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const root = projectDir(box);
+  const cwd = process.cwd();
+  process.chdir(root);
+  try {
+    withClaude(() => {
+      startRound(root, TOTAL);
+      fs.writeFileSync(findingsFile(root), FINDINGS);
+      const triagePath = triageFile(root);
+      fs.writeFileSync(triagePath, TRIAGE);
+      const triage = checkTriage(root);
+      const pending = readState(root);
+      const archive = roundDir(root, 1);
+
+      fs.mkdirSync(archive);
+      assert.throws(() => closeRound(root, TOTAL, triage), /This review archive already exists/);
+      assert.deepEqual(fs.readdirSync(archive), []);
+      fs.rmdirSync(archive);
+
+      fs.unlinkSync(triagePath);
+      fs.mkdirSync(triagePath);
+      assert.throws(() => closeRound(root, TOTAL, triage));
+      assert.deepEqual(readState(root), pending);
+      assert.equal(fs.existsSync(archive), false);
+
+      fs.rmdirSync(triagePath);
+      fs.writeFileSync(triagePath, TRIAGE);
+      assert.equal(closeRound(root, TOTAL, triage).slot, 1);
+      assert.deepEqual(slots(box), [1]);
+      assert.equal(fs.readFileSync(path.join(archive, 'triage.md'), 'utf8'), TRIAGE);
+    });
+  } finally {
+    process.chdir(cwd);
+  }
 });
 
 test('a brief after the close starts the next round, and what the judge writes then is that round', () => {

@@ -4,9 +4,10 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { cli, sandbox, write } from './helpers.mjs';
+import { cli, noFileLinks, sandbox, symlink, write } from './helpers.mjs';
+import { finishAdvice } from '../lib/finish-advice.mjs';
 import { startRow } from '../lib/decisions.mjs';
-import { makeProject, PROJECT_MD, runJson } from './projects.mjs';
+import { makeProject, PNG, PROJECT_MD, runJson, writeShot } from './projects.mjs';
 
 const finish = (box, ...args) => cli(['finish', ...args], { cwd: box.project, env: box.env });
 
@@ -201,7 +202,7 @@ test('an unreviewed run needs no attempt when the clock left no room for a judge
   cli(['clock', 'set', '+12m'], { cwd: box.project, env: box.env });
   const result = finish(box);
   assert.equal(result.code, 0, result.err);
-  assert.match(result.out, /Review: UNREVIEWED, the judge model was unavailable/);
+  assert.match(result.out, /Review: UNREVIEWED \(no completed final review recorded\), the judge model was unavailable/);
   const early = sandbox();
   makeProject(early, { run: UNREVIEWED, matrix: LATER });
   cli(['clock', 'set', '+3h'], { cwd: early.project, env: early.env });
@@ -218,7 +219,7 @@ test('an unreviewed run is not crashed by a judge the owner\'s limits refuse', (
   assert.equal(cli(['review-call'], { cwd: box.project, env: box.env }).code, 1, 'the judge really is refused by the lock');
   const result = finish(box);
   assert.equal(result.code, 0, result.err);
-  assert.match(result.out, /Review: UNREVIEWED, the judge model was unavailable/);
+  assert.match(result.out, /Review: UNREVIEWED \(no completed final review recorded\), the judge model was unavailable/);
   box.cleanup();
 });
 
@@ -228,7 +229,7 @@ test('an unreviewed run is allowed when the attempt is logged, and the report sa
   cli(['log', 'review', 'starting the second-model review', 'stage 6'], { cwd: box.project, env: box.env });
   const result = finish(box);
   assert.equal(result.code, 0, result.err);
-  assert.match(result.out, /Review: UNREVIEWED, the judge model was unavailable/);
+  assert.match(result.out, /Review: UNREVIEWED \(no completed final review recorded\), the judge model was unavailable/);
   box.cleanup();
 });
 
@@ -260,7 +261,7 @@ test('a mockup finishes UNREVIEWED with no judge attempt and no must-not-break c
   mockupProject(box);
   const result = finish(box);
   assert.equal(result.code, 0, result.err);
-  assert.match(result.out, /Review: UNREVIEWED, mockup mode, no judges by design/);
+  assert.match(result.out, /Review: UNREVIEWED \(skipped by design\), mockup mode, no judges by design/);
   assert.match(result.out, /\n100x-mockup: one agent; models not recorded\. yellow light: nobody judged it\n?$/, 'a mockup is never given a green light');
   assert.doesNotMatch(result.out, /Look first/, 'no check and no judge are not alarms for a mockup');
   assert.equal(JSON.parse(fs.readFileSync(path.join(box.project, '.100x', 'run.json'), 'utf8')).mode, 'mockup');
@@ -269,7 +270,7 @@ test('a mockup finishes UNREVIEWED with no judge attempt and no must-not-break c
   assert.equal(cli(['morning'], { env: box.env }).code, 0);
   const gallery = fs.readFileSync(path.join(box.env.X100_HOME, 'morning', 'index.html'), 'utf8');
   assert.match(gallery, /1 prototype in the last 18 hours\. 1 mockup\./, 'the headline counts it as a mockup and as nothing else');
-  assert.match(gallery, /A mockup, nobody judged it/);
+  assert.match(gallery, /UNREVIEWED \(skipped by design\)/);
   assert.doesNotMatch(gallery, /never checked by a judge/);
   box.cleanup();
 });
@@ -638,7 +639,7 @@ test('the stage takes a mockup as it is and refuses any other stage name or a --
 
 test('a polish tag counts under the name of its run, as in 100x/<run>/polish-1', () => {
   const box = sandbox();
-  makeProject(box);
+  makeProject(box, { run: runJson({ tagPrefix: '100x/glow' }) });
   const git = (...args) => execFileSync('git', args, { cwd: box.project, env: box.env, encoding: 'utf8' });
   git('init', '-q', '-b', 'main');
   git('config', 'user.email', 't@t');
@@ -650,6 +651,339 @@ test('a polish tag counts under the name of its run, as in 100x/<run>/polish-1',
   for (const pass of [1, 2, 3]) git('tag', `100x/glow/polish-${pass}`);
   const after = finish(box, '--check');
   assert.equal(after.code, 0, after.err + after.out);
-  assert.doesNotMatch(after.out, /polish tags/, 'the last part of the name decides, so two runs in one repository do not trip each other');
+  assert.doesNotMatch(after.out, /polish tags/, 'the prefix identifies this run, even when two runs have the same title');
   box.cleanup();
+});
+
+function syntheticRun(t, options) {
+  const box = sandbox();
+  t.after(box.cleanup);
+  makeProject(box, options);
+  return box;
+}
+
+function repository(box) {
+  const git = (...args) => execFileSync('git', ['-c', 'user.name=Tester', '-c', 'user.email=test@example.invalid', ...args], { cwd: box.project, env: box.env, encoding: 'utf8' });
+  git('init', '-q', '-b', 'main');
+  return git;
+}
+
+test('an explicitly empty stage cannot finish, check or replay a run', (t) => {
+  const box = syntheticRun(t);
+  const untouched = snapshot(box.dir);
+  for (const flags of [[], ['--check'], ['--show']]) {
+    const result = finish(box, ...flags, '--stage=');
+    assert.equal(result.code, 1, result.out);
+    assert.match(result.err, /--stage|--show .*takes no other flag/);
+    assert.doesNotMatch(result.out, /ready|Report:/);
+    assert.deepEqual(snapshot(box.dir), untouched);
+  }
+  assert.equal(finish(box).code, 0, 'omitting the stage still finishes');
+  const closed = snapshot(box.dir);
+  assert.match(finish(box, '--show', '--stage=').err, /--show .*takes no other flag/);
+  assert.deepEqual(snapshot(box.dir), closed);
+});
+
+test('polish tags from a concurrent run cannot satisfy this run, even under the same title', (t) => {
+  const box = syntheticRun(t, { run: runJson({ tagPrefix: '100x/second' }) });
+  const git = repository(box);
+  git('commit', '--allow-empty', '-qm', 'two runs');
+  const expectCount = (n) => {
+    for (const result of [gate(box), finish(box, '--check')]) {
+      assert.equal(result.code, 0, result.err + result.out);
+      if (n === 3) assert.doesNotMatch(result.out, /polish tags/);
+      else assert.ok(result.out.includes('3 polish passes but git has ' + n + ' polish tags'), result.out);
+    }
+  };
+  for (const i of [1, 2, 3]) git('tag', '100x/glow/polish-' + i);
+  expectCount(0);
+  for (const name of ['polish-1', 'polish-2', 'polish-3', 'archive/time/second/polish-2', 'second/polish-1', 'second/polish-02', 'second/polish-0', 'second/polish-2-extra', 'second/child/polish-3', 'second/polish-99']) git('tag', '100x/' + name);
+  expectCount(1);
+  git('tag', '100x/second/polish-2');
+  git('tag', '100x/second/polish-3');
+  expectCount(3);
+  assert.equal(cli(['run', 'unset', 'tagPrefix'], { cwd: box.project, env: box.env }).code, 0);
+  expectCount(3);
+  git('tag', '-d', '100x/polish-3');
+  expectCount(2);
+  assert.match(gate(box).out, /ownership|prefix/i, 'warn about names that cannot be attributed');
+  const set = (prefix) => cli(['run', 'set', 'tagPrefix', prefix], { cwd: box.project, env: box.env });
+  assert.equal(set('100x/archive').code, 1);
+  assert.equal(set('100x/a/b').code, 1);
+  assert.equal(set('100x/glow').code, 0);
+  expectCount(3);
+  const fresh = cli(['init', '--fresh', '--json'], { cwd: box.project, env: box.env });
+  assert.deepEqual(JSON.parse(fresh.out).earlier.archivedTags.sort(), [1, 2, 3].map((n) => '100x/glow/polish-' + n));
+  assert.equal(git('tag', '-l', '100x/second/polish-1').trim(), '100x/second/polish-1');
+});
+
+test('a display title cannot identify the owner of namespaced polish tags', (t) => {
+  const box = syntheticRun(t);
+  const git = repository(box);
+  git('commit', '--allow-empty', '-qm', 'ambiguous');
+  for (const i of [1, 2, 3]) git('tag', '100x/glow/polish-' + i);
+  for (const result of [gate(box), finish(box, '--check')]) {
+    assert.equal(result.code, 0);
+    assert.match(result.out, /0 polish tags.*(?:ownership|prefix)/i);
+  }
+});
+
+test('Git discovery warns once when changed-code coverage is unknown, never for a successful empty list', (t) => {
+  const box = syntheticRun(t);
+  const check = (expected) => {
+    for (const result of [gate(box), finish(box, '--check')]) {
+      assert.equal(result.code, 0, result.err + result.out);
+      assert.equal((result.out.match(/changed-code coverage could not be established/g) ?? []).length, expected, result.out);
+    }
+  };
+  check(1);
+  const git = repository(box);
+  check(0); // unborn branch
+  git('commit', '--allow-empty', '-qm', 'clean');
+  check(0);
+  box.env.PATH = box.home;
+  check(1);
+  assert.equal(cli(['config', 'set', 'verify.enabled', 'false', '--local'], { cwd: box.project, env: box.env }).code, 0);
+  check(0);
+  const mockup = syntheticRun(t, { run: MOCKUP, checkFiles: {}, loops: false });
+  for (const result of [gate(mockup), finish(mockup, '--check')]) assert.doesNotMatch(result.out, /changed-code coverage/);
+});
+
+test('a failed Git query preserves real gaps at the stage and warns at finish', (t) => {
+  const box = syntheticRun(t);
+  const git = repository(box);
+  git('commit', '--allow-empty', '-qm', 'base');
+  // A real, broken index makes the tracked-files query fail.
+  box.env.GIT_INDEX_FILE = path.join(box.home, 'broken-index');
+  write(box.env.GIT_INDEX_FILE, 'broken');
+  for (const result of [gate(box), finish(box, '--check')]) {
+    assert.equal((result.out.match(/changed-code coverage could not be established/g) ?? []).length, 1, result.out);
+  }
+  delete box.env.GIT_INDEX_FILE;
+  write(path.join(box.project, 'fresh.mjs'), 'export const value = 2;\n');
+  const first = gate(box);
+  assert.equal(first.code, 1);
+  assert.match(first.out, /error verify\..*fresh\.mjs/);
+  const last = finish(box, '--check');
+  assert.equal(last.code, 0);
+  assert.match(last.out, /warn +verify\..*fresh\.mjs/);
+});
+
+test('polishPasses is required before counting, even when unset through the CLI', (t) => {
+  const box = syntheticRun(t);
+  assert.equal(cli(['run', 'unset', 'polishPasses'], { cwd: box.project, env: box.env }).code, 0);
+  for (const value of [undefined, -1, 1.25, '3', null]) {
+    if (value !== undefined) write(path.join(box.project, '.100x', 'run.json'), JSON.stringify(runJson({ polishPasses: value })));
+    for (const result of [gate(box), finish(box, '--check')]) {
+      assert.equal(result.code, 1, result.out);
+      assert.match(result.out, /polishPasses must be a whole number/);
+      assert.doesNotMatch(result.out, /ready for the review/);
+    }
+  }
+  write(path.join(box.project, '.100x', 'run.json'), JSON.stringify(runJson({ polishPasses: 2 ** 40 })));
+  const huge = gate(box);
+  assert.equal(huge.code, 1);
+  assert.match(huge.out, /1099511627776 polish passes but .100x holds 3 passes/);
+  assert.doesNotMatch(huge.err, /RangeError|memory/);
+  assert.equal(gate(syntheticRun(t, { run: runJson({ polishPasses: 0 }) })).code, 0);
+});
+
+test('each required pass needs a readable capture, not a failed browser output folder', (t) => {
+  const box = syntheticRun(t);
+  const dir = shots(box, 'pass-2');
+  const reset = () => {
+    fs.rmSync(dir, { recursive: true, force: true });
+    fs.mkdirSync(dir);
+  };
+  const missing = () => {
+    for (const result of [gate(box), finish(box, '--check')]) {
+      assert.equal(result.code, 1, result.err + result.out);
+      assert.match(result.out, /polish pass-2 has .*no pictures/);
+    }
+  };
+  reset();
+  missing();
+  write(path.join(dir, 'texts.txt'), 'a title');
+  write(path.join(dir, 'matrix.json'), JSON.stringify({ viewports: [{ states: [{ shot: null }] }] }));
+  write(path.join(dir, 'contact-sheet.png'), PNG);
+  missing();
+  writeShot(box.project, 'pass-2');
+  missing(); // a failed attempt must not reuse a leftover capture
+  reset();
+  const file = writeShot(box.project, 'pass-2');
+  write(file, PNG.subarray(0, -25));
+  missing();
+  const corrupt = Buffer.from(PNG);
+  corrupt[corrupt.length - 1] ^= 1;
+  write(file, corrupt);
+  missing();
+  fs.rmSync(dir, { recursive: true });
+  write(dir, PNG);
+  missing();
+  fs.rmSync(dir);
+  const other = path.join(box.dir, 'elsewhere');
+  const outside = writeShot(other, 'pass-2');
+  symlink(path.dirname(outside), dir);
+  missing();
+  reset();
+  if (!noFileLinks) {
+    fs.symlinkSync(outside, file, 'file');
+    missing();
+    fs.unlinkSync(file);
+  }
+  writeShot(box.project, 'pass-2');
+  assert.equal(gate(box).code, 0);
+  assert.equal(finish(box, '--check').code, 0);
+  reset();
+  const set = (...args) => cli(args, { cwd: box.project, env: box.env });
+  set('run', 'set', 'matrixSkipped', '   ');
+  missing();
+  set('config', 'set', 'review.enabled', 'false', '--local');
+  assert.equal(gate(box).code, 1, 'stage pictures apply even without review');
+  assert.equal(finish(box, '--check').code, 0, 'preserve the existing final review policy when switched off');
+  set('run', 'set', 'matrixSkipped', 'this program has no screen');
+  assert.equal(gate(box).code, 0);
+});
+
+test('the stage handles a missing run record after init and init --fresh without writing', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const run = (...args) => cli(args, { cwd: box.project, env: box.env });
+  for (const flags of [[], ['--fresh']]) {
+    assert.equal(run('init', '--no-git', ...flags).code, 0);
+    const before = snapshot(box.dir);
+    const result = gate(box);
+    assert.equal(result.code, 1);
+    assert.match(result.out, /run\.json does not exist\. Create it with .*100x run set title/);
+    assert.doesNotMatch(result.err + result.out, /TypeError|at checkStage|ready for the review/);
+    assert.deepEqual(snapshot(box.dir), before);
+    assert.equal(run('run', 'set', 'title', 'test').code, 0);
+  }
+});
+
+test('the stage is read-only and ready before review or shipping facts exist', (t) => {
+  const box = syntheticRun(t, { run: { polishPasses: 1 }, reviewRow: false, findings: null, triage: null });
+  const before = snapshot(box.dir);
+  const result = gate(box);
+  assert.equal(result.code, 0, result.err + result.out);
+  assert.match(result.out, /ready for the review/);
+  assert.deepEqual(snapshot(box.dir), before);
+  assert.equal(finish(box, '--check').code, 1, 'a successful stage cannot substitute for final validation');
+});
+
+test('finish and replay share one optional action after the evidence without changing checks, JSON or the saved run', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  makeProject(box);
+  write(path.join(box.project, 'index.html'), '<!doctype html><title>Glow</title>');
+  fs.writeFileSync(path.join(box.project, 'judge.sh'), '#!/bin/sh\nexit 0\n', { mode: 0o700 });
+  const command = cli(['config', 'set', 'review.command', './judge.sh --once', '--global'], { cwd: box.project, env: box.env });
+  assert.equal(command.code, 0, command.err);
+  const subdir = path.join(box.project, 'src');
+  fs.mkdirSync(subdir);
+  const check = finish(box, '--check');
+  assert.equal(check.code, 0, check.err + check.out);
+  assert.doesNotMatch(check.out, /^Next {2}/m);
+  const first = finish(box);
+  assert.equal(first.code, 0, first.err + first.out);
+  assert.match(first.out, /\nNext {2}No preview URL was recorded\. Ask your agent how to set up a preview\nIt is on the report page/);
+  const before = snapshot(box.dir);
+  assert.equal(finish(box, '--show').out, first.out);
+  const fromSubdir = cli(['finish', '--show'], { cwd: subdir, env: box.env });
+  assert.equal(fromSubdir.code, 0, fromSubdir.err + fromSubdir.out);
+  assert.equal(fromSubdir.out, first.out);
+  assert.deepEqual(snapshot(box.dir), before);
+  const json = finish(box, '--json');
+  assert.equal(json.code, 0, json.err);
+  assert.equal(Object.hasOwn(JSON.parse(json.out), 'advice'), false);
+  assert.doesNotMatch(json.out, /No preview URL was recorded/);
+  const file = path.join(box.project, '.100x', 'run.json');
+  const saved = JSON.parse(fs.readFileSync(file, 'utf8'));
+  delete saved.review.rounds;
+  write(file, JSON.stringify(saved));
+  assert.doesNotMatch(finish(box, '--show').out, /^Next {2}/m, 'an older run with no readiness answer');
+  saved.review = { status: 'unreviewed', note: 'the final call failed' };
+  write(file, JSON.stringify(saved));
+  const replay = finish(box, '--show');
+  assert.match(replay.out, /UNREVIEWED \(no completed final review recorded\), the final call failed/);
+  assert.match(replay.out, /^Next {2}Ask 100x-judge/m);
+  write(path.join(box.project, '.100x', 'config.json'), '{"review":{"enabled":false}}');
+  const off = finish(box, '--show').out;
+  assert.match(off, /^Next {2}Independent review is off. Run setup again to enable it$/m);
+  assert.equal(off.match(/^Next {2}/gm).length, 1);
+  assert.doesNotMatch(off, /Ask 100x-judge|set up a preview/);
+  write(path.join(box.project, 'MOCKUP.md'), 'A saved mockup');
+  assert.doesNotMatch(finish(box, '--show').out, /^Next {2}/m);
+});
+
+test('preview guidance needs an identifiable local web UI, ready final review, passing checks and no deployment clue', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const previous = process.env.X100_HOME;
+  process.env.X100_HOME = box.env.X100_HOME;
+  t.after(() => {
+    if (previous === undefined) delete process.env.X100_HOME;
+    else process.env.X100_HOME = previous;
+  });
+  const dir = path.join(box.project, '.100x');
+  const config = (settings) => write(path.join(dir, 'config.json'), JSON.stringify({ review: { model: 'judge' }, ...settings }));
+  config({});
+  const review = { status: 'reviewed', model: 'judge', rounds: { lastReady: true, held: 1 } };
+  const action = (over = {}) => finishAdvice(box.project, runJson({ review, matrix: { totals: { broken: 0 } }, ...over }));
+  const pkg = path.join(box.project, 'package.json');
+  write(pkg, JSON.stringify({ scripts: { start: 'node server.js' }, dependencies: { express: '5' } }));
+  assert.equal(action(), null);
+  write(pkg, JSON.stringify({ scripts: { dev: 'next dev' }, dependencies: { next: '16' } }));
+  assert.match(action(), /set up a preview/);
+  for (const over of [
+    { mode: 'solo' }, { mode: 'mockup' }, { review: { ...review, solo: true } }, { review: { ...review, sameAsBuilder: true } },
+    { review: { ...review, rounds: { lastReady: null } } }, { verdict: 'dud' }, { verdict: 'fine' },
+    { ship: { preview: 'https://example.test' } }, { ship: { note: 'Owner wants a local copy only' } },
+    { url: 'https://example.test' }, { url: 'file:///index.html' }, { matrixSkipped: 'No UI' }, { matrix: { totals: { broken: 1 } } },
+    { mustNotBreak: [{ status: 'pass' }, { status: 'fail' }] }, { mustNotBreak: { status: 'skipped' } }, { mustNotBreak: [] },
+  ]) assert.equal(action(over), null, JSON.stringify(over));
+  for (const preview of ['ask', 'off']) {
+    config({ deploy: { preview } });
+    assert.equal(action(), null);
+  }
+  config({});
+  for (const file of ['.vercel', '.netlify', 'netlify.toml', 'wrangler.json', 'fly.toml', 'firebase.json', 'render.yaml']) {
+    write(path.join(box.project, file), '{}');
+    assert.equal(action(), null, file);
+    fs.unlinkSync(path.join(box.project, file));
+  }
+  write(path.join(box.env.X100_HOME, 'config.json'), JSON.stringify({ deploy: { previewCommand: 'some-tool' } }));
+  assert.equal(action(), null);
+  config({ builder: { model: 'judge' } });
+  assert.match(action(), /Choose a different judge/);
+  config({ review: { model: null } });
+  assert.match(action(), /Choose a judge in 100x-setup/);
+  config({ review: { enabled: false } });
+  assert.equal(action({ mode: 'solo' }), null);
+  assert.equal(action({ mode: 'mockup' }), null);
+});
+
+test('an explicit no can lead to grind only with another round available, including on replay', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const dir = path.join(box.project, '.100x');
+  makeProject(box);
+  const findings = path.join(dir, 'review', 'findings.md');
+  write(findings, fs.readFileSync(findings, 'utf8').replace('Ready to ship: yes', 'Ready to ship: no'));
+  const done = finish(box);
+  assert.equal(done.code, 0, done.err);
+  assert.match(done.out, /^Next {2}.*100x-grind/m);
+  assert.match(finish(box, '--show').out, /^Next {2}.*100x-grind/m);
+  const file = path.join(dir, 'run.json');
+  const saved = JSON.parse(fs.readFileSync(file, 'utf8'));
+  const state = path.join(dir, 'review', 'rounds.json');
+  for (const count of [4, 15]) {
+    const entries = Array.from({ length: count }, (_, i) => ({ slot: i + 1, lens: count === 4 ? 'ship' : 'details', ready: false, counts: { flags: 1 } }));
+    write(state, JSON.stringify({ entries }));
+    saved.review.rounds.held = count;
+    write(file, JSON.stringify(saved));
+    const text = finish(box, '--show').out;
+    assert.match(text, /^Next {2}.*blocker in the report/m);
+    assert.doesNotMatch(text, /100x-grind/);
+  }
 });

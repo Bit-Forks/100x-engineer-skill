@@ -1,73 +1,82 @@
 # 100x Engineer
 
-Give your coding agent one brief and get back a prototype worth keeping. 100x writes the prompt you would have written with an hour to spare. Then it builds the thing and polishes the look. It checks the one part that must not break, and a second model reviews it in rounds. You get a report with screenshots, test results and anything still open.
+A cart starts at $49.00. Someone types SAVE10 and the total goes **up** to $53.90.
 
-This plugin is the skills. They call the `100x` command line tool, which keeps the clock, takes the screenshots, runs the checks and writes the report. Install the tool as well, or the skills have nothing to call. The tool and the skills live in one open-source repository: [DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill).
+Ask Claude to fix it. 100x records the failure, checks the same cart after the change and leaves a receipt you can inspect. The new total should be **$44.10**. The receipt also says what the check missed.
+
+The plugin supplies 13 skills for Claude Code. For larger tasks, turn a brief into a list of things you can try, check the most important failures and get a local report with screenshots and review results. Each skill starts when you invoke it. The separate 100x CLI records the evidence.
 
 ## Install
 
-You need Claude Code, Node.js 22 or newer, and git. The skills also load in Claude's other apps. A run needs a shell with the tool installed, so Claude Code is where it is used and tested.
+You need Claude Code with shell access, Node.js 22 or newer and Git. The [single-command marketplace install](https://code.claude.com/docs/en/plugins/install) requires Claude Code 2.1.275 or later. These setup steps are yours. Claude does not perform them.
 
-1. Add this plugin. On claude.ai, open the plugins page, add the marketplace `DeadInternetStudios/100x-engineer-skill` and install **100x Engineer**. In Claude Code, run:
+1. Review the [source](https://github.com/DeadInternetStudios/100x-engineer-skill/tree/main/plugins/100x) and add the plugin in Claude Code.
 
    ```text
    /plugin install 100x-engineer --marketplace DeadInternetStudios/100x-engineer-skill
    ```
-2. Install the tool, once, by following its own install instructions: [install 100x](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md#install-a-pinned-release).
-3. In Claude Code, run `/100x-engineer:100x-setup`. It asks which plan you are on and picks which model builds and which one judges.
-4. Give it a job:
 
-   ```text
-   /100x-engineer:100x Let me compare any stock with the S&P 500 in my stock market research app
-   ```
+2. Open the [CLI-only instructions](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md#cli-only-for-the-claude-marketplace). Before downloading anything, compare the [pinned release](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md#install-a-pinned-release) with the version in the plugin manager. Stop if the release is missing or the versions differ. The CLI-only commands check SHA-256 and leave your skills folders alone.
+3. In a terminal at the root of your project, run `100x claude version`. It must match the plugin version. Run `100x claude doctor` to check local prerequisites. For signed evidence, run `100x claude prepare` once. It creates a private key at `~/.100x/audit.key` if one is missing. Keep it private.
+4. Screenshots are optional for a code fix. A full run for a screen, including a mockup, needs the evidence key, a browser and an approved app running on a local test port. To enable captures, run `100x claude browsers --install` yourself. Check readiness without downloading anything with `100x claude browsers --check`.
 
-`100x install` sets up `~/.100x`, puts a link to `100x` in `~/.local/bin`, and links the skills into `~/.agents/skills` for agents that read that folder. It writes nothing into `~/.claude`, so the plugin's skills are the only copies Claude Code sees. `100x doctor` checks the result.
+Open a new Claude Code session in the project. Try `/100x-engineer:100x-setup` to inspect settings. A missing tool is a reason to stop the affected step. The plugin cannot install it for you.
 
-## Modes
+## Try it
 
-Each mode is a skill of its own. A word inside your brief never picks a mode, so `/100x-engineer:100x an overnight oats app` builds an oats app.
+Use a disposable copy of the [coupon exercise](https://github.com/DeadInternetStudios/100x-engineer-skill/tree/main/docs/examples/coupon). Open only that copy. The exercise starts with the bug described above. Use the plugin command here in place of the standalone walkthrough.
 
-| Skill | What it does |
+```text
+/100x-engineer:100x Fix the coupon that adds money. Show the total before and after, then try HALF and no coupon
+```
+
+Approve only the specific local checks you have reviewed. Expect SAVE10 to change from $53.90 to $44.10, HALF to give $24.50 and no coupon to leave $49.00. Read the receipt with `100x claude proof show`. It records which expectations matched and leaves out raw command output. A check of the cart response alone leaves the browser interaction untested.
+
+## Try it in your project
+
+- `/100x-engineer:100x-status Which requests are still open, and which check failed last?`
+- `/100x-engineer:100x-judge Review the rounding change in src/cart.mjs once. Read only that file and checks/cart.mjs. Give me the strongest counterexample. No edits`
+- `/100x-engineer:100x-report Where is the receipt for the last fix?`
+
+If setup stalls, compare `100x claude version` with the version in the plugin manager. A missing command or version mismatch means the owner needs to check the pinned CLI release. With matching versions, run `100x claude doctor` at the project root. For a missing screenshot, check `100x claude browsers --check` and confirm the test app is already running on its approved port. Leave the visual check open until both are ready.
+
+## Choose a workflow
+
+| Skill | When to use it |
 |---|---|
-| `100x` | A fix, a feature or an app. It works out the size of the job and shows proof at the end. |
-| `100x-cook` | One sentence in, a finished product out. Keeps fixing until a fresh judge says it is ready to ship. |
-| `100x-mockup` | A first look in about 15 minutes. No review, and it says so. |
-| `100x-overnight` | For when you are leaving. Runs one brief or several for a set time. |
-| `100x-wrapup` | For a deadline. Makes the main path work and hides the rest. |
-| `100x-solo` | The whole run in one chat, with no helpers and no second model. |
-| `100x-judge`, `100x-grind` | Rounds of review on what exists. Grind keeps fixing until a judge says ready. |
-| `100x-continue`, `100x-status`, `100x-report` | Pick up an unfinished run, say where it stands, or list what finished. |
-| `100x-setup`, `100x-adhd`, `100x-bakeoff` | Choose models, talk an idea into a brief, or test the skill against no skill. |
+| `100x` | Fix a bug, add a feature or build a product and see the evidence. |
+| `100x-cook` | Turn an idea into a product someone can use on the first and second visit. |
+| `100x-mockup` | Test a visual idea quickly and identify what is simulated. |
+| `100x-overnight` | Work through an approved plan in the current session until a specific time or budget. |
+| `100x-wrapup` | Close the run or leave a handoff with its unresolved risks. |
+| `100x-solo` | Make the builder test its own assumptions in writing. |
+| `100x-judge` | Request a separate read-only review in Claude. |
+| `100x-grind` | Repeat review and fixes within an agreed limit. |
+| `100x-continue` | Inspect a pause and confirm what to resume. |
+| `100x-status` | Read the current project’s progress without writing a report. |
+| `100x-report` | Find the latest receipt or create a static local report for a full run. |
+| `100x-setup` | Inspect or change this project’s settings. |
+| `100x-adhd` | Keep updates short and handle one decision at a time. |
 
-## What it runs, sends and fetches
+Long runs use your Claude plan and may incur charges. Agree on limits first. Grind stops after three unproductive release checks or at its ceiling of 15 rounds. A shorter limit wins. Overnight cannot restart a closed session.
 
-The plugin has no hooks, no commands, no agents and no MCP servers. It sends nothing itself. It is Markdown guides plus six small test templates in `skills/100x/assets/`. The directory takes no script files, so each template is a Markdown file that holds its code. Claude saves the code as a script in your project and runs it there.
+## What changes on your computer
 
-What the skills tell Claude to do, all on your computer:
+- Setup writes only approved settings to `.100x/claude-config.json` in this project. The scoped CLI ignores standalone global preferences and saved reviewer commands. It creates no links in other apps.
+- Claude edits the project files you ask it to change. The CLI writes state, receipts, decisions, screenshots and reports under `.100x/`. A verification ledger and its evidence may be tracked under `verify/`. Review existing Git tracking before saving private material.
+- A Git proof compares the whole working tree, including untracked files that Git does not ignore. It keeps file names and hashes. If access is limited to named files, ask for a read-only review of those files in chat.
+- A local Node check needs your approval for the specific entry point and arguments. Read its code and dependencies. It runs with your operating-system permissions, including possible file and network access. A reduced environment and temporary home do not sandbox code.
+- A requested separate review uses a read-only Claude subagent when your session allows it. Reviewer identity is session-reported. Without a qualifying review the result says **UNREVIEWED**. Solo identifies its own review.
+- The plugin never deploys previews or production builds. It leaves installations, external accounts, Git commits, pushes and publication to you. It has no scheduled tasks, automatic restarts, hooks, bundled executable templates or background gallery.
 
-- Run `100x` commands, your project's own build and tests, and a local dev server.
-- Take screenshots of the pages it builds with Playwright, with the browser muted.
-- Write a `.100x/` folder in your project, kept out of git. Write a `verify/` folder with the ledger of checked properties, which git tracks. Commit in your repo. It never pushes to a remote or opens a pull request.
-- Start helpers for the review and for overnight children, with Claude's own subagent tool. A helper reads and writes your project with your permissions.
+## Network access
 
-Only these reach the network, and only when you ask for them:
+- Claude Code obtains the plugin from the marketplace source. You download the verified CLI archive from GitHub Releases. Optional browser setup downloads Playwright 1.65.1 and playwright-core from npm with package scripts disabled. The installer checks the pinned SHA-512 package hashes before downloading the corresponding Chromium build from Playwright’s distribution servers into `~/.100x/claude-browser/`.
+- Your model host processes the brief, files, screenshots and tool output shared with your Claude session, including material you authorize for review. The plugin has no analytics or separate review service. Its guides are bundled files.
+- Screenshot checks use an approved local test app at `http://127.0.0.1` on one explicit port. The capture browser restricts requests to that origin. The app’s own server and approved test code can have effects beyond the browser. Use synthetic data. Freshness and asset checks read local files. Live integrations and uploads are yours to test separately.
 
-- Your model host sees the brief and the files Claude reads, as in any Claude session.
-- `100x browsers` downloads Playwright 1.65.1 and the Chromium build it names into `~/.100x`, from npm and Playwright's download servers. The version is fixed in the tool, and so is the npm integrity hash (SHA-512) of each package. The tool installs with package scripts off, so nothing from a package runs during the install. It checks the hash right after, and before it runs the browser download. If it differs, the tool deletes the package, including its entries in the prefix's manifest and lockfiles, and stops.
-- The live-data template `fresh-data-check.mjs` makes one GET request to the URL you give it, to read a timestamp. It sends no headers or body of yours, reads no credentials and runs only against the source your brief names.
-- A run deploys a **preview** when your project already has a deploy setup (Vercel, Netlify, Cloudflare Pages, Firebase or Fly). It uses the login that is already on your machine and never the production flag, unless your brief says "deploy to production" in words. It does not create accounts or paste tokens.
-- On Cursor only, `100x helper setup`, `login` and `run` install `@cursor/sdk` 1.4.2 from npm, with every package it needs pinned the same way, and start helpers on your own Cursor account. You sign in once in the browser, or set `CURSOR_API_KEY` yourself. 100x never prints the key. The helper's task and what it reads go to Cursor. Claude Code users never need these.
+## Privacy and support
 
-The `100x` tool has no analytics and no server of its own.
+Files remain until you remove them. Removing the plugin in Claude Code leaves your separately installed CLI, evidence key, optional browser and project records intact. Read [privacy, retention and removal](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/claude-privacy.md) before sharing any report.
 
-## Data
-
-- `~/.100x/` holds your settings (`config.json`), a profile file you can edit (`profile.md`) and a list of finished runs. `<project>/.100x/` holds the brief, decisions, screenshots and report of one project. Both stay on your computer until you delete them.
-- `100x install --uninstall` removes what the installer made.
-
-## More
-
-- Docs and source: [github.com/DeadInternetStudios/100x-engineer-skill](https://github.com/DeadInternetStudios/100x-engineer-skill)
-- Bugs and questions: [open an issue](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new)
-- Security: [how to report a problem, and what the tool touches on your machine](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/SECURITY.md)
-- License: MIT. Parts adapt [pstack](https://github.com/cursor/plugins/tree/main/pstack), also MIT. See `NOTICE.md`.
+[Report a bug](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/new/choose) with a small sanitized example. Use the [private security route](https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/SECURITY.md) for sensitive reports. Licensed under MIT. See `NOTICE.md` for credits.

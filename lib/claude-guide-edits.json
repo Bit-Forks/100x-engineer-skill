@@ -1,0 +1,50 @@
+{
+  "looks": [
+    ["For a bolder voice, bundle an open font from `@fontsource/<name>` and keep the system stack as the fallback.", "Use a font already licensed and bundled with the project when it fits. Keep the system stack as a fallback."],
+    ["Each palette meets these contrast limits, and `test/looks.test.mjs` enforces them.", "Check every palette against these contrast limits."]
+  ],
+  "mobile-web": [
+    ["`100x shots` finds", "`100x claude shots` finds"],
+    ["`100x shots --matrix phone`", "`100x claude shots http://127.0.0.1:5173 --label phone --matrix phone`"],
+    ["`100x-must-not-break` runs", "The screen check uses"]
+  ],
+  "decisions": [
+    ["`100x log` writes", "`100x claude log` writes"],
+    ["`100x log <phase>", "`100x claude log <phase>"],
+    ["`100x log` stores", "`100x claude log` stores"],
+    ["`100x log --tail 10`", "`100x claude log --tail 10`"],
+    ["Routine edits belong in git, not here.", "Leave out routine edits and sensitive values."],
+    ["Ran the one thing that must not break with a stub for the pricing API | No key in the project and none may be borrowed | inferred. .env.example lists PRICING_KEY, .env is absent", "Checked prices against a local fixture | No live service was requested | measured. 4 prices matched and 1 expired offer was rejected"],
+    ["`100x finish`", "`100x claude finish`"]
+  ],
+  "core": [
+    ["open the ones the slice needs", "open only the in-project sources authorized for the slice"],
+    ["List them with `100x ref looks contents`, then print the rules and the one you pick, `100x ref looks \"how to use\"` and `100x ref looks \"deep sea\"`.", "Read How to use it and the section for your choice, such as Deep sea."],
+    ["Run `100x shots <url> --label core --matrix standard`, open `contact-sheet.png` and look.", "For a screen, follow `references/shots.md` with label `core` and the standard matrix. Inspect the contact sheet. With no screen, judge the first real output."],
+    ["`100x run set verdict`", "`100x claude run set verdict`"],
+    ["the report and the gallery show", "the report shows"],
+    ["`100x log core", "`100x claude log core"]
+  ],
+  "build": [
+    ["the app starts from the project's own command, you have closed each ask Build satisfies with evidence, the quick check is clean, and you have tagged `100x/build`.", "each completed ask has evidence, the approved local build works and the quick check is clean. Name any missing check."],
+    ["Use the stack the brief names. Otherwise pick the simplest one that can ship a preview link. A static site with a bundler for interfaces and games, responsive and installable as a web app.", "Use the requested stack when the tools are present. Otherwise choose a suitable installed option with the owner. A responsive static site can use an existing bundler. Leave any missing dependencies to the owner."],
+    ["Commit at each working step. Small commits with plain messages.", "Keep each change small enough to test and explain on its own. Preserve work already present."],
+    ["Start the dev server, run `100x shots <url> --label build --matrix phone`, and run the project's own test command once if it has one. Fix every broken finding before tagging.", "With the owner’s local app and permission, follow `references/shots.md` using label `build` and the phone matrix. Inspect the result. Exercise the approved check for the new path and repair any breakage."]
+  ],
+  "product": [
+    ["with real input, not sample data.", "through the real code path with realistic synthetic input."],
+    ["Test it with two accounts, by address and by request, not by looking at the screen.", "Use two synthetic identities against local fixtures. Test authorization at the data boundary too."],
+    ["From a fresh copy, the README gets it running with the commands it gives. Try them in an empty folder.", "Compare the README with the approved local build. Leave clean installation to the owner and say whether it was verified."],
+    ["Never sign up, buy or use a key that is not this project's own. Build the real connection, run it in the service's test mode when the project has a test key, and otherwise against a stand-in that says it is one. The final message puts it first: \"Payments need your Stripe key, three steps in the README\". A product that waits for a key is ready except for that, and is never called live.", "Build the integration boundary. Exercise it with labeled local fixtures for success, failure and retry. Leave all accounts, keys, live requests and payments to the owner. Lead with the remaining limitation, for example “Payment retry passed locally. The payment service was never contacted.”"],
+    ["forms arrive somewhere", "forms reach a local test receiver"]
+  ],
+  "principles": [
+    ["Over-building is fine while every extra comes out with a one line change.", "Keep the requested features independent. Leave extra ideas in next asks."],
+    ["**Never block on a human who is away.** Take the most reasonable reading, log it, continue. A human who is here gets one short question when you cannot tell what they want: a message that is not a brief, or a brief with two readings.", "**Respect the agreed scope.** Infer a reversible detail when the owner is away. Stop the affected step if the goal, permission or budget is unclear."],
+    ["each committed and tagged", "each backed by evidence"],
+    ["Remove dead code and stale screens before building on them.", "Avoid building on dead code or stale screens."],
+    ["build two or three versions and look. Options by default is the cheap form.", "compare sketches first. Build variants only when requested."],
+    ["`100x finish` and `100x validate` are examples.", "`100x claude finish --check` is an example."],
+    ["`100x init`, `100x finish` and the watchdog work this way, and build steps should too.", "Make retries safe and check what was already saved."]
+  ]
+}

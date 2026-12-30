@@ -86,7 +86,7 @@ This is the design the code follows: what it protects, where the line between tr
 
 ## What the tool does on your machine
 
-This is written from the code. Where a test pins a sentence to the code, the test is named.
+This section describes the standalone tool. The Claude plugin uses a narrower command set described in the [Claude threat model](docs/security/threat-model.md). Where a test pins a sentence to the code, the test is named.
 
 In short:
 
@@ -108,7 +108,9 @@ In short:
 - `100x browsers` downloads Playwright 1.65.1 from npm and Chromium from Playwright's download host. `100x helper setup` downloads `@cursor/sdk` 1.4.2 from npm. Both pin the exact version and the SHA-512 of every package, run npm with scripts off, and remove a package whose hash differs (`lib/pins.mjs`, `test/pins.test.mjs`).
 - `100x helper login` and `100x helper run` talk to Cursor through its SDK, on your account.
 - `100x upstream` reads GitHub through `gh`.
-- `100x shots <address>` opens the address in Chromium. It is usually your own dev server, or a preview address.
+- `100x shots <address>` opens the address in Chromium. It is usually your own dev server, or a preview address. The standalone browser can make network requests, submit forms and change server data. Review the steps first.
+- [Standalone journeys](docs/journeys.md) can check downloads and return a checked JSON backup to the same local app through a file chooser. A restore takes only the bytes downloaded in that browser session. The app can store or transmit them. Use sample data and a trusted app. Download checks inspect the file properties you ask for. They cannot establish that a file is safe to use.
+- `100x shots --compare` reads two earlier journey reports and their locally sealed matrices. It works offline. A valid local seal helps detect changes since capture. Anyone with the key could create one. Review titles, labels and pictures in both reports for sensitive data before sharing a comparison.
 - The agent app talks to its model provider. 100x does not control that.
 - `npx skills`, a separate tool you may use to install, counts installs anonymously. `DISABLE_TELEMETRY=1` turns it off.
 
@@ -135,7 +137,7 @@ In short:
 
 **Sensitive operations.** A table in [trust.md](skills/100x/references/trust.md) lists each one, who may start it, and what it touches: install, browsers, helper setup and login, a global setting, `review.command`, `verify run` and `verify mutate`, a global package install, a preview deploy, a production deploy and a watchdog. Most are held by the skill text and the log, not by code. The table says which.
 
-**The templates.** `skills/100x/assets/` holds scripts the agent copies into a project: `property-checker.mjs`, `economy-simulator.mjs`, `fresh-data-check.mjs`, `asset-check.mjs` and others. None of them imports code on its own, and none starts a process (`test/mutate.test.mjs` scans for it). Planting defects to see whether a check notices them is a command of the tool, `100x verify mutate`. It is not a script that an agent copies into a project. `property-checker.mjs` and `economy-simulator.mjs` start with a stand-in model. The agent edits an import of the project's own functions into the copy (a `createRequire` call for the simulator), then runs the copy with `node`. Neither file contains a dynamic `import()`. The one that makes a request is `fresh-data-check.mjs`, which fetches the address you give it. In the Claude plugin each script is a Markdown file holding the same code in one block, because the plugin directory takes script files only from a verified publisher. CI rebuilds the plugin from the scripts and fails when it differs (`node scripts/build-claude-plugin.mjs --check`).
+**The templates.** `skills/100x/assets/` holds scripts the agent copies into a project: `property-checker.mjs`, `economy-simulator.mjs`, `fresh-data-check.mjs`, `asset-check.mjs` and others. None of them imports code on its own, and none starts a process (`test/mutate.test.mjs` scans for it). Planting defects to see whether a check notices them is a command of the tool, `100x verify mutate`. It is not a script that an agent copies into a project. `property-checker.mjs` and `economy-simulator.mjs` start with a stand-in model. The agent edits an import of the project's own functions into the copy (a `createRequire` call for the simulator), then runs the copy with `node`. Neither file contains a dynamic `import()`. The one that makes a request is `fresh-data-check.mjs`, which fetches the address you give it. The Claude plugin does not include or copy these executable templates. It uses scoped CLI checks and declarative guidance instead. CI checks the generated plugin against its sources (`node scripts/build-claude-plugin.mjs --check`).
 
 ## Checking a release
 
@@ -169,7 +171,7 @@ On 2026-11-28 skills.sh published audits of the `100x` skill: Socket passed it, 
 **Snyk W013: system services (watchdog, config writes, installs, previews)**
 
 - Changed: The watchdog needs an end time you chose. The sensitive operations are listed with who may start each.
-- Not changed: `100x install`, `browsers` and `helper setup` still install what you ask them to. `deploy.preview` is still `auto`: a project with a deploy setup and a signed-in platform gets a preview. `100x config set deploy.preview off` stops that.
+- Not changed: `100x install`, `browsers` and `helper setup` still install what you ask them to. `deploy.preview` is still `auto`: a project with a deploy setup and a signed-in platform gets a preview. `100x config set deploy.preview off --global` turns it off globally, unless a project overrides it.
 
 **Hub: persistence**
 
@@ -234,9 +236,9 @@ Told in order, because the earlier text read as an attempt to get past a scan.
 1. On 2026-11-27 the Claude plugin directory's upload check blocked `asset-check.mjs` as a script file, which it takes only from a verified publisher, and it flagged a credential-forwarding pattern.
 2. The commit message for `abb4988` records `asset-check.mjs` as the one plugin file with the SVG tag written out in it, and the one the directory blocked. The maintainers read that as the upload check taking the script for an SVG file, because the pattern that opens `.svg` files held the tag as text.
 3. That commit changed the pattern to a lookahead, which matches the same files with no tag in the source, and renamed a variable called `key` to `group`. A comment on the pattern said why, in words that described getting past a file scanner.
-4. Later that day (`b197bc7`) the plugin copy of every script became a Markdown file holding the same code, because the directory takes script files only from a verified publisher.
+4. Later that day (`b197bc7`) the plugin copy of every script became a Markdown file holding the same code. The current plugin no longer includes those copies.
 5. Snyk read that comment on 2026-11-28 and rated it critical. The audit itself called the code under it harmless. The comment still described a way around a check, and that is a fair reading of what it said.
-6. The comment and the lookahead are gone. The check now reads the first element of the file, after any byte order mark, declaration, comment and doctype, and opens the file when that element is named `svg`. It was run over 16,653 SVG files found on one development machine, and it gave the same answer as the old pattern on every one. A test pins the new behavior, including that an HTML page holding an SVG, an empty file and prose that names the tag are refused. The plugin test that keeps the tag out of the plugin folder stays.
+6. The comment and the lookahead are gone. The check now reads the first element of the file, after any byte order mark, declaration, comment and doctype, and opens the file when that element is named `svg`. It was run over 16,653 SVG files found on one development machine, and it gave the same answer as the old pattern on every one. A test pins the new behavior, including that an HTML page holding an SVG, an empty file and prose that names the tag are refused.
 
 ## What this file does not show
 

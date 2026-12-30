@@ -1,0 +1,14 @@
+{
+  "1280x640": {
+    "svg": "b14ef30d7f382fb14899c7d89c1ffd0243e2740e026d86cde10a2dd5a6405efc",
+    "png": "4ffa361813eac91634196b116a12c62add74dc1fa30fb90f7350bd09608b8dd2"
+  },
+  "1200x630": {
+    "svg": "e0a3dcbe6a93e7eb832deee98e0f9582b879082feae44761d116cbeb1537606e",
+    "png": "d92b41779cfb47ef77a4878acd8354d8985cd44a3a9a5b0d7eae62cb4983f5ae"
+  },
+  "1080x1080": {
+    "svg": "d44a226e28c8cdd2f2002e66b69ccc16269649ca074da2fb512029fb8d2e8e62",
+    "png": "8aecfbe4cee773f24c475d1438d273292c30fe47c9f0b51fe357c5ff91bb6a58"
+  }
+}

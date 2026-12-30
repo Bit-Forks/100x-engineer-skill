@@ -3,8 +3,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
-import { buildPlugin, HAND_WRITTEN, ICON, LIMITS, listFiles, PLUGIN_DIR, pluginProblems, SCRIPT, scriptAsMarkdown, scriptCode } from '../lib/claude-plugin.mjs';
-import { ROOT } from './helpers.mjs';
+import { EDITS, LEFT_OUT, leftOut, NOTE_HEADING, pluginText } from '../lib/claude-plugin-edits.mjs';
+import { buildPlugin, HAND_WRITTEN, ICON, LIMITS, listFiles, PLUGIN_DIR, pluginProblems, SCRIPT } from '../lib/claude-plugin.mjs';
+import { parseSkillFrontmatter } from '../lib/skill-spec.mjs';
+import { ROOT, write } from './helpers.mjs';
 
 // These are the checks of https://claude.com/docs/plugins/pre-submission-checklist that `claude plugin validate` does not run, so a change here cannot
 // leave the directory's validation to find it after a push.
@@ -12,13 +14,18 @@ const dir = path.join(ROOT, PLUGIN_DIR);
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
 const manifest = JSON.parse(fs.readFileSync(path.join(dir, '.claude-plugin', 'plugin.json'), 'utf8'));
 const files = listFiles(dir);
-const readme = fs.readFileSync(path.join(dir, 'README.md'), 'utf8');
+const markdown = new Map(files.filter((rel) => rel.endsWith('.md')).map((rel) => [rel, fs.readFileSync(path.join(dir, rel), 'utf8')]));
+const skillDocs = [...markdown.keys()].filter((rel) => rel.startsWith('skills/'));
+const entrypoints = skillDocs.filter((rel) => /^skills\/[^/]+\/SKILL\.md$/.test(rel));
+const guides = skillDocs.filter((rel) => rel.startsWith('skills/100x/references/'));
+const readme = markdown.get('README.md');
+const sources = listFiles(path.join(ROOT, 'skills'));
 
 const IMAGES = new Set(['.png', '.jpg', '.jpeg', '.gif', '.webp']);
 const TEXT = new Set(['.md', '.json', '.txt', '.tsv', '.yml', '.yaml', '.html', '.css']);
 
-test('plugins/100x is what the build writes from package.json, skills/, LICENSE and NOTICE.md', () => {
-  assert.deepEqual(pluginProblems(ROOT), [], 'run `node scripts/build-claude-plugin.mjs` and commit the result');
+test('plugins/100x matches the reviewed sources', () => {
+  assert.deepEqual(pluginProblems(ROOT), [], 'run `node scripts/build-claude-plugin.mjs`');
 });
 
 test('the manifest carries the name, version, license and author the directory reads', () => {
@@ -29,7 +36,7 @@ test('the manifest carries the name, version, license and author the directory r
   for (const key of ['hooks', 'mcpServers', 'commands', 'agents']) assert.ok(!(key in manifest), `the README says the plugin has no ${key}`);
 });
 
-test('the plugin folder holds only what the directory accepts without a reviewer', () => {
+test('the plugin folder respects directory file type and size limits', () => {
   assert.ok(files.length <= LIMITS.maxFiles, `${files.length} files, at most ${LIMITS.maxFiles}`);
   for (const rel of files) {
     const file = path.join(dir, rel);
@@ -50,7 +57,7 @@ test('the plugin folder holds no script, no package-manager file and none of the
   for (const rel of files) {
     const name = path.basename(rel);
     const bytes = fs.readFileSync(path.join(dir, rel));
-    assert.ok(!SCRIPT.test(name), `${rel} is a script, which the portal takes only from a Verified organization: ship it as Markdown`);
+    assert.ok(!SCRIPT.test(name), `${rel} is a script, which the portal takes only from a Verified organization`);
     assert.ok(!packageFiles.test(name), `${rel} is a package manager file`);
     assert.ok(!/^(claude|claude\.local|agents)\.md$/i.test(name), `${rel} is a file Claude Code reads as instructions`);
     assert.ok(!/[:\\<>"|?*]/.test(rel) && !/(^|\/)(con|prn|aux|nul|com\d|lpt\d)(\.|\/|$)/i.test(rel), `${rel} has a name not every computer keeps`);
@@ -58,9 +65,9 @@ test('the plugin folder holds no script, no package-manager file and none of the
     assert.notEqual(bytes.subarray(0, 2).toString('latin1'), '#!', `${rel} starts with #!`);
     assert.ok(!bytes.includes(0), `${rel} holds a NUL byte`);
     assert.doesNotThrow(() => utf8.decode(bytes), `${rel} is not UTF-8`);
-    // The directory takes an .svg only as the plugin icon, and its upload check once took asset-check.mjs for an SVG because the script held the tag as text. The script now finds an SVG by the name of its root element, so no shipped file needs the tag.
+    // The upload check has classified a text file containing an SVG tag as an SVG.
     assert.ok(!/<svg\b/i.test(bytes.toString('utf8')), `${rel} holds an SVG tag, which the portal can take for an SVG file under another name`);
-    // A content sniffer (libmagic's `file`) calls any file with a line that starts `import x from 'y';` Java source, so the file is not text to it. The templates leave the semicolon off.
+    // A content sniffer can classify an import line that ends with a semicolon as Java source.
     assert.ok(!/^import [^\n]*;[ \t]*$/m.test(bytes.toString('utf8')), `${rel} has an import line that ends with a semicolon, which a content sniffer reads as Java source`);
   }
   const inManifestFolder = files.filter((rel) => rel.startsWith('.claude-plugin/'));
@@ -68,15 +75,13 @@ test('the plugin folder holds no script, no package-manager file and none of the
 });
 
 test('every call in the plugin form names the plugin by its manifest name', () => {
-  const callForm = /\/([a-z0-9][a-z0-9-]*):100x\b/g;
-  // Pi's own command for a skill is /skill:<name>. The plugin ships the skills as they are, so that one keeps its prefix in the copy.
-  const OTHER_APP = new Set(['skill']);
+  const callForm = /\/([a-z0-9][a-z0-9-]*):(100x(?:-[a-z]+)?)\b/g;
   let seen = 0;
-  for (const rel of files.filter((f) => f.endsWith('.md'))) {
-    for (const [, prefix] of fs.readFileSync(path.join(dir, rel), 'utf8').matchAll(callForm)) {
+  for (const [rel, text] of markdown) {
+    for (const [, prefix, name] of text.matchAll(callForm)) {
       seen += 1;
-      if (OTHER_APP.has(prefix)) continue;
-      assert.equal(prefix, manifest.name, `${rel} calls /${prefix}:100x… but the plugin is ${manifest.name}`);
+      assert.equal(prefix, manifest.name, `${rel} calls /${prefix}:${name} but the plugin is ${manifest.name}`);
+      assert.ok(entrypoints.includes(`skills/${name}/SKILL.md`), `${rel} calls the unshipped skill ${name}`);
     }
   }
   assert.ok(seen >= 4, 'the README and the skills show how to call the plugin');
@@ -100,78 +105,308 @@ test('the README has at least 40 words outside code blocks, and the license is t
   assert.equal(HAND_WRITTEN.every((rel) => files.includes(rel)), true);
 });
 
-test('the README names every way the skills leave the machine or change a permission', () => {
-  const skills = files.filter((rel) => rel.startsWith('skills/') && rel.endsWith('.md')).map((rel) => fs.readFileSync(path.join(dir, rel), 'utf8')).join('\n');
-  const mustSay = [
-    [/@cursor\/sdk/, '@cursor/sdk'],
-    [/100x browsers/, '100x browsers'],
-    [/deploy\.preview|preview URL/, 'preview'],
-    [/Never push to a remote/, 'never pushes to a remote'],
-  ];
-  for (const [inSkills, inReadme] of mustSay) if (inSkills.test(skills)) assert.ok(readme.includes(inReadme), `the skills say ${inSkills}, so the README must say "${inReadme}"`);
-  // A shipped script that opens a connection is named in the README: the portal pairs a script that can send data off the machine with anything that reads a key.
-  for (const rel of files.filter((f) => SCRIPT.test(f.replace(/\.md$/, '')) && f.endsWith('.md'))) {
-    const script = path.basename(rel, '.md');
-    if (/\bfetch\(/.test(scriptCode(fs.readFileSync(path.join(dir, rel), 'utf8')))) assert.ok(readme.includes(script), `${script} makes a request, so the README must name it`);
-  }
-});
-
-// The directory's policy review failed the plugin with DP_TAG_BAN for a documented command that starts an agent with its approvals off.
 test('no file in the plugin starts an agent with a flag that skips permission prompts or turns approvals off', () => {
   const flags = /bypassPermissions|--dangerously-[a-z-]+|--yolo\b|--full-auto\b|--permission-mode\s+(?:bypass|dontAsk|auto|acceptEdits)|--approval-mode\s+(?:yolo|auto)|--ask-for-approval\s+never|danger-full-access|--no-approvals?\b/i;
   for (const rel of files.filter((f) => !IMAGES.has(path.extname(f).toLowerCase()))) {
     const hit = flags.exec(fs.readFileSync(path.join(dir, rel), 'utf8'));
-    assert.equal(hit, null, `${rel} shows ${hit?.[0]}: name the commands the agent may run in an allow rule instead`);
+    assert.equal(hit, null, `${rel} shows ${hit?.[0]}`);
   }
 });
 
-// The directory's policy review refused v0.1.8 because shipped skills and their reference showed a second Claude
-// started with an allowedTools list and a command judge with approvals off. The plugin ships no command that
-// starts an agent: a judge starts through the app's own subagent tool.
-test('no shipped file shows a command that starts an agent with a tool allow list or a permission mode', () => {
-  for (const rel of listFiles(dir).filter((f) => f.endsWith('.md'))) {
-    const text = fs.readFileSync(path.join(dir, rel), 'utf8');
+test('the plugin does not offer a shell command that launches an agent or grants it tools', () => {
+  const agent = /^[ \t]*(?:\$[ \t]+)?(?:claude|codex|gemini|agy|opencode|cursor-agent)(?:[ \t]|$)/im;
+  for (const [rel, text] of markdown) {
     assert.doesNotMatch(text, /--allowedTools|--allowed-tools|allow(ed)?Tools\s*[:=]|Bash\(/, `${rel} shows a tool allow list`);
     assert.doesNotMatch(text, /--permission-mode|--dangerously-|--yolo\b|bypassPermissions|auto(?:nomous)? mode/i, `${rel} names a permission mode`);
-    for (const [, line] of text.matchAll(/^```sh\n([\s\S]*?)\n```/gm)) {
-      assert.doesNotMatch(line, /\b(claude|codex|gemini|agy|opencode)\b[^\n]*\s(-p|exec|run)\b/, `${rel} runs another agent from the shell`);
+    for (const [, , body] of text.matchAll(/^[ \t]*(`{3,}|~{3,})(?:sh|bash|shell|zsh|text)?[ \t]*\n([\s\S]*?)^[ \t]*\1[ \t]*$/gm)) {
+      assert.doesNotMatch(body, agent, `${rel} runs another agent from the shell`);
+    }
+    assert.doesNotMatch(text, /`(?:claude|codex|gemini|agy|opencode|cursor-agent)\s+[^`\n]+`/i, `${rel} shows an agent command`);
+  }
+});
+
+test('the plugin keeps all thirteen workflows and thirty-three guides without shipping standalone scripts', () => {
+  const sharedSkills = sources.filter((rel) => /^[^/]+\/SKILL\.md$/.test(rel) && rel !== '100x-bakeoff/SKILL.md');
+  const sharedGuides = sources.filter((rel) => /^100x\/references\/[^/]+\.md$/.test(rel) && rel !== '100x/references/watchdog.md');
+  assert.equal(entrypoints.length, 13);
+  assert.equal(guides.length, 33);
+  assert.deepEqual(entrypoints, sharedSkills.map((rel) => `skills/${rel}`));
+  assert.deepEqual(guides, sharedGuides.map((rel) => `skills/${rel}`));
+  assert.deepEqual(files.filter((rel) => rel.startsWith('skills/')), [...entrypoints, ...guides].sort());
+
+  for (const pattern of LEFT_OUT) {
+    assert.ok(sources.some((rel) => pattern.test(rel)), `${pattern} names nothing in skills/`);
+  }
+  for (const rel of ['100x-bakeoff/SKILL.md', '100x/references/watchdog.md']) {
+    assert.ok(sources.includes(rel), `skills/${rel} remains available to other installs`);
+    assert.ok(!files.includes(`skills/${rel}`), `${rel} is absent from the plugin`);
+  }
+  for (const rel of skillDocs) {
+    assert.ok(!leftOut(rel.slice('skills/'.length)), `${rel} was supposed to be omitted`);
+  }
+
+  const scripts = sources.filter((rel) => SCRIPT.test(rel)).map((rel) => path.basename(rel));
+  assert.ok(scripts.length >= 6, 'the shared skills keep their script templates');
+  for (const [rel, text] of markdown) {
+    for (const script of scripts) {
+      assert.ok(!text.includes(script), `${rel} refers to the standalone script ${script}`);
+    }
+    assert.doesNotMatch(text, /\b(?:save|extract|copy)\b[^.\n]*\b(?:code block|fenced code)\b[^.\n]*\b(?:run|execute)\b/i, `${rel} instructs readers to extract and run code`);
+  }
+});
+
+test('every shipped skill is user-invoked and names its bundled guides', () => {
+  for (const rel of entrypoints) {
+    const name = rel.split('/')[1];
+    const text = markdown.get(rel);
+    const front = parseSkillFrontmatter(text);
+    assert.ok(front, `${rel} has skill metadata`);
+    assert.deepEqual(front.problems, [], rel);
+    assert.equal(front.fields.name, name, rel);
+    assert.equal(front.fields.license, pkg.license, rel);
+    assert.equal(front.metadata?.version, pkg.version, rel);
+    assert.match(front.raw, /^disable-model-invocation: true$/m, rel);
+    assert.ok(!Object.hasOwn(front.fields, 'user-invocable') || front.fields['user-invocable'] === 'true', `${rel} can be invoked by the user`);
+    for (const key of ['allowed-tools', 'hooks', 'agent', 'context', 'model']) {
+      assert.ok(!Object.hasOwn(front.fields, key), `${rel} sets ${key}`);
+    }
+    assert.equal(text.split(NOTE_HEADING).length - 1, 1, `${rel} has the plugin note once`);
+    assert.ok(readme.includes(`\`${name}\``), `the README lists ${name}`);
+  }
+
+  const linkedGuides = new Set();
+  for (const rel of skillDocs) {
+    const text = markdown.get(rel);
+    for (const [, target] of text.matchAll(/\$\{CLAUDE_PLUGIN_ROOT\}\/([\w./-]+\.md)/g)) {
+      if (target.startsWith('skills/100x/references/')) linkedGuides.add(target);
+      assert.ok(files.includes(target), `${rel} names ${target}`);
+    }
+    for (const [, target] of text.matchAll(/`(references\/[\w-]+\.md)`/g)) {
+      assert.ok(rel.startsWith('skills/100x/') && files.includes(`skills/100x/${target}`), `${rel} names ${target}`);
+    }
+    for (const [, target] of text.matchAll(/\]\(([\w./-]+\.md)(?:#[\w-]+)?\)/g)) {
+      assert.ok(files.includes(path.posix.join(path.posix.dirname(rel), target)), `${rel} links to ${target}`);
+    }
+    assert.doesNotMatch(text, /\]\([ \t]*<?(?:https?:\/\/|\/\/)/i, `${rel} links out of the bundle`);
+    // Claude Code expands the plugin path when loading a skill entrypoint.
+    if (guides.includes(rel)) assert.ok(!text.includes('CLAUDE_PLUGIN_ROOT'), `${rel} uses a variable in a linked guide`);
+  }
+  assert.deepEqual([...linkedGuides].sort(), guides, 'the skill entrypoints point to every bundled guide');
+});
+
+// Review new CLI capabilities before listing them in an agent-facing guide.
+const scopedCommands = new Set([
+  '-h', '--help', 'brief', 'browsers', 'check', 'clock', 'config', 'doctor', 'finish', 'handoff', 'init', 'log',
+  'port', 'prompt', 'proof', 'report', 'run', 'shots', 'solo', 'status', 'triage', 'verify', 'version',
+]);
+
+test('agent instructions use only scoped 100x commands', () => {
+  const examples = /`(100x[ \t][^`\n]+)`|^[ \t]*(?:\$[ \t]+)?(100x[ \t][^\n]+)$/gm;
+  const seen = new Set();
+  for (const rel of skillDocs) {
+    const text = markdown.get(rel).replaceAll(/\\\n[ \t]*/g, ' ');
+    for (const [, inline, line] of text.matchAll(examples)) {
+      const command = inline ?? line.trim();
+      const scope = /^100x[ \t]+claude(?:[ \t]+([a-z-]+)(?=\s|$)|$)/.exec(command);
+      assert.ok(scope, `${rel} uses the unscoped CLI example ${command}`);
+      const [, verb] = scope;
+      if (!verb) continue;
+      assert.ok(scopedCommands.has(verb), `${rel} shows ${verb}, which is unavailable to the plugin agent`);
+      seen.add(verb);
+      if (verb === 'browsers') assert.match(command, /^100x claude browsers --check$/, rel);
+      if (verb === 'init' && command !== '100x claude init') assert.match(command, /\s--no-git(?:\s|$)/, rel);
+      if (/^100x claude proof try[ \t]+\S/.test(command)) {
+        assert.match(command, /\s--(?:argv|shot)(?:=|\s)/, `${rel} supplies proof arguments or a local screenshot explicitly`);
+        assert.doesNotMatch(command, /\s--run(?:[\s=]|$)/, `${rel} instructs proof to run a shell command`);
+      }
+      if (/^100x claude verify (?:run|add)[ \t]+\S/.test(command)) {
+        assert.match(command, /\s--argv(?:=|\s)/, `${rel} supplies verification arguments explicitly`);
+      }
+      if (verb === 'shots' && command !== '100x claude shots') {
+        assert.match(command, /^100x claude shots ['"]?http:\/\/127\.0\.0\.1:/, `${rel} gives a loopback capture target`);
+        assert.doesNotMatch(command, /\s--(?:out|sound|init-script)(?:[\s=]|$)/, `${rel} uses unavailable capture options`);
+      }
     }
   }
-});
-
-test('each script under skills/ ships as a Markdown file with the same code, and its skill says how to use it', () => {
-  const sources = listFiles(path.join(ROOT, 'skills')).filter((rel) => SCRIPT.test(rel));
-  assert.ok(sources.length >= 6, 'the 100x skill carries its six templates');
-  for (const rel of sources) {
-    const copy = fs.readFileSync(path.join(dir, 'skills', `${rel}.md`), 'utf8');
-    assert.equal(scriptCode(copy), fs.readFileSync(path.join(ROOT, 'skills', rel), 'utf8'), `${rel} and its Markdown copy hold different code`);
-    assert.ok(copy.startsWith(`# ${path.basename(rel)}\n`) && copy.includes(`file named \`${path.basename(rel)}\``), `${rel} copy says which file to save the code as`);
-    const skill = fs.readFileSync(path.join(dir, 'skills', rel.split('/')[0], 'SKILL.md'), 'utf8');
-    assert.equal(skill.split('## In the Claude plugin').length - 1, 1, `${rel.split('/')[0]}/SKILL.md explains the .md copies once`);
+  for (const verb of ['brief', 'browsers', 'check', 'config', 'doctor', 'finish', 'init', 'proof', 'report', 'shots', 'status', 'triage', 'verify']) {
+    assert.ok(seen.has(verb), `workflow docs show 100x claude ${verb}`);
   }
-  const tricky = 'const a = `x`;\n// ```\nconst b = ````;\n';
-  assert.equal(scriptCode(scriptAsMarkdown('t.mjs', tricky)), tricky, 'a script that holds backticks keeps its code, with a longer fence');
-  assert.equal(scriptCode(scriptAsMarkdown('t.mjs', 'no newline')), 'no newline\n');
 });
 
-test('a rebuild repairs a plugin folder that holds a stale file, a deleted skill and an empty folder, and keeps the hand-written files', () => {
+test('the plugin omits instructions for standalone providers, remote integrations and background work', () => {
+  const forbidden = [
+    /\b100x (?:ref|helper|watchdog|night|morning|review-run|review-verify)\b/,
+    /@cursor\/sdk|CURSOR_API_KEY|cursor-agent|MAX mode|bake-?off|boneworks|unslop(?:-text|\.mjs)?/i,
+    /deploy\.preview|deploy\.prod|review\.command|watchdog\.mode|delegateTask|--also\b/,
+    /scripts\/install\.sh|docs\/harnesses\.md|~\/\.100x\/(?:config\.json|profile\.md)/,
+    /(?:`|^[ \t]*(?:\$[ \t]+)?)(?:git\s+push|gh\s+pr\s+create|gh\s+auth|vercel\s+deploy|netlify\s+deploy|firebase\s+deploy|(?:npm|pnpm|yarn|bun)\s+(?:i|install|add))(?=[ \t`]|$)/im,
+    /\b100x claude (?:proof\s+(?:replay|again|run)|verify\s+all)\b/,
+  ];
+  for (const rel of skillDocs) {
+    for (const pattern of forbidden) assert.doesNotMatch(markdown.get(rel), pattern, rel);
+  }
+});
+
+test('plugin configuration writes are confined to the selected project', () => {
+  const setup = markdown.get('skills/100x-setup/SKILL.md');
+  assert.match(setup, /`100x claude init --no-git`/, 'setup initializes a project without creating a repository');
+  assert.match(setup, /`100x claude config path`/, 'setup identifies the file it changes');
+  assert.match(setup, /\bclaude-config\.json\b/, 'setup identifies the Claude-specific settings file');
+  const writers = new Set();
+  for (const [rel, text] of markdown) {
+    assert.doesNotMatch(text, /(?<![\w-])--global\b/, `${rel} mentions a global CLI scope`);
+    assert.doesNotMatch(text, /\b100x claude config (?:role|target)\b/, `${rel} uses standalone model settings`);
+    for (const [command, verb] of text.matchAll(/\b100x claude config (set|unset|preset) [^`\n]+/g)) {
+      writers.add(verb);
+      assert.match(command, /(?:^|\s)--local(?:\s|$)/, `${rel} needs a local scope in ${command}`);
+    }
+  }
+  for (const verb of ['set', 'preset']) assert.ok(writers.has(verb), `docs show how to ${verb} the project configuration`);
+});
+
+test('the owner handles CLI installation, private evidence preparation and browser installation', () => {
+  assert.match(readme, /^## .*\binstall(?:ation)?\b/im);
+  assert.match(readme, /\bpinned release\b/i);
+  assert.match(readme, /\bSHA-256\b/);
+  assert.match(readme, /\b100x claude prepare\b/);
+  assert.match(readme, /\b100x claude browsers --install\b/);
+  const ownerActions = [/100x claude prepare\b/, /100x claude browsers\b(?![ \t]+--check\b)/];
+  for (const action of ownerActions) {
+    for (const rel of skillDocs) assert.doesNotMatch(markdown.get(rel), action, rel);
+  }
+  assert.match(readme, /\b100x claude version\b/);
+  assert.match(readme, /~\/\.100x\/audit\.key/);
+  assert.match(readme, /\bPlaywright\b/);
+  assert.match(readme, /\bChromium\b/);
+  for (const rel of entrypoints) {
+    const text = markdown.get(rel);
+    const { fields } = parseSkillFrontmatter(text);
+    assert.match(fields.compatibility, /\bowner\b/i, rel);
+    assert.ok(fields.compatibility.includes(pkg.version), `${rel} names the required CLI version`);
+    assert.ok(text.includes('`100x claude version`'), `${rel} checks the installed CLI version`);
+    assert.match(text, /\$\{CLAUDE_PLUGIN_ROOT\}\/README\.md/, `${rel} sends install questions to the owner documentation`);
+  }
+});
+
+test('the coupon guide and README describe only outcomes that the scoped receipt can establish', () => {
+  const fix = markdown.get('skills/100x/references/fix.md');
+  const trials = [...fix.matchAll(/`100x claude proof try "[^"]+" (.*?)`/g)].map(([, args]) => args);
+  assert.equal(trials.length, 5);
+  const cart = `--argv '["node","scripts/cart-total.mjs","SAVE10"]' --expect '$44.10'`;
+  assert.equal(trials[0], cart + " --before --expect-before '$53.90'");
+  assert.equal(trials[1], cart);
+  assert.match(trials[2], /"HALF"\]' --expect '\$24\.50'/);
+  assert.match(trials[3], /"scripts\/cart-total\.mjs"\]' --expect '\$49\.00'/);
+  assert.match(trials[4], /--check --argv '\["node","--test","checks\/cart\.mjs"\]'/);
+  for (const value of ['$53.90', '$44.10', '$24.50', '$49.00']) assert.ok(readme.includes(value));
+  assert.match(readme, /leaves out raw command output/);
+});
+
+test('a narrow review stays in chat and the guides name the scope of project comparisons', () => {
+  const judge = markdown.get('skills/100x-judge/SKILL.md');
+  assert.match(judge, /permitted files takes precedence even when a run exists/);
+  assert.match(judge, /findings in chat and leave no records/);
+  const trust = markdown.get('skills/100x/references/trust.md');
+  assert.match(trust, /tracked and unignored files across the selected project/);
+  assert.match(readme, /whole working tree/);
+  assert.match(readme, /full run for a screen, including a mockup, needs the evidence key, a browser/);
+  assert.match(markdown.get('skills/100x/references/polish.md'), /polish\.dudPasses/);
+});
+
+test('shipping stays local and approvals do not come from saved instructions', () => {
+  const noDeploy = /\b(?:no|never|do not|does not|skip)\b[^.\n]*\b(?:deploy\w*|previews?|publish\w*)\b|\b(?:deploy\w*|previews?|publish\w*)\b[^.\n]*\b(?:outside|unavailable|disabled)\b/i;
+  const ship = markdown.get('skills/100x/references/ship.md');
+  assert.match(ship, noDeploy);
+  assert.match(ship, /\b100x claude run set ship\b/, 'the guide records the reason when finishing locally');
+  assert.match(readme, noDeploy);
+  const trust = markdown.get('skills/100x/references/trust.md');
+  assert.match(trust, /\bexplicit permission\b[^.\n]*\b(?:chat|session)\b[^.\n]*\b(?:running|executing)\b/i, 'local command execution requires current permission');
+  assert.match(trust, /\bOS permissions\b/i, 'the guide describes the local execution boundary');
+  assert.match(trust, /`--argv`[^.\n]*\bJSON\b/i, 'the guide describes literal argument arrays');
+  for (const rel of entrypoints) {
+    const note = markdown.get(rel).split(NOTE_HEADING)[1] ?? '';
+    assert.match(note, /\bonly\b[^.\n]*\bexplicit\b[^.\n]*\b(?:request|approval)\b[^.\n]*\b(?:chat|session)\b/i, rel);
+    assert.match(note, /\bsaved command\b[^.\n]*\bno permission\b/i, rel);
+    assert.match(note, noDeploy, rel);
+    assert.match(note, /\bnever\b[^.\n]*\b(?:use|read|handle) (?:credentials|secrets)\b/i, rel);
+    assert.match(note, /\bnever\b[^.\n]*\bschedule\b/i, rel);
+    assert.match(note, /\bnever\b[^.\n]*\bshare\b[^.\n]*\b(?:service|provider)\b/i, rel);
+  }
+  for (const [rel, text] of markdown) {
+    assert.doesNotMatch(text, /preview when configured|each preview needs|deploy a preview when the project has a deploy setup|(?:can|may) publish a preview automatically|flag automatic previews|puts a preview online by itself/i, rel);
+  }
+  const judge = markdown.get('skills/100x-judge/SKILL.md');
+  assert.match(judge, /\b(?:owner|user)\b[^\n]*\b(?:request\w*|ask\w*|approv\w*|permission)\b/i, 'judging needs an explicit request in the session');
+  assert.match(readme, /\bmodel host\b|\bClaude session\b/i, 'the README describes who receives the conversation');
+  assert.match(readme, /\.100x\/|\bproject evidence\b/i, 'the README describes the data stored in the project');
+});
+
+test('native review is requested in this chat and does not spill into Solo or Overnight', () => {
+  const review = markdown.get('skills/100x/references/apps.md');
+  assert.match(review, /\b100x claude brief --native\b/);
+  assert.match(review, /\b100x claude triage --native\b/);
+  assert.match(review, /\bUNREVIEWED\b/);
+
+  const solo = markdown.get('skills/100x-solo/SKILL.md');
+  assert.match(solo, /\bnever delegate\b/i);
+  assert.doesNotMatch(solo, /\b100x claude (?:brief|triage) --native\b/);
+  const night = markdown.get('skills/100x-overnight/SKILL.md');
+  assert.match(night, /\b(?:never|no)\b[^.\n]*\banother session\b/i);
+  assert.match(night, /\b(?:never|no)\b[^.\n]*\bbackground job\b/i);
+});
+
+test('an edit whose passage was reworded or is there twice stops the build and names the file', () => {
+  for (const rel of Object.keys(EDITS)) assert.ok(fs.existsSync(path.join(ROOT, 'skills', rel)), `${rel} has edits and is not in skills/`);
+  for (const [rel, passage, reworded] of [
+    ['100x/references/variants.md', ' (in Cursor `100x helper run`)', ' (on Cursor `100x helper run`)'],
+    [
+      '100x/references/core.md',
+      'List them with `100x ref looks contents`, then print the rules and the one you pick, `100x ref looks "how to use"` and `100x ref looks "deep sea"`.',
+      'Read `100x ref looks contents`, then print the rules and the one you pick, `100x ref looks "how to use"` and `100x ref looks "deep sea"`.',
+    ],
+    ['100x-setup/SKILL.md', '`100x config preset medium`', '`100x config preset medium --global`'],
+    ['100x/references/ship.md', 'Do the preview first and test it quickly. Then deploy to production', 'Publish and test the preview first. Then deploy to production'],
+  ]) {
+    const source = fs.readFileSync(path.join(ROOT, 'skills', rel), 'utf8');
+    assert.ok(source.includes(passage), `${rel} contains the passage under test`);
+    assert.doesNotThrow(() => pluginText(rel, source));
+    const reports = (count) => (error) => error.message.includes(`skills/${rel} matched ${count} times`);
+    assert.throws(() => pluginText(rel, source.replace(passage, reworded)), reports(0));
+    assert.throws(() => pluginText(rel, source.replace(passage, `${passage}\n${passage}`)), reports(2));
+  }
+});
+
+test('a change outside the singled-out passages still requires review', () => {
+  const rel = '100x/references/looks.md';
+  const source = fs.readFileSync(path.join(ROOT, 'skills', rel), 'utf8');
+  assert.throws(() => pluginText(rel, `${source}\nAdded guidance.\n`), (error) =>
+    error.message.includes(`skills/${rel}`) && error.message.includes('scripts/claude-plugin/sources.json'));
+  assert.equal(pluginText(rel, source.replaceAll('\n', '\r\n')), pluginText(rel, source));
+});
+
+function withBuildRoot(run) {
   const root = fs.mkdtempSync(path.join(fs.realpathSync(os.tmpdir()), '100x-plugin-'));
   try {
-    const put = (rel, text = 'x\n') => {
-      fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true });
-      fs.writeFileSync(path.join(root, rel), text);
-    };
-    put('package.json', JSON.stringify({ version: '1.2.3', license: 'MIT', repository: { url: 'git+https://github.com/o/r.git' }, keywords: ['k'] }));
-    put('LICENSE');
-    put('NOTICE.md');
-    put('skills/kept/SKILL.md');
-    const at = (rel) => path.join(root, PLUGIN_DIR, rel);
-    put(`${PLUGIN_DIR}/README.md`, 'mine\n');
-    put(`${PLUGIN_DIR}/${ICON}`, 'icon');
-    put(`${PLUGIN_DIR}/skills/deleted/SKILL.md`);
-    put(`${PLUGIN_DIR}/bin/tool`);
-    assert.notDeepEqual(pluginProblems(root), []);
+    for (const rel of ['LICENSE', 'NOTICE.md', 'skills', 'scripts/claude-plugin']) {
+      fs.cpSync(path.join(ROOT, rel), path.join(root, rel), { recursive: true });
+    }
+    write(path.join(root, 'package.json'), JSON.stringify({ version: '1.2.3', license: 'MIT', repository: { url: 'git+https://github.com/o/r.git' }, keywords: ['k'] }));
+    run(root);
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true });
+  }
+}
 
+test('a rebuild repairs stale generated files and folders while keeping the hand-written files', () => {
+  withBuildRoot((root) => {
+    const at = (rel) => path.join(root, PLUGIN_DIR, rel);
+    write(at('README.md'), 'mine\n');
+    write(at(ICON), 'icon');
+    write(at('skills/deleted/SKILL.md'), 'x\n');
+    write(at('bin/tool'), 'x\n');
+    const stale = pluginProblems(root);
+    assert.ok(stale.includes('skills/deleted/SKILL.md is not written by the build'));
+    assert.ok(stale.includes('skills/100x/SKILL.md is missing'));
     buildPlugin(root);
     assert.deepEqual(pluginProblems(root), []);
     assert.ok(!fs.existsSync(at('bin')), 'the folder the stale file sat in is gone too');
@@ -179,10 +414,30 @@ test('a rebuild repairs a plugin folder that holds a stale file, a deleted skill
     assert.equal(fs.readFileSync(at('README.md'), 'utf8'), 'mine\n');
     assert.equal(fs.readFileSync(at(ICON), 'utf8'), 'icon');
     assert.equal(JSON.parse(fs.readFileSync(at('.claude-plugin/plugin.json'), 'utf8')).version, '1.2.3');
+    const skill = parseSkillFrontmatter(fs.readFileSync(at('skills/100x/SKILL.md'), 'utf8'));
+    assert.equal(skill.metadata.version, '1.2.3');
+    assert.match(skill.fields.compatibility, /\b1\.2\.3\b/);
     assert.deepEqual(buildPlugin(root), { written: 0, removed: 0 }, 'a second build changes nothing');
-  } finally {
-    fs.rmSync(root, { recursive: true, force: true });
+  });
+});
+
+test('unreviewed additions to the shared source tree stop the plugin build', () => {
+  for (const rel of ['skills/100x/references/new-guide.md', 'skills/100x-new/SKILL.md', 'skills/100x/assets/unknown.mjs']) {
+    withBuildRoot((root) => {
+      write(path.join(root, rel), 'new source\n');
+      assert.throws(() => buildPlugin(root), (error) => error.message.replaceAll('\\', '/').includes(rel));
+      assert.ok(!fs.existsSync(path.join(root, PLUGIN_DIR)), 'no plugin is written after an unreviewed addition');
+    });
   }
+});
+
+test('a removed guide cannot silently disappear from the Claude plugin', () => {
+  withBuildRoot((root) => {
+    const guide = 'skills/100x/references/trust.md';
+    fs.unlinkSync(path.join(root, guide));
+    assert.throws(() => buildPlugin(root), (error) => error.message.includes(guide));
+    assert.ok(!fs.existsSync(path.join(root, PLUGIN_DIR)));
+  });
 });
 
 test('.gitattributes stays free of what makes the directory refuse to read the repository', () => {

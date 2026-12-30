@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { spawn, spawnSync } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 import test, { mock } from 'node:test';
 import { copyPackage, lockInstall } from '../lib/package-copy.mjs';
 import { runProgram } from '../lib/proc.mjs';
@@ -145,18 +146,24 @@ test('scripts/install.sh from a clone links to the clone and makes no copy', () 
   box.cleanup();
 });
 
-test('npx after a clone install is not finished and says to use --force, and --force makes it whole and uninstall gives the clone back', () => {
+test('npx after a clone install preserves it until --force, and uninstall gives the clone back', (t) => {
   const box = sandbox();
+  t.after(box.cleanup);
   const npx = npxCopy(box);
   const w = where(box);
   assert.equal(cli(['install', '--no-unslop'], { env: box.env }).code, 0);
   const clone = fs.realpathSync(path.join(ROOT, 'skills', '100x-status'));
+  const record = path.join(w.home, 'install.json');
+  const previous = fs.readFileSync(record, 'utf8');
   const refused = run(box, npx, '--no-unslop');
   assert.equal(refused.code, 1);
-  assert.match(refused.out, /Not finished\.\nLinks that point somewhere else, such as a clone or an older install: \d+\./);
+  assert.match(refused.out, /Not finished\.\nNothing changed\.\n.*`--dry-run`/);
+  assert.match(refused.out, /already points to .*Review the dry run before using --force/);
   assert.doesNotMatch(refused.out, /Installed\./);
-  assert.match(refused.out, /fix: Run `100x install --force`\./, 'the doctor names the command that works, not the one just run');
   assert.equal(fs.realpathSync(path.join(w.skills, '100x-status')), clone, 'the link was left as it was');
+  assert.equal(fs.readFileSync(record, 'utf8'), previous);
+  assert.equal(fs.existsSync(w.copy), false);
+  assert.equal(fs.readFileSync(path.join(w.home, 'repo'), 'utf8').trim(), fs.realpathSync.native(ROOT));
 
   const forced = run(box, npx, '--no-unslop', '--force');
   assert.equal(forced.code, 0, forced.out + forced.err);
@@ -166,7 +173,6 @@ test('npx after a clone install is not finished and says to use --force, and --f
   const gone = cli(['install', '--uninstall'], { env: box.env, bin: path.join(w.copy, 'bin', '100x.mjs') });
   assert.equal(gone.code, 0, gone.err);
   assert.equal(fs.realpathSync(path.join(w.skills, '100x-status')), clone, 'the link that was there before comes back');
-  box.cleanup();
 });
 
 test('an install an older npx run made links into npm\'s cache: doctor says so, --force moves it to the copy, and uninstall gives no dead link back', { skip: WINDOWS ? 'the launchers Windows makes are not read by this test' : false }, () => {
@@ -304,6 +310,166 @@ test('a copy that fails half way leaves the old copy whole and no half made one'
   box.cleanup();
 });
 
+test('a late required link error rolls back the package swap and every earlier link edit', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const old = npxCopy(box);
+  const newer = npxCopy(box, 'b2c3d4e5f6071829');
+  const w = where(box);
+  assert.equal(run(box, old, '--also', 'claude').code, 0);
+
+  const app = path.join(box.home, '.claude', 'skills');
+  const first = path.join(app, '100x');
+  const blocked = path.join(app, '100x-setup');
+  const ownerTarget = path.join(box.dir, 'user-skill');
+  const updatedContent = path.join('skills', '100x-status', 'SKILL.md');
+  fs.mkdirSync(ownerTarget);
+  fs.writeFileSync(path.join(ownerTarget, 'SKILL.md'), 'Kept through rollback and uninstall.\n');
+  fs.appendFileSync(path.join(newer.dir, updatedContent), '\nNew package text.\n');
+  fs.unlinkSync(first);
+  symlink(ownerTarget, first);
+  fs.unlinkSync(blocked);
+
+  const snapshot = () => ({
+    first: fs.readlinkSync(first),
+    app: list(app),
+    oldSkill: fs.readFileSync(path.join(w.copy, updatedContent), 'utf8'),
+    record: fs.readFileSync(path.join(w.home, 'install.json'), 'utf8'),
+    repo: fs.readFileSync(path.join(w.home, 'repo'), 'utf8'),
+    home: list(w.home),
+  });
+  const before = snapshot();
+  const fault = path.join(box.dir, 'failure.mjs');
+  fs.writeFileSync(fault, `
+    import fs from 'node:fs';
+    import path from 'node:path';
+    const rename = fs.renameSync;
+    fs.renameSync = (from, to) => {
+      if (path.basename(from) === 'new' && to === process.env.X100_TEST_FAIL_DEST) {
+        throw Object.assign(new Error('simulated publish failure'), { code: 'EIO' });
+      }
+      return rename(from, to);
+    };
+  `);
+  const env = { ...box.env, NODE_OPTIONS: `--import=${pathToFileURL(fault).href}`, X100_TEST_FAIL_DEST: blocked };
+  const failed = cli(['install', '--force', '--also', 'claude', '--json'], { env, bin: newer.bin });
+  assert.equal(failed.code, 1, failed.out + failed.err);
+  const result = JSON.parse(failed.out);
+  assert.equal(result.ok, false);
+  assert.ok(result.events.some(({ status, path: file, detail }) => status === 'failed' && file === blocked && detail.includes('simulated publish failure')));
+  assert.deepEqual(snapshot(), before);
+  const retry = run(box, newer, '--force', '--also', 'claude');
+  assert.equal(retry.code, 0, retry.out + retry.err);
+  assert.match(fs.readFileSync(path.join(w.copy, updatedContent), 'utf8'), /New package text/);
+  const removed = cli(['install', '--uninstall'], { env: box.env, bin: path.join(w.copy, 'bin', '100x.mjs') });
+  assert.equal(removed.code, 0, removed.out + removed.err);
+  assert.equal(fs.realpathSync(first), fs.realpathSync(ownerTarget));
+});
+
+test('a process stopped before the first npx manifest can retry and uninstall the package', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const npx = npxCopy(box);
+  const w = where(box);
+  const fault = path.join(box.dir, 'stop-before-manifest.mjs');
+  fs.writeFileSync(fault, `
+    import fs from 'node:fs';
+    const rename = fs.renameSync;
+    fs.renameSync = (from, to) => {
+      if (to === process.env.X100_TEST_MANIFEST) process.exit(71);
+      return rename(from, to);
+    };
+  `);
+  const manifest = path.join(w.home, 'install.json');
+  const env = { ...box.env, NODE_OPTIONS: `--import=${pathToFileURL(fault).href}`, X100_TEST_MANIFEST: manifest };
+  const stopped = cli(['install', '--json'], { env, bin: npx.bin });
+  assert.equal(stopped.code, 71, stopped.out + stopped.err);
+  assert.ok(fs.existsSync(path.join(w.skills, '100x-cook', 'SKILL.md')));
+  assert.ok(fs.existsSync(w.copy));
+  assert.ok(!fs.existsSync(manifest));
+  const retry = run(box, npx, '--json');
+  assert.equal(retry.code, 0, retry.out + retry.err);
+  const record = JSON.parse(fs.readFileSync(manifest, 'utf8'));
+  assert.equal(record.package, w.copy);
+  assert.ok(record.links.some(({ path: file }) => file === path.join(w.skills, '100x-cook')));
+  const undo = run(box, npx, '--uninstall', '--json');
+  assert.equal(undo.code, 0, undo.out + undo.err);
+  assert.ok(!fs.existsSync(w.home));
+  assert.ok(!fs.existsSync(w.skills));
+});
+
+function stopAfterFirstCopy(box, npx) {
+  const { home, copy } = where(box);
+  const fault = path.join(box.dir, 'stop-after-copy.mjs');
+  fs.writeFileSync(fault, `
+    import fs from 'node:fs';
+    const rename = fs.renameSync;
+    fs.renameSync = (from, to) => {
+      rename(from, to);
+      if (to === process.env.X100_TEST_COPY) process.exit(71);
+    };
+  `);
+  const env = { ...box.env, NODE_OPTIONS: `--import=${pathToFileURL(fault).href}`, X100_TEST_COPY: copy };
+  const manifest = path.join(home, 'install.json');
+  const before = fs.existsSync(manifest) ? fs.readFileSync(manifest, 'utf8') : null;
+  const stopped = cli(before ? ['install', '--force', '--json'] : ['install', '--json'], { env, bin: npx.bin });
+  assert.equal(stopped.code, 71, stopped.out + stopped.err);
+  assert.ok(fs.existsSync(path.join(copy, 'bin', '100x.mjs')));
+  assert.ok(!fs.existsSync(path.join(home, 'install.pending')));
+  assert.equal(fs.existsSync(manifest) ? fs.readFileSync(manifest, 'utf8') : null, before);
+}
+
+test('an interrupted conversion from a clone can retry with the original links', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const npx = npxCopy(box);
+  const w = where(box);
+  const first = cli(['install', '--json'], { env: box.env });
+  assert.equal(first.code, 0, first.out + first.err);
+  stopAfterFirstCopy(box, npx);
+  const retry = run(box, npx, '--force', '--json');
+  assert.equal(retry.code, 0, retry.out + retry.err);
+  assert.ok(inside(path.join(w.skills, '100x'), w.copy));
+  const undo = run(box, npx, '--uninstall', '--json');
+  assert.equal(undo.code, 0, undo.out + undo.err);
+  assert.ok(!fs.existsSync(w.copy));
+});
+
+test('retry claims the first npx copy even when the process stopped before recording edits', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const npx = npxCopy(box);
+  const w = where(box);
+  stopAfterFirstCopy(box, npx);
+  const retry = run(box, npx, '--json');
+  assert.equal(retry.code, 0, retry.out + retry.err);
+  const record = JSON.parse(fs.readFileSync(path.join(w.home, 'install.json'), 'utf8'));
+  assert.equal(record.package, w.copy);
+  assert.ok(record.dirs.includes(w.home));
+  assert.ok(fs.existsSync(path.join(w.skills, '100x-cook', 'SKILL.md')));
+  assert.ok(list(w.home).every((name) => !name.startsWith('pkg.swap-')));
+  const removed = run(box, npx, '--uninstall', '--json');
+  assert.equal(removed.code, 0, removed.out + removed.err);
+  assert.ok(!fs.existsSync(w.home));
+  assert.ok(!fs.existsSync(w.skills));
+});
+
+test('a first-copy record does not claim another folder placed at the package path', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const npx = npxCopy(box);
+  const { home, copy } = where(box);
+  stopAfterFirstCopy(box, npx);
+  const original = path.join(box.dir, 'original-package');
+  fs.renameSync(copy, original);
+  fs.cpSync(original, copy, { recursive: true });
+  const retry = run(box, npx, '--json');
+  assert.equal(retry.code, 1, retry.out + retry.err);
+  assert.ok(events(retry).some(({ detail }) => detail.includes('an existing package folder is not recorded')));
+  assert.ok(!fs.existsSync(path.join(home, 'install.json')));
+  assert.ok(fs.existsSync(path.join(copy, 'bin', '100x.mjs')));
+});
+
 test('a swap that fails on its second rename puts the old copy back', () => {
   const box = sandbox();
   const home = path.join(box.home, 'elsewhere');
@@ -317,7 +483,7 @@ test('a swap that fails on its second rename puts the old copy back', () => {
   assert.equal(copyPackage({ home, from: source('old') }).event.status, 'created');
   const rename = fs.renameSync;
   const failing = mock.method(fs, 'renameSync', (from, to) => {
-    if (String(from).includes('.new-')) throw Object.assign(new Error('EXDEV: cross-device link not permitted'), { code: 'EXDEV' });
+    if (path.basename(from) === 'new') throw Object.assign(new Error('EXDEV: cross-device link not permitted'), { code: 'EXDEV' });
     return rename(from, to);
   });
   try {
@@ -338,6 +504,54 @@ const done = (child) => new Promise((resolve) => {
   child.on('close', (code) => resolve({ code, out, err }));
 });
 
+test('the copied doctor runs under the install lock and a thrown check releases it', (t) => {
+  const box = sandbox();
+  t.after(() => box.cleanup());
+  const npx = npxCopy(box);
+  const w = where(box);
+  const doctor = path.join(npx.dir, 'lib', 'doctor.mjs');
+  fs.appendFileSync(doctor, `
+    if (import.meta.url === ${JSON.stringify(pathToFileURL(path.join(w.copy, 'lib', 'doctor.mjs')).href)}) {
+      const pid = (await import('node:fs')).readFileSync(new URL('../../install.lock/pid', import.meta.url), 'utf8');
+      if (pid === String(process.pid)) throw new Error('doctor observed its install lock');
+    }
+  `);
+  const result = run(box, npx, '--no-unslop');
+  assert.equal(result.code, 1);
+  assert.match(result.err, /doctor observed its install lock/);
+  assert.ok(!fs.existsSync(path.join(w.home, 'install.lock')));
+});
+
+test('uninstall waits for the install lock before removing the copied package', async (t) => {
+  const box = sandbox();
+  t.after(() => box.cleanup());
+  const npx = npxCopy(box);
+  const w = where(box);
+  const installed = run(box, npx, '--no-unslop');
+  assert.equal(installed.code, 0, installed.err);
+  const lock = lockInstall(w.home);
+  const child = spawn(process.execPath, [npx.bin, 'install', '--uninstall'], { env: { ...process.env, ...box.env }, cwd: box.project });
+  const result = done(child);
+  let present;
+  try {
+    await Promise.race([result, new Promise((resolve) => {
+      let message = '';
+      child.stderr.on('data', (chunk) => {
+        message += chunk;
+        if (message.includes('Another 100x install is running')) resolve();
+      });
+    })]);
+    present = fs.existsSync(path.join(w.copy, 'lib', 'doctor.mjs'));
+  } finally {
+    lock.release();
+  }
+  const removed = await result;
+  assert.match(removed.err, /Another 100x install is running/);
+  assert.ok(present);
+  assert.equal(removed.code, 0, removed.err);
+  assert.ok(!fs.existsSync(w.home));
+});
+
 test('two installs started at once, from two npm caches, leave one whole install', async () => {
   for (let round = 1; round <= 2; round += 1) {
     const box = sandbox();
@@ -351,6 +565,109 @@ test('two installs started at once, from two npm caches, leave one whole install
     assert.deepEqual(checks.filter((c) => c.status === 'fail'), []);
     box.cleanup();
   }
+});
+
+test('a queued installer recreates the home after uninstall releases its lock', (t) => {
+  const box = sandbox();
+  t.after(() => box.cleanup());
+  const home = where(box).home;
+  const uninstalling = lockInstall(home);
+  t.mock.method(console, 'error', () => uninstalling.release(), { times: 1 });
+  const queued = lockInstall(home, { waitMs: 2000 });
+  assert.deepEqual(queued.made, [home]);
+  queued.release();
+  assert.ok(!fs.existsSync(home));
+});
+
+test('a second stale-lock reclaimer cannot displace the new live owner', (t) => {
+  const box = sandbox();
+  t.after(() => box.cleanup());
+  const home = where(box).home;
+  const lock = path.join(home, 'install.lock');
+  fs.mkdirSync(lock, { recursive: true });
+  const ended = spawnSync(process.execPath, ['-e', '']);
+  fs.writeFileSync(path.join(lock, 'pid'), String(ended.pid));
+  const mkdir = fs.mkdirSync;
+  let winner;
+  t.mock.method(fs, 'mkdirSync', (dir, ...args) => {
+    if (path.basename(dir).startsWith('reclaim-') && !winner) {
+      // Model another process completing recovery after our stale read.
+      fs.rmSync(lock, { recursive: true });
+      winner = lockInstall(home);
+    }
+    return mkdir(dir, ...args);
+  });
+  t.mock.method(console, 'error', () => {});
+  assert.throws(() => lockInstall(home, { waitMs: 300 }), /another 100x install/);
+  assert.equal(fs.readFileSync(path.join(lock, 'pid'), 'utf8'), String(process.pid));
+  winner.release();
+  assert.deepEqual(list(home), []);
+});
+
+test('a paused pid writer keeps its claim until the complete pid is published', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const home = where(box).home;
+  const lock = path.join(home, 'install.lock');
+  const write = fs.writeFileSync;
+  let paused = false;
+  t.mock.method(console, 'error', () => {});
+  t.mock.method(fs, 'writeFileSync', (file, ...args) => {
+    if (!paused && typeof file === 'number' && args[0] === String(process.pid)) {
+      paused = true;
+      const old = new Date(Date.now() - 60_000);
+      fs.utimesSync(lock, old, old);
+      assert.throws(() => lockInstall(home, { waitMs: 300 }), /another 100x install/);
+    }
+    return write(file, ...args);
+  });
+  const owner = lockInstall(home);
+  assert.ok(paused);
+  assert.equal(fs.readFileSync(path.join(lock, 'pid'), 'utf8'), String(process.pid));
+  owner.release();
+  assert.ok(!fs.existsSync(home));
+});
+
+test('a process stopped immediately after opening the pid file leaves a recoverable lock', (t) => {
+  const box = sandbox();
+  t.after(() => box.cleanup());
+  const home = where(box).home;
+  const pid = path.join(home, 'install.lock', 'pid');
+  const stopped = spawnSync(process.execPath, ['--input-type=module', '-e', `
+    import fs from 'node:fs';
+    import { lockInstall } from ${JSON.stringify(new URL('../lib/package-copy.mjs', import.meta.url).href)};
+    const open = fs.openSync;
+    fs.openSync = (file, ...args) => {
+      const fd = open(file, ...args);
+      if (String(file).includes('publish-') && args[0] === 'wx') process.exit(77);
+      return fd;
+    };
+    lockInstall(process.argv[1]);
+  `, home, pid]);
+  assert.equal(stopped.status, 77, stopped.stderr.toString());
+  assert.ok(!fs.existsSync(pid));
+  const lock = path.dirname(pid);
+  const staged = list(lock).find((name) => name.startsWith('publish-'));
+  assert.equal(fs.statSync(path.join(lock, staged, 'pid')).size, 0);
+  const old = new Date(Date.now() - 60_000);
+  fs.utimesSync(lock, old, old);
+  const retry = lockInstall(home, { waitMs: 1000 });
+  assert.equal(fs.readFileSync(pid, 'utf8'), String(process.pid));
+  retry.release();
+  assert.deepEqual(list(home), []);
+});
+
+test('a failed pid write removes the incomplete lock and newly created home', (t) => {
+  const box = sandbox();
+  t.after(() => box.cleanup());
+  const home = where(box).home;
+  const write = fs.writeFileSync;
+  t.mock.method(fs, 'writeFileSync', (file, ...args) => {
+    if (typeof file === 'number' && args[0] === String(process.pid)) throw new Error('disk full');
+    return write(file, ...args);
+  });
+  assert.throws(() => lockInstall(home), /disk full/);
+  assert.ok(!fs.existsSync(home));
 });
 
 test('the install lock waits for a run that is there, takes over one that is gone, and gives up the home it made when nothing came into it', () => {
@@ -389,13 +706,19 @@ test('the install lock waits for a run that is there, takes over one that is gon
     fs.utimesSync(path.join(home, 'install.lock'), old, old);
     lockInstall(home, { waitMs: 600 }).release();
     assert.deepEqual(list(home), [], 'the lock folder is gone');
+    const empty = path.join(home, 'install.lock', 'pid');
+    fs.mkdirSync(path.dirname(empty));
+    fs.writeFileSync(empty, '');
+    fs.utimesSync(empty, old, old);
+    lockInstall(home, { waitMs: 600 }).release();
+    assert.deepEqual(list(home), [], 'a legacy empty pid is recoverable');
   } finally {
     said.mock.restore();
   }
   box.cleanup();
 });
 
-test('a run that stopped between the two renames is put right by the next one', () => {
+test('a swap from the PID-based installer is restored by the next run', () => {
   const box = sandbox();
   const npx = npxCopy(box);
   const w = where(box);
@@ -410,11 +733,102 @@ test('a run that stopped between the two renames is put right by the next one', 
   box.cleanup();
 });
 
+test('copy recovery leaves the owner’s files, folders and links beside pkg', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const npx = npxCopy(box);
+  const w = where(box);
+  const installed = run(box, npx);
+  assert.equal(installed.code, 0, installed.out + installed.err);
+  const saved = path.join(box.dir, 'saved-copy');
+  fs.renameSync(w.copy, saved);
+
+  const notes = 'The owner’s notes.\n';
+  const paths = [
+    `${w.copy}.old-notes`,
+    `${w.copy}.new-2147483646`,
+    path.join(`${w.copy}.old-2147483647`, 'notes.txt'),
+    path.join(`${w.copy}.new-2147483647`, 'notes.txt'),
+    path.join(`${w.copy}.old-${process.pid}`, 'notes.txt'),
+    path.join(`${w.copy}.swap-my-backup`, 'notes.txt'),
+  ];
+  for (const file of paths) {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, notes);
+  }
+  const links = [`${w.copy}.new-${process.pid}`, `${w.copy}.swap-saved`];
+  for (const link of links) symlink(saved, link);
+  const before = list(w.home);
+
+  assert.equal(copyPackage({ home: w.home, from: npx.dir }).event.status, 'created');
+  const updated = path.join('skills', '100x-status', 'SKILL.md');
+  fs.appendFileSync(path.join(npx.dir, updated), '\nA line from the newer package.\n');
+  assert.equal(copyPackage({ home: w.home, from: npx.dir }).event.status, 'updated');
+  assert.deepEqual(list(w.home), [...before, 'pkg'].sort());
+  for (const file of paths) assert.equal(fs.readFileSync(file, 'utf8'), notes);
+  for (const link of links) {
+    assert.ok(fs.lstatSync(link).isSymbolicLink());
+    assert.equal(fs.realpathSync.native(link), fs.realpathSync.native(saved));
+  }
+  assert.doesNotMatch(fs.readFileSync(path.join(saved, updated), 'utf8'), /A line from the newer package/);
+});
+
+test('recovery keeps the whole package when a process stops before or after publication', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const old = npxCopy(box);
+  const newer = npxCopy(box, 'b2c3d4e5f6071829');
+  const updated = path.join('skills', '100x-status', 'SKILL.md');
+  fs.appendFileSync(path.join(newer.dir, updated), '\nA line from the newer package.\n');
+  const moduleUrl = pathToFileURL(path.join(ROOT, 'lib', 'package-copy.mjs')).href;
+  const stop = `
+    import fs from 'node:fs';
+    import path from 'node:path';
+    import { copyPackage } from ${JSON.stringify(moduleUrl)};
+    const [home, from, phase] = process.argv.slice(1);
+    const dir = path.join(home, 'pkg');
+    const rename = fs.renameSync;
+    fs.renameSync = (from, to) => {
+      if (to !== dir) return rename(from, to);
+      if (phase === 'after') rename(from, to);
+      process.exit(71);
+    };
+    copyPackage({ home, from });
+  `;
+
+  for (const phase of ['before', 'after']) {
+    const home = path.join(box.home, phase);
+    const dir = path.join(home, 'pkg');
+    assert.equal(copyPackage({ home, from: old.dir }).event.status, 'created');
+    const stopped = spawnSync(process.execPath, ['--input-type=module', '--eval', stop, home, newer.dir, phase], { env: { ...process.env, ...box.env }, encoding: 'utf8' });
+    assert.equal(stopped.status, 71, stopped.stdout + stopped.stderr);
+    assert.equal(fs.existsSync(dir), phase === 'after');
+    assert.equal(list(home).filter((name) => name.startsWith('pkg.swap-')).length, 1);
+    const expected = phase === 'before' ? old.dir : newer.dir;
+    assert.equal(copyPackage({ home, from: expected }).event.status, 'unchanged');
+    assert.equal(fs.readFileSync(path.join(dir, updated), 'utf8'), fs.readFileSync(path.join(expected, updated), 'utf8'));
+    assert.deepEqual(list(home), ['pkg']);
+  }
+
+  for (const phase of ['before', 'after']) {
+    const { home } = where(box);
+    const first = run(box, old, '--json');
+    assert.equal(first.code, 0, first.out + first.err);
+    const stopped = spawnSync(process.execPath, ['--input-type=module', '--eval', stop, home, newer.dir, phase], { env: { ...process.env, ...box.env }, encoding: 'utf8' });
+    assert.equal(stopped.status, 71, stopped.stdout + stopped.stderr);
+    const undo = run(box, old, '--uninstall', '--json');
+    assert.equal(undo.code, 0, undo.out + undo.err);
+    assert.ok(!fs.existsSync(home), `uninstall recovered the swap ${phase} publication`);
+  }
+});
+
 test('a real npm exec of the packed package installs it, and the install outlives npm\'s cache', { skip: WINDOWS ? 'npm exec unpacks differently on Windows, which was not measured' : false }, () => {
   const box = sandbox();
   const packed = runProgram('npm', ['pack', '--pack-destination', box.dir, '--ignore-scripts', '--json'], { cwd: ROOT, encoding: 'utf8' });
   assert.equal(packed.status, 0, packed.stderr);
-  const tarball = path.join(box.dir, JSON.parse(packed.stdout)[0].filename);
+  const info = JSON.parse(packed.stdout);
+  const [record] = Array.isArray(info) ? info : Object.values(info);
+  const tarball = path.join(box.dir, record.filename);
   const cache = path.join(box.dir, 'npm-cache');
   const env = { ...process.env, ...box.env, npm_config_cache: cache, npm_config_update_notifier: 'false', npm_config_fund: 'false', npm_config_audit: 'false' };
   const w = where(box);

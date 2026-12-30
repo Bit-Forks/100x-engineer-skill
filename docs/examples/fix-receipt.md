@@ -2,7 +2,13 @@
 
 Back to the [README](../../README.md).
 
-We made a tiny shop and planted a bug in it: a 10% coupon on a $49.00 cart was added to the total, so it came to $53.90 and not $44.10. A fresh agent that had never seen the project or this change to 100x was told to follow the skill, and got this request:
+You can [try the coupon fix on a fresh copy](coupon/README.md) with the current proof CLI. The receipt below is from the original run.
+
+## Historical receipt
+
+**[Compare the cart before and after the fix](../journeys.md#compare-two-runs)** on phone and desktop. Those pictures come from a fresh run of the same exercise. The original receipt follows below.
+
+We planted a coupon bug in a tiny shop. Applying `SAVE10` to a $49.00 cart raised the total to $53.90. It should have lowered the total to $44.10. A fresh agent got this request.
 
 ```text
 /100x the coupon on the cart page adds money instead of taking it off

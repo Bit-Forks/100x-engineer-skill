@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keyboard-only and touch targets</title>
+<style>
+  .skip { display: inline-block; width: 32px; height: 24px; }
+  .skip:not(:focus), .pixel {
+    position: absolute;
+    box-sizing: border-box;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  #skip:not(:focus), input.pixel { clip-path: inset(50%); }
+  #legacy:not(:focus) { clip: rect(0, 0, 0, 0); }
+  #tiny { left: 24px; background: #222; }
+  #partial { left: 28px; background: #222; clip-path: inset(25%); }
+  label { display: inline-grid; align-items: center; width: 120px; height: 48px; }
+  label[for="small-radio"] { width: 24px; height: 24px; }
+</style>
+</head>
+<body>
+<a id="skip" class="skip" href="#main">Skip</a>
+<a id="legacy" class="skip" href="#main">Skip</a>
+<main id="main">
+  <h1>Choose an option</h1>
+  <button id="tiny" class="pixel" type="button" aria-label="Tiny"></button>
+  <button id="partial" class="pixel" type="button" aria-label="Partly clipped"></button>
+  <input id="roomy-radio" class="pixel" type="radio" name="choice">
+  <label for="roomy-radio">Large label</label>
+  <input id="small-radio" class="pixel" type="radio" name="choice">
+  <label for="small-radio">No</label>
+</main>
+</body>
+</html>

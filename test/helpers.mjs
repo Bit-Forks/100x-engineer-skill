@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pathPrograms } from '../lib/install-record.mjs';
 import { makeLink } from '../lib/links.mjs';
 import { shellWord } from '../lib/paths.mjs';
 import { findSh } from '../lib/proc.mjs';
@@ -20,7 +21,40 @@ export const BIN = path.join(ROOT, 'bin', '100x.mjs');
 // Tests that drive a real browser carry this as their skip reason. `npm run test:fast` sets X100_FAST and leaves them out, which is most of the minutes.
 export const browserSkip = process.env.X100_FAST ? 'the fast lane leaves out tests that drive a browser' : resolvePlaywright() ? false : 'Playwright is not resolvable here. Run `100x browsers`.';
 
-export function sandbox() {
+const sandboxPaths = new Map();
+function pathPlan(inheritedPath) {
+  if (sandboxPaths.has(inheritedPath)) return sandboxPaths.get(inheritedPath);
+  const dirs = inheritedPath.split(path.delimiter);
+  const available = dirs.filter((entry) => !['100x', '100x.cmd', '100x.exe'].some((file) => fs.existsSync(path.join(entry, file))));
+  const retained = new Set(available.map((entry) => path.resolve(entry)));
+  const excluded = available.length !== dirs.length;
+  const tools = excluded ? ['git', 'npm', 'npx'].flatMap((name) => {
+    const [file] = pathPrograms(name, { PATH: inheritedPath });
+    return file && !retained.has(path.dirname(file)) ? [[name, file]] : [];
+  }) : [];
+  const plan = { available, excluded, tools };
+  sandboxPaths.set(inheritedPath, plan);
+  return plan;
+}
+
+function sandboxPath(dir, inheritedPath) {
+  const { available, excluded, tools } = pathPlan(inheritedPath);
+  if (!excluded) return inheritedPath;
+  // The host CLI can live beside Node. Give the fixture its own executable for the CLI shebang and preserve tools from that PATH entry.
+  const bin = path.join(dir, 'tools');
+  fs.mkdirSync(bin);
+  if (process.platform === 'win32') fs.copyFileSync(process.execPath, path.join(bin, 'node.exe'));
+  else fs.symlinkSync(process.execPath, path.join(bin, 'node'));
+  for (const [name, file] of tools) {
+    if (process.platform !== 'win32') fs.symlinkSync(file, path.join(bin, name));
+    else if (['.cmd', '.bat'].includes(path.extname(file).toLowerCase())) {
+      fs.writeFileSync(path.join(bin, `${name}.cmd`), `@"${file.replaceAll('%', '%%')}" %*\r\n`);
+    } else fs.copyFileSync(file, path.join(bin, path.basename(file)));
+  }
+  return [bin, ...available].join(path.delimiter);
+}
+
+export function sandbox(inheritedPath = process.env.PATH ?? '') {
   // The native real path, so that a temp folder is named the long way on Windows (runneradmin, not RUNNER~1) and every path the code prints agrees with the ones the test builds.
   const dir = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), '100x-test-'));
   const home = path.join(dir, 'home');
@@ -31,7 +65,7 @@ export function sandbox() {
     dir,
     home,
     project,
-    env: { HOME: home, USERPROFILE: home, X100_HOME: path.join(home, '.100x'), X100_SKILLS_DIR: path.join(home, '.agents', 'skills'), PLAYWRIGHT_BROWSERS_PATH: REAL_BROWSER_CACHE, ...(PLAYWRIGHT_BASE ? { X100_PLAYWRIGHT_FROM: PLAYWRIGHT_BASE } : {}) },
+    env: { HOME: home, USERPROFILE: home, PATH: sandboxPath(dir, inheritedPath), X100_HOME: path.join(home, '.100x'), X100_SKILLS_DIR: path.join(home, '.agents', 'skills'), PLAYWRIGHT_BROWSERS_PATH: REAL_BROWSER_CACHE, ...(PLAYWRIGHT_BASE ? { X100_PLAYWRIGHT_FROM: PLAYWRIGHT_BASE } : {}) },
     cleanup: () => fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }),
   };
 }

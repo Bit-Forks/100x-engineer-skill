@@ -20,7 +20,7 @@ export default [
     },
   },
   {
-    files: ['lib/matrix.mjs', 'lib/page-checks.mjs', 'scripts/readme-banners.mjs', 'scripts/readme-picture.mjs', 'test/morning.test.mjs', 'test/report-page.test.mjs'],
+    files: ['test/visual/*.mjs', 'scripts/export-share-cards.mjs', 'lib/matrix.mjs', 'lib/page-checks.mjs', 'scripts/readme-banners.mjs', 'scripts/readme-picture.mjs', 'test/morning.test.mjs', 'test/report-page.test.mjs'],
     languageOptions: { globals: browser },
   },
   {

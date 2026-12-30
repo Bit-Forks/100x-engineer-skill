@@ -32,6 +32,19 @@ test('a clean page passes every viewport in the standard matrix and writes all a
   box.cleanup();
 });
 
+test('a failed sheet PNG still delivers the HTML without advertising a nonexistent picture', { skip }, (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const out = path.join(box.dir, 'out');
+  fs.mkdirSync(path.join(out, 'contact-sheet.png'), { recursive: true });
+  const result = cli(['shots', fixture('clean.html'), '--viewports', '390x844', '--out', out], { cwd: box.project, env: box.env });
+  assert.equal(result.code, 0, result.err);
+  assert.match(result.out, /contact-sheet\.html/);
+  assert.doesNotMatch(result.out, /open the contact-sheet\.png/);
+  assert.equal(JSON.parse(fs.readFileSync(path.join(out, 'matrix.json'))).sheetPng, false);
+  assert.match(fs.readFileSync(path.join(out, 'matrix.md'), 'utf8'), /contact-sheet\.html/);
+});
+
 test('a page that cannot be opened is one finding per size, says nothing was measured, and exits 1', { skip }, () => {
   const box = sandbox();
   const result = cli(['shots', 'http://127.0.0.1:1/', '--viewports', '390x844', '--out', path.join(box.dir, 'out')], { cwd: box.project, env: box.env });
@@ -69,6 +82,8 @@ test('a broken page is caught on a phone for every seeded defect', { skip }, () 
   for (const expected of ['console', 'zoomedOut', 'truncated', 'brokenImage', 'canvas', 'tinyTap', 'tinyText', 'viewportMeta']) {
     assert.ok(checks.has(expected), `missing ${expected}. Found ${[...checks]}`);
   }
+  const width = json.viewports[0].states[0].findings.find((finding) => finding.check === 'zoomedOut');
+  assert.match(width.detail, /width=device-width/);
   const canvas = json.viewports[0].states[0].findings.filter((f) => f.check === 'canvas').map((f) => f.detail).join(' | ');
   assert.match(canvas, /blurry/);
   assert.match(canvas, /stretched/);
@@ -99,6 +114,7 @@ test('a page that loads a module from a file says the file is the problem, and t
   const fromFile = shots([folder, '--viewports', '390x844'], box);
   assert.ok(fromFile.json.summary.totals.broken > 0, 'a browser blocks the module on a file');
   assert.match(fromFile.json.hint, /opened from a file[\s\S]*Serve the folder/);
+  assert.match(fromFile.json.hint, /http\.server --bind 127\.0\.0\.1/);
   assert.match(fs.readFileSync(path.join(fromFile.out, 'matrix.md'), 'utf8'), /\nNote\. The page was opened from a file/);
   const { child, port } = await serve(folder);
   try {
@@ -124,6 +140,18 @@ test('a cap on listed elements never hides how many there are', { skip }, () => 
   assert.equal(json.summary.byCheck['broken:truncated'], 30, 'the totals count every element');
   assert.ok(json.summary.totals.broken >= 30);
   box.cleanup();
+});
+
+test('one letter per line can break a label without ever overflowing the page', { skip }, (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const { json } = shots([fixture('letter-tower.html'), '--viewports', '390x844'], box);
+  const findings = json.viewports[0].states[0].findings;
+  assert.ok(!findings.some((f) => f.check === 'overflowX'));
+  const stacked = findings.filter((f) => f.check === 'stackedText');
+  assert.deepEqual(stacked.map((f) => f.sel), ['#counter', '#book', '#tickets']);
+  assert.ok(stacked.every((f) => f.severity === 'weak'));
+  assert.match(stacked[0].detail, /7 letters.+7 lines/);
 });
 
 test('text that runs out of its chip or button is found, and text that fits or hides for screen readers is not', { skip }, () => {
@@ -160,6 +188,30 @@ test('with a modal open only its controls are compared, and a plain overlap is s
   const plain = shots([fixture('overlay-open.html'), '--viewports', '390x844@3'], box).json;
   assert.ok(plain.viewports[0].states[0].findings.some((f) => f.check === 'overlap'), 'two buttons on top of each other are weak');
   box.cleanup();
+});
+
+test('multi-line links only overlap where the two controls share a line fragment', { skip }, (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const { json } = shots([fixture('multi-line-links.html'), '--viewports', '390x844'], box);
+  const findings = json.viewports[0].states[0].findings;
+  const pairs = findings.filter((f) => f.check === 'overlap');
+  assert.deepEqual(pairs.map((f) => f.sel), ['#real']);
+  assert.match(pairs[0].detail, /a\.covered/);
+  assert.ok(!findings.some((f) => f.check === 'checker'), JSON.stringify(findings));
+});
+
+test('a scroller clips controls behind a separate toolbar without hiding real overlaps', { skip }, (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const { json } = shots([fixture('clipped-controls.html'), '--viewports', '390x844@3'], box);
+  const findings = json.viewports[0].states[0].findings;
+  const pairs = findings.filter((f) => f.check === 'overlap').map(({ sel, detail }) => [sel, detail]);
+  assert.ok(pairs.some(([sel, detail]) => sel === '#clash' && detail.includes('button.two')), 'these buttons collide when the list is scrolled');
+  assert.ok(pairs.some(([sel, detail]) => sel === '#part' && detail.includes('#really-over')), 'this toolbar actually covers a button');
+  assert.ok(pairs.some(([sel, detail]) => sel === '#outside-fixed' && detail.includes('#also-fixed')), 'a fixed overlay can escape a clip');
+  assert.deepEqual(pairs.filter(([sel]) => ['#outside', '#inside'].includes(sel)), []);
+  assert.ok(!findings.some((f) => f.check === 'checker'), JSON.stringify(findings));
 });
 
 test('a modal that is still fading in when the page is checked counts as a modal', { skip }, () => {
@@ -256,6 +308,19 @@ test('one viewport that cannot be captured is a broken finding and the others st
   assert.match(fs.readFileSync(path.join(out, 'matrix.md'), 'utf8'), /\| none \|/);
   assert.ok(fs.existsSync(path.join(out, 'contact-sheet.png')));
   box.cleanup();
+});
+
+test('fully clipped keyboard-only controls are not tiny tap targets until revealed', { skip }, (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const steps = JSON.stringify([{ press: 'Tab' }, { shot: 'keyboard-focus' }]);
+  const { json } = shots([fixture('keyboard-only-tap-targets.html'), '--viewports', '390x844@3,1440x900@1', '--steps', steps], box);
+  const [phone, desktop] = json.viewports;
+  const tinyTargets = (state) => state.findings.filter((f) => f.check === 'tinyTap').map((f) => f.sel);
+  assert.deepEqual(phone.states.map((state) => state.name), ['initial', 'keyboard-focus']);
+  assert.deepEqual(tinyTargets(phone.states[0]), ['#tiny', '#partial', '#small-radio']);
+  assert.deepEqual(tinyTargets(phone.states[1]), ['#skip', '#tiny', '#partial', '#small-radio']);
+  assert.deepEqual(desktop.states.map(tinyTargets), [[], []]);
 });
 
 test('touch-only checks stay quiet on desktop while real defects are still reported', { skip }, () => {
@@ -368,6 +433,84 @@ test('--fail-on-broken sets the exit code', { skip }, () => {
   assert.equal(shots([fixture('broken.html'), '--viewports', '390x844@3', '--fail-on-broken'], box).code, 1);
   assert.equal(shots([fixture('clean.html'), '--viewports', '390x844@3', '--fail-on-broken'], box).code, 0);
   box.cleanup();
+});
+
+test('--large-text doubles the computed root font after the steps, then restores it for rotation', { skip }, (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const steps = JSON.stringify([{ click: '#open' }, { shot: 'counter' }]);
+  const { json, out, code } = shots([fixture('large-text.html'), '--viewports', '390x844', '--steps', steps, '--large-text', '--resize-test', '--fail-on-broken'], box);
+  assert.equal(code, 1);
+  assert.equal(json.recipe.largeText, true);
+  const view = json.viewports[0];
+  assert.deepEqual(view.states.map((s) => s.name), ['initial', 'counter', 'large-text', 'rotated-844x390']);
+  const big = view.states[2];
+  assert.deepEqual(big.rootFont, { before: 17.5, after: 35 });
+  // The actual layout extends beyond the phone even with correct viewport metadata.
+  assert.equal(big.size.w, 595);
+  assert.ok(checksOf(view, 2).has('zoomedOut'));
+  const width = big.findings.find((finding) => finding.check === 'zoomedOut');
+  assert.doesNotMatch(width.detail, /Add a width|shrinks/);
+  assert.match(width.detail, /205px past/);
+  assert.match(width.sel, /\bmain$/);
+  assert.ok(checksOf(view, 2).has('stackedText'));
+  assert.ok(fs.statSync(path.join(out, big.shot)).size > 1000);
+  for (const index of [0, 1, 3]) {
+    assert.equal(view.states[index].size.w, index === 3 ? 844 : 390);
+    assert.ok(!checksOf(view, index).has('zoomedOut'));
+    assert.ok(!checksOf(view, index).has('overflowX'));
+    assert.ok(!checksOf(view, index).has('stackedText'));
+  }
+  assert.match(fs.readFileSync(path.join(out, 'matrix.md'), 'utf8'), /--large-text/);
+  for (const file of ['matrix.md', 'contact-sheet.html']) {
+    assert.match(fs.readFileSync(path.join(out, file), 'utf8'), /root font 17\.5px → 35px/, file);
+  }
+});
+
+test('a width hint points to a visible edge, skipping clipped art and scrollable lists', { skip }, (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const file = path.join(box.dir, 'detail.html');
+  fs.writeFileSync(file, `<!doctype html><meta name="viewport" content="WIDTH=DEVICE-WIDTH, initial-scale=1">
+    <style>body{margin:0}.art,.list{width:200px;overflow:hidden}.list{overflow:auto}
+      i{display:block;width:500px;height:80px}#tools{margin-left:350px;width:150px}</style>
+    <div class="art"><i>background</i></div><div class="list"><i>chapter list</i></div>
+    <nav id="tools">Save and share</nav>`);
+  const { json } = shots([file, '--viewports', '390x844'], box);
+  const { findings } = json.viewports[0].states[0];
+  assert.ok(!findings.some((f) => f.check === 'viewportMeta'));
+  const width = findings.find((f) => f.check === 'zoomedOut');
+  assert.equal(width.sel, '#tools');
+  assert.match(width.detail, /110px past the right edge/);
+});
+
+test('a page that resets the root font cannot count as a successful large-text check', { skip }, (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const file = path.join(box.dir, 'fixed.html');
+  fs.writeFileSync(file, `<!doctype html><title>Fixed type</title><p>Tickets</p>
+    <script>new MutationObserver(() => {
+      if (document.documentElement.style.fontSize) document.documentElement.style.removeProperty('font-size');
+    }).observe(document.documentElement, { attributes: true })</script>`);
+  const { json, code, out } = shots([file, '--viewports', '1440x900', '--large-text', '--fail-on-broken'], box);
+  assert.equal(code, 1);
+  assert.ok(checksOf(json.viewports[0], 1).has('largeText'));
+  assert.deepEqual(json.viewports[0].states[1].rootFont, { before: 16, after: 16 });
+  assert.match(fs.readFileSync(path.join(out, 'contact-sheet.html'), 'utf8'), /root font 16px → 16px/);
+});
+
+test('--large-text stays separate from journey checks and the Claude command', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  for (const args of [
+    ['claude', 'shots', 'http://127.0.0.1:4123/', '--large-text'],
+    ['shots', fixture('clean.html'), '--journey', 'missing.json', '--large-text'],
+  ]) {
+    const result = cli(args, { cwd: box.project, env: box.env });
+    assert.notEqual(result.code, 0);
+    assert.match(result.err, /standalone|without --large-text|not available/i);
+    assert.doesNotMatch(result.err, /ENOENT|missing browser/i);
+  }
 });
 
 test('--no-checks takes screenshots without findings', { skip }, () => {

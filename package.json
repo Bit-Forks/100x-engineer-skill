@@ -1,6 +1,6 @@
 {
   "name": "100x-engineer-skill",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "One sentence in, finished product out. 100x makes your coding agent finish the job and show proof that it works",
   "type": "module",
   "main": "dsh/index.mjs",
@@ -19,6 +19,7 @@
   },
   "scripts": {
     "test": "node --test \"test/*.test.mjs\"",
+    "test:readme": "node --test \"test/readme*.test.mjs\" test/trust-badges.test.mjs test/visual/readme.mjs test/visual/cards.mjs test/visual/lettering.mjs",
     "test:fast": "node scripts/test-fast.mjs",
     "lint": "eslint .",
     "trust": "node scripts/trust.mjs",
@@ -61,6 +62,9 @@
   ],
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.17.0"
+    "eslint": "^10.17.0",
+    "github-markdown-css": "5.9.0",
+    "marked": "18.3.0",
+    "playwright": "1.65.1"
   }
 }

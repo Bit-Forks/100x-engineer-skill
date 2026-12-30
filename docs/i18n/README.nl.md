@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/nl/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/nl/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/nl/100x.lg.svg">
-    <img src="../img/readme/nl/100x.sm.svg" width="100%" alt="100x Engineer Skill · Eén zin erin, eindproduct eruit · 18 maanden R&amp;D bij Cursor/SpaceXSI · Guy Fawkes-masker boven een blauwe stad 's nachts">
+    <img src="../img/readme/nl/100x.sm.svg" width="840" alt="100x Engineer Skill · Maak af waar je aan begon · 18 maanden R&amp;D bij Cursor/SpaceXSI · Een verlichte barbershop en het Guy Fawkes-masker op een stadsstraat bij nacht">
   </picture>
 </p>
 
@@ -13,158 +13,128 @@
 
 # 100x ENGINEER SKILL
 
+**Eén product dat af is, wint het van 100 demo’s**
+
+In jouw demo boek ik de laatste knipbeurt van vrijdag. Jij boekt precies hetzelfde tijdstip.
+
+Claude Code · Codex · 70+ andere<br>100x is een skill met CLI. Het helpt je agent de app af te maken waaraan je begon.
+
+**Je agent zegt dat de fix werkt. 100x voert de controle uit en laat zien wat er is veranderd** · [Testbewijs voor de kortingscode](../examples/fix-receipt.md#historical-receipt)
+
+**Node 22+ · Git** · [Installeren met SHA-256](../install.md#install-a-pinned-release)<br>CLI · `100x install --also claude`<br>Claude · `/100x-setup`<br>Codex · `$100x-setup`
+
+**[Mijn app afmaken](#laat-het-draaien)** · [Een fix proberen](#snel-van-start) · [Installeren](#installeren) · [Modi](#modi) · [Docs](#documentatie)
+
+**De eerste benchmark verschijnt deze week**
+
+<p align="center">
+  <a href="#sponsors-gezocht"><picture><source media="(min-width: 760px)" srcset="../img/readme/nl/sponsor.lg.svg"><img src="../img/readme/nl/sponsor.sm.svg" width="840" alt="Sponsors · [Jouw banner hier]"></picture></a>
+</p>
+
 <p align="center">
 <a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
 <br>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="Buildstatus van de main-branch"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="Buildstatus van de main-branch"></picture></a>
-<a href="https://github.com/sponsors/DeadInternetStudios" title="Sponsor 100x op GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="Sponsor 100x op GitHub"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="Buildstatus van de main-branch"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2" width="284"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="Buildstatus van de main-branch"></picture></a>
+<a href="https://github.com/sponsors/DeadInternetStudios" title="Sponsor 100x op GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2" width="284"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="Sponsor 100x op GitHub"></picture></a>
 <br>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="Versie: 0.2.0 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../img/badges/release.svg" alt="Versie: 0.2.0 · beta"></picture></a>
-<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../img/badges/node.svg" alt="node: ≥ 22"></picture></a>
-<a href="../../LICENSE" title="Licentie: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../img/badges/license.svg" alt="Licentie: MIT"></picture></a>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="Sterren op GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="Sterren op GitHub"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="Versie: 0.2.1 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2" width="140"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../img/badges/release.svg" alt="Versie: 0.2.1 · beta"></picture></a>
+<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2" width="140"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../img/badges/node.svg" alt="node: ≥ 22"></picture></a>
+<a href="../../LICENSE" title="Licentie: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2" width="140"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../img/badges/license.svg" alt="Licentie: MIT"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="Sterren op GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="Sterren op GitHub"></picture></a>
 <br>
-<a href="https://coderabbit.ai" title="Codereviews van CodeRabbit"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="Codereviews van CodeRabbit"></picture></a>
-<a href="../readme/checks.md" title="Beveiligingsaudits door Trust Hub en Socket"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="Beveiligingsaudits door Trust Hub en Socket"></picture></a>
-<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
+<a href="https://coderabbit.ai" title="Codereviews van CodeRabbit"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="Codereviews van CodeRabbit"></picture></a>
+<a href="../readme/checks.md" title="Beveiligingsaudits door Trust Hub en Socket"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="Beveiligingsaudits door Trust Hub en Socket"></picture></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
 </p>
-
-*100x zorgt dat je programmeeragent de klus afmaakt*
 
 </div>
 
-Je agent zegt dat het klaar is. Je klikt op de nieuwe knop. Er gebeurt niets.
+## Snel van start
 
-**100x laat het bewijs leveren.** Het is een vaardigheid voor de programmeeragent die je al gebruikt. Het bouwt wat je vroeg, gebruikt het zoals jij dat zou doen en noemt het pas ‘klaar’ als het je kan laten zien dat het werkt.
+Volg de [installatiehandleiding voor de aangegeven versie](../install.md#install-a-pinned-release). Ga pas verder als de vorige opdracht is gelukt. Open een nieuwe sessie. Stuur alleen `/100x-setup` in Claude Code of `$100x-setup` in Codex. Controleer of je keuzes zijn opgeslagen.
 
-*100x is een doorontwikkeling van [pstack](https://github.com/cursor/plugins/tree/main/pstack) van Lauren Tan*
+**[Download de kapotte winkelwagen](../examples/100x-coupon.zip?raw=1)** · [ZIP-controlesom](../examples/100x-coupon.zip.sha256)
 
-**[Laat het draaien](#laat-het-draaien)** · [Snel van start](#snel-van-start) · [Installeren](#installeren) · [Modi](#modi) · [Documentatie](#documentatie)
+Pak het ZIP-bestand uit in een nieuwe tijdelijke map. [Volg de oefening](../examples/coupon/README.md) en voer daar `git init -q` en `node --test checks/cart.mjs` uit. De eerste testrun hoort te mislukken. Open die kopie in je agent en stuur één regel.
+
+```text
+/100x de kortingscode op de winkelwagenpagina verhoogt het totaalbedrag terwijl dat juist omlaag moet
+```
+
+`SAVE10` verhoogt het totaalbedrag van de winkelwagen van $49.00 naar $53.90. Na de fix moet het $44.10 zijn. Voer in de kopie `100x proof show` uit om het testbewijs te bekijken en te zien wat er niet is gecontroleerd.
 
 ## Laat het draaien
+
+Geef Cook een half afgebouwde app of een nieuw idee. Het zoekt uit wat een klant nodig heeft, bouwt de ontbrekende onderdelen en probeert de README op een verse kopie.
+
+Cook kan uren duren en een groot deel van je gebruikstegoed verbruiken. Standaard zijn er drie rondes voor vormgeving en gebruikservaring, elk met een beoordeling, en maximaal vijf gewone beoordelingsrondes. Je kunt die aantallen aanpassen in de instellingen.
+
+De beoordeling kan in totaal 15 rondes duren. Ze eindigt als het werk klaar is, drie releasechecks op rij geen verbetering opleveren of er te weinig tijd over is. Zonder deadline start Cook geen timer.
+
+Met de zelfstandige vaardigheden kan de hostingdienst automatisch een preview publiceren als je bent ingelogd. De Claude-plug-in houdt builds lokaal. Voer `100x config set deploy.preview off --global` uit om previews standaard uit te zetten. Controleer de geldende instelling in het project met `100x config get deploy.preview`. Voor publicatie naar productie is je uitdrukkelijke toestemming nodig.
+
+**Al begonnen?** [Open een schone kopie van je project](../finish-an-app.md). Stuur in Claude Code alleen het commando. Gebruik in Codex `$100x-cook`.
+
+```text
+/100x-cook
+```
+
+**Begin je vanaf nul?** Open een nieuw, leeg project. Gebruik `/100x-mockup` voor een eerste indruk in ongeveer 15 minuten zonder onafhankelijke review, of stuur dit voor een volledige build.
 
 ```text
 /100x-cook a booking app for my barbershop
 ```
 
-**Eén zin, en ga dan iets anders doen**
-
-De meeste agents stoppen bij de demo. Het ziet er goed uit en valt dan om zodra een vreemde het aanraakt. `/100x-cook` zoekt uit wat een afgewerkte boekingsapp nodig heeft, inclusief de onderdelen waaraan je niet dacht te vragen, en bouwt het allemaal.
+Voor de kapper telt vóór vrijdag één test: als twee mensen tegelijk de laatste plek proberen te boeken, mag maar één van hen die krijgen. [Wat het controleert](../../skills/100x/references/product.md) · [Kosten](#wat-het-kost) · [Rechten](#bestanden-en-rechten)
 
 <p align="center">
   <img src="../img/readme/nl/asked.svg" width="400" align="top" alt="Wat je typte · Een boekingsapp · Voor mijn barbershop">
-  <img src="../img/readme/nl/needed.svg" width="400" align="top" alt="Wat het ook moet aankunnen · Twee mensen, één plek — Alleen één van hen krijgt die · Een weggevallen signaal — Niets wat ze typten gaat verloren · Boekingen van iemand anders — Niemand kan ze lezen of wijzigen · Een vergeten wachtwoord — Er is een weg terug naar binnen · Een nieuwe klant op een telefoon — Het is duidelijk wat je eerst moet doen · Een nieuwe kopie van de code — De README krijgt het aan de praat">
+  <img src="../img/readme/nl/needed.svg" width="400" align="top" alt="Wat het ook moet aankunnen · Twee mensen, één plek — Slechts één van hen krijgt die · Een weggevallen signaal — Niets wat ze typten gaat verloren · Boekingen van iemand anders — Niemand kan ze lezen of wijzigen · Een vergeten wachtwoord — Er is een weg terug naar binnen · Een nieuwe klant op een telefoon — Het is duidelijk wat je eerst moet doen · Een nieuwe kopie van de code — De README krijgt het aan de praat">
 </p>
-
-Daarna probeert een aparte beoordelaar het te breken. 100x herstelt wat de beoordelaar vindt en haalt een nieuwe beoordelaar erbij, ronde na ronde, tot er een zegt dat het klaar is om te shippen.
 
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/nl/cook.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/nl/cook.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/nl/cook.lg.svg">
-    <img src="../img/readme/nl/cook.sm.svg" alt="Lijst — Wat een afgewerkte app nodig heeft · Bouwen — Alles, geen demo · Breken — Een nieuwe beoordelaar valt het aan · Herhalen — Tot een beoordelaar zegt: shippen">
+    <img src="../img/readme/nl/cook.sm.svg" alt="Opsommen — Wat de app nodig heeft · Bouwen — Werk de lijst af · Controleren — Vraag een nieuwe beoordelaar · Herhalen — Tot de rondelimiet">
   </picture>
 </p>
 
-**Het komt eruit als het klaar is.** Loopt het vast, dan stopt het en vertelt het wat er ontbreekt, in plaats van het ‘af’ te noemen. Niets gaat live tenzij jij dat zegt. [Wat ‘af’ betekent](../../skills/100x/references/product.md)
+Lees het oordeel en de onderbouwing in `.100x/REPORT.html`. Als de laatste beoordeling niet is afgerond, staat er `UNREVIEWED` in het rapport. Een eerdere versie kan al beoordeeld zijn.
 
-<!-- benchmark: your three apps go here, same prompt with and without 100x. The section to paste is in docs/readme/benchmark.md -->
+## Voorbeeldapps
 
-## Of geef het één taak
+<p align="center">
+  <img src="../img/readme/nl/arcade.svg" width="400" align="top" alt="01 · [Binnenkort]">
+  <img src="../img/readme/nl/desk.svg" width="400" align="top" alt="02 · [Binnenkort]">
+</p>
+
+## Eén taak tegelijk
 
 `/100x` bepaalt hoe groot de taak is en doet niet meer dan nodig.
 
 | Je typt | Wat je krijgt |
 |---|---|
-| `/100x the coupon on the cart page adds money instead of taking it off` | **Een fix.** Het toont je de bug, verhelpt de oorzaak en draait daarna dezelfde stappen opnieuw |
-| `/100x show a message when the coupon code doesn’t exist` | **Een functie.** Het bouwt het zoals je project het al doet, gebruikt het en laat er een tweede blik op werpen |
-| `/100x an invoice app for freelancers` | **Een app.** De volledige run, met een review en een rapport dat je kunt openen |
+| `/100x the coupon on the cart page adds money instead of taking it off` | **Een fix** · Laat je de bug zien, verhelpt de oorzaak en doorloopt dezelfde stappen opnieuw |
+| `/100x show a message when the coupon code doesn’t exist` | **Een functie** · Volgt de werkwijze van je project, probeert de functie uit en laat die beoordelen |
+| `/100x an invoice app for freelancers` | **Een app** · Een complete app en een rapport van de uitgevoerde controles en beoordelingen |
 
-### Een bewijs, geen belofte
+### Wat het testbewijs laat zien
 
-Deze is echt. We stopten een bug in een kleine testwinkel en gaven een nieuwe agent die eerste regel.
+Voor deze [eerdere run](../examples/fix-receipt.md) is in een kleine webwinkel bewust een bug ingebouwd. De nieuwe oefening controleert de winkelwagen via HTTP. De weergave in de browser en het formulier zelf worden niet gecontroleerd.
 
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/nl/receipt.still.svg">
-    <img src="../img/readme/nl/receipt.svg" width="400" align="top" alt="Een omgekeerde coupon · SAVE10 bracht een winkelwagen van $49.00 naar $53.90 · the output lacks &quot;$44.10&quot; · Herstellen · src/cart.mjs · SAVE10 brengt dezelfde winkelwagen naar $44.10">
+    <img src="../img/readme/nl/receipt.svg" width="400" align="top" alt="Een omgekeerde coupon · Met SAVE10 ging $49.00 naar $53.90 · $44.10 ontbreekt in de uitvoer · Herstellen · src/cart.mjs · SAVE10 brengt dezelfde winkelwagen naar $44.10">
   </picture>
-  <img src="../img/readme/nl/norules.svg" width="400" align="top" alt="Je krijgt geen bewijs als · De bug is nooit getoond — Een fix voor een bug die niemand zag, bewijst niets · Iets faalt nog steeds — Eén falende controle is genoeg · De code is sindsdien gewijzigd — Die moet opnieuw worden geprobeerd">
+  <img src="../img/readme/nl/norules.svg" width="400" align="top" alt="Je krijgt geen bewijs als · De bug is nooit getoond — Een fix voor een bug die niemand zag, bewijst niets · Iets faalt nog steeds — Eén falende controle is genoeg · De code is sindsdien gewijzigd — Herhaal de controle">
 </p>
 
-100x voert de opdrachten zelf uit en schrijft op wat er gebeurde. Het vertelt je ook wat niemand heeft gecontroleerd. [Lees het hele bewijs](../examples/fix-receipt.md)
-
-## Je agent, maar eentje die het afmaakt
-
-| Je agent in zijn eentje | Met 100x |
-|---|---|
-| Bouwt wat je typte | Bedenkt wat je vergat te typen |
-| Zegt dat het werkt | Laat zien dat het werkt, voor en na |
-| Controleert zijn eigen werk | Een aparte beoordelaar probeert het te breken |
-| Stopt als het denkt dat het klaar is | `/100x-cook` stopt als de beoordelaar zegt dat het klaar is |
-
-Je houdt je agent, je model en je abonnement. 100x werkt in Claude Code, Cursor, Codex, OpenCode, Pi en [veel meer](../harnesses.md).
-
-### Gemaakt met 100x
-
-Ik gebruikte 100x om [**dollarflow.com**](https://dollarflow.com/) te helpen bouwen, waar je de koers van een aandeel kunt vergelijken met de geschatte reële waarde.
-
-<p align="center">
-  <img src="../readme/pictures/dollarflow-home.webp" width="398" alt="DollarFlow-startpagina met de waardering van Apple naast zijn eigen geschiedenis, zijn naaste sectorgenoten en de hele markt">
-  <img src="../readme/pictures/dollarflow-valuation.webp" width="398" alt="DollarFlow-grafiek die de aandelenkoers van Apple in de tijd vergelijkt met de geschatte reële waarde">
-</p>
-
-<details>
-<summary>Meer projecten gebouwd met 100x<br>&nbsp;</summary>
-
-| Product | Gemaakt met 100x |
-|---|---|
-| [Gold Trader Desk](https://goldtraderdesk.com/)<br>Goudhandelsapp | Volledig<br>[Schermafbeelding](../built-with.md#gold-trader-desk) |
-| Phantom<br>Forensische handschriftanalyse | Gedeeltelijk<br>[Schermafbeelding](../built-with.md#phantom) |
-| OptionsFlow<br>Realtime-optieketen | Gedeeltelijk<br>[Schermafbeelding](../built-with.md#optionsflow) |
-| Skynet<br>Projectbeheer | Gedeeltelijk<br>[Schermafbeelding](../built-with.md#skynet) |
-| Boneworks<br>Tekst-naar-3D-personages | Gedeeltelijk<br>[Schermafbeelding](../built-with.md#boneworks) |
-
-</details>
-
-## Snel van start
-
-[Installeer een release met een vaste versie](../install.md#install-a-pinned-release) voor macOS, Linux of Windows. De opdrachten controleren de download voordat ze die installeren. Of plak dit in je agent en laat die het werk doen.
-
-```text
-Install 100x and link it for the app you run in. Follow "Install a pinned release" in
-https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md
-Stop if the checksum does not match
-```
-
-Open daarna je project in je agent en voer de configuratie één keer uit.
-
-```text
-/100x-setup
-```
-
-Geef het daarna een taak.
-
-```text
-/100x Laat me in mijn app voor aandelenonderzoek elk aandeel vergelijken met de S&P 500
-```
-
-Of laat het draaien.
-
-```text
-/100x-cook a booking app for my barbershop
-```
-
-Codex gebruikt `$100x-setup` en `$100x`. Pi gebruikt `/skill:100x-setup` en `/skill:100x`. OpenCode gebruikt `@100x-setup` en `@100x`. [Vind je agent](../harnesses.md).
-
-**Een volledige app duurt uren.** Voor een eerste indruk in ongeveer 15 minuten gebruik je `/100x-mockup`. Die slaat onafhankelijke review over. [Wat het kost](#wat-het-kost) · [Wat het aanraakt](#wat-het-aanraakt)
+<!-- benchmark: keep hidden until the owner approves the records -->
 
 <div align="center">
-
-<p align="center">
-  <a href="#sponsors-gezocht"><img src="../img/banners/nl/sponsors.png" width="760" alt="Sponsors: op zoek naar sponsors. De banner van je bedrijf op al mijn vaardigheden. Klik voor details."></a>
-</p>
 
 <sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">中文</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ko.md">한국어</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.bn.md">বাংলা</a> · <a href="README.it.md">Italiano</a> · <a href="README.pl.md">Polski</a> · <a href="README.th.md">ไทย</a> · <a href="README.uk.md">Українська</a> · <b>Nederlands</b></sub>
 
@@ -172,38 +142,40 @@ Codex gebruikt `$100x-setup` en `$100x`. Pi gebruikt `/skill:100x-setup` en `/sk
 
 ## Wat je krijgt
 
-Je komt terug op een pagina die je kunt bekijken, geen muur van chat. Open `.100x/REPORT.html`, probeer wat er gebouwd is, bekijk de schermafbeeldingen, zie welke controles zijn gedraaid en lees waartegen de recensent bezwaar maakte. Het rapport hieronder gebruikt voorbeeldprojecten.
+Open voor een app `.100x/REPORT.html`. Daar staan de opstartinstructies, schermafbeeldingen, controles en beoordeling. [Bekijk een voorbeeldrapport](../readme/pictures/morning-gallery.jpg)
 
-<p align="center">
-  <img src="../readme/pictures/morning-gallery.jpg" width="840" alt="Voorbeeldrapportgalerij met drie projectpreviews, oordelen en hoe je elk project kunt proberen">
-</p>
-
-Terwijl je weg bent, [legt de agent zijn beslissingen vast](../pipeline.md). Hij bewaart de controles in `verify/ledger.tsv`. Een controle telt pas als hij faalt op een ingebouwde fout. Pas je de code aan die hij dekt, dan is die vermelding verouderd.
+De agent [legt beslissingen vast](../pipeline.md). In `verify/ledger.tsv` staan de controles en het bijbehorende bewijs. Een controle moet een bewust ingebouwde bug kunnen vinden. Is de code na de controle veranderd, herhaal die dan voordat je op de uitkomst vertrouwt.
 
 <details>
-<summary>Waar formele verificatie over gaat<br>&nbsp;</summary>
+<summary>Wat formele verificatie dekt<br>&nbsp;</summary>
 
 100x zet je eisen om in **invarianten**, regels die na elke wijziging waar moeten blijven. Het gebruikt formele verificatie om ze te controleren.
 
-Stel dat je app een restaurantrekening splitst. Een regel die je kunt controleren is dat alle delen samen de rekening plus de fooi vormen, tot op de cent. Een andere is dat niemand een negatief deel krijgt.
+Stel dat je app een restaurantrekening verdeelt. Je kunt bijvoorbeeld controleren of alle bedragen samen precies uitkomen op de rekening plus de fooi, tot op de cent. Een andere regel is dat niemand een negatief bedrag krijgt.
 
-100x modelleert [zes eigenschappen](../verification.md#the-six-properties) van een klein deel van je programma. Het toetst je echte functies aan dat model en controleert daarna [wat er tussen de onderdelen wordt doorgegeven](../verification.md#blocks-and-the-system). Een geslaagde controle dekt het model en de invoer die de checker werkelijk heeft bezocht.
+100x modelleert [zes eigenschappen](../verification.md#the-six-properties) van een klein deel van je programma. Het toetst je echte functies aan dat model en controleert daarna [wat er tussen de onderdelen wordt doorgegeven](../verification.md#blocks-and-the-system). Een geslaagde controle geldt voor het model en de invoer die daadwerkelijk is gecontroleerd.
 
 </details>
 
+Ik heb 100x gebruikt bij de bouw van [DollarFlow](https://dollarflow.com/). [Startpagina](../readme/pictures/dollarflow-home.webp) · [Waarderingsgrafiek](../readme/pictures/dollarflow-valuation.webp) · [Meer projecten](../built-with.md)
+
 ## Waarom agents blijven hangen bij "bijna werkt"
 
-Neem de aandelengrafiek uit de snelstart. Dit is een uitgewerkt voorbeeld voor een fictieve app.
+Probeer dit verzoek in een app voor aandelenonderzoek. Het voorbeeld hieronder is fictief.
+
+```text
+/100x Laat me in mijn app voor aandelenonderzoek elk aandeel vergelijken met de S&P 500
+```
 
 ### 1. Niemand schreef op wat "werkt" eigenlijk betekent
 
-Als een bedrijf zijn aandeel in tweeën splitst, kan elk aandeel de helft kosten zonder dat de belegger een cent verliest. Zet je ruwe koersen in een grafiek, dan toont die een crash. Vóór het bouwen schrijft 100x een [testbare specificatie](../examples/stock-comparison-prompt.md) die de splitsing noemt.
+Als een bedrijf zijn aandelen splitst, kan elk aandeel de helft waard zijn zonder dat de belegger een cent verliest. Een grafiek met koersen die niet voor de splitsing zijn gecorrigeerd, laat dan een crash zien. Vóór de bouw schrijft 100x een [testbare specificatie](../examples/stock-comparison-prompt.md) die rekening houdt met die splitsing.
 
 ### 2. De agent controleert zijn eigen werk
 
 Een recensent probeert een nieuw genoteerd aandeel uit. De indexlijn begint maanden vóór de aandelenlijn, waardoor de vergelijking misleidt. De bouwer lijnt beide lijnen uit op de eerste dag die ze gemeen hebben en voegt een test toe.
 
-In een [recensie van een eerdere README](../examples/readme-review.md) probeerde de recensent kapotte taallinks uit en ontdekte dat de linktest ze liet passeren. Hij controleerde ook de labels op telefoonformaat.
+Bij de [beoordeling van een eerdere README](../examples/readme-review.md) probeerde de beoordelaar kapotte links naar vertalingen uit en ontdekte dat de linktest ze doorliet. Ook controleerde die de labels op een scherm ter grootte van een telefoon.
 
 ### 3. De samenvatting komt uit het geheugen
 
@@ -239,101 +211,86 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 
 ## Wat het kost
 
-`/100x-cook` is de grote klus. Het kan uren duren en een flink deel van je abonnement kosten, omdat het in meerdere rondes bijschaaft en elke ronde een nieuwe beoordelaar erbij haalt. Het eindigt als de beoordelaar ja zegt, na drie reviews op rij die niets beters vinden, of na 15 rondes. Je kunt het ook een limiet geven, zoals `by 6am`.
+Het werk gaat af van het gebruikstegoed van je agentabonnement. Elke extra beoordeling kost meer tegoed. Geef Cook een deadline zoals `by 6am` om de looptijd te begrenzen.
 
-Een normale app-run is lichter: één bijschaafronde en een of twee blikken van een tweede model. Een functie krijgt één blik. Een fix slaat de review over.
+Voor een gewone app is er standaard één ronde voor vormgeving en gebruikservaring en zijn er maximaal twee beoordelingsrondes. Een functie krijgt één beoordeling. Bij een fix wordt de controle herhaald.
 
-Op een kleiner abonnement houdt `100x config preset lite --global` ook de lange runs licht. [Configuratie en abonnementen](../plans-and-setup.md).
+`100x config preset lite --global` beperkt de inspanning per reguliere ronde. Een grind-run kan alsnog rondes toevoegen. [Abonnementen en configuratie](../plans-and-setup.md)
 
-## Wat het aanraakt
+## Bestanden en rechten
 
 100x voert de opdrachten van je project uit met jouw rechten. Lees `verify/ledger.tsv` voordat je controles uitvoert in de repository van iemand anders. Het werk staat in `.100x/` en `verify/`. Het installatieprogramma maakt ook bestanden en koppelingen aan in je thuismap.
 
-Je agent en recensent sturen werk naar hun modelaanbieders. 100x heeft geen eigen analytics of server. Een geconfigureerd project kan previews automatisch uitrollen als je bent aangemeld. Productie vereist je uitdrukkelijke verzoek. [Bestanden, machtigingen en downloads](../../SECURITY.md#what-the-tool-does-on-your-machine).
+Bij zelfstandige vaardigheden geldt: Je agent en recensent sturen werk naar hun modelaanbieders. 100x heeft geen eigen analytics of server. De zelfstandige vaardigheden kunnen previews automatisch uitrollen als je bent aangemeld. De Claude-plug-in laat uploads van previews en productie aan jou over. Productie vereist je uitdrukkelijke verzoek. [Bestanden, machtigingen en downloads](../../SECURITY.md#what-the-tool-does-on-your-machine).
 
 ## Installeren
 
-Je hebt een agent nodig die vaardigheden in de vorm van `SKILL.md` laadt, zoals Claude Code, Cursor, Codex, Pi, OpenCode of Grok, en Node.js 22 of nieuwer.
+Je hebt Node 22+, Git en een agent nodig die `SKILL.md`-bestanden laadt. [Controleer de vastgelegde release en de SHA-256-controlesom](../install.md#install-a-pinned-release). Stop zodra je een foutmelding krijgt.
 
-**1. Installeer de tool en de vaardigheden**
+Gebruik `100x install` voor apps die de gedeelde map gebruiken of `100x install --also claude` voor Claude Code. `100x doctor` controleert de bestanden. Open een nieuwe sessie en kijk of je agent de vaardigheden vindt.
 
-Zoek je app in [docs/harnesses.md](../harnesses.md). Leest die `~/.agents/skills`, dan is `100x install` voldoende. Heeft die een eigen map, dan koppelt `100x install --also <id>` die map ook.
+De [Claude-plug-in](../../plugins/100x/README.md) heet `100x-engineer`. Gebruik `/100x-engineer:100x-setup`. Installeer de CLI afzonderlijk. De plug-in gebruikt `100x claude` en bewaart instellingen alleen in `.100x/claude-config.json` in dit project. Hij maakt geen gedeelde vaardigheidslinks en gebruikt alleen Claude voor aangevraagde reviews. Zowel voor de plug-in als voor [installatie van alleen de vaardigheden](../install.md#with-skillssh) heb je het opdrachtregelprogramma nodig.
 
-De tool komt uit een release met één vaste versie en één SHA-256. De opdrachten die hem downloaden, de checksum controleren en pas dan installeren, staan in [Installeer een release met een vaste versie](../install.md#install-a-pinned-release), voor macOS, Linux en Windows. Voer ze uit. De laatste, `100x install`, koppelt de vaardigheden aan `~/.agents/skills`, een map die 23 apps lezen. OpenCode leest die map al, dus `100x install --also opencode` voegt alleen ook zijn eigen map toe.
+Stuur het configuratiecommando zonder verdere tekst. Kies wie bouwt en wie beoordeelt. Controleer of de vijf keuzes en waar ze gelden overeenkomen met wat je hebt gevraagd. [Configuratie en abonnementen](../plans-and-setup.md)
 
-Deze pagina heeft geen eigen installatieopdrachten. Ze maakt deel uit van het releasebestand en kan dus de checksum van dat bestand niet bevatten; een kopie van de opdrachten hier zou zonder die controle draaien.
-
-Wil je de vaardigheden via skills.sh halen, installeer dan eerst de tool met die opdrachten en voer dan uit:
-
-```bash
-npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
-100x install
-```
-
-De tool `skills` kopieert alleen de vaardigheden, dus de tool `100x` komt nog steeds uit de release. `100x install` ziet daarna de kopieën en laat ze met rust. Werk ze bij met `npx skills update -g`.
-
-**2. Stel het in, in je agent**
-
-```text
-/100x-setup
-```
-
-Het vraagt welk abonnement je hebt (Claude Pro, Max of Ultra, of OpenAI Go, Plus of Pro) en kiest welk model bouwt en welk model beoordeelt. Heb je een klein abonnement, zeg dat dan en het zet de lite-preset aan. Meer: [docs/plans-and-setup.md](../plans-and-setup.md).
-
-**3. Geef het een taak**
-
-```text
-/100x Laat me in mijn app voor aandelenonderzoek elk aandeel vergelijken met de S&P 500
-```
-
-Claude Code, Cursor, Grok, Gemini CLI en GitHub Copilot starten een vaardigheid met `/`. Codex gebruikt `$`, zoals in `$100x-setup` en `$100x`, Pi gebruikt `/skill:`, zoals in `/skill:100x-setup` en `/skill:100x`, en OpenCode noemt het met `@`, zoals in `@100x`. De oproepvorm van elke app, en de pagina die hem vermeldt, staat in [docs/harnesses.md](../harnesses.md). Gebruik `/100x-cook` voor een volledig product, `/100x-overnight` als je voor de nacht weggaat, of `/100x-mockup` voor een eerste blik. Op Pi: `/skill:100x-overnight` en `/skill:100x-mockup`.
+Claude Code, Cursor, Grok, Gemini CLI en GitHub Copilot roepen een vaardigheid aan met `/`. Codex gebruikt `$`, zoals in `$100x-setup` en `$100x`. Pi gebruikt `/skill:`, zoals in `/skill:100x-setup` en `/skill:100x`. OpenCode gebruikt `@`, zoals in `@100x`. In [docs/harnesses.md](../harnesses.md) staat hoe je in elke app een vaardigheid aanroept en waar dat is gedocumenteerd. Gebruik `/100x-cook` voor een volledig product, `/100x-overnight` als je het ’s nachts wilt laten draaien of `/100x-mockup` voor een eerste indruk. In Pi gebruik je `/skill:100x-overnight` en `/skill:100x-mockup`.
 
 <details>
-<summary>Installeer vanuit een kloon en controleer het resultaat<br>&nbsp;</summary>
+<summary>Installeren vanuit een vertrouwde lokale kopie<br>&nbsp;</summary>
 
 ```bash
-./scripts/install.sh --dry-run   # preview
-./scripts/install.sh
+./scripts/install.sh --also claude --dry-run
+./scripts/install.sh --also claude
 ```
 
-100x bestaat uit twee delen: vaardigheden die je agent leest, en de commandoregeltool `100x`. De tool doet wat een model in zijn eentje niet betrouwbaar kan. Hij houdt de klok bij, maakt schermafbeeldingen, start de beoordelaar, controleert het bewijs en schrijft het rapport. Voor schermafbeeldingen gebruikt hij Playwright. Ontbreekt dat, dan installeert `100x browsers` het.
+Controleer de paden en voer het tweede commando pas uit als de voorvertoning is geslaagd. Voor schermafbeeldingen installeert `100x browsers` Playwright.
 
-Het installatieprogramma maakt alleen snelkoppelingen (symbolische links), een paar kleine bestanden en hun mappen. Het overschrijft nooit een echt bestand. `100x doctor` controleert het resultaat en `./scripts/install.sh --uninstall` verwijdert het weer. Elk bestand dat het aanraakt: [docs/cli.md](../cli.md).
+`100x install --uninstall` verwijdert de geregistreerde koppelingen. Bekijk [wat er achterblijft](../install.md#resolve-an-install-conflict).
 
 </details>
 
 <!-- harnesses:start -->
 ## Werkt met je agent
 
-100x is een gewone `SKILL.md`-vaardigheid en werkt dus overal waar vaardigheden werken. Het installatieprogramma kent 72 apps, van Claude Code, Cursor, Codex en Grok tot Devin Desktop, Gemini CLI, GitHub Copilot en Qwen Code. Eén tabel in `lib/apps.mjs` bevat elke appmap en oproepvorm.
+100x ondersteunt 72 installatiedoelen op gebruikersniveau en 2 die alleen op projectniveau beschikbaar zijn.
 
-- **23 apps lezen `~/.agents/skills`**, de gedeelde map: Codex, Cursor, Grok, OpenCode, Pi, Gemini CLI en de rest. `100x install` schrijft die één keer en ze vinden allemaal de vaardigheden.
-- **De anderen hebben een eigen map.** `100x install --also <id>` koppelt er één en `100x install --also all` koppelt elke app waarvan de map op deze machine staat.
-- **Een agent in de cloud of in een sandbox** krijgt een kopie in de repository met `100x install --project`, in `<dir>/.agents/skills`. Een app die op een checkout is geopend en daar zijn eigen map leest, gebruikt `--project --project-apps <id>`.
+- **23 gebruiken de gedeelde map** · `100x install` legt koppelingen in `~/.agents/skills` voor onder andere Codex, Cursor, Grok, OpenCode, Pi en Gemini CLI
+- **49 hebben een eigen koppeling nodig** · Gebruik `100x install --also claude` voor Claude Code of `100x install --also <id>` voor een ander doel. `100x install --also all` gebruikt bestaande appmappen en kan meerdere apps koppelen
+- **Eigen mappen en projecten** · Gebruik `100x install --also-dir <folder>` voor een eigen pad of `100x install --project` voor een kopie van de repository. Voeg `--project-apps <id>` toe voor een map van de specifieke app in die kopie
+- **OpenCode** · Met `100x install --also opencode` kun je ook de eigen vaardighedenmap van OpenCode koppelen. Roep de vaardigheid aan met `@100x`
+- **DeepSeek Harness** · Installeer het [DSH-pakket](../dsh.md)
 
-Elke rij, de bijbehorende map, de oproepvorm en waar dat vandaan komt: [docs/harnesses.md](../harnesses.md). Een test vergelijkt die pagina met de tabel, dus een app kan niet aan de code worden toegevoegd zonder dat de pagina meeverhuist.
+[Vind de vaardighedenmap en het aanroepcommando van je agent](../harnesses.md)
 <!-- harnesses:end -->
 
 ## Modi
 
-100x is een reeks vaardigheden, modi genoemd. Typ de naam van een modus om die te gebruiken. Woorden in je bericht kiezen nooit een modus, dus `/100x an overnight oats app` bouwt een overnight oats-app.
+100x bestaat uit vaardigheden die we modi noemen. Typ de naam van een modus om die te gebruiken. Woorden in de rest van je bericht kiezen geen modus, dus `/100x an overnight oats app` bouwt een app voor overnight oats.
 
-| Typ dit | Voor | Wat het doet |
+| Wat je typt | Waarvoor | Wat er gebeurt |
 |---|---|---|
-| `/100x` | Bouwen | Een fix, een functie of een app. Het bepaalt hoe groot de taak is en toont aan het einde bewijs. |
-| `/100x-cook` | Bouwen | Eén zin erin, een afgewerkt product eruit. Bouwt wat het product nodig heeft en blijft herstellen tot een nieuwe beoordelaar zegt dat het klaar is om te shippen. |
-| `/100x-mockup` | Bouwen | Een snelle eerste blik in ongeveer 15 minuten. Alleen het belangrijkste moment werkt. Geen review, en dat staat er ook bij (UNREVIEWED). |
-| `/100x-overnight` | Bouwen | Voor als je weggaat. Draait één idee of meerdere, een bepaalde tijd, en geeft de agent een zetje als hij vastloopt. |
-| `/100x-wrapup` | Bouwen | Voor deadlines. Zorgt dat het hoofdpad werkt en verbergt de rest. |
-| `/100x-solo` | Bouwen | De hele run in één chat, zonder subagents, zonder helpers en zonder tweede model. Het beoordeelt zijn eigen werk schriftelijk, vanuit een andere stoel, en het rapport zegt dat niemand anders heeft gekeken. |
-| `/100x-judge` | Review | Reviewt iets dat al gebouwd is. Bouwt niets nieuws. |
-| `/100x-grind` | Review | Reviewen, herstellen en opnieuw reviewen tot een beoordelaar zegt dat het klaar is om te shippen. Stopt als drie reviews op rij niets beters vinden, na 15 rondes of als de tijd op is. |
-| `/100x-status` | Een run | Waar de run staat, in hooguit zes regels. |
-| `/100x-continue` | Een run | Pakt een run op die gestopt is, bijvoorbeeld bij een gebruikslimiet. |
-| `/100x-report` | Een run | Toont alles wat af is, het beste eerst. Bouwt niets. |
-| `/100x-adhd` | Plannen | Kort heen en weer, één vraag tegelijk, waardoor een vaag idee een plan wordt. Er wordt niets gebouwd tot jij zegt dat het mag. |
-| `/100x-setup` | Instellen | Stelt één vraag over je abonnement en bepaalt daarna welk model welke taak doet. |
-| `/100x-bakeoff` | 100x testen | Test 100x zelf: dezelfde agent bouwt dezelfde ideeën met en zonder de vaardigheid, en een blinde beoordelaar vergelijkt ze. Bouwt niets. |
+| `/100x` | Bouwen | Een fix, een functie of een app. Bepaalt hoeveel werk de taak vraagt en toont achteraf het bewijs |
+| `/100x-cook` | Bouwen | Plant en bouwt een product, test een nieuwe kopie en verhelpt binnen de limieten de problemen die bij de beoordeling aan het licht komen |
+| `/100x-mockup` | Bouwen | Streeft naar een eerste indruk in 15 minuten. Alleen de belangrijkste stap hoeft te werken. Een beoordeling wordt bewust overgeslagen |
+
+<details>
+<summary>Toon de overige 11 modi<br>&nbsp;</summary>
+
+| Wat je typt | Waarvoor | Wat er gebeurt |
+|---|---|---|
+| `/100x-overnight` | Bouwen | Voor als je weggaat. Werkt één of meer ideeën uit binnen een opgegeven tijd en geeft de agent een zetje als die vastloopt |
+| `/100x-wrapup` | Bouwen | Voor als je een deadline hebt. Zorgt dat de belangrijkste gebruikersroute werkt en verbergt de rest |
+| `/100x-solo` | Bouwen | De hele run in één chat, zonder subagents, helpers of tweede model. De agent beoordeelt zijn eigen werk schriftelijk vanuit de rol van beoordelaar en vermeldt in het rapport dat niemand anders ernaar heeft gekeken |
+| `/100x-judge` | Beoordelen | Beoordeelt alleen wat er al is gebouwd |
+| `/100x-grind` | Beoordelen | Beoordeelt, verhelpt problemen en beoordeelt opnieuw totdat een beoordelaar het resultaat klaar voor publicatie vindt. Stopt na drie releasechecks op rij zonder verbetering, na 15 rondes of als de tijd om is |
+| `/100x-status` | Run | Geeft de stand van zaken in maximaal zes regels |
+| `/100x-continue` | Run | Hervat een onderbroken run, bijvoorbeeld na het bereiken van een gebruikslimiet |
+| `/100x-report` | Run | Toont alle afgeronde resultaten, met het beste bovenaan. Bouwt zelf niets |
+| `/100x-adhd` | Plannen | Zet een los idee om in een plan in een kort gesprek met één vraag tegelijk. Het bouwen begint pas als jij toestemming geeft |
+| `/100x-setup` | Instellen | Stelt één vraag over je abonnement en bepaalt daarna welk model welke taak krijgt |
+| `/100x-bakeoff` | 100x testen | Dezelfde agent werkt dezelfde ideeën uit met en zonder 100x. Een beoordelaar vergelijkt de resultaten zonder te weten waarbij de vaardigheid is gebruikt. Deze modus bouwt zelf niets |
+
+</details>
 
 ### Getallen in je bericht
 
@@ -341,24 +298,24 @@ Zet deze in je bericht om een run aan te passen. Ze werken met `/100x`, `/100x-c
 
 | Je schrijft | Wat er gebeurt |
 |---|---|
-| `3 versions` | Bouwt 3 versies van het idee en maakt de beste af. Elk getal werkt. |
-| `for 10 hours`, `for 2 days`, `until 6am` | Gebruikt al die tijd. De run stopt niet eerder. |
-| `5 rounds of judging` | Draait zoveel reviewrondes. |
-| `max 5 subagents` | Hooguit 5 subagents tegelijk. Standaard is dat 1. |
+| `3 versions` | Maakt 3 versies van het idee en werkt de beste af. Je kunt 1 tot en met 12 versies opgeven |
+| `for 10 hours`, `for 2 days`, `until 6am` | Gebruikt de volledige opgegeven tijd |
+| `5 rounds of judging` | Voert het opgegeven aantal beoordelingsrondes uit |
+| `max 5 subagents` | Maximaal 5 subagents tegelijk. Standaard is er 1 hulpagent |
 
 ```text
 /100x-overnight 3 versions of a farming game, for 8 hours, max 3 subagents
 ```
 
-Elke run begint met een lijst van wat hij heeft begrepen, zodat je een verkeerd begrip meteen opmerkt.
+Aan het begin van elke run zie je welke instructies zijn herkend, zodat je kunt opmerken of iets verkeerd is opgevat.
 
-Geef het een tijdslimiet en het blijft in rondes werken tot de tijd om is. Elke ronde bekijkt het project op een nieuwe manier, houdt de wijziging als die hielp en draait hem terug als dat niet zo was. Een nieuw tweede model controleert elke ronde.
+Geef een looptijd op en de agent werkt in rondes door totdat de tijd om is. In elke ronde bekijkt de agent het project op een andere manier. Nuttige wijzigingen blijven staan en de rest wordt teruggedraaid.
 
 ## Wat de tests misten
 
-[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) haalde de [controle op gehele getallen](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) uit ons betaalvoorbeeld. De tests slaagden. Geen enkele probeerde een breuk.
+[Plain Reckoner](https://plainreckoner.com/blog/100x-engineer-skill-formal-verification-test/) verwijderde de [controle op gehele getallen](https://github.com/DeadInternetStudios/100x-engineer-skill/issues/26) uit ons betaalvoorbeeld. Alle tests slaagden. Geen enkele test gebruikte een gebroken getal.
 
-We probeerden 95 wijzigingen op dat voorbeeld, één voor één. De oorspronkelijke checker ving **77 van 95**. We wisten welke wijzigingen hij miste toen we de controles herschreven. De nieuwe checker ving **95 van 95** in dezelfde reeks. Dat vertelt ons dat we die gaten hebben gedicht. Over fouten die we niet hebben geprobeerd, zegt het niets.
+We probeerden één voor één 95 wijzigingen in dat voorbeeld. De oorspronkelijke controle ving **77 van 95** wijzigingen af. Toen we de controles herschreven, wisten we al welke wijzigingen waren gemist. De vernieuwde controle ving **95 van 95** wijzigingen in dezelfde reeks af. Daarmee zijn die gaten gedicht. Over bugs die we niet hebben uitgeprobeerd, zeggen de resultaten niets.
 
 [Lees het experiment](../verification.md#what-a-pass-can-hide) · [Bekijk de regressietest](../../test/property-checker-strength.test.mjs)
 
@@ -377,13 +334,15 @@ Maak een kopie van dat bestand. Verwijder in die kopie `!Number.isInteger(amount
 
 ## Veelgestelde vragen
 
-**Mijn agent kan al uren draaien. Waarom dit?** Langer draaien houdt een model bezig. Het vertelt het niet wat ‘af’ betekent, en het model beoordeelt nog steeds zijn eigen werk. `/100x-cook` voegt beide toe: een lijst van wat een product nodig heeft, en een aparte beoordelaar die ja moet zeggen.
+**Kan ik 100x gebruiken voor een app die ik met vibe coding ben begonnen?** Ja. [Bepaal hoeveel je uit handen geeft](../finish-an-app.md). Gebruik `/100x` voor één bug of functie. Cook kan ook bepalen wat het product verder nodig heeft.
+
+**Mijn agent kan al uren achter elkaar werken. Waarom heb ik dit nodig?** `/100x-cook` legt vast wat er gebouwd moet worden en hoe het wordt gecontroleerd. Een aparte beoordeling kan fouten vinden die de bouwer over het hoofd heeft gezien.
 
 **Wat als de run stopt?** Gebruik `/100x-continue` in dezelfde map nadat je gebruikslimiet is gereset. Je voortgang staat in `.100x/STATE.md`.
 
-**Kan ik één model gebruiken?** Ja. Met `/100x-solo` daagt de bouwer zijn eigen werk schriftelijk uit. In het rapport staat dat niemand anders het heeft beoordeeld. Een gewone run zonder beschikbare recensent is gemarkeerd met `UNREVIEWED`.
+**Kan ik één model gebruiken?** Ja. Met `/100x-solo` neemt de agent zijn eigen werk schriftelijk onder de loep. In het rapport staat dat niemand anders het heeft beoordeeld. Een gewone run zonder beschikbare beoordelaar krijgt de aanduiding `UNREVIEWED`.
 
-**Bewijst een geslaagde controle dat de app klopt?** Nee. Een uitputtende controle bezoekt elke bereikbare toestand van zijn model. Een begrensde zoektocht stopt bij een limiet. Een steekproef dekt alleen de gevallen die hij heeft geprobeerd. [Hoe je de resultaten leest](../verification.md).
+**Bewijst een geslaagde controle dat de app klopt?** Nee. Een uitputtende controle bekijkt elke bereikbare toestand van het model. Een begrensde zoekopdracht stopt bij de ingestelde grens. Een steekproef geldt alleen voor de onderzochte gevallen. [Zo lees je de resultaten](../verification.md).
 
 **Verandert dit de instellingen van mijn agent?** De configuratie bewaart de 100x-instellingen en laat het model, het inspanningsniveau en de aanmelding van je agent ongemoeid. Voor lokale configuratie in een project zonder `.100x/` maakt `100x init` de projectbestanden aan, initialiseert het Git waar nodig en voegt het `.100x/` toe aan `.git/info/exclude`.
 
@@ -391,10 +350,10 @@ Maak een kopie van dat bestand. Verwijder in die kopie `!Number.isInteger(amount
 
 | Pagina | Wat erin staat |
 |---|---|
-| [Installeren, volledig](../install.md) | elke installatieoptie en elk bestand dat het installatieprogramma aanraakt |
-| [Compatibele apps](../harnesses.md) | elke app die een `SKILL.md` laadt, de bijbehorende vaardighedenmap en hoe hij een vaardigheid oproept |
+| [Volledige installatie-instructies](../install.md) | alle installatieopties en bestanden die het installatieprogramma aanmaakt of wijzigt |
+| [Compatibele apps](../harnesses.md) | elke app die een `SKILL.md`-bestand laadt, de bijbehorende vaardighedenmap en hoe je een vaardigheid aanroept |
 | [100x gebruiken](../using.md) | een nacht weg, de rapportpagina, de helper-skill |
-| [Formele verificatie](../verification.md) | de zes eigenschappen, het register, wat geverifieerd betekent en hoe blokken samen een systeem vormen |
+| [Formele verificatie](../verification.md) | de zes eigenschappen, de lijst met controles en bewijs, wat ‘geverifieerd’ betekent en hoe losse blokken een systeem vormen |
 | [Pipeline en eindbericht](../pipeline.md) | elke stap volledig, en wat `100x finish` controleert |
 | [Configuratie en abonnementen](../plans-and-setup.md) | de aanbevolen Claude Code-configuratie, de lite-preset en configuraties voor elk abonnement |
 | [Instellingen](../settings.md) | elke configuratiesleutel |
@@ -412,14 +371,14 @@ Maak een kopie van dat bestand. Verwijder in die kopie `!Number.isInteger(amount
 
 100x is gratis, open source en door één persoon gebouwd. Gratis draaien is het niet, en ik zoek sponsors om de kosten te helpen dekken.
 
-De kosten zitten in het eerlijk houden van de vaardigheden:
+Waar het geld naartoe gaat
 
-- **Inferentie.** Elke beoordelingsronde vraagt een tweede frontier-model, en elke bake-off ook: de blinde test van de vaardigheid tegen dezelfde agent zonder haar.
-- **Testen.** Elke pull request draait op macOS, Linux en Windows en op twee versies van Node, en de parsers worden wekelijks met fuzzing getest.
-- **CI/CD.** De pijplijnen die alles scannen, bouwen en uitbrengen, zodat een release te herleiden is tot de commit waaruit hij voortkwam.
-- **De rest.** Al het andere dat nodig is om bij te blijven met elk nieuw model en elke nieuwe agentapp.
+- **Inferentie** · Modelaanroepen tijdens beoordelingen en gecontroleerde tests
+- **Tests** · Vijf buildtaken verdeeld over twee Node-versies en regelmatige parsercontroles
+- **CI/CD** · Beveiligingsscans, releasebuilds en controles waarmee elk archief naar de bron te herleiden is
+- **Onderhoud** · De vaardigheden bijwerken als modellen en agentapps veranderen
 
-### Wat sponsoren krijgen
+### Wat sponsors krijgen
 
 De banner van je bedrijf op de README van elke vaardigheid die ik publiceer, vertalingen inbegrepen, voor een redelijk maandelijks bedrag.
 
@@ -427,9 +386,11 @@ De banner van je bedrijf op de README van elke vaardigheid die ik publiceer, ver
 
 E-mail me op [numbers@deadinternet.com](mailto:numbers@deadinternet.com) en ik stuur je de details.
 
-Als 100x je tijd heeft bespaard, is dit een directe manier om het gaande te houden. Bedankt.
+Als 100x je tijd heeft bespaard, kun je het project op deze manier rechtstreeks steunen. Bedankt.
 
 ## Met dank aan
+
+*100x is een doorontwikkeling van [pstack](https://github.com/cursor/plugins/tree/main/pstack) van Lauren Tan*
 
 Ik was eerder ingenieur bij Cursor. [Wat er sinds pstack veranderd is](../../NOTICE.md) · [Upstream](../upstream.md) · [MIT-licentie](../../LICENSE)
 

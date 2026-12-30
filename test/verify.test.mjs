@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
-import { addRow, amendRow, checkLedger, checkRow, hashCovers, readHistory, readLedger, rowState, runRow, syncRow, verdictOf, waive } from '../lib/verify.mjs';
+import { addRow, amendRow, changedCode, gaps, checkLedger, checkRow, hashCovers, readHistory, readLedger, rowState, runRow, syncRow, verdictOf, waive } from '../lib/verify.mjs';
 import { cli, ROOT, sandbox, write } from './helpers.mjs';
 
 const CHECKER = path.join(ROOT, 'skills', '100x', 'assets', 'property-checker.mjs');
@@ -306,6 +306,7 @@ test('finish asks for a ledger row by default, accepts a waiver with its reason,
   const { makeProject } = await import('./projects.mjs');
   const box = sandbox();
   makeProject(box, { ledger: false });
+  assert.equal(spawnSync('git', ['init', '-q', '-b', 'main'], { cwd: box.project }).status, 0, 'coverage needs a repository');
   fs.writeFileSync(path.join(box.project, 'index.html'), '<p>copy</p>\n');
   const asks = cli(['finish', '--check'], { cwd: box.project, env: box.env });
   assert.match(asks.out + asks.err, /verify\. verify\/ledger\.tsv is empty\. Property checks are on/);
@@ -318,4 +319,22 @@ test('finish asks for a ledger row by default, accepts a waiver with its reason,
   assert.doesNotMatch(off.out + off.err, /ledger\.tsv is empty/);
   assert.match(off.out + off.err, /property checks are switched off \(verify\.enabled false\), so nothing was verified/);
   box.cleanup();
+});
+
+test('a failed diff cannot hide a successful untracked file query or claim zero gaps', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  assert.equal(spawnSync('git', ['init', '-q', '-b', 'main'], { cwd: box.project }).status, 0);
+  assert.equal(spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@example.invalid', 'commit', '--allow-empty', '-qm', 'one'], { cwd: box.project }).status, 0);
+  const empty = verify(box, 'gaps', '--base', 'does-not-exist');
+  assert.match(empty.out, /changed-code coverage could not be established/);
+  assert.doesNotMatch(empty.out, /No changed code|No code files/);
+  const file = 'café/cart.mjs';
+  write(path.join(box.project, file), 'export const x = 1;\n');
+  const partial = verify(box, 'gaps', '--base', 'does-not-exist');
+  assert.match(partial.out, /changed-code coverage could not be established/);
+  assert.ok(partial.out.includes('NO RULE  ' + file), partial.out);
+  assert.equal(partial.code, 1);
+  assert.deepEqual(changedCode(box.project, 'does-not-exist'), { base: 'does-not-exist', files: [file], complete: false });
+  assert.deepEqual(gaps(box.project, 'main'), { base: 'main', files: [file], uncovered: [file], complete: true });
 });

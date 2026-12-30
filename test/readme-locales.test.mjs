@@ -22,12 +22,12 @@ test('each translation retains the example, release instructions, results and ev
     const md = read(file);
     assert.deepEqual(commands(md), commands(english), file);
     assert.deepEqual(literal(md), literal(english), file);
-    for (const claim of ['pstack', 'dollarflow-home.webp', 'dollarflow-valuation.webp', '18', 'Cursor/SpaceXSI', '77', '95', '$53.90', '$44.10', 'SHA-256', '72', '23']) {
+    for (const claim of ['pstack', 'dollarflow-home.webp', 'dollarflow-valuation.webp', '18', 'Cursor/SpaceXSI', '77', '95', '$53.90', '$44.10', 'SHA-256', '72', '23', '49', '100x install --also claude', '100x install --also opencode', '@100x', '100x config set deploy.preview off --global']) {
       assert.ok(md.includes(claim), file + ': ' + claim);
     }
     const local = new Set([...md.matchAll(/(?:srcset="|src="|\]\()(\.\.\/[^"\s)]+\.(?:png|svg|jpe?g|webp))(?=[")])/gi)].map(m => m[1]));
     const pictures = [...local].filter(name => name.startsWith('../img/readme/' + code + '/'));
-    assert.equal(pictures.length, 14, file);
+    assert.equal(pictures.length, 18, file);
     let bytes = Buffer.byteLength(md);
     for (const name of local) bytes += fs.statSync(path.join(ROOT, 'docs/i18n', name)).size;
     assert.ok(bytes <= 600 * 1024, file + ' weighs ' + bytes + ' bytes');
@@ -39,8 +39,22 @@ test('each translation retains the example, release instructions, results and ev
         assert.match(svg, /transform="translate\(54 32\)"/);
         assert.match(svg, /x="228" text-anchor="middle"/);
       }
-      assert.doesNotMatch(svg, /Formal verification for coding agents|What you typed|You get no receipt if|What a finished app needs|Star this repo to find it again/);
+      assert.doesNotMatch(svg, /Formal verification for coding agents|What you typed|You get no receipt if|What a finished app needs|Star this repo to find it again|\[coming soon\]|\[your banner here\]/);
     }
+  }
+});
+
+test('Cook and the permissions section distinguish the Claude plugin from standalone preview defaults', () => {
+  assert.match(english, /standalone skills, signed-in hosting can publish a preview automatically\. The Claude plugin keeps builds local\./);
+  assert.match(english, /The Claude plugin leaves preview and production uploads to you\. Production requires your explicit request\./);
+  assert.match(english, /Install the CLI separately\. The plugin uses `100x claude` and saves settings only in `\.100x\/claude-config\.json` in this project\./);
+  assert.match(english, /It skips shared skill links and uses only Claude for requested reviews\./);
+  for (const code of langs) {
+    const { text } = JSON.parse(read('docs/readme/locales/' + code + '.json'));
+    for (const key of ['preview', 'providers', 'plugin']) {
+      assert.match(text[key], /Claude/, code + ' ' + key + ' names the Claude exception');
+    }
+    assert.match(text.plugin, /`100x claude`.*`\.100x\/claude-config\.json`|`\.100x\/claude-config\.json`.*`100x claude`/, code + ' names the scoped CLI and its local file');
   }
 });
 

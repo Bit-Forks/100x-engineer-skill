@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="78" height="20" role="img" aria-label="status: beta"><title>status: beta</title><g shape-rendering="crispEdges"><rect width="43" height="20" fill="#555"/><rect x="43" width="35" height="20" fill="#ffb000"/></g><g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="110"><text x="225" y="140" textLength="330" transform="scale(.1)">status</text><text x="595" y="140" textLength="250" transform="scale(.1)" fill="#333">beta</text></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="156" height="36" viewBox="0 0 156 36" role="img" aria-label="status: beta"><!--github-readmes-->
+<title>status: beta</title>
+<g shape-rendering="crispEdges"><path fill="#060c24" d="M5 0H151v2h3v3h2V31h-2v3h-3v2H5v-2h-3v-3h-2V5h2v-3h3z"/><path fill="#365887" d="M6 1H150v2h3v3h2V30h-2v3h-3v2H6v-2h-3v-3h-2V6h2v-3h3z"/><path fill="#0b183c" d="M7 2H149v2h3v3h2V29h-2v3h-3v2H7v-2h-3v-3h-2V7h2v-3h3z"/><path fill="#ffffff" opacity=".19" d="M7 2H149v1H7z"/><path fill="#010620" opacity=".34" d="M7 32H149v2H7z"/></g><g transform="translate(8 11) scale(1)" shape-rendering="crispEdges"><path fill="#ffc465" fill-rule="evenodd" d="M1 1h7v1h1v1h1v1h1v1h1v1h1v2h-1v1h-1v1h-1v1H9v1H8v1H6v-1H5v-1H4v-1H3V9H2V8H1zM3 3v3h3V3z"/><path fill="#df693e" fill-rule="evenodd" d="M6 11h2v-1h1V9h1V8h1V7h2v1h-1v1h-1v1h-1v1H9v1H8v1H6z"/><path fill="#fff4ba" fill-rule="evenodd" d="M2 1h6v1H2zM1 2h1v5H1z"/></g>
+<path fill="#081943" d="M98 3H150v2h3v25h-3v3H98z"/>
+<g font-family="ui-monospace,Consolas,monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#edf6ff">
+<text x="60" y="23">Status</text>
+<text x="125" y="23">beta</text>
+</g>
+</svg>

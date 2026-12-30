@@ -21,7 +21,7 @@ permissions:
 jobs:
   test:
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+    timeout-minutes: 40
     defaults:
       run:
         shell: bash
@@ -43,6 +43,7 @@ jobs:
           node-version: ${{ matrix.node }}
       # The fast lane leaves out the tests that drive a real browser. Run `npm test` on a machine with Playwright for those.
       - run: npm run test:fast
+      - run: node scripts/test-packed-install.mjs
       - run: node bin/100x.mjs validate --prose
       - run: node scripts/vendor-companions.mjs --check
       - run: node scripts/stamp-skills.mjs --check
@@ -64,6 +65,10 @@ jobs:
           node-version: 22
       - run: npm ci --ignore-scripts
       - run: npm run lint
+      # Keep the five fast jobs independent of browsers. Check the README and
+      # sharing artwork once on the runner that installs development tools.
+      - run: ./node_modules/.bin/playwright install chromium --only-shell
+      - run: node --test test/visual/readme.mjs test/visual/cards.mjs test/visual/lettering.mjs
 
   # Text of the skills against a short list of findings that scanners have reported before. A guard, not a scanner.
   skill-lint:
@@ -105,7 +110,7 @@ jobs:
   # and the script says so in the run summary instead of skipping the job.
   coderabbit:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 40
     permissions:
       contents: read
       checks: read
@@ -117,7 +122,7 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
-      - run: node scripts/coderabbit-gate.mjs --sha "$HEAD_SHA" --pr "$PR_NUMBER"
+      - run: node scripts/coderabbit-gate.mjs --sha "$HEAD_SHA" --pr "$PR_NUMBER" --timeout 2100
         env:
           GITHUB_TOKEN: ${{ github.token }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}

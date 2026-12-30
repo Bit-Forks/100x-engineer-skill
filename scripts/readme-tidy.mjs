@@ -1,4 +1,4 @@
-// Run this after the card system has built README.md. It makes the two changes this repository's own checks ask for:
+// Run after the studio build. Keep the responsive cover, links and alt text in sync.
 //   the anchor for the top of the page goes, and the star card at the foot stops linking to it, because no heading has that name
 //   the list cards get a description in whole sentences. The one the card system writes joins the rows with long dashes, which the
 //   prose check refuses. When the words on one of these cards change in docs/readme/readme.spec.json, change them here as well
@@ -16,6 +16,13 @@ const ALT = {
 export function tidy(markdown) {
   let text = markdown
     .replace('<a id="top"></a>\n\n', '')
+    // Keep setup within the first screen while retaining the responsive and reduced-motion cover.
+    .replace(/(<img src="docs\/img\/readme\/100x\.sm\.svg")(?: width="[^"]*")?/, '$1 width="840"')
+    .replace(/(<img src="docs\/img\/readme\/100x\.sm\.svg"[^>]* alt=")[^"]*"/, (_, start) => {
+      const cover = fs.readFileSync(new URL('../docs/img/readme/100x.sm.svg', import.meta.url), 'utf8');
+      return start + cover.match(/<desc id="d">([^<]+)<\/desc>/)[1] + '"';
+    })
+    .replace(/alt="([^"\n]*?)\."/g, 'alt="$1"')
     .replace(/ *<a href="#top">\n +(<img src="docs\/img\/readme\/star\.svg"[^\n]*)\n *<\/a>/, '  $1');
   for (const [name, alt] of Object.entries(ALT)) {
     text = text.replace(new RegExp('(<img src="docs/img/readme/' + name + '\\.svg"[^>]* alt=")[^"]*"'), (_, start) => start + alt + '"');

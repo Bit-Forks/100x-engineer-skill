@@ -2,6 +2,12 @@
 
 Recommended Claude Code setup, the lite preset and the standard setups for each plan. Back to the [README](../README.md).
 
+## Start with 100x
+
+Install a working CLI using the [verified release instructions](install.md#install-a-pinned-release). For Claude Code, explicitly run `100x install --also claude` after the package install succeeds, as the release instructions show. Open a fresh session, call `/100x-setup` by itself, and confirm the settings it saves. The optional environment setup below is separate.
+
+A configured hosting service with a signed-in account can receive previews automatically. Run `100x config set deploy.preview off --global` before a long run if you do not want that. A project-specific setting can override the global setting, so check `100x config print` in the project. Production deployment needs your permission.
+
 ## Recommended setup for Claude Code
 
 This is the author's own setup, and none of it is needed to run 100x. It does not change your model, reasoning effort or sign-in, and it enables no paid API service. Paste the prompt below into Claude Code and let it work through the steps. It checks before it changes anything and tells you what failed.
@@ -106,16 +112,18 @@ A grind and an overnight run do more, because you gave them the time: three poli
 | **The one careful test** of the one thing that must not break | yes | yes | yes |
 | **`100x finish` proof checks** | all | all | all |
 | **Tokens** | not measured | not measured | not measured |
-| **Set with** | `100x config preset standard` or `lite` | `100x config preset medium` | `100x config preset full` |
+| **Set with** | `100x config preset standard --global` or `lite --global` | `100x config preset medium --global` | `100x config preset full --global` |
 
-A preset does not touch your models, the one careful test or the checks `100x finish` makes. A grind and an overnight run move to full by themselves and keep any of these numbers you set. A grind then adds rounds until a judge says yes, and a fill clock ("for 10 hours") adds rounds with a judge in each, whatever the preset.
+A preset does not touch your models, the one careful test or the checks `100x finish` makes. Grind and overnight use full for values you have not set, while keeping explicit lite or custom values. Grind adds review rounds up to 15 total until a judge says ready, or stops after three consecutive ship tests that show no improvement or when the clock has no room. A fill clock ("for 10 hours") adds rounds with a judge in each, whatever the preset. Inspect effective settings with `100x config print`.
+
+The global `helper.only` lock restricts which helper can start, including the judge and fallback. Without a configured judge or a valid lock, a run may use a fallback or finish without an independent review. The backup shares the primary judge’s provider. Save the primary first and omit `--provider` on fallback. The lock applies to both. A judge using the builder's model is marked as self-review. Disable the judge with `100x config set review.enabled false --global`; a run without a completed final review is labelled `UNREVIEWED (no completed final review recorded)`. Earlier judged polish can still exist. Mockups instead say `UNREVIEWED (skipped by design)`.
 
 What to know:
 
 - **Tokens are not counted for the thread.** 2 judge looks against 8 is a count of looks, not of tokens. `budget.tokens` only adds up helpers started with `100x helper run`, which is Cursor. In Claude Code and Codex the thread's own use is not measured, and nobody has measured the presets against each other yet.
 - **The quick mode is not the cheap one.** `100x-mockup` is fast and runs no judge, but in the bake-off it used about 6 times the tokens of a plain agent. Use it for a first look, and a plain agent when you only want a page.
 - **A usage limit mid-run is not a failed run.** The state is in `.100x/STATE.md`. When the window resets, call `100x-continue` in the same folder and it picks up at the last true stage.
-- **The judge has to be a different model from the builder.** On one plan, pick the smaller model of the same vendor as judge. With both a Claude and a Codex plan, the other vendor's command line can judge through `review.command`. That route has not come back with a review yet, so run `100x doctor` first. `100x-setup` sorts the models into jobs.
+- **Choose a different model from the builder for an independent judge.** On one plan, you can pick another model of the same vendor. With both a Claude and a Codex plan, the other vendor's command line can judge through `review.command`. That route has not come back with a review yet, so run `100x doctor` first. `100x-setup` sorts the models into jobs.
 - **Say lite to `100x-setup`.** Call it and answer that you are on a small plan, and it turns lite on for you. On a Claude plan, name it instead (see the next section).
 
 ## Standard setups for Claude plans
@@ -137,10 +145,10 @@ In Claude Code or the Claude desktop app, `100x-setup` asks which plan you are o
 | Parallel versions | off | off | on |
 
 - **Never Fable at max.** It is overkill for a prototype. Setup uses high for Fable on every plan.
-- **Deploys are not in a plan.** Putting something online stays your call, so the preview and live deploy settings are left as they are.
+- **Deploys are not in a plan.** The preview and production settings are left as they are. A signed-in, configured host can receive an automatic preview; production needs your permission.
 - **Pro and the judge.** A judge on Opus uses a lot of the allowance. If a window runs out mid-run, call `100x-continue` after the reset.
 - **Same vendor.** Every judge here is another model from the same vendor. A judge from another vendor is stronger, and needs `review.command`, which has not been proven.
-- **By hand.** `100x config preset lite|medium|full|standard` sets just the usage part. The table is `100x ref plans`.
+- **By hand.** `100x config preset <lite|medium|full|standard> --global` sets just the usage part. The table is `100x ref plans`.
 
 ## Standard setups for OpenAI plans
 

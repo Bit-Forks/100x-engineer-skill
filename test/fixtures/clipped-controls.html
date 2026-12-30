@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orders and action buttons</title>
+<style>
+  body { margin: 0; font: 16px/1.5 system-ui; }
+  button { display: block; width: 140px; height: 48px; font: inherit; margin: 0; }
+  .scroller { height: 64px; overflow-y: auto; }
+  .scroller .end { height: 70px; }
+  .run { display: flex; gap: 12px; }
+  .strip { overflow-x: scroll; width: 140px; display: flex; }
+  .strip button { flex-shrink: 0; }
+  .two { margin-top: -36px; }
+  .shared { margin-top: 40px; }
+  .over { margin-top: -50px; }
+  .escape { height: 5px; overflow: hidden; }
+  .escape button { position: fixed; left: 18px; top: 410px; }
+  #also-fixed { position: fixed; left: 20px; top: 420px; }
+</style>
+<body>
+  <div class="scroller">
+    <div class="end">Current order</div>
+    <div><button id="outside">Another order</button></div>
+  </div>
+  <button id="below">End turn</button>
+  <div class="run">
+    <div class="strip"><button>First stop</button><button id="inside">Next stop</button></div>
+    <button id="alongside">Open map</button>
+  </div>
+  <div class="scroller shared">
+    <div class="end">More on scroll</div>
+    <button id="clash">One</button>
+    <button class="two">Two</button>
+  </div>
+  <div class="scroller shared">
+    <button id="part">Take this order</button>
+    <div class="end"></div>
+  </div>
+  <button id="really-over" class="over">Skip it</button>
+  <div class="escape"><button id="outside-fixed">Not clipped</button></div>
+  <button id="also-fixed">Also visible</button>
+</body>
+</html>

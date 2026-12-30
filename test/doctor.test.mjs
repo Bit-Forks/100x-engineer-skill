@@ -158,11 +158,22 @@ test('a damaged install record is a warning with the fix, not a crash, in doctor
     const result = cli(['doctor', '--json'], { cwd: box.project, env: box.env });
     const found = JSON.parse(result.out).find((c) => c.name === 'install record');
     assert.equal(found?.status, 'warn', `${damaged}. ${result.out.slice(0, 200)}${result.err}`);
-    assert.match(found.fix, /Run `100x install`\. It writes a new one/);
+    assert.match(found.fix, /move it aside.*100x install/);
     const undone = cli(['install', '--uninstall', '--no-bin'], { env: box.env });
     assert.equal(undone.code, 0, `uninstall with ${damaged}. ${undone.out}${undone.err}`);
+    const refused = cli(['install', '--no-bin'], { env: box.env });
+    assert.equal(refused.code, 1, 'a damaged manifest cannot be replaced without review');
+    assert.equal(fs.readFileSync(manifestFile, 'utf8'), damaged);
+    fs.renameSync(manifestFile, manifestFile + '.saved');
+    // The owner sets one link aside. A replacement belongs to this install, surviving links with no record do not.
+    const router = path.join(box.env.X100_SKILLS_DIR, '100x');
+    fs.renameSync(router, path.join(box.dir, 'old-router-' + damaged.length));
     const again = cli(['install', '--no-bin'], { env: box.env });
     assert.equal(again.code, 0, `${damaged}. ${again.out}${again.err}`);
+    const record = JSON.parse(fs.readFileSync(manifestFile, 'utf8'));
+    assert.ok(record.links.some((item) => item.path === router));
+    assert.ok(!record.links.some((item) => item.path === path.join(box.env.X100_SKILLS_DIR, '100x-cook')));
+    assert.equal(fs.readFileSync(manifestFile + '.saved', 'utf8'), damaged);
   }
   assert.deepEqual(JSON.parse(fs.readFileSync(manifestFile, 'utf8')).links.length > 0, true, 'install wrote a new record');
   box.cleanup();
@@ -294,4 +305,96 @@ test('doctor names the locked judge when none is set, fails a command that names
   assert.match(windowCheck('judge', { provider: 'cursor', model: 'muse-wonder-1.0', options: { contextWindow: '1m' }, command: null })[3], /^Run `100x config role review --model muse-wonder-1\.0 --option contextWindow=300k --global`\.$/);
   assert.match(windowCheck('overnight', { provider: 'cursor', model: 'muse-wonder-1.0', options: { contextWindow: '1m' }, command: null })[3], /^Run `100x config role overnight --model muse-wonder-1\.0 /);
   assert.match(windowCheck('fallback judge', { provider: 'cursor', model: 'composer-2.5', options: { contextWindow: '1m' }, command: null })[3], /^Run `100x config role fallback --model composer-2\.5 /);
+});
+
+test('doctor checks three direct skills, limits the app list and accepts matching copies', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const check = () => {
+    const result = cli(['doctor', '--json'], { cwd: box.project, env: box.env });
+    assert.equal(result.code, 0, result.out + result.err);
+    return JSON.parse(result.out).filter((row) => row.name === 'app folders');
+  };
+  assert.equal(cli(['install', '--no-bin'], { cwd: box.project, env: box.env }).code, 0);
+  assert.deepEqual(check(), []);
+  const folder = path.join(box.home, '.claude', 'skills');
+  fs.mkdirSync(folder, { recursive: true });
+  const [warning] = check();
+  assert.equal(warning.status, 'warn');
+  assert.match(warning.detail, /Claude Code/);
+  assert.match(warning.fix, /100x install --also claude/);
+  for (const name of ['100x', '100x-setup', '100x-cook']) {
+    assert.equal(check().length, 1, 'incomplete copies do not count');
+    fs.cpSync(path.join(ROOT, 'skills', name), path.join(folder, name), { recursive: true });
+  }
+  assert.deepEqual(check(), []);
+  fs.appendFileSync(path.join(folder, '100x-cook', 'SKILL.md'), 'older copy\n');
+  assert.equal(check().length, 1);
+  for (const id of ['.junie', '.roo', '.kilo', '.continue', '.codex', '.openhands']) fs.mkdirSync(path.join(box.home, id));
+  const [many] = check();
+  assert.match(many.detail, /Claude Code, Junie, Roo Code and 2 more/);
+  assert.doesNotMatch(many.detail, /Codex|Kilo Code|Continue|OpenHands/);
+  assert.match(many.fix, /100x install --also claude,junie,roo/);
+});
+
+test('direct-link warnings are targeted and do not duplicate stale or missing links', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const invoke = (...args) => cli(args, { cwd: box.project, env: box.env });
+  assert.equal(invoke('install', '--also', 'claude', '--no-bin').code, 0);
+  const folder = path.join(box.home, '.claude', 'skills');
+  const app = () => JSON.parse(invoke('doctor', '--json').out).filter((row) => row.name.startsWith('app ') && row.status !== 'ok');
+  assert.deepEqual(app(), []);
+  fs.rmSync(path.join(folder, '100x'), { recursive: true, force: true });
+  write(path.join(folder, '100x', 'SKILL.md'), 'local copy');
+  assert.equal(app().length, 1);
+  assert.match(app()[0].detail, /differs/);
+  fs.rmSync(path.join(folder, '100x-cook'), { recursive: true, force: true });
+  assert.equal(app().length, 1);
+  assert.match(app()[0].detail, /2 of the .*gone or differ/);
+  assert.match(app()[0].fix, /100x install --also claude/);
+});
+
+test('setup has one structured review state even when another check fails', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const doctor = (expected, exit) => {
+    const result = cli(['doctor', '--json'], { cwd: box.project, env: box.env });
+    if (exit !== undefined) assert.equal(result.code, exit, result.out);
+    const rows = JSON.parse(result.out).filter((row) => row.name === 'judge');
+    assert.equal(rows.length, 1);
+    assert.equal(rows[0].state, expected, JSON.stringify(rows));
+    return rows[0].advice;
+  };
+  assert.match(doctor('unconfigured', 1), /fallback/);
+  const config = path.join(box.env.X100_HOME, 'config.json');
+  const local = path.join(box.project, '.100x', 'config.json');
+  const set = (data) => write(config, JSON.stringify(data));
+  set({ review: { enabled: false } });
+  assert.match(doctor('off'), /Independent review is off/);
+  set({ builder: { model: 'one-high' }, review: { model: 'one-max' } });
+  assert.match(doctor('same-model'), /builder is also set to review/);
+  write(local, JSON.stringify({ review: { model: 'two' } }));
+  assert.equal(doctor('configured'), null, 'a local model overrides a matching global judge');
+  write(local, JSON.stringify({ review: { enabled: false } }));
+  assert.match(doctor('off'), /enable it/);
+  fs.unlinkSync(local);
+  set({ helper: { only: 'fixed effort=high context=300k' } });
+  assert.equal(doctor('configured'), null, 'a valid lock can select the judge');
+  set({ builder: { model: 'fixed' }, helper: { only: 'fixed effort=high context=300k' } });
+  assert.match(doctor('same-model'), /second opinion/);
+  set({ review: { model: 'other' }, helper: { only: 'fixed effort=high context=300k' } });
+  assert.match(doctor('blocked', 1), /judge lock/);
+  set({ helper: { only: 'not a lock' } });
+  assert.match(doctor('invalid-lock', 1), /lock is invalid/);
+  set({ builder: { model: 'one' }, review: { provider: 'cursor', model: 'one' } });
+  assert.match(doctor('same-model'), /second opinion/);
+  set({ review: { provider: 'cursor', model: 'two' } });
+  assert.match(doctor('configured'), /judge window/, 'a default window warns on its own row and still informs setup');
+  set({ review: { provider: 'cursor', model: 'two', options: { contextWindow: '1m' } } });
+  assert.match(doctor('blocked', 1), /judge window/, 'an explicit MAX window is a hard failure');
+  set({ review: { command: 'nonexistent100xjudge --input' } });
+  assert.match(doctor('missing-command'), /nonexistent100xjudge/);
+  write(config, '{');
+  assert.match(doctor('unchecked', 1), /could not be checked/);
 });

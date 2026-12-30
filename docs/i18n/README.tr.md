@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/tr/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/tr/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/tr/100x.lg.svg">
-    <img src="../img/readme/tr/100x.sm.svg" width="100%" alt="100x Engineer Skill · Tek cümle girin, tamamlanmış ürün çıksın · Cursor/SpaceXSI'da 18 aylık Ar-Ge · Gece, mavi bir şehrin üzerinde Guy Fawkes maskesi">
+    <img src="../img/readme/tr/100x.sm.svg" width="840" alt="100x Engineer Skill · Başladığın işi bitir · Cursor/SpaceXSI'da 18 aylık Ar-Ge · Gece bir şehir sokağında ışıkları yanan bir berber ve Guy Fawkes maskesi">
   </picture>
 </p>
 
@@ -13,158 +13,128 @@
 
 # 100x ENGINEER SKILL
 
+**Bitmiş bir ürün 100 demodan daha iyidir**
+
+Demonuz cuma gününün son saç kesimi randevusunu benim almama izin veriyor. Aynı randevuyu sizin almanıza da izin veriyor.
+
+Claude Code · Codex · 70+ diğer araç<br>100x, ajanınızın başladığınız uygulamayı bitirmesine yardımcı olan bir beceri ve komut satırı aracıdır.
+
+**Ajanınız düzeltmenin işe yaradığını söylüyor. 100x kontrolü çalıştırıp neyin değiştiğini gösterir** · [Kupon düzeltmesinin makbuzu](../examples/fix-receipt.md#historical-receipt)
+
+**Node 22+ · Git** · [SHA-256 doğrulamasıyla kur](../install.md#install-a-pinned-release)<br>CLI · `100x install --also claude`<br>Claude · `/100x-setup`<br>Codex · `$100x-setup`
+
+**[Uygulamamı bitir](#bırakın-pişirsin)** · [Bir düzeltme dene](#hızlı-başlangıç) · [Kurulum](#kurulum) · [Modlar](#modlar) · [Belgeler](#belgeler)
+
+**İlk kıyaslama testi bu hafta geliyor**
+
+<p align="center">
+  <a href="#sponsor-arıyorum"><picture><source media="(min-width: 760px)" srcset="../img/readme/tr/sponsor.lg.svg"><img src="../img/readme/tr/sponsor.sm.svg" width="840" alt="Sponsorlar · [Bannerınız burada]"></picture></a>
+</p>
+
 <p align="center">
 <a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
 <br>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="main dalının derleme durumu"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="main dalının derleme durumu"></picture></a>
-<a href="https://github.com/sponsors/DeadInternetStudios" title="GitHub'da 100x'e sponsor olun"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="GitHub'da 100x'e sponsor olun"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="main dalının derleme durumu"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2" width="284"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="main dalının derleme durumu"></picture></a>
+<a href="https://github.com/sponsors/DeadInternetStudios" title="GitHub'da 100x'e sponsor olun"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2" width="284"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="GitHub'da 100x'e sponsor olun"></picture></a>
 <br>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="Sürüm: 0.2.0 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../img/badges/release.svg" alt="Sürüm: 0.2.0 · beta"></picture></a>
-<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../img/badges/node.svg" alt="node: ≥ 22"></picture></a>
-<a href="../../LICENSE" title="Lisans: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../img/badges/license.svg" alt="Lisans: MIT"></picture></a>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="GitHub yıldızları"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="GitHub yıldızları"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="Sürüm: 0.2.1 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2" width="140"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../img/badges/release.svg" alt="Sürüm: 0.2.1 · beta"></picture></a>
+<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2" width="140"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../img/badges/node.svg" alt="node: ≥ 22"></picture></a>
+<a href="../../LICENSE" title="Lisans: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2" width="140"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../img/badges/license.svg" alt="Lisans: MIT"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="GitHub yıldızları"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="GitHub yıldızları"></picture></a>
 <br>
-<a href="https://coderabbit.ai" title="CodeRabbit kod incelemeleri"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="CodeRabbit kod incelemeleri"></picture></a>
-<a href="../readme/checks.md" title="Trust Hub ve Socket tarafından yapılan güvenlik denetimleri"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="Trust Hub ve Socket tarafından yapılan güvenlik denetimleri"></picture></a>
-<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
+<a href="https://coderabbit.ai" title="CodeRabbit kod incelemeleri"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="CodeRabbit kod incelemeleri"></picture></a>
+<a href="../readme/checks.md" title="Trust Hub ve Socket tarafından yapılan güvenlik denetimleri"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="Trust Hub ve Socket tarafından yapılan güvenlik denetimleri"></picture></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
 </p>
-
-*100x kodlama ajanınızın işi bitirmesini sağlar*
 
 </div>
 
-Ajanınız işin bittiğini söylüyor. Yeni düğmeye tıklıyorsunuz. Hiçbir şey olmuyor.
+## Hızlı başlangıç
 
-**100x bunu kanıtlamasını sağlar.** Zaten kullandığınız kodlama ajanı için bir beceridir. İstediğiniz şeyi geliştirir, sizin kullanacağınız gibi kullanır ve size gösterene kadar “tamam” demez.
+[Belirtilen sürümün kurulum kılavuzunu](../install.md#install-a-pinned-release) izleyin. Her komut başarıyla tamamlandıktan sonra bir sonrakine geçin. Yeni bir oturumda Claude Code için yalnızca `/100x-setup`, Codex için yalnızca `$100x-setup` gönderin. Seçimlerinizin kaydedildiğini doğrulayın.
 
-*100x, Lauren Tan’ın [pstack](https://github.com/cursor/plugins/tree/main/pstack) projesinin gelişmiş hâlidir*
+**[Bozuk sepeti indir](../examples/100x-coupon.zip?raw=1)** · [ZIP sağlama toplamı](../examples/100x-coupon.zip.sha256)
 
-**[Bırakın pişirsin](#bırakın-pişirsin)** · [Hızlı başlangıç](#hızlı-başlangıç) · [Kurulum](#kurulum) · [Modlar](#modlar) · [Belgeler](#belgeler)
+ZIP dosyasını yeni bir geçici klasöre çıkarın. Orada `git init -q` ve `node --test checks/cart.mjs` komutlarını çalıştırmak için [alıştırmayı izleyin](../examples/coupon/README.md). İlk testin başarısız olması gerekir. Bu kopyayı ajanınızda açıp tek satır gönderin.
+
+```text
+/100x sepet sayfasında kuponu uygulayınca toplam tutar yanlışlıkla artıyor
+```
+
+`SAVE10`, $49.00 tutarındaki sepeti $53.90’a çıkarıyor. Düzeltmeden sonra tutar $44.10 olmalı. Makbuzu bulmak ve nelerin kontrol edilmediğini görmek için kopyanın klasöründe `100x proof show` çalıştırın.
 
 ## Bırakın pişirsin
+
+Cook’a yarım kalmış bir uygulama veya yeni bir fikir verin. Müşterinin nelere ihtiyaç duyacağını araştırır, eksik parçaları geliştirir ve README’yi yeni bir kopyada dener.
+
+Cook saatler sürebilir ve planınızdaki kullanım hakkının önemli bir bölümünü tüketebilir. Varsayılan olarak görünüm ve kullanım deneyimi için, her biri değerlendirilen üç iyileştirme turu ve en fazla beş olağan inceleme turu öngörür. Bu sayıları ayarlardan değiştirebilirsiniz.
+
+İnceleme toplamda 15 tura kadar sürebilir. İş hazır olduğunda, art arda üç yayına hazırlık kontrolü iyileşme sağlamadığında veya yeterli süre kalmadığında sona erer. Cook ancak bir son tarih belirlediğinizde süreyi takip etmeye başlar.
+
+Bağımsız becerilerle, barındırma hizmetinde oturumunuz açıksa bir önizleme otomatik olarak yayımlanabilir. Claude eklentisi derlemeleri yerelde tutar. Önizlemeleri varsayılan olarak kapatmak için `100x config set deploy.preview off --global` komutunu çalıştırın. Projede geçerli ayarı görmek için `100x config get deploy.preview` komutunu çalıştırın. Canlı ortama dağıtım için açık izniniz gerekir.
+
+**Başladınız mı?** [Projenizin temiz bir kopyasını açın](../finish-an-app.md). Claude Code’da komutu tek başına gönderin. Codex’te `$100x-cook` kullanın.
+
+```text
+/100x-cook
+```
+
+**Sıfırdan mı başlıyorsunuz?** Yeni ve boş bir proje açın. Bağımsız inceleme yapılmadan ilk sonucu yaklaşık 15 dakikada görmek için `/100x-mockup` kullanın veya ürünün tamamını geliştirmek için şu isteği gönderin.
 
 ```text
 /100x-cook a booking app for my barbershop
 ```
 
-**Bir cümle yeter, sonra başka işinize bakın**
-
-Çoğu ajan demoda durur. İyi görünür, sonra bir yabancı ona ilk dokunduğunda yıkılır. `/100x-cook`, tamamlanmış bir rezervasyon uygulamasının neye ihtiyacı olduğunu, istemeyi akıl edemediğiniz kısımlar dahil, belirler ve hepsini geliştirir.
+Berber için cumadan önce bir test önemlidir. İki kişi son randevuyu aynı anda almaya çalışırsa yalnızca biri alabilmelidir. [Neleri kontrol eder](../../skills/100x/references/product.md) · [Maliyet](#maliyeti-ne) · [İzinler](#neye-dokunur)
 
 <p align="center">
   <img src="../img/readme/tr/asked.svg" width="400" align="top" alt="Yazdığınız şey · Bir rezervasyon uygulaması · Berber dükkânım için">
   <img src="../img/readme/tr/needed.svg" width="400" align="top" alt="Ayrıca neyle başa çıkması gerekir · İki kişi, tek randevu — Bunu yalnızca biri alır · Sinyal kesilmesi — Yazdıkları hiçbir şey kaybolmaz · Başkasının randevuları — Kimse onları okuyamaz veya değiştiremez · Unutulmuş bir parola — Geri dönmenin bir yolu var · Telefondaki yeni bir müşteri — İlk ne yapılacağı belli · Kodun yeni bir kopyası — README onu çalıştırır">
 </p>
 
-Sonra ayrı bir yargıç onu kırmaya çalışır. 100x yargıcın bulduklarını düzeltir ve tur tur yeni bir yargıç getirir; biri yayına hazır olduğunu söyleyene kadar.
-
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/tr/cook.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/tr/cook.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/tr/cook.lg.svg">
-    <img src="../img/readme/tr/cook.sm.svg" alt="Listele — Bitmiş bir uygulamaya ne gerekir · Geliştir — Bir demo değil, hepsi · Kır — Yeni bir yargıç onu kırmaya çalışır · Yinele — Bir yargıç yayına hazır diyene kadar">
+    <img src="../img/readme/tr/cook.sm.svg" alt="Listele — Uygulamanın ihtiyaçları · Geliştir — Listeye göre ilerle · Kontrol et — Yeni bir değerlendiriciye danış · Yinele — İnceleme sınırını aşmadan">
   </picture>
 </p>
 
-**Hazır olduğunda çıkar.** Takılırsa durur ve bitmiş saymak yerine neyin eksik olduğunu söyler. Siz istemedikçe hiçbir şey yayına girmez. [“Bitmiş” ne demek](../../skills/100x/references/product.md)
+Kararı ve gerekçesini `.100x/REPORT.html` dosyasında okuyun. Son inceleme tamamlanmadıysa raporda `UNREVIEWED` yazar. Bir değerlendirici daha önceki bir sürümü görmüş olabilir.
 
-<!-- benchmark: your three apps go here, same prompt with and without 100x. The section to paste is in docs/readme/benchmark.md -->
+## Örnek uygulamalar
 
-## Ya da ona tek bir iş verin
+<p align="center">
+  <img src="../img/readme/tr/arcade.svg" width="400" align="top" alt="01 · [Yakında]">
+  <img src="../img/readme/tr/desk.svg" width="400" align="top" alt="02 · [Yakında]">
+</p>
+
+## Her seferinde tek iş
 
 `/100x` işin büyüklüğünü belirler ve gerekenin fazlasını yapmaz.
 
 | Yazdığınız | Ne alırsınız |
 |---|---|
-| `/100x the coupon on the cart page adds money instead of taking it off` | **Bir düzeltme.** Hatayı size gösterir, nedenini düzeltir, sonra aynı adımları yeniden çalıştırır |
-| `/100x show a message when the coupon code doesn’t exist` | **Bir özellik.** Onu projenizin zaten yaptığı gibi geliştirir, kullanır ve ikinci bir bakış alır |
-| `/100x an invoice app for freelancers` | **Bir uygulama.** Tam çalıştırma; bir inceleme ve açabileceğiniz bir raporla |
+| `/100x the coupon on the cart page adds money instead of taking it off` | **Düzeltme** · Ajan hatayı gösterir, nedenini giderir ve aynı adımları yeniden çalıştırır |
+| `/100x show a message when the coupon code doesn’t exist` | **Yeni özellik** · Ajan özelliği projenizin mevcut düzenine uygun geliştirir, kullanarak dener ve incelemeye sunar |
+| `/100x an invoice app for freelancers` | **Uygulama** · Uygulamanın tamamı ve yapılan testlerle incelemeleri gösteren bir rapor |
 
-### Söz değil, makbuz
+### Makbuz neyi gösterir
 
-Bu gerçek. Küçük bir test mağazasına kasıtlı bir hata yerleştirdik ve yeni bir ajana o ilk satırı verdik.
+Bu [önceki çalışmada](../examples/fix-receipt.md) küçük bir mağazaya bilerek eklenen bir hata kullanıldı. Yeni alıştırma sepeti HTTP üzerinden kontrol eder. Tarayıcıdaki görünüm ve formun kendisi kontrol kapsamının dışındadır.
 
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/tr/receipt.still.svg">
-    <img src="../img/readme/tr/receipt.svg" width="400" align="top" alt="Ters çalışan bir kupon · SAVE10, $49.00'lık sepeti $53.90'a çıkardı · the output lacks &quot;$44.10&quot; · Düzeltme · src/cart.mjs · SAVE10 aynı sepeti $44.10'a götürür">
+    <img src="../img/readme/tr/receipt.svg" width="400" align="top" alt="Ters çalışan bir kupon · SAVE10, $49.00'lık sepeti $53.90'a çıkardı · Çıktıda $44.10 yok · Düzeltme · src/cart.mjs · SAVE10 aynı sepeti $44.10'a götürür">
   </picture>
   <img src="../img/readme/tr/norules.svg" width="400" align="top" alt="Şu durumlarda makbuz alamazsınız · Hata hiçbir zaman gösterilmedi — Görülmemiş bir hatayı düzeltmek kanıt değildir · Hâlâ başarısız olan bir şey var — Tek bir başarısız kontrol yeterli · Kod o zamandan beri değişti — Yeniden denenmesi gerekir">
 </p>
 
-100x komutları kendisi çalıştırır ve ne olduğunu yazar. Ayrıca kimsenin neyi kontrol etmediğini de söyler. [Makbuzun tamamını okuyun](../examples/fix-receipt.md)
-
-## Ajanınız, ama işi bitiriyor
-
-| Ajanınız tek başına | 100x ile |
-|---|---|
-| Yazdığınızı geliştirir | Yazmayı unuttuğunuzu kendisi bulur |
-| Çalıştığını söyler | Önce ve sonra çalıştığını gösterir |
-| Kendi işini kendisi kontrol eder | Ayrı bir yargıç onu kırmaya çalışır |
-| Bittiğini düşününce durur | `/100x-cook` yargıç hazır dediğinde durur |
-
-Ajanınızı, modelinizi ve planınızı korursunuz. 100x; Claude Code, Cursor, Codex, OpenCode, Pi ve [daha birçok uygulamada](../harnesses.md) çalışır.
-
-### 100x ile geliştirildi
-
-Bir hisse senedinin fiyatını tahmini gerçeğe uygun değeriyle karşılaştırabileceğiniz [**dollarflow.com**](https://dollarflow.com/) sitesini geliştirirken 100x kullandım.
-
-<p align="center">
-  <img src="../readme/pictures/dollarflow-home.webp" width="398" alt="DollarFlow ana sayfası Apple’ın değerlemesini kendi geçmişi, en yakın rakipleri ve tüm pazarla karşılaştırır">
-  <img src="../readme/pictures/dollarflow-valuation.webp" width="398" alt="DollarFlow grafiği Apple’ın hisse fiyatını zaman içindeki tahmini gerçeğe uygun değeriyle karşılaştırır">
-</p>
-
-<details>
-<summary>100x ile geliştirilmiş daha fazla proje<br>&nbsp;</summary>
-
-| Ürün | 100x ile geliştirildi |
-|---|---|
-| [Gold Trader Desk](https://goldtraderdesk.com/)<br>Altın ticareti uygulaması | Tamamen<br>[Ekran görüntüsü](../built-with.md#gold-trader-desk) |
-| Phantom<br>Adli el yazısı analizi | Kısmen<br>[Ekran görüntüsü](../built-with.md#phantom) |
-| OptionsFlow<br>Gerçek zamanlı opsiyon zinciri | Kısmen<br>[Ekran görüntüsü](../built-with.md#optionsflow) |
-| Skynet<br>Proje yönetimi | Kısmen<br>[Ekran görüntüsü](../built-with.md#skynet) |
-| Boneworks<br>Metinden 3 boyutlu karakterler | Kısmen<br>[Ekran görüntüsü](../built-with.md#boneworks) |
-
-</details>
-
-## Hızlı başlangıç
-
-macOS, Linux veya Windows için [sabitlenmiş sürümü kurun](../install.md#install-a-pinned-release). Komutlar indirilen dosyayı kurmadan önce doğrular. Ya da bunu ajanınıza yapıştırın ve işi onun yapmasına izin verin.
-
-```text
-Install 100x and link it for the app you run in. Follow "Install a pinned release" in
-https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md
-Stop if the checksum does not match
-```
-
-Sonra projenizi ajanınızda açın ve kurulumu bir kez çalıştırın.
-
-```text
-/100x-setup
-```
-
-Sonra ona bir iş verin.
-
-```text
-/100x Borsa araştırma uygulamamda herhangi bir hisseyi S&P 500 ile karşılaştırabileyim
-```
-
-Ya da bırakın pişirsin.
-
-```text
-/100x-cook a booking app for my barbershop
-```
-
-Codex, `$100x-setup` ve `$100x` kullanır. Pi, `/skill:100x-setup` ve `/skill:100x` kullanır. OpenCode, `@100x-setup` ve `@100x` kullanır. [Ajanınızı bulun](../harnesses.md).
-
-**Tam bir uygulama saatler sürer.** Yaklaşık 15 dakikada ilk bakış için `/100x-mockup` kullanın. Bağımsız incelemeyi atlar. [Maliyeti](#maliyeti-ne) · [Neye dokunur](#neye-dokunur)
+<!-- benchmark: keep hidden until the owner approves the records -->
 
 <div align="center">
-
-<p align="center">
-  <a href="#sponsor-arıyorum"><img src="../img/banners/tr/sponsors.png" width="760" alt="Sponsorlar: sponsor arıyorum. Şirketinizin banner'ı yayınladığım tüm becerilerde. Ayrıntılar için tıklayın."></a>
-</p>
 
 <sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">中文</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <a href="README.ar.md">العربية</a> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ko.md">한국어</a> · <a href="README.id.md">Bahasa Indonesia</a> · <b>Türkçe</b> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.bn.md">বাংলা</a> · <a href="README.it.md">Italiano</a> · <a href="README.pl.md">Polski</a> · <a href="README.th.md">ไทย</a> · <a href="README.uk.md">Українська</a> · <a href="README.nl.md">Nederlands</a></sub>
 
@@ -172,38 +142,40 @@ Codex, `$100x-setup` ve `$100x` kullanır. Pi, `/skill:100x-setup` ve `/skill:10
 
 ## Elinize ne geçer
 
-Döndüğünüzde bir sohbet yığını değil, bakabileceğiniz bir sayfa bulursunuz. `.100x/REPORT.html` dosyasını açın, geliştirileni deneyin, ekran görüntülerine bakın, hangi kontrollerin çalıştığını görün ve inceleyicinin neye itiraz ettiğini okuyun. Aşağıdaki raporda örnek projeler kullanılıyor.
+Bir uygulama için `.100x/REPORT.html` dosyasını açın. Başlatma adımları, ekran görüntüleri, kontroller ve inceleme sonuçları burada yer alır. [Örnek rapor sayfasına bakın](../readme/pictures/morning-gallery.jpg)
 
-<p align="center">
-  <img src="../readme/pictures/morning-gallery.jpg" width="840" alt="Üç proje önizlemesini, kararları ve her birinin nasıl deneneceğini gösteren örnek rapor galerisi">
-</p>
-
-Siz yokken ajan [kararlarını kaydeder](../pipeline.md). Kontrolleri `verify/ledger.tsv` dosyasında tutar. Bir kontrol sayılmadan önce kasıtlı olarak yerleştirilmiş bir hatada başarısız olması gerekir. Kapsadığı kodu değiştirirseniz o kayıt eskir.
+Ajan [kararları kaydeder](../pipeline.md). `verify/ledger.tsv` dosyasında kontroller ve kanıtlar listelenir. Kontrolün, bilerek eklenen bir hatayı yakalaması gerekir. Kontrolden sonra kod değiştiyse sonuca güvenmeden önce kontrolü tekrarlayın.
 
 <details>
 <summary>Biçimsel doğrulama neleri kapsar<br>&nbsp;</summary>
 
 100x gereksinimlerinizi her değişiklikten sonra doğru kalması gereken kurallar olan **değişmezlere** dönüştürür. Bunları kontrol etmek için biçimsel doğrulama kullanır.
 
-Uygulamanızın bir restoran hesabını böldüğünü düşünün. Kontrol edebileceğiniz bir kural, tüm payların toplamının hesap artı bahşişe, kuruşuna kadar eşit olmasıdır. Bir başka kural da kimsenin negatif pay almamasıdır.
+Uygulamanızın bir restoran hesabını böldüğünü düşünün. Payların toplamının hesapla bahşişin toplamına kuruşu kuruşuna eşit olduğunu kontrol edebilirsiniz. Bir diğer kural da hiçbir payın negatif olmamasıdır.
 
-100x programınızın küçük bir kısmının [altı özelliğini](../verification.md#the-six-properties) modeller. Gerçek işlevlerinizi bu modele karşı çalıştırır, ardından [parçalar arasında geçenleri](../verification.md#blocks-and-the-system) kontrol eder. Bir geçiş yalnızca modeli ve denetleyicinin fiilen ziyaret ettiği girdileri kapsar.
+100x programınızın küçük bir bölümünün [altı özelliğini](../verification.md#the-six-properties) modeller. Programdaki gerçek işlevleri bu modele göre sınar, ardından [bölümler arasında nelerin aktarıldığını](../verification.md#blocks-and-the-system) kontrol eder. Başarılı bir kontrol, modeli ve denetleyicinin gerçekten incelediği girdileri kapsar.
 
 </details>
 
+[DollarFlow](https://dollarflow.com/) sitesini geliştirirken 100x’ten yararlandım. [Ana sayfa](../readme/pictures/dollarflow-home.webp) · [Değerleme grafiği](../readme/pictures/dollarflow-valuation.webp) · [Diğer projeler](../built-with.md)
+
 ## Ajanlar neden “neredeyse çalışıyor”da kalıyor
 
-Hızlı başlangıçtaki hisse senedi grafiğini ele alın. Bu, kurgusal bir uygulama için çözülmüş bir örnektir.
+Bu isteği bir hisse senedi araştırma uygulamasında deneyin. Aşağıdaki örnek kurgusaldır.
+
+```text
+/100x Borsa araştırma uygulamamda herhangi bir hisseyi S&P 500 ile karşılaştırabileyim
+```
 
 ### 1. “Çalışıyor”un aslında ne demek olduğunu kimse yazmadı
 
-Bir şirket hissesini ikiye bölerse, yatırımcı tek kuruş kaybetmeden her hissenin fiyatı yarı yarıya düşebilir. Ham fiyatları grafiğe koyarsanız grafik bir çöküş gösterir. 100x geliştirmeye başlamadan önce bölünmeye dikkat çeken [test edilebilir bir spesifikasyon](../examples/stock-comparison-prompt.md) yazar.
+Bir şirket hisselerini ikiye bölerse yatırımcı tek kuruş kaybetmeden her hissenin fiyatı yarıya inebilir. Düzeltilmemiş fiyatları olduğu gibi grafiğe aktarırsanız fiyat çökmüş gibi görünür. 100x, geliştirmeye başlamadan önce bölünmeyi hesaba katan [test edilebilir bir iş tanımı](../examples/stock-comparison-prompt.md) yazar.
 
 ### 2. Ajan kendi işini kendisi kontrol ediyor
 
 Bir inceleyici yakın zamanda halka açılan bir hisse senedini dener. Endeks çizgisi hisse çizgisinden aylar önce başlar, bu yüzden karşılaştırma yanıltıcı olur. Geliştiren ajan iki çizgiyi ortak oldukları ilk güne hizalar ve bir test ekler.
 
-Daha önceki bir [README incelemesinde](../examples/readme-review.md), inceleyici bozuk dil bağlantılarını denedi ve bağlantı testinin bunları geçirdiğini gördü. Etiketleri telefon boyutunda da kontrol etti.
+[README’nin önceki bir sürümünü incelerken](../examples/readme-review.md) inceleyen kişi bozuk çeviri bağlantılarını denedi ve bağlantı testinin bunları yakalamadığını gördü. Etiketlerin telefon ekranında nasıl göründüğünü de kontrol etti.
 
 ### 3. Özet hafızadan yazılıyor
 
@@ -239,101 +211,86 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 
 ## Maliyeti ne
 
-`/100x-cook` en ağır olanıdır. Saatler sürebilir ve planınızın önemli bir kısmını tüketebilir, çünkü birkaç turda cilalar ve her turda yeni bir yargıç getirir. Yargıç evet dediğinde, üst üste üç inceleme daha iyisini bulamadığında ya da 15 turda biter. Ona `by 6am` gibi bir sınır da verebilirsiniz.
+Çalışma, ajan planınızdaki kullanım hakkından karşılanır. Her ek inceleme bu haktan daha fazla harcar. Süreyi sınırlamak için Cook’a `by 6am` gibi bir son tarih verin.
 
-Normal bir uygulama çalıştırması daha hafiftir: bir cila turu ve ikinci bir modelden bir ya da iki bakış. Bir özelliğe bir kez bakılır. Bir düzeltme incelemeyi atlar.
+Olağan bir uygulama geliştirme çalışmasında varsayılan olarak bir görünüm ve kullanım deneyimi iyileştirme turu, ardından en fazla iki inceleme turu vardır. Bir özellik bir kez incelenir. Hata düzeltmesinde aynı kontrol yeniden çalıştırılır.
 
-Daha küçük bir planda `100x config preset lite --global` uzun çalıştırmaları da hafif tutar. [Planlar ve kurulum](../plans-and-setup.md).
+`100x config preset lite --global` olağan turlardaki iş yükünü azaltır. Grind modu yine de tur ekleyebilir. [Planlar ve kurulum](../plans-and-setup.md)
 
 ## Neye dokunur
 
-100x projenizin komutlarını sizin izinlerinizle çalıştırır. Başkasının deposunda kontrolleri çalıştırmadan önce `verify/ledger.tsv` dosyasını okuyun. Çalışmalar `.100x/` ve `verify/` altında yaşar. Kurulum ayrıca ev dizininiz altında dosyalar ve bağlantılar oluşturur.
+100x projenizin komutlarını sizin izinlerinizle çalıştırır. Başkasının deposunda kontrolleri çalıştırmadan önce `verify/ledger.tsv` dosyasını okuyun. Çalışmalar `.100x/` ve `verify/` altında saklanır. Yükleyici, ev dizininizde dosyalar ve bağlantılar da oluşturur.
 
-Ajanınız ve inceleyici işlerini model sağlayıcılarına gönderir. 100x'in kendi analitiği veya sunucusu yoktur. Yapılandırılmış bir proje, oturum açtığınızda önizlemeleri otomatik olarak yayımlayabilir. Üretim, sizin açık isteğinizi gerektirir. [Dosyalar, izinler ve indirmeler](../../SECURITY.md#what-the-tool-does-on-your-machine).
+Bağımsız becerilerde, Ajanınız ve inceleyici yaptıkları işi model sağlayıcılarına gönderir. 100x’in kendi analiz sistemi veya sunucusu yoktur. Bağımsız beceriler, oturumunuz açıkken önizlemeleri otomatik olarak yayımlayabilir. Claude eklentisi önizleme ve üretim yüklemelerini size bırakır. Canlı ortama dağıtım için bunu açıkça istemeniz gerekir. [Dosyalar, izinler ve indirmeler](../../SECURITY.md#what-the-tool-does-on-your-machine).
 
 ## Kurulum
 
-`SKILL.md` becerilerini yükleyebilen bir ajana, örneğin Claude Code, Cursor, Codex, Pi, OpenCode ya da Grok'a ve Node.js 22 veya daha yeni bir sürüme ihtiyacınız var.
+Node 22+, Git ve `SKILL.md` dosyalarını yükleyebilen bir ajan gerekir. [Sabitlenmiş sürümü ve SHA-256 sağlama toplamını doğrulayın](../install.md#install-a-pinned-release). Bir hata alırsanız durun.
 
-**1. Aracı ve becerileri kurun**
+Ortak beceri klasörünü kullanan istemciler için `100x install`, Claude Code için `100x install --also claude` kullanın. `100x doctor` dosyaları kontrol eder. Yeni bir oturumda ajanın becerileri bulduğunu doğrulayın.
 
-Uygulamanızı [docs/harnesses.md](../harnesses.md) içinde bulun. `~/.agents/skills` okuyorsa `100x install` yeterlidir. Kendine ait bir klasörü varsa `100x install --also <id>` o klasörü de bağlar.
+[Claude eklentisinin](../../plugins/100x/README.md) adı `100x-engineer`. `/100x-engineer:100x-setup` kullanın. CLI aracını ayrıca kurun. Eklenti `100x claude` kullanır ve ayarları yalnızca bu projedeki `.100x/claude-config.json` dosyasına kaydeder. Ortak beceri bağlantıları oluşturmaz ve istenen incelemelerde yalnızca Claude kullanır. Hem eklenti hem de [yalnızca becerileri kurma seçeneği](../install.md#with-skillssh) için komut satırı aracı da gerekir.
 
-Araç, tek bir sürüme ve tek bir SHA-256'ya sabitlenmiş bir yayımdan gelir. Onu indiren, sağlama toplamını kontrol eden ve ancak ondan sonra kuran komutlar macOS, Linux ve Windows için [Sabitlenmiş sürümü kurun](../install.md#install-a-pinned-release) sayfasındadır. Bunları çalıştırın. Sonuncusu `100x install`, becerileri 23 uygulamanın okuduğu `~/.agents/skills` klasörüne bağlar. OpenCode bu klasörü zaten okur; bu yüzden `100x install --also opencode` yalnızca kendi klasörünü de ekler.
+Kurulum komutunu tek başına gönderin. Geliştirmeyi ve incelemeyi kimin yapacağını seçin. Beş seçimin ve ayarların kapsamının isteğinize uyduğunu doğrulayın. [Kurulum ve planlar](../plans-and-setup.md)
 
-Bu sayfanın kendine ait kurulum komutu yoktur. Sürüm dosyasının bir parçası olduğundan o dosyanın sağlama toplamını taşıyamaz; buradaki bir komut kopyası da kontrol olmadan çalışırdı.
-
-Becerileri skills.sh üzerinden almak için önce aracı o komutlarla kurun, sonra şunu çalıştırın:
-
-```bash
-npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
-100x install
-```
-
-`skills` aracı yalnızca becerileri kopyalar; bu yüzden `100x` aracı yine sürümden gelir. Ardından `100x install` kopyaları görür ve onlara dokunmaz. Bunları `npx skills update -g` ile güncelleyin.
-
-**2. Kurulumu ajanınızın içinde yapın**
-
-```text
-/100x-setup
-```
-
-Hangi planda olduğunuzu sorar (Claude Pro, Max ya da Ultra veya OpenAI Go, Plus ya da Pro) ve hangi modelin geliştireceğini, hangisinin yargıç olacağını seçer. Küçük bir planınız varsa bunu söyleyin, lite ön ayarını açar. Daha fazlası: [docs/plans-and-setup.md](../plans-and-setup.md).
-
-**3. Ona bir iş verin**
-
-```text
-/100x Borsa araştırma uygulamamda herhangi bir hisseyi S&P 500 ile karşılaştırabileyim
-```
-
-Claude Code, Cursor, Grok, Gemini CLI ve GitHub Copilot bir beceriyi `/` ile başlatır. Codex, `$100x-setup` ve `$100x` örneklerinde olduğu gibi `$` kullanır; Pi, `/skill:100x-setup` ve `/skill:100x` örneklerinde olduğu gibi `/skill:` kullanır; OpenCode ise `@100x` örneğinde olduğu gibi `@` ile anar. Her uygulamanın çağrı biçimi ve bunu belirten sayfa [docs/harnesses.md](../harnesses.md) içindedir. Bütün bir ürün için `/100x-cook`, gece çıkarken `/100x-overnight`, ilk bakış içinse `/100x-mockup` kullanın. Pi'de `/skill:100x-overnight` ve `/skill:100x-mockup`.
+Claude Code, Cursor, Grok, Gemini CLI ve GitHub Copilot’ta beceriler `/` ile çağrılır. Codex’te `$` kullanılır (`$100x-setup` ve `$100x`). Pi’de `/skill:` (`/skill:100x-setup` ve `/skill:100x`), OpenCode’da ise `@` (`@100x`) kullanılır. Her uygulamanın çağrı biçimi ve bu bilginin kaynağı [docs/harnesses.md](../harnesses.md) sayfasında yer alır. Ürünün tamamı için `/100x-cook`, gece boyunca çalışması için `/100x-overnight`, ilk sonucu görmek için `/100x-mockup` kullanın. Pi’de `/skill:100x-overnight` ve `/skill:100x-mockup` kullanın.
 
 <details>
-<summary>Bir klondan kurun ve sonucu kontrol edin<br>&nbsp;</summary>
+<summary>Güvendiğiniz bir depo kopyasından kurulum<br>&nbsp;</summary>
 
 ```bash
-./scripts/install.sh --dry-run   # preview
-./scripts/install.sh
+./scripts/install.sh --also claude --dry-run
+./scripts/install.sh --also claude
 ```
 
-100x iki parçadan oluşur: ajanınızın okuduğu beceriler ve `100x` komut satırı aracı. Araç, bir modelin tek başına güvenilir biçimde yapamayacağı işleri yapar. Süreyi takip eder, ekran görüntüsü alır, yargıcı çalıştırır, kanıtı kontrol eder ve raporu yazar. Ekran görüntüleri Playwright kullanır. O eksikse `100x browsers` onu kurar.
+Yolları inceleyin. İkinci komutu yalnızca deneme çalıştırması başarılı olursa çalıştırın. `100x browsers` komutu ekran görüntüleri için Playwright’ı kurar.
 
-Kurulum yalnızca kısayollar (sembolik bağlantılar), birkaç küçük dosya ve onların klasörlerini oluşturur. Gerçek bir dosyanın üzerine asla yazmaz. `100x doctor` sonucu kontrol eder, `./scripts/install.sh --uninstall` ise onu kaldırır. Dokunduğu her dosya: [docs/cli.md](../cli.md).
+`100x install --uninstall` kurulum sırasında kaydedilen bağlantıları kaldırır. [Nelerin kalacağını](../install.md#resolve-an-install-conflict) kontrol edin.
 
 </details>
 
 <!-- harnesses:start -->
 ## Ajanınızla çalışır
 
-100x sade bir `SKILL.md` becerisidir; bu yüzden becerilerin çalıştığı her yerde çalışır. Kurulum 72 uygulama tanır: Claude Code, Cursor, Codex ve Grok'tan Devin Desktop, Gemini CLI, GitHub Copilot ve Qwen Code'a kadar. `lib/apps.mjs` içindeki tek bir tablo her uygulamanın klasörünü ve çağrı biçimini tutar.
+100x, kullanıcı düzeyinde 72 kurulum hedefini ve yalnızca proje düzeyinde kullanılabilen 2 hedefi destekler.
 
-- **23 uygulama `~/.agents/skills` klasörünü okur**: Codex, Cursor, Grok, OpenCode, Pi, Gemini CLI ve geri kalanlar. `100x install` oraya bir kez yazar, hepsi becerileri bulur.
-- **Diğerlerinin kendi klasörü vardır.** `100x install --also <id>` birini bağlar, `100x install --also all` ise klasörü bu makinede bulunan her uygulamayı bağlar.
-- **Buluttaki veya korumalı alandaki bir ajan**, `100x install --project` ile deponun içinde `<dir>/.agents/skills` altına bir kopya alır. Çalışma kopyasında açılan ve orada kendi klasörünü okuyan bir uygulama `--project --project-apps <id>` alır.
+- **23 istemci ortak klasörü kullanır** · `100x install`, Codex, Cursor, Grok, OpenCode, Pi ve Gemini CLI dâhil birçok uygulama için `~/.agents/skills` içinde bağlantı oluşturur
+- **49 istemci uygulamaya özel bağlantı gerektirir** · Claude Code için `100x install --also claude`, başka bir hedef için `100x install --also <id>` kullanın. `100x install --also all` mevcut uygulama klasörlerini kullanarak birden çok istemci için bağlantı oluşturabilir
+- **Özel klasörler ve projeler** · Kendi klasör yolunuz için `100x install --also-dir <folder>`, bir depo kopyası için `100x install --project` kullanın. Depo kopyasında uygulamaya özel bir klasör için `--project-apps <id>` ekleyin
+- **OpenCode** · `100x install --also opencode` ile isterseniz OpenCode’un kendi beceri klasöründe de bağlantı oluşturabilirsiniz. Beceriyi `@100x` ile çağırın
+- **DeepSeek Harness** · [DSH paketini](../dsh.md) kurun
 
-Her satır, klasörü, çağrı biçimi ve bunun kaynağı: [docs/harnesses.md](../harnesses.md). Bir test o sayfayı tabloyla karşılaştırır; böylece bir uygulama koda, sayfa da değişmeden eklenemez.
+[Ajanınızın beceri klasörünü ve çağrı biçimini bulun](../harnesses.md)
 <!-- harnesses:end -->
 
 ## Modlar
 
-100x, mod adı verilen bir beceri kümesidir. Bir modu kullanmak için adını yazın. Mesajınızdaki kelimeler asla bir mod seçmez; bu yüzden `/100x an overnight oats app` bir yulaf ezmesi uygulaması geliştirir.
+100x, mod adı verilen becerilerden oluşur. Bir modu kullanmak için adını yazın. Mesajın içindeki sözcükler mod seçmez. Örneğin `/100x an overnight oats app` bir yulaf ezmesi uygulaması geliştirir.
 
 | Bunu yazın | Ne için | Ne yapar |
 |---|---|---|
-| `/100x` | Geliştirme | Bir düzeltme, bir özellik ya da bir uygulama. İşin büyüklüğünü belirler ve sonunda kanıt gösterir. |
-| `/100x-cook` | Geliştirme | Bir cümle girin, tamamlanmış ürün çıksın. Ürünün ihtiyaç duyduğu her şeyi geliştirir ve yeni bir yargıç yayına hazır olduğunu söyleyene kadar düzeltmeye devam eder. |
-| `/100x-mockup` | Geliştirme | Yaklaşık 15 dakikada hızlı bir ilk bakış. Yalnızca kilit an çalışır. İnceleme yok ve bunu söyler (UNREVIEWED). |
-| `/100x-overnight` | Geliştirme | Çıkarken kullanmak için. Bir ya da birkaç fikri belirli bir süre çalıştırır ve ajan takılırsa onu dürter. |
-| `/100x-wrapup` | Geliştirme | Teslim tarihleri için. Ana yolu çalışır hale getirir, gerisini gizler. |
-| `/100x-solo` | Geliştirme | Tüm çalışma tek sohbette, alt ajan yok, yardımcı yok, ikinci model yok. Kendi işini başka bir koltuktan, yazılı olarak değerlendirir ve rapor başka kimsenin bakmadığını söyler. |
-| `/100x-judge` | İnceleme | Zaten geliştirilmiş bir şeyi inceler. Yeni bir şey geliştirmez. |
-| `/100x-grind` | İnceleme | Bir yargıç yayına hazır diyene kadar incele, düzelt, yeniden incele. Üst üste üç inceleme daha iyi bir şey bulamazsa, 15 turda ya da süre dolunca durur. |
-| `/100x-status` | Çalışma | Çalışmanın nerede olduğu, en fazla altı satırda. |
-| `/100x-continue` | Çalışma | Durmuş bir çalışmayı kaldığı yerden sürdürür, örneğin bir kullanım sınırından sonra. |
-| `/100x-report` | Çalışma | Biten her şeyi en iyisi başta olacak şekilde gösterir. Bir şey geliştirmez. |
-| `/100x-adhd` | Plan | Her seferinde tek soruyla kısa bir karşılıklı konuşma; belirsiz bir fikri plana dönüştürür. Siz “başla” demedikçe hiçbir şey geliştirilmez. |
-| `/100x-setup` | Kurulum | Planınızla ilgili tek bir soru sorar, sonra hangi modelin hangi işi yapacağını ayarlar. |
-| `/100x-bakeoff` | 100x testi | 100x'in kendisini test eder: aynı ajan aynı fikirleri onunla ve onsuz geliştirir, kör bir yargıç ikisini karşılaştırır. Bir şey geliştirmez. |
+| `/100x` | Geliştirme | Bir düzeltme, özellik veya uygulama geliştirir. İşin kapsamını belirler ve sonunda kanıt sunar |
+| `/100x-cook` | Geliştirme | Ürünü planlayıp geliştirir, temiz bir kopyada test eder ve incelemede bulunan sorunları belirlenen sınırlar içinde giderir |
+| `/100x-mockup` | Geliştirme | 15 dakikada ilk sonucu göstermeyi hedefler. Temel senaryonun çalışması yeterlidir. İnceleme yapılmaz |
+
+<details>
+<summary>Diğer 11 modu göster<br>&nbsp;</summary>
+
+| Bunu yazın | Ne için | Ne yapar |
+|---|---|---|
+| `/100x-overnight` | Geliştirme | Siz yokken bir veya daha fazla fikir üzerinde belirli bir süre çalışır. Ajan takılırsa devam etmesi için onu uyarır |
+| `/100x-wrapup` | Geliştirme | Son tarihe yetişmek için ana kullanım senaryosunu çalışır hâle getirir ve geri kalanını gizler |
+| `/100x-solo` | Geliştirme | Tüm süreç alt ajan, yardımcı ve ikinci model kullanılmadan tek sohbette yürür. Ajan işini bir inceleyicinin gözünden yazılı olarak değerlendirir ve raporda bağımsız inceleme yapılmadığını belirtir |
+| `/100x-judge` | İnceleme | Tamamlanmış işi inceler. Yeni bir şey geliştirmez |
+| `/100x-grind` | İnceleme | Bir değerlendirici yayına hazır diyene dek inceleme ve düzeltme turlarını yineler. Art arda üç yayına hazırlık kontrolü iyileşme sağlamazsa, 15 tur sonunda veya süre dolduğunda durur |
+| `/100x-status` | Çalışma | Çalışmanın hangi aşamada olduğunu en fazla altı satırda özetler |
+| `/100x-continue` | Çalışma | Örneğin kullanım sınırına ulaştığı için durmuş bir çalışmayı sürdürür |
+| `/100x-report` | Çalışma | Tamamlanan sonuçları en iyisinden başlayarak gösterir. Yeni bir şey geliştirmez |
+| `/100x-adhd` | Planlama | Her adımda tek soru sorulan kısa bir konuşmayla taslak bir fikri plana dönüştürür. Geliştirme ancak onayınızla başlar |
+| `/100x-setup` | Kurulum | Planınız hakkında tek bir soru sorar, ardından hangi modelin hangi işi yapacağını ayarlar |
+| `/100x-bakeoff` | 100x testi | 100x’in kendisini sınar. Aynı ajan aynı fikirleri 100x kullanarak ve kullanmadan geliştirir. Bir değerlendirici, sonuçların hangi yöntemle üretildiğini bilmeden onları karşılaştırır. Modun kendisi geliştirme yapmaz |
+
+</details>
 
 ### Sayılı ifadeler
 
@@ -341,18 +298,18 @@ Bir çalışmayı değiştirmek için bunları mesajınıza ekleyin. `/100x`, `/
 
 | Yazdığınız | Ne olur |
 |---|---|
-| `3 versions` | Fikrin 3 sürümünü geliştirir ve en iyisini bitirir. Her sayı çalışır. |
-| `for 10 hours`, `for 2 days`, `until 6am` | O sürenin tamamını kullanır. Çalışma erken bitmez. |
-| `5 rounds of judging` | O kadar inceleme turu yapar. |
-| `max 5 subagents` | Aynı anda en fazla 5 alt ajan. Varsayılan 1. |
+| `3 versions` | Fikrin 3 sürümünü geliştirir ve en iyisini tamamlar. 1 ile 12 arasında bir sayı yazabilirsiniz |
+| `for 10 hours`, `for 2 days`, `until 6am` | Belirtilen sürenin tamamını kullanır. Çalışma erken bitmez |
+| `5 rounds of judging` | Belirtilen sayıda inceleme turu yapar |
+| `max 5 subagents` | Aynı anda en fazla 5 alt ajan kullanır. Varsayılan ayar 1 yardımcıdır |
 
 ```text
 /100x-overnight 3 versions of a farming game, for 8 hours, max 3 subagents
 ```
 
-Her çalışma anladığı ifadeleri listeleyerek başlar; böylece yanlış okunan bir şeyi fark edebilirsiniz.
+Her çalışma, yanlış yorumlanan bir ifade varsa fark edebilmeniz için anladığı ifadeleri listeleyerek başlar.
 
-Ona bir süre verin, süre dolana kadar turlar halinde çalışmaya devam eder. Her tur projeye yeni bir açıdan bakar, işe yaradıysa değişikliği tutar, yaramadıysa geri alır. Her turu yeni bir ikinci model kontrol eder.
+Bir süre belirlediğinizde ajan, süre dolana kadar turlar hâlinde çalışır. Her turda projeye yeni bir açıdan bakar, işe yarayan değişiklikleri korur ve diğerlerini geri alır.
 
 ## Testlerin kaçırdığı hatalar
 
@@ -377,7 +334,9 @@ O dosyanın bir kopyasını oluşturun. Kopyada, modeli olduğu gibi bırakıp `
 
 ## SSS
 
-**Ajanım zaten saatlerce çalışabiliyor. Neden bu?** Daha uzun çalıştırmak bir modeli meşgul tutar. Ona bitmişin ne demek olduğunu söylemez ve model hâlâ kendi işini kendisi değerlendirir. `/100x-cook` ikisini de ekler: bir ürünün neye ihtiyacı olduğunun listesi ve evet demek zorunda olan ayrı bir yargıç.
+**Vibe coding ile başladığım bir uygulamada 100x kullanabilir miyim?** Evet. [Ne kadarını devredeceğinize karar verin](../finish-an-app.md). Bir hata veya özellik için `/100x` kullanın. Cook, ürünün başka nelere ihtiyacı olduğuna da karar verebilir.
+
+**Ajanım zaten saatlerce çalışabiliyor. Bu moda neden ihtiyaç var?** `/100x-cook` neyin geliştirileceğini ve nasıl kontrol edileceğini yazar. Bağımsız bir inceleme, geliştiren ajanın gözünden kaçan hataları ortaya çıkarabilir.
 
 **Ya çalıştırma durursa?** Kullanım sınırınız sıfırlandıktan sonra aynı klasörde `/100x-continue` kullanın. İlerlemeniz `.100x/STATE.md` dosyasında saklanır.
 
@@ -385,7 +344,7 @@ O dosyanın bir kopyasını oluşturun. Kopyada, modeli olduğu gibi bırakıp `
 
 **Başarılı bir kontrol uygulamanın doğru olduğunu kanıtlar mı?** Hayır. Kapsamlı bir kontrol, modelinin ulaşılabilir her durumunu ziyaret eder. Sınırlı bir arama bir sınırda durur. Örnekleme dayalı bir kontrol yalnızca denediği durumları kapsar. [Sonuçlar nasıl okunur](../verification.md).
 
-**Ajanımın ayarlarını değiştirir mi?** Kurulum 100x ayarlarını kaydeder; ajanınızın modeline, akıl yürütme düzeyine ve oturum açma durumunuza dokunmaz. `.100x/` klasörü olmayan bir projede yerel kurulum için `100x init` proje dosyalarını oluşturur, gerekirse Git başlatır ve `.git/info/exclude` dosyasına `.100x/` ekler.
+**Ajanımın ayarlarını değiştirir mi?** Kurulum 100x ayarlarını, ajanınızın modelini, akıl yürütme düzeyini ve oturum durumunu değiştirmeden kaydeder. `.100x/` klasörü olmayan bir projede yerel kurulum için `100x init` proje dosyalarını oluşturur, gerekirse Git’i başlatır ve `.git/info/exclude` dosyasına `.100x/` ekler.
 
 ## Belgeler
 
@@ -394,13 +353,13 @@ O dosyanın bir kopyasını oluşturun. Kopyada, modeli olduğu gibi bırakıp `
 | [Kurulumun tamamı](../install.md) | her kurulum seçeneği ve kurulumun dokunduğu her dosya |
 | [Uyumlu uygulamalar](../harnesses.md) | `SKILL.md` yükleyen her uygulama, beceri klasörü ve becerinin nasıl çağrılacağı |
 | [100x'i kullanmak](../using.md) | bir gece uzakta, rapor sayfası, yardımcı beceri |
-| [Biçimsel doğrulama](../verification.md) | altı özellik, defter, doğrulanmış ne demek ve bloklar bir sistemi nasıl oluşturur |
+| [Biçimsel doğrulama](../verification.md) | altı özellik, kontrol ve kanıt listesi, doğrulamanın ne anlama geldiği ve blokların sistemi nasıl oluşturduğu |
 | [İş akışı ve son mesaj](../pipeline.md) | her adım ayrıntılı olarak ve `100x finish` neleri kontrol eder |
 | [Kurulum ve planlar](../plans-and-setup.md) | önerilen Claude Code kurulumu, lite ön ayarı, her plan için kurulumlar |
 | [Ayarlar](../settings.md) | her yapılandırma anahtarı |
 | [CLI ve dosya düzeni](../cli.md) | her `100x` komutu ve dosyaların nerede durduğu |
 | [Çözülmüş örnekler](../examples/stock-comparison-prompt.md) | [bir düzeltmeden gerçek makbuz](../examples/fix-receipt.md), hisse senedi grafiğinin tüm istemi, [bütçe uygulaması](../examples/budget-app-prompt.md) istemi ve [bir inceleyicinin bu README'de buldukları](../examples/readme-review.md) |
-| [Katkıda bulunan kılavuzu](../contributing.md) | depo nasıl düzenlenmiş, her CI denetimi neyi kanıtlıyor ve değişikliğiniz nasıl test edilir |
+| [Ayrıntılı katkı kılavuzu](../contributing.md) | deponun düzeni, her CI kontrolünün neyi kanıtladığı ve değişikliğinizi nasıl test edeceğiniz |
 | [Tasarım notları](../design.md) | 100x neden böyle çalışıyor |
 | [Güvenlik](../../SECURITY.md) | bir sorunun nasıl bildirileceği, aracın makinenizde neye dokunduğu ve bir sürümün nasıl kontrol edileceği |
 
@@ -412,12 +371,12 @@ O dosyanın bir kopyasını oluşturun. Kopyada, modeli olduğu gibi bırakıp `
 
 100x ücretsizdir, açık kaynaktır ve tek bir kişi tarafından geliştirilmiştir. Çalıştırmak ücretsiz değildir ve masrafını karşılamaya yardımcı olacak sponsorlar arıyorum.
 
-Masraflar, becerileri dürüst tutmaktan geliyor:
+Para nereye harcanır
 
-- **Çıkarım.** Her yargıç turu ikinci bir üst düzey model çağırır; beceriyi onsuz aynı ajanla karşılaştıran kör test olan her bake-off da öyle.
-- **Testler.** Her pull request macOS, Linux ve Windows üzerinde ve iki Node sürümüyle çalışır; ayrıştırıcılara her hafta fuzz testi uygulanır.
-- **CI/CD.** Onu tarayan, derleyen ve yayınlayan işlem hatları; böylece bir sürüm, geldiği commit'e kadar izlenebilir.
-- **Geri kalanı.** Her yeni model ve her yeni ajan uygulamasıyla ayak uydurmak için gereken diğer her şey.
+- **Çıkarım** · İncelemeler ve kontrollü testler sırasında yapılan model çağrıları
+- **Test** · İki Node sürümünde toplam beş derleme görevi ve düzenli ayrıştırıcı kontrolleri
+- **CI/CD** · Güvenlik taramaları, sürüm derlemeleri ve her arşivin kaynak koduna kadar izlenebildiğini doğrulayan kontroller
+- **Bakım** · Modeller ve ajan uygulamaları değiştikçe becerileri güncel tutma
 
 ### Sponsorlar ne alıyor
 
@@ -430,6 +389,8 @@ Bana [numbers@deadinternet.com](mailto:numbers@deadinternet.com) adresinden e-po
 100x size zaman kazandırdıysa, onu sürdürmenin doğrudan bir yolu da budur. Teşekkürler.
 
 ## Teşekkürler
+
+*100x, Lauren Tan’ın [pstack](https://github.com/cursor/plugins/tree/main/pstack) projesinin gelişmiş hâlidir*
 
 Eskiden Cursor'da mühendistim. [pstack'ten neler değişti](../../NOTICE.md) · [Özgün proje](../upstream.md) · [MIT lisansı](../../LICENSE)
 

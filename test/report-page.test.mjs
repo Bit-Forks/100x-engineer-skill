@@ -52,15 +52,38 @@ test('a failing check is the first thing after the verdict in the message, the r
   box.cleanup();
 });
 
-test('a run no judge looked at says so at the top and in red in the table', () => {
+test('a run with a polish judge and no completed final review says so at the top and in the table', () => {
   const box = sandbox();
-  makeProject(box, { judge: false, run: runJson({ verdict: 'fine', review: { status: 'unreviewed', note: 'the judge could not be reached' } }) });
+  const review = { status: 'unreviewed', note: 'the final judge could not be reached' };
+  makeProject(box, { judge: false, findings: null, triage: null, run: runJson({ verdict: 'fine', review }) });
+  assert.match(read(box, 'loops/pass-1/judge.md'), /^Judged by:/);
   const done = finish(box);
   assert.equal(done.code, 0, done.err + done.out);
-  assert.match(done.out, /\nLook first: No judge looked at it\n/);
+  assert.match(done.out, /\nLook first: UNREVIEWED \(no completed final review recorded\)\n/);
+  const reviewLine = /^Review: UNREVIEWED \(no completed final review recorded\), the final judge could not be reached$/m;
+  assert.match(done.out, reviewLine);
+  assert.match(read(box, 'REPORT.md'), /^- Review: UNREVIEWED \(no completed final review recorded\), the final judge could not be reached$/m);
   const page = read(box, 'REPORT.html');
-  assert.match(page, /aria-label="Look first"><ul><li>No judge looked at it<\/li><\/ul>/);
-  assert.match(page, /<div class="bad"><dt>Review<\/dt><dd><span class="chip dud">Unreviewed<\/span>the judge could not be reached<\/dd><\/div>/);
+  assert.match(page, /aria-label="Look first"><ul><li>UNREVIEWED \(no completed final review recorded\)<\/li><\/ul>/);
+  assert.match(page, /<div class="bad"><dt>Review<\/dt><dd><span class="chip dud wrap">UNREVIEWED \(no completed final review recorded\)<\/span>the final judge could not be reached<\/dd><\/div>/);
+  const stored = JSON.parse(read(box, 'run.json')).review;
+  assert.equal(stored.status, review.status);
+  assert.equal(stored.note, review.note);
+  box.cleanup();
+});
+
+test('a saved mockup from before runs recorded mode names the deliberate skip and keeps its reason', () => {
+  const box = sandbox();
+  cli(['init', '--no-git'], { cwd: box.project, env: box.env });
+  fs.writeFileSync(path.join(box.project, 'MOCKUP.md'), '# Quick idea\n');
+  const run = '{"title":"Quick idea","verdict":"fine","review":{"status":"unreviewed","note":"answer the first question only"}}';
+  fs.writeFileSync(path.join(box.project, '.100x', 'run.json'), run);
+  const result = cli(['report'], { cwd: box.project, env: box.env });
+  assert.equal(result.code, 0, result.err);
+  assert.match(read(box, 'REPORT.md'), /^- Review: UNREVIEWED \(skipped by design\), answer the first question only$/m);
+  assert.match(read(box, 'REPORT.html'), /<dt>Review<\/dt><dd><span class="chip dud wrap">UNREVIEWED \(skipped by design\)<\/span>answer the first question only<\/dd>/);
+  assert.doesNotMatch(read(box, 'REPORT.html'), /id="look-first"/);
+  assert.equal(read(box, 'run.json'), run);
   box.cleanup();
 });
 
@@ -137,7 +160,7 @@ test('a run written by hand with a title and nothing else still gets a page, and
   const page = read(box, 'REPORT.html');
   assert.match(page, /<h1>Half &lt;b&gt;run&lt;\/b&gt;<\/h1><span class="badge fine">Not finished<\/span>/, 'a run with no verdict reads as one that is still going, not as a dud');
   assert.match(page, /This run has not finished, so most of this page is still empty\./);
-  assert.doesNotMatch(page, /Look first|UNKNOWN|Unreviewed|not named|<h2>Run it<\/h2>|<h2>The moment<\/h2>/, 'nothing red, and nothing shown for a fact that is not there yet');
+  assert.doesNotMatch(page, /Look first|UNKNOWN|UNREVIEWED|not named|<h2>Run it<\/h2>|<h2>The moment<\/h2>/, 'nothing red, and nothing shown for a fact that is not there yet');
   assert.match(page, /<dt>Review<\/dt><dd>Not recorded yet\.<\/dd>/);
   assert.match(page, /<dt>Must not break<\/dt><dd>Not recorded yet\.<\/dd>/);
   box.cleanup();
@@ -152,10 +175,10 @@ test('a report with no run facts at all takes the name of its folder, and a run 
   fs.writeFileSync(path.join(box.project, '.100x', 'run.json'), JSON.stringify({ title: 'Done but bare', verdict: 'fine' }));
   assert.equal(cli(['report'], { cwd: box.project, env: box.env }).code, 0);
   const page = read(box, 'REPORT.html');
-  assert.match(page, /<span class="badge look warn">No judge<\/span>/, 'a run that says it is done and has no proof wears the words its card wears, in the amber of proof that is only missing, and not its builder\'s fine');
+  assert.match(page, /<span class="badge look warn">No final review<\/span>/, 'a run that says it is done and has no proof wears the words its card wears, in the amber of missing proof');
   assert.match(page, /<section class="alert warn" id="look-first"/);
-  assert.match(page, /<li>No check was recorded for the one thing that must not break<\/li><li>No judge looked at it<\/li>/);
-  assert.match(page, /<span class="chip dud">Unreviewed<\/span>No reason given\./);
+  assert.match(page, /<li>No check was recorded for the one thing that must not break<\/li><li>UNREVIEWED \(no completed final review recorded\)<\/li>/);
+  assert.match(page, /<span class="chip dud wrap">UNREVIEWED \(no completed final review recorded\)<\/span>No reason given\./);
   assert.doesNotMatch(page, /<h2>Asks<\/h2>|0 of 0 closed|<summary>Trail\./, 'a run with no asks and no decisions on record has no section for them, because 0 of 0 reads as missing data');
   assert.doesNotMatch(read(box, 'REPORT.md'), /## Asks|## Trail|0 of 0/);
   fs.writeFileSync(path.join(box.project, '.100x', 'run.json'), JSON.stringify({ title: 'Done but failing', verdict: 'fine', mustNotBreak: { kind: 'main-flow', status: 'fail', summary: '1 of 3 flows failed' } }));

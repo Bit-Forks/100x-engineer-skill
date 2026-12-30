@@ -207,7 +207,7 @@ const unjudged = (over = {}) => run({ review: { status: 'unreviewed' }, ...over 
 test('one line says why the runs to look at first are there, each run counted once under its most serious reason and the biggest group first', () => {
   const failing = refused({ mustNotBreak: [{ kind: 'numbers', status: 'fail' }] });
   const entries = [refused(), refused(), refused(), unjudged(), unjudged(), failing, run(), unjudged({ verdict: 'dud' }), unjudged({ mode: 'mockup' })];
-  assert.equal(heldBack(entries), 'Why, the worst reason of each run: the judge said no to 3, no judge looked at 2, a check failed on 1.', 'the failing run is counted once, under its check, and the dud and the mockup are not on the list');
+  assert.equal(heldBack(entries), 'Why, the worst reason of each run: the judge said no to 3, no completed final review recorded for 2, a check failed on 1.', 'the failing run is counted once, under its check, and the dud and the mockup are not on the list');
   assert.equal(heldBack([failing, refused()]), 'Why, the worst reason of each run: a check failed on 1, the judge said no to 1.', 'a tie goes to the more serious reason');
   assert.equal(heldBack([refused(), refused(), refused({ mode: 'mockup', mustNotBreak: [{ kind: 'numbers', status: 'fail' }] })]), 'Why, the worst reason of each run: the judge said no to 2.', 'a mockup is in a group of its own above the line, so it is in no count on it, even with a failed check');
   assert.equal(heldBack([run({ mustNotBreak: [] }), run({ mustNotBreak: [] })]), 'Why, the worst reason of each run: no check was recorded for 2.');

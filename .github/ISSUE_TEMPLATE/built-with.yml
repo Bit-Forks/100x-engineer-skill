@@ -1,0 +1,30 @@
+name: Built with 100x
+description: Share something you made with 100x
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues are public: omit secrets, private data and raw transcripts
+        Share links or captures only when you have permission to do so
+        Found a security problem? [Report it privately](https://github.com/DeadInternetStudios/100x-engineer-skill/security/advisories/new)
+  - type: textarea
+    id: project
+    attributes:
+      label: What did you make?
+      description: Describe the project and how you used 100x
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Public project link
+      description: Optional, share only if you have permission
+    validations:
+      required: false
+  - type: textarea
+    id: learned
+    attributes:
+      label: What did you learn?
+      description: Optional, share what worked or what you would change
+    validations:
+      required: false

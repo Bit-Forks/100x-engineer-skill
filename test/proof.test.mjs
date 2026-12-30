@@ -7,7 +7,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { targetIsOurs } from '../lib/project.mjs';
 import { cli, noFileLinks, sandbox, symlink } from './helpers.mjs';
 import { blankPng, encodePng } from './png.mjs';
-import { CHECK_OUTPUT, makeProject, matrixJson, PROJECT_MD, runJson, seal } from './projects.mjs';
+import { CHECK_OUTPUT, makeProject, matrixJson, PROJECT_MD, runJson, seal, writeShot } from './projects.mjs';
 
 // A file that exists and is not in any project, as /etc/hosts is on Linux and macOS.
 const OUTSIDE = fileURLToPath(import.meta.url);
@@ -193,7 +193,10 @@ test('an earlier red all-rotate run does not block a pass once a newer one is gr
   const put = (label, broken, startedAt) => {
     const file = path.join(box.project, '.100x', 'shots', label, 'matrix.json');
     fs.mkdirSync(path.dirname(file), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify(matrixJson({ broken, viewports: 2, matrix: 'all-rotate', startedAt })));
+    const matrix = matrixJson({ broken, viewports: 2, matrix: 'all-rotate', startedAt });
+    const shot = path.basename(writeShot(box.project, label));
+    for (const viewport of matrix.viewports) viewport.states = [{ shot }];
+    fs.writeFileSync(file, JSON.stringify(matrix));
     seal(box, file);
   };
   put('pass-3', 4, new Date(Date.now() - 2000).toISOString());
@@ -234,7 +237,7 @@ test('a polish pass with no loop judge is refused, and finishes once the judge a
   const box = sandbox();
   makeProject(box, { run: runJson({ polishPasses: 1 }), loops: false });
   cli(['config', 'set', 'polish.judge', 'true', '--local'], { cwd: box.project, env: box.env });
-  fs.mkdirSync(path.join(box.project, '.100x', 'shots', 'pass-1'), { recursive: true });
+  writeShot(box.project, 'pass-1');
   const refused = finish(box);
   assert.notEqual(refused.code, 0);
   assert.match(refused.err + refused.out, /loop pass-1 has no judge/);
@@ -259,7 +262,7 @@ test('a project with a screen needs pictures for every polish pass as well as it
   const refused = finish(box);
   assert.notEqual(refused.code, 0, refused.err + refused.out);
   assert.match(refused.err + refused.out, /polish pass-1 has a loop folder and no pictures/);
-  fs.mkdirSync(path.join(box.project, '.100x', 'shots', 'pass-1'), { recursive: true });
+  writeShot(box.project, 'pass-1');
   assert.equal(finish(box).code, 0, 'the pictures are there, so it finishes');
   box.cleanup();
   const bare = sandbox();
@@ -277,7 +280,7 @@ test('a project with a screen needs pictures for every polish pass as well as it
 test('a pass whose judge ended not better, or drifting, still finishes, and finish says which loop to read', () => {
   const box = sandbox();
   makeProject(box, { run: runJson({ polishPasses: 1 }), loops: false });
-  fs.mkdirSync(path.join(box.project, '.100x', 'shots', 'pass-1'), { recursive: true });
+  writeShot(box.project, 'pass-1');
   const dir = path.join(box.project, '.100x', 'loops', 'pass-1');
   fs.mkdirSync(dir, { recursive: true });
   for (const [name, text] of [['ask.md', 'Pass 1. Structure.\n'], ['judge.md', 'Judged by: looking\nF1 [blocker] the page lost its character.\nDrifting: yes\nBetter: no\n'], ['answers.md', 'F1 fixed, the hero is back.\n']]) {
@@ -333,7 +336,7 @@ test('a screen run of a page on this machine, a file in the project, or the addr
 test('a polish pass needs no judge by default, and one that was asked for a judge has to be answered', () => {
   const box = sandbox();
   makeProject(box, { run: runJson({ polishPasses: 1 }), loops: false });
-  fs.mkdirSync(path.join(box.project, '.100x', 'shots', 'pass-1'), { recursive: true });
+  writeShot(box.project, 'pass-1');
   const dir = path.join(box.project, '.100x', 'loops', 'pass-1');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'ask.md'), 'Pass 1. Structure.\n');

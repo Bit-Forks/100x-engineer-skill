@@ -14,29 +14,25 @@ const slug = s => s.replace(/^#+ /, '').trim().toLowerCase().replace(/[^\p{L}\p{
 const xml = s => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
 const codes = [...english.matchAll(/href="docs\/i18n\/README\.([a-z]{2})\.md"/g)].map(m => m[1]);
 const keys = [
-  'tagline', 'problem', 'answer', 'origin', 'nav',
-  'cookHead', 'cookLine', 'cookWhy', 'cookJudge', 'cookDone',
-  'jobHead', 'jobLine', 'jobTable', 'jobFix', 'jobFeature', 'jobApp', 'receiptHead', 'receiptReal', 'receiptRules',
-  'versusHead', 'versusTable', 'versusType', 'versusShow', 'versusCheck', 'versusStop', 'versusKeep', 'built', 'dollarflow', 'homeAlt',
-  'chartAlt', 'otherProjects', 'productHead', 'gold', 'phantom', 'options', 'skynet', 'boneworks',
-  'start', 'startSetup', 'startRun', 'firstTask', 'example', 'firstCook', 'syntax', 'runtime', 'sponsorAlt', 'workflow',
-  'report', 'reportAlt', 'ledger', 'verification', 'invariants', 'bill', 'model',
-  'why', 'fiction', 'brief', 'split', 'review', 'chart', 'previous', 'memory',
-  'evidence', 'sample', 'cost', 'quota', 'normalCost', 'lite', 'files', 'permissions', 'providers', 'install',
-  'requirements', 'getTool', 'chooseApp', 'pin', 'checksum', 'skillsSite', 'updates', 'setup',
-  'plan', 'job', 'repeatExample', 'invoke', 'clone', 'cli', 'uninstall', 'agents',
-  'harnesses', 'shared', 'private', 'cloud', 'appTable', 'modes', 'chooseMode', 'modeHead',
-  'run', 'cook', 'mockup', 'overnight', 'wrapup', 'solo', 'judge', 'grind', 'status',
-  'continue', 'showReport', 'adhd', 'setupMode', 'bakeoff', 'phrases', 'numbers', 'phraseHead',
-  'versions', 'hours', 'rounds', 'agentsMax', 'parsed', 'clock',
-  'missed', 'fraction', 'results', 'experiment', 'reproduce', 'original', 'copy', 'faq', 'whyCook', 'resume',
-  'oneModel', 'proof', 'settings', 'docs', 'docsHead', 'installDoc', 'harnessDoc', 'usageDoc',
-  'verifyDoc', 'pipelineDoc', 'plansDoc', 'settingsDoc', 'cliDoc', 'examplesDoc', 'contributeDoc', 'designDoc',
-  'securityDoc', 'contribute', 'issues', 'sponsors', 'funding', 'costs', 'inference', 'testing',
-  'ci', 'maintenance', 'offer', 'banner', 'contact', 'email', 'thanks', 'credits',
-  'license',
+  'hook', 'story', 'purpose', 'claim', 'startSetup', 'nav', 'benchmarkNotice', 'start', 'startRun', 'download', 'firstTask',
+  'couponPrompt', 'totals', 'cookHead', 'cookIntro', 'cookCost', 'cookStop', 'preview', 'existing', 'firstCook',
+  'cookWhy', 'cookDone', 'exampleApps', 'jobHead', 'jobLine', 'jobTable', 'jobFix', 'jobFeature', 'jobApp', 'receiptHead',
+  'receiptReal', 'workflow', 'report', 'ledger',
+  'verification', 'invariants', 'bill', 'model', 'dollarflow', 'why', 'fiction', 'example', 'brief',
+  'split', 'review', 'chart', 'previous', 'memory', 'evidence', 'sample', 'cost', 'quota',
+  'normalCost', 'lite', 'files', 'permissions', 'providers', 'install', 'requirements', 'pin', 'plugin',
+  'plan', 'invoke', 'clone', 'cli', 'uninstall', 'agents', 'harnesses', 'shared', 'private',
+  'cloud', 'opencode', 'dsh', 'appTable', 'modes', 'chooseMode', 'modeHead', 'run', 'cook',
+  'mockup', 'moreModes', 'otherModeHead', 'overnight', 'wrapup', 'solo', 'judge', 'grind', 'status',
+  'continue', 'showReport', 'adhd', 'setupMode', 'bakeoff', 'phrases', 'numbers', 'phraseHead', 'versions',
+  'hours', 'rounds', 'agentsMax', 'parsed', 'clock', 'missed', 'fraction', 'results', 'experiment',
+  'reproduce', 'original', 'copy', 'faq', 'finish', 'whyCook', 'resume', 'oneModel', 'proof', 'settings',
+  'docs', 'docsHead', 'installDoc', 'harnessDoc', 'usageDoc', 'verifyDoc', 'pipelineDoc', 'plansDoc', 'settingsDoc',
+  'cliDoc', 'examplesDoc', 'contributeDoc', 'designDoc', 'securityDoc', 'contribute', 'issues', 'sponsors', 'funding',
+  'costs', 'inference', 'testing', 'ci', 'maintenance', 'offer', 'banner', 'contact', 'email',
+  'thanks', 'credits', 'origin', 'license',
 ];
-const artKeys = 'headline credit plan planNote build buildNote review reviewNote report reportNote asked askedApp askedWho needed slot slotNote signal signalNote privacy privacyNote password passwordNote phone phoneNote fresh freshNote receipt fail pass before fix after norules unseen unseenNote failing failingNote changed changedNote star'.split(' ');
+const artKeys = 'headline credit plan planNote build buildNote review reviewNote report reportNote asked askedApp askedWho needed slot slotNote signal signalNote privacy privacyNote password passwordNote phone phoneNote fresh freshNote receipt fail pass before expected fix after norules unseen unseenNote failing failingNote changed changedNote star sponsorLabel bannerHere comingSoon'.split(' ');
 const source = {};
 const byLine = new Map();
 let fence = false;
@@ -47,7 +43,7 @@ for (const [i, line] of lines.entries()) {
   let value = line;
   if (line.trimStart().startsWith('<')) {
     if (line.startsWith('<summary>')) value = line.slice(9, line.indexOf('<br>'));
-    else if (/src="(?:docs\/readme\/pictures\/|docs\/img\/banners\/)/.test(line)) value = line.match(/alt="([^"]+)"/)[1];
+    else if (line.includes('src="docs/readme/pictures/')) value = line.match(/alt="([^"]+)"/)[1];
     else continue;
   }
   const key = keys[byLine.size];
@@ -72,14 +68,18 @@ function validate(code, locale) {
     assert.equal(value.match(/^#+ |^- |^\| |^\/100x /)?.[0], en.match(/^#+ |^- |^\| |^\/100x /)?.[0], code + ' layout ' + key);
     if (en.startsWith('| ')) assert.equal(value.split('|').length, en.split('|').length, code + ' table ' + key);
   }
-  assert.equal(locale.text.example, locale.text.repeatExample);
+  assert.equal(locale.text.modeHead, locale.text.otherModeHead, code + ' mode tables');
+  assert.match(locale.bridge ?? '', /^[^\n\r[\]<>]+$/u, code + ' translated link');
+  for (const key of ['couponPrompt', 'example', 'moreModes', 'costs']) {
+    assert.doesNotMatch(locale.text[key].trim(), /[.。।۔]$/u, code + ' prompt or label ' + key);
+  }
   for (const name of artKeys) {
     const value = locale.artwork[name];
     assert.ok(typeof value === 'string' && value.trim() && !/[\r\n]/.test(value) && !/[.。।]$/u.test(value.trimEnd()), code + ' artwork ' + name);
   }
   for (const key of ['build','sponsor','release','license','stars','security','reviews']) assert.ok(locale.badges[key]?.trim(), code + ' ' + key);
   assert.ok(locale.artwork.credit.includes('18') && locale.artwork.credit.includes('Cursor/SpaceXSI'));
-  assert.ok(['SAVE10', '$49.00', '$53.90'].every(s => locale.artwork.before.includes(s)) && ['SAVE10', '$44.10'].every(s => locale.artwork.after.includes(s)));
+  assert.ok(['SAVE10', '$49.00', '$53.90'].every(s => locale.artwork.before.includes(s)) && ['SAVE10', '$44.10'].every(s => locale.artwork.after.includes(s)) && locale.artwork.expected.includes('$44.10'));
 }
 
 const needs = ['slot', 'signal', 'privacy', 'password', 'phone', 'fresh'];
@@ -91,9 +91,12 @@ function altText({ artwork: a, mask }) {
     cook: ['plan','build','review','report'].map(k => a[k] + ' — ' + a[k+'Note']).join(' · '),
     asked: [a.asked, a.askedApp, a.askedWho].join(' · '),
     needed: [a.needed, ...needs.map(k => a[k] + ' — ' + a[k+'Note'])].join(' · '),
-    receipt: [a.receipt, a.before, 'the output lacks "$44.10"', a.fix + ' · src/cart.mjs', a.after].join(' · '),
+    receipt: [a.receipt, a.before, a.expected, a.fix + ' · src/cart.mjs', a.after].join(' · '),
     norules: [a.norules, ...refusals.map(k => a[k] + ' — ' + a[k+'Note'])].join(' · '),
     star: a.star,
+    sponsor: a.sponsorLabel + ' · [' + a.bannerHere + ']',
+    arcade: '01 · [' + a.comingSoon + ']',
+    desk: '02 · [' + a.comingSoon + ']',
   };
 }
 
@@ -102,11 +105,17 @@ function altText({ artwork: a, mask }) {
 function slots(file) {
   const small = file.includes('.sm.');
   switch (file.split('.')[0]) {
-    case '100x': return [
-      ['One sentence in, finished product out','headline',small ? 566 : 350],
-      ['18 months of R&amp;D at Cursor/SpaceXSI','credit',small ? 566 : 345],
+    case 'sponsor': return [
+      ['Sponsors', 'sponsorLabel', small ? 250 : 208],
+      ['[your banner here]', 'bannerHere', small ? 296 : 378],
     ];
-    case 'cook': return ['List','What a finished app needs','Build','All of it, not a demo','Break','A fresh judge attacks it','Repeat','Until a judge says ship']
+    case 'arcade':
+    case 'desk': return [['[coming soon]', 'comingSoon', 284]];
+    case '100x': return [
+      ['Finish what you started','headline',small ? 760 : 350],
+      ['18 months of R&amp;D at Cursor/SpaceXSI','credit',small ? 760 : 345],
+    ];
+    case 'cook': return ['List','What a finished app needs','Build','Work through the list','Check','Ask a fresh judge','Repeat','Within the review limit']
       .map((label, i) => [label, artKeys[i+2], small ? 248 : 176]);
     case 'asked': return [
       ['What you typed','asked',348], ['A booking app','askedApp',304], ['For my barbershop','askedWho',304],
@@ -122,7 +131,7 @@ function slots(file) {
     ];
     case 'receipt': return [
       ['A backwards coupon','receipt',232], ['Failing','fail',57], ['Passing','pass',57],
-      ['SAVE10 took a $49.00 cart to $53.90','before',284], ['Fix · src/cart.mjs','fix',304],
+      ['SAVE10 took a $49.00 cart to $53.90','before',284], ['the output lacks &quot;$44.10&quot;','expected',284], ['Fix · src/cart.mjs','fix',304],
       ['SAVE10 takes the same cart to $44.10','after',284],
     ].filter(([, key]) => key !== 'fail' || !file.includes('.still.'));
     case 'norules': return [
@@ -139,7 +148,7 @@ function slots(file) {
 function picture(file, svg, code, a, desc) {
   const remaining = new Map(slots(file).map(([label,key,width]) => [label,{key,width}]));
   const name = file.split('.')[0];
-  const title = { '100x': '100x Engineer Skill', cook: a.plan + ' → ' + a.report, asked: a.asked, needed: a.needed, receipt: a.receipt, norules: a.norules, star: a.star }[name];
+  const title = { '100x': '100x Engineer Skill', cook: a.plan + ' → ' + a.report, asked: a.asked, needed: a.needed, receipt: a.receipt, norules: a.norules, star: a.star, sponsor: a.sponsorLabel, arcade: desc, desk: desc }[name];
   // Use native script shaping. Embedded Latin subsets would leave a fallback
   // font in the middle of a word and repeat font files on every localized card.
   if (name === 'star') {
@@ -156,7 +165,7 @@ function picture(file, svg, code, a, desc) {
       if (!remaining.has(label)) return original;
       const {key, width} = remaining.get(label);
       remaining.delete(label);
-      const text = a[key] + (key === 'fix' ? ' · src/cart.mjs' : '');
+      const text = label.startsWith('[') ? '[' + a[key] + ']' : a[key] + (key === 'fix' ? ' · src/cart.mjs' : '');
       const middle = key === 'star' || attrs.includes('text-anchor="middle"');
       const rtl = code === 'ar';
       let x = Number(attrs.match(/\bx="([^"]+)"/)[1]);
@@ -207,7 +216,7 @@ function page(code, { text, badges }, descriptions) {
         return attr + '="' + xml(local) + '"';
       })
       .replace(/(href|src|srcset)="([^"]+)"/g, (_, attr, url) => {
-        const to = url.replace('docs/img/readme/', 'docs/img/readme/' + code + '/').replace('banners/sponsors.png','banners/' + code + '/sponsors.png');
+        const to = url.replace('docs/img/readme/', 'docs/img/readme/' + code + '/');
         return attr + '="' + relative(to,headings) + '"';
       });
   }).join('\n');
@@ -218,6 +227,8 @@ export function outputs(code, locale) {
   validate(code, locale);
   const alt = altText(locale);
   const results = new Map([['docs/i18n/README.' + code + '.md', page(code, locale, alt)]]);
+  const pageName = 'README.' + code + '.md';
+  results.set('i18n/' + pageName, '# 100x ENGINEER SKILL\n\n[' + locale.bridge + '](../docs/i18n/' + pageName + ')\n');
   for (const [name,svg] of templates) {
     const content = picture(name, svg, code, locale.artwork, alt[name.split('.')[0]]);
     results.set('docs/img/readme/' + code + '/' + name, content);
@@ -248,10 +259,18 @@ export function build(check) {
   return changed;
 }
 
+function artworkSourceLabel(label) {
+  const emphasis = label.match(/^<tspan\b[^>]+>([^<]+)<\/tspan>([^<]*)$/);
+  const text = emphasis ? emphasis[1] + emphasis[2] : label;
+  return text.replace(/&(amp|quot);/g, (_, entity) => entity === 'amp' ? '&' : '"')
+    .replace(' · src/cart.mjs', '').replace(/^\[(.*)\]$/, '$1');
+}
+
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   if (process.argv.includes('--source')) {
     // The words on the cards, by the key they have under "artwork" in a locale file.
-    const artwork = Object.fromEntries([...templates.keys()].flatMap(file => slots(file).map(([label, key]) => [key, label.split(/<[^>]+>/).join('').replaceAll('&amp;', '&').replace(' · src/cart.mjs', '')])));
+    const artwork = Object.fromEntries([...templates.keys()].flatMap(file =>
+      slots(file).map(([label, key]) => [key, artworkSourceLabel(label)])));
     console.log(JSON.stringify({source:revision, text:source, artwork, descriptions}, null, 2));
   } else {
     const check = process.argv.includes('--check');

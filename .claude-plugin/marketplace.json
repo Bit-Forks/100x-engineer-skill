@@ -9,8 +9,8 @@
     {
       "name": "100x-engineer",
       "source": "./plugins/100x",
-      "version": "0.2.0",
-      "description": "Skills that plan the work before coding and verify it with tests and formal checks before calling it done, for Claude Code, Cursor, Codex and every other app that loads a SKILL.md skill.",
+      "version": "0.2.1",
+      "description": "Reproduce a bug, check the fix and keep a receipt. For larger tasks, track each request through tests, screenshots and an optional Claude review. Requires the separate 100x CLI.",
       "license": "MIT"
     }
   ]

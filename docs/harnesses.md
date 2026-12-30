@@ -1,14 +1,13 @@
 # Harnesses
 
-100x is skill folders plus one command line tool, so it runs in any app that loads `SKILL.md` folders and can run shell commands.
-This page lists the 72 apps this repo installs into. It is generated from `lib/apps.mjs`, so a row cannot say one thing while the table says another.
+100x runs in apps that load `SKILL.md` folders and can run shell commands. The installer has 72 user-level install targets and 2 project-only targets. Alongside Claude Code and Codex, you can install for 70 other user-level targets. These tables come from `lib/apps.mjs`.
 
-Every one of them is reached by `100x install`: 23 read `~/.agents/skills`, which every install writes, and the other 49 take a link in their own folder with `--also <id>` or `--also all`.
+Of these, 23 use the shared folder `~/.agents/skills`. Use `100x install`. The other 49 need an app-specific link via `--also <id>`. For Claude Code, use `100x install --also claude`.
 
 ## What compatibility means here
 
-- **The folder.** A skill is a folder with a `SKILL.md` in it. The app either reads the shared `~/.agents/skills` folder or its own, and the tables below say which.
-- **The call.** A skill starts with a slash (`/100x`), a dollar sign (`$100x`), an at sign (`@100x`) or the `/skill:` prefix that Pi uses. The Call column links the page that states the form, which is the app's own page where it states one and a published guide where it does not; where no source states one, the row says so instead of guessing.
+- **Skills folder** · The folder in which the app looks for skill folders. The tables show the default install location for each target.
+- **Call form** · The app may use a slash (`/100x`), a dollar sign (`$100x`), an at sign (`@100x`), a prefix such as `/skill:` in Pi, or the bare skill name. The Call column links to the documentation where a form is stated.
 - **The format.** Every skill here is plain `SKILL.md`: `name` and `description` in the front matter, a body under 500 lines, and the first 200 characters of the description carrying the words that make it fire. No harness-specific key, and no `allowed-tools`, whose tool names differ from app to app and which some apps do not read.
 - **The tool.** The skills call `100x`, which needs Node 22 or newer and git, and nothing an app injects. A judge or a helper is a separate process, so an app that cannot run commands cannot run 100x.
 
@@ -29,16 +28,20 @@ The front matter these skills do carry is `name`, `description`, `license`, `com
 
 | Route | What it does | For |
 |---|---|---|
-| `100x install` | Links every skill into `~/.agents/skills` | an app that reads the shared folder |
-| `100x install --also <id>` | Links them into that app's own folder too | an app that reads its own folder |
-| `100x install --also all` | Every app whose folder is on this machine | a machine with several apps |
-| `100x install --also-dir <folder>` | Any folder an app reads, by path | an app this table does not list |
-| `100x install --project [<dir>]` | Copies them into `<dir>/.agents/skills` | a cloud or sandboxed agent that reads the repository |
-| `100x install --project --project-apps <id,...>` | Copies them into the folder that app reads inside a repository, such as `.claude/skills` | an app opened on a checkout, whose repository folder is not the shared one |
+| `100x install` | Links the skills into `~/.agents/skills` | An app that reads the shared folder |
+| `100x install --also <id>` | Also links the skills into the named app’s own folder | An app such as Claude Code (`claude`) |
+| `100x install --also all` | Links the skills for detected apps that need an app-specific link | Several apps with existing app directories |
+| `100x install --also-dir <folder>` | Also links the skills into the specified path | An app with a custom skills folder |
+| `100x install --project [<dir>]` | Copies the skills into `<dir>/.agents/skills` | A cloud or sandboxed agent that reads the repository |
+| `100x install --project --project-apps <id,...>` | Also copies the skills into the specified apps’ repository folders, such as `.claude/skills` | An app that reads its own skills folder in a checkout |
 
-The ids are the ones in the tables below. `100x install --dry-run` prints what it would link where, and a machine with thirty app folders gets a closing line that names three and counts the rest.
+Find app IDs in the tables below. `--also all` detects targets from existing app directories and may link several clients. `100x install --dry-run` previews the destinations.
 
-## Apps with their own skills folder
+For DeepSeek Harness, install the [DSH bundle](dsh.md). It loads the skills and supplies the `100x` command inside DSH.
+
+## Apps that need an app-specific link
+
+These 49 user-level targets need an app-specific link.
 
 | App | Call | Skills folder | Folder from |
 |---|---|---|---|
@@ -94,7 +97,7 @@ The ids are the ones in the tables below. `100x install --dry-run` prints what i
 
 ## Apps that read `~/.agents/skills`
 
-These need no flag: every install writes that folder, and the tool says at the end that it reaches them already.
+The default install reaches these 23 targets through the shared folder. For OpenCode, `100x install --also opencode` optionally adds its own folder at `~/.config/opencode/skills`.
 
 | App | Call | Skills folder | Folder from |
 |---|---|---|---|
@@ -126,7 +129,12 @@ These need no flag: every install writes that folder, and the tool says at the e
 
 A cloud agent, a CI job or a container usually reads the repository and not the home folder. `100x install --project [<dir>]` copies every skill into `<dir>/.agents/skills`, the folder the shared-agents standard names, and records each copy it made. `100x install --uninstall` removes the whole install, these copies with it, and leaves a copy you edited and a folder it did not make. A copy and not a link, because a repository is opened on other machines.
 
-Eve and PromptScript are project-only. Their row in the shared table has no global folder at all, so a project copy is the only way in: PromptScript reads `.agents/skills`, which `--project` writes, and Eve reads `agent/skills`, which `--project --project-apps eve` writes.
+These 2 targets read skills from the checkout.
+
+| Project-only app | Call | Project skills folder | Folder from | Install command |
+|---|---|---|---|---|
+| Eve (`eve`) | not stated by a source | `agent/skills` | the shared table | `100x install --project --project-apps eve` |
+| PromptScript (`promptscript`) | not stated by a source | `.agents/skills` | the shared table | `100x install --project` |
 
 The skills CLI names some of these apps differently from this table. `--also` takes either spelling, so `--also claude-code` and `--also claude` link the same folder. When a page you found names an app by its skills CLI id, one of these is the row: `claude-code` for Claude Code, `gemini-cli` for Gemini CLI, `github-copilot` for GitHub Copilot, `qwen-code` for Qwen Code, `kiro-cli` for Kiro CLI, `mistral-vibe` for Mistral Vibe, `aider-desk` for AiderDesk, `tabnine-cli` for Tabnine CLI, `minimax-code` for MiniMax Code, `posit-assistant` for Posit Assistant, and the rest are in `lib/apps.mjs`.
 

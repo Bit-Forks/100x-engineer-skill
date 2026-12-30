@@ -2,58 +2,128 @@
 
 The short version is in the [README](../README.md#install). To install one file with a checksum you can read first, go to [Install a pinned release](#install-a-pinned-release). This page has every option and every file the installer touches.
 
-100x is two parts. The skills are folders an agent reads. They call one command line tool, `100x`, for what a prompt cannot do: the clock, the screenshots, the judge, the checks and the report. Both parts are in this repo. You need Node 22 or newer. Playwright is found in the project or in `~/.100x`. If neither has it, `100x browsers` installs it into `~/.100x`.
+100x is two parts. The skills are folders an agent reads. They call one command line tool, `100x`, for what a prompt cannot do: the clock, the screenshots, the judge, the checks and the report. Both parts are in this repo. You need Node 22 or newer. For standalone use, Playwright is found in the project or in `~/.100x`. If neither has it, `100x browsers` installs it into `~/.100x`.
 
-There are three ways in. The first gives you everything and is the one this repo is tested on.
+Install from a clone or from a pinned release. If you already manage the skills with skills.sh, install the CLI and keep your copies.
 
-**Using DeepSeek Harness?** Do not run this installer. Install 100x as a [DSH bundle](dsh.md) instead: DSH loads adapted copies of all 14 skills and puts its own `100x` command on the PATH for its tools.
+**Using DeepSeek Harness?** Install 100x as a DSH bundle. DSH loads adapted copies of all 14 skills and puts its own `100x` command on the PATH for its tools. [Install the DSH bundle](dsh.md)
 
 ### From a clone
 
-Clone or download this repo, `cd` into it, then run the installer:
+Clone or download this repo and `cd` into it. These commands preview and install the shared skills.
 
 ```bash
 ./scripts/install.sh --dry-run   # preview
 ./scripts/install.sh
 ```
 
-The installer makes symlinks, a few small files and the folders for them, and nothing else. It never writes through a symlink it finds in the way.
+The installer makes symlinks, a few small files and the folders for them.
 
 - `~/.100x/` with the CLI link in `bin/`, `repo` (where this checkout lives), `config.json`, `profile.md` and a record of what it made (`install.json`).
 - `~/.local/bin/100x`, so `100x` works in any shell that has that folder on its PATH.
-- One link for each skill in `~/.agents/skills`: `100x` and its modes `100x-cook`, `100x-mockup`, `100x-wrapup`, `100x-overnight`, `100x-report`, `100x-setup`, `100x-continue`, `100x-judge`, `100x-grind`, `100x-solo`, `100x-status`, `100x-adhd` and `100x-bakeoff`. 23 apps read that folder. The other 49 have a folder of their own, and `--also <id>` links it, as in `--also claude` or `--also devin`. `--also all` links every app whose folder is on this machine, which is the short way in when you use more than one. The installer names the apps it found and prints the command that reaches them. Every app, its folder and its call form: [harnesses.md](harnesses.md). Any other app takes the folder it reads: `--also-dir <folder>`. For an agent that opens a repository and never your home folder, `100x install --project` copies the skills into `<dir>/.agents/skills`, and `--project --project-apps claude` copies them into the folder that app reads there as well.
+- One link for each skill in `~/.agents/skills`, including `100x` and its modes `100x-cook`, `100x-mockup`, `100x-wrapup`, `100x-overnight`, `100x-report`, `100x-setup`, `100x-continue`, `100x-judge`, `100x-grind`, `100x-solo`, `100x-status`, `100x-adhd` and `100x-bakeoff`. 23 apps read that folder. The other 49 need an app-specific link or a project copy. The compatibility table lists the folders and invocation for each app. [Supported harnesses](harnesses.md)
 - One more link, for the helper skill `unslop-text`. It points at the pinned copy in `vendor/`, and the run uses it as `100x text`. A link you made to your own copy is kept unless you pass `--force`. Pass `--unslop-text <dir>` to link a checkout, or `--no-unslop` to skip it. An older install that linked `unslop-design` loses that link the next time you run the installer, and gets back the one you had made before.
 
-Run it again any time. It reports `unchanged` for what is already right. It never replaces a real folder or file, and it replaces a link that points elsewhere only with `--force`. A `git pull` in this repo updates the install because everything is a link.
+For a direct Claude Code install, run `./scripts/install.sh --also claude --dry-run` and then `./scripts/install.sh --also claude`. This also links the skills into `~/.claude/skills`. Add any other app by ID, such as `--also claude,devin`. Use `--also-dir <folder>` for a custom skills folder. Use `100x install --project` to copy skills into a checkout's `.agents/skills`. Add `--project-apps claude` to copy into the checkout's `.claude/skills` as well.
+
+`--also all` discovers existing known app folders that need their own links. That can change several folders in one run. Preview with `--dry-run` before using it. Name your app explicitly if you want its skill links to be required for the install to succeed, including when you only have its executable on PATH.
+
+The same checkout can be installed again. The installer reports `unchanged` for entries that already match. Use `--dry-run` to see exact destinations and conflicts before retrying. Review the paths before using `--force` to replace an eligible symlink. An install leaves existing skill files and folders intact.
 
 ### Install a pinned release
 
-Each release has one file, `100x-engineer-skill-<version>.tgz`. This page names the SHA-256 of the current one, so you can check it before npm runs anything from it. No clone is needed.
+Each release has one file, `100x-engineer-skill-<version>.tgz`. The commands below verify SHA-256 and install only on a match. Stop if any command fails. Use a new empty directory for the download. No clone is needed.
 
-- Version: `0.2.0`
-- SHA-256: `cac676c7317f21c1a6bfa846460b706181edfcc3fbe3ac9e8b719312a50d8ed1`
+- Version: `0.2.1`
+- SHA-256: `04a3de2e358d80e32d4df63188458c1978be6d96915ad04b7a827ba4647158f9`
+
+**Using the Claude marketplace plugin?** Skip the standalone commands below. [Use the CLI-only steps](#cli-only-for-the-claude-marketplace). Check that the release above matches the plugin before you download anything. If it differs, wait for a matching verified release.
+
+**Installing the full standalone skills?** These commands link the shared skills and select Claude Code.
 
 On macOS and Linux:
 
 ```bash
-curl -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.2.0/100x-engineer-skill-0.2.0.tgz &&
-echo "cac676c7317f21c1a6bfa846460b706181edfcc3fbe3ac9e8b719312a50d8ed1  100x-engineer-skill-0.2.0.tgz" | shasum -a 256 -c - &&
-npm install -g ./100x-engineer-skill-0.2.0.tgz &&
-100x install
+curl -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.2.1/100x-engineer-skill-0.2.1.tgz &&
+echo "04a3de2e358d80e32d4df63188458c1978be6d96915ad04b7a827ba4647158f9  100x-engineer-skill-0.2.1.tgz" | shasum -a 256 -c - &&
+npm install -g --ignore-scripts ./100x-engineer-skill-0.2.1.tgz &&
+x100_npm_root="$(npm root -g)" &&
+node "$x100_npm_root/100x-engineer-skill/bin/100x.mjs" install --also claude
 ```
 
-The check prints `100x-engineer-skill-0.2.0.tgz: OK`. Each line runs only if the one before it worked, so a wrong checksum stops the chain and nothing is installed. If the check fails, on either system, delete the file and download it again. If it fails a second time, do not run it, and open an issue.
+The check prints `100x-engineer-skill-0.2.1.tgz: OK`. Each line runs only if the one before it worked, so a wrong checksum stops the chain and nothing is installed. If the check fails, on either system, delete the file and download it again. If it fails a second time, do not run it, and open an issue.
 
 On Windows, in PowerShell:
 
 ```powershell
-curl.exe -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.2.0/100x-engineer-skill-0.2.0.tgz
-if ((Get-FileHash .\100x-engineer-skill-0.2.0.tgz -Algorithm SHA256).Hash -eq 'cac676c7317f21c1a6bfa846460b706181edfcc3fbe3ac9e8b719312a50d8ed1') { npm install -g .\100x-engineer-skill-0.2.0.tgz; if ($LASTEXITCODE -eq 0) { 100x install } } else { Write-Error 'The checksum does not match. Nothing was installed.' }
+& {
+  curl.exe -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.2.1/100x-engineer-skill-0.2.1.tgz
+  if ($LASTEXITCODE -ne 0) { throw 'Download failed. Nothing was installed.' }
+  $x100Archive = '.\100x-engineer-skill-0.2.1.tgz'
+  if ((Get-FileHash $x100Archive -Algorithm SHA256 -ErrorAction Stop).Hash -ne '04a3de2e358d80e32d4df63188458c1978be6d96915ad04b7a827ba4647158f9') {
+    throw 'The checksum does not match. Nothing was installed.'
+  }
+  npm install -g --ignore-scripts $x100Archive
+  if ($LASTEXITCODE -ne 0) { throw 'npm install failed.' }
+  $x100NpmRoot = npm root -g
+  if ($LASTEXITCODE -ne 0 -or -not $x100NpmRoot) { throw 'Could not locate the npm package.' }
+  node (Join-Path $x100NpmRoot '100x-engineer-skill\bin\100x.mjs') install --also claude
+  if ($LASTEXITCODE -ne 0) { throw '100x could not finish linking the skills. Review the paths above.' }
+}
 ```
 
-The install line puts the tool on your PATH, with the skills inside the package. `100x install` does what the installer above does, from there. To update, install the newer release the same way, with the checksum this page names for it, then run `100x install` again. `npm update -g` does not look for releases, because the package came from a file.
+Both recipes check the download, install with package scripts disabled, then run the CLI from the npm package they just installed. The install command selects Claude Code explicitly. To update, repeat the recipe with the newer release and its published checksum.
 
-The release workflow can also publish the same file to npm, with provenance, once the owner turns that on. Until the package is on npm, the commands above are the way to install it. When it is, `npm view 100x-engineer-skill dist.integrity` shows the hash npm holds, and the package page on npmjs.com links the provenance to the workflow run and commit that built it. To check the signatures yourself, install it into an empty folder (`npm install 100x-engineer-skill`) and run `npm audit signatures` there; that command does not check global installs.
+Check the paths in the output, especially with older releases that can leave a conflicting folder untouched. Verify that `100x`, `100x-setup` and `100x-cook` each have a readable `SKILL.md` in the folder your client uses. Open a new session to check that the client offers those skills and that setup saves the choices you gave it.
+
+### CLI only for the Claude marketplace
+
+The [marketplace plugin](../plugins/100x/README.md) already contains the Claude skills. Use only this section for its CLI. It installs the verified package in your global npm prefix and checks its version directly, without running the shared skill installer or linking skills into any app.
+
+Before starting, compare your plugin version with the [pinned release](#install-a-pinned-release) above. **Stop if they differ.** Use a new empty directory outside your projects. Stop on any failed command.
+
+On macOS and Linux:
+
+```bash
+curl -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.2.1/100x-engineer-skill-0.2.1.tgz &&
+echo "04a3de2e358d80e32d4df63188458c1978be6d96915ad04b7a827ba4647158f9  100x-engineer-skill-0.2.1.tgz" | shasum -a 256 -c - &&
+npm install -g --ignore-scripts ./100x-engineer-skill-0.2.1.tgz &&
+x100_npm_root="$(npm root -g)" &&
+node "$x100_npm_root/100x-engineer-skill/bin/100x.mjs" claude version
+```
+
+The check prints `100x-engineer-skill-0.2.1.tgz: OK`. Each line runs only if the one before it worked, so a wrong checksum stops the chain and nothing is installed. If the check fails, on either system, delete the file and download it again. If it fails a second time, do not run it, and open an issue.
+
+On Windows, in PowerShell:
+
+```powershell
+& {
+  curl.exe -fsSLO https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v0.2.1/100x-engineer-skill-0.2.1.tgz
+  if ($LASTEXITCODE -ne 0) { throw 'Download failed. Nothing was installed.' }
+  $x100Archive = '.\100x-engineer-skill-0.2.1.tgz'
+  if ((Get-FileHash $x100Archive -Algorithm SHA256 -ErrorAction Stop).Hash -ne '04a3de2e358d80e32d4df63188458c1978be6d96915ad04b7a827ba4647158f9') {
+    throw 'The checksum does not match. Nothing was installed.'
+  }
+  npm install -g --ignore-scripts $x100Archive
+  if ($LASTEXITCODE -ne 0) { throw 'npm install failed.' }
+  $x100NpmRoot = npm root -g
+  if ($LASTEXITCODE -ne 0 -or -not $x100NpmRoot) { throw 'Could not locate the npm package.' }
+  node (Join-Path $x100NpmRoot '100x-engineer-skill\bin\100x.mjs') claude version
+  if ($LASTEXITCODE -ne 0) { throw 'This version does not provide the required Claude CLI.' }
+}
+```
+
+Confirm that `100x claude version` on your PATH prints the same version. Stop if it does not. In your chosen project run `100x claude doctor`. For signed evidence, run `100x claude prepare` once to create or reuse the private key in `~/.100x/audit.key`. A screenshot check is optional. Only you run `100x claude browsers --install` to add the pinned browser. Both `100x claude browsers` and `100x claude browsers --check` just check readiness.
+
+The [Claude privacy guide](claude-privacy.md) describes the local files, network access and removal. The remaining installation options on this page refer to the standalone skills.
+
+### Resolve an install conflict
+
+Find the CLI your current shell runs with `command -v 100x` on macOS and Linux, or `Get-Command 100x -All` in PowerShell. Use `npm prefix -g` to see the npm prefix for this shell. If another installation is in the way, the installer reports the conflicting path. Use the original prefix when updating. To change prefixes, preview the old installation's removal with `100x install --uninstall --dry-run` using its CLI and its original home. Remove its links with `100x install --uninstall`, then ensure the intended CLI comes first on PATH and preview the new install. If you use `--home` or `X100_HOME`, use the same setting when inspecting or removing that install.
+
+Uninstall uses `install.json` to remove recorded links, untouched project copies, installer-created defaults, and the package copy in `~/.100x/pkg` when the installer owns it. It keeps existing app content, modified copies, edited config and profiles, run data, reports, browser files, and a package installed globally by npm.
+
+For versions published to npm, use `npm view 100x-engineer-skill@<version> dist.integrity` to inspect the registry's checksum for that version. The package page links any npm provenance to the workflow run and commit that built it.
 
 What 100x downloads later is pinned too. `100x browsers` installs Playwright 1.65.1 and `100x helper setup` installs `@cursor/sdk` 1.4.2. The tool holds an exact version and the npm integrity hash (SHA-512) for every package in both: Playwright and playwright-core, and the SDK with its dependencies, its zod peer and the platform package for your machine. It asks npm for each of them by exact name, so a range that the SDK publishes cannot pick a newer release. It installs with package scripts off (`--ignore-scripts`), so nothing from a package runs during the install, and checks every hash right after. Only then does it run a browser download or the helper. On a mismatch it deletes the package from `node_modules`, from the prefix's `package.json` and from both lockfiles, so a later install cannot bring it back, and stops. The browser build is the one that Playwright version names.
 
@@ -94,7 +164,7 @@ The copy holds what npm publishes (`package.json`, the README, the LICENSE and t
 
 To update, run `100x install --copy` from the newer release. The copy is replaced in place and the links, which point at `~/.100x/pkg`, do not change. Run it again with the same package and everything reports `unchanged`. A file you edit inside `~/.100x/pkg` is gone after the next update. Keep your own changes in `~/.100x/config.json` and `~/.100x/profile.md`, which an update leaves alone, or install from a clone, which you can edit and `git pull`.
 
-To remove it, run `100x install --uninstall`. It removes the copy and, when the install made `~/.100x`, the folder too. A `pkg` the install did not make is left alone.
+To remove it, run `100x install --uninstall`. It removes the recorded package copy and any empty folders the installer made.
 
 An install that an older `npx` run made links into npm's cache itself. `100x doctor` says so (`npx cache`, a warning), and `100x install --copy --force` moves it to the copy. Without `--force` the installer leaves those links alone, as it does for any link that points somewhere else, and says `Not finished`. `100x install --uninstall` does not give a link into the cache back.
 
@@ -102,7 +172,7 @@ What has not been measured: Windows, `bunx` and `yarn dlx` were not run, and `np
 
 ### On Windows
 
-The same ways work in PowerShell, cmd and Git Bash. Three things differ.
+Use the PowerShell recipe above to install a pinned release on Windows.
 
 - **A POSIX shell.** The commands you set for a judge or a prototype, such as `review.command`, are written for `sh` with `$VARIABLES`. 100x runs them with the `sh.exe` that Git for Windows installs. It looks on PATH and in the usual Git folders, and `X100_SH` names another one. Claude Code needs Git for Windows too, so you probably have it already.
 - **Links.** Windows lets only an administrator, or a machine in Developer Mode, make a symlink. The installer tries one and, when Windows refuses, makes a junction for each skill folder, which the agent apps read the same way. The `100x` program is two small launchers that run `node` on this checkout, `100x.cmd` for cmd and PowerShell and `100x` for Git Bash. The installer says which kind it made. `100x doctor` counts all three as installed, and `--uninstall` removes them. `X100_NO_SYMLINK=1` asks for the junction and launcher path even where symlinks work.
@@ -115,7 +185,7 @@ A `git pull` in this repo updates the install, because the junctions and launche
 [skills.sh](https://skills.sh) is a directory of skills and a command line tool, `skills`, that copies them into the apps you use. There is nothing to submit: a repo is listed once people install it with that tool.
 
 ```bash
-npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g   # all thirteen skills, copied into your global skills folder (-g, or `100x install` does not see them)
+npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g   # copy all 100x skills into your global skills folder
 npx skills add DeadInternetStudios/100x-engineer-skill --list         # what is in the repo, installing nothing
 npx skills update -g                                                  # bring the copies up to date
 ```

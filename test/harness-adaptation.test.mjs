@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { ALIASES, APPS, appIds, callSource, callText, canonical, installable, ownDir, PORTABLE_KEYS, readsAgents, shownDir } from '../lib/apps.mjs';
-import { check, countProblems, ownCount, sharedCount, total } from '../lib/harness-docs.mjs';
+import { check, countProblems, fixCounts, ownCount, projectCount, readSection, sharedCount, total } from '../lib/harness-docs.mjs';
 import { install, projectSkillsDir, uninstall } from '../lib/install.mjs';
 import { cli, ROOT, sandbox } from './helpers.mjs';
 
@@ -20,7 +20,7 @@ function everyAppHome() {
   }
   return box;
 }
-const options = (box, extra = {}) => ({ home: path.join(box.home, '.100x'), skills: path.join(box.home, '.agents', 'skills'), appHome: box.home, binDir: false, unslop: false, ...extra });
+const options = (box, extra = {}) => ({ env: box.env, home: path.join(box.home, '.100x'), skills: path.join(box.home, '.agents', 'skills'), appHome: box.home, binDir: false, unslop: false, ...extra });
 
 test('every app in the table names a folder or the shared one, and no two own folders are the same', () => {
   const own = new Map();
@@ -55,38 +55,65 @@ test('no call form is printed without the page that states it', () => {
 
 test('the page and the README section are what the table renders, so a new app cannot land without them', () => {
   assert.deepEqual(check(), []);
-  assert.match(PAGE, new RegExp('lists the ' + total() + ' apps'));
-  assert.match(PAGE, new RegExp(sharedCount() + ' read '));
-  assert.match(README, new RegExp('knows ' + total() + ' apps'));
+  const summary = total() + ' user-level install targets and ' + projectCount() + ' project-only targets';
+  const section = readSection(README);
+  assert.ok(PAGE.includes(summary));
+  assert.ok(section.includes(summary));
+  assert.ok(section.includes(sharedCount() + ' use the shared folder'));
+  assert.ok(section.includes(ownCount() + ' need an app-specific link'));
+  assert.match(section, /`100x install --also claude` for Claude Code/);
+  assert.match(section, /`100x install --also all` uses existing app directories and may link several clients/);
+  assert.doesNotMatch(section, /\b(?:macOS|Linux|Windows)\b/i);
   assert.equal(total(), installable().length);
   assert.equal(ownCount() + sharedCount(), total());
+  assert.equal(total() + projectCount(), appIds().length);
 });
 
-test('a count written by hand in the prose fails when the table moves, so a sentence cannot go stale', () => {
-  assert.deepEqual(countProblems(), [], 'the hand-written counts match the table');
+test('changed or missing counts are reported and count repairs preserve the surrounding prose', () => {
   const files = {
-    'README.md': fs.readFileSync(path.join(ROOT, 'README.md'), 'utf8'),
+    'README.md': README,
     'docs/install.md': fs.readFileSync(path.join(ROOT, 'docs', 'install.md'), 'utf8'),
     'lib/skill-meta.mjs': fs.readFileSync(path.join(ROOT, 'lib', 'skill-meta.mjs'), 'utf8'),
   };
-  const wrong = countProblems((file) => files[file].replace(/(\d+) apps read/, (all, n) => Number(n) + 1 + ' apps read'));
-  const bumped = String(sharedCount() + 1);
-  assert.ok(wrong.some((problem) => problem.includes('docs/install.md says ' + bumped)), 'a wrong count is named with the file: ' + wrong.join('; '));
-  const missing = countProblems(() => 'no number here');
-  const known = countProblems((file) => files[file].replace(/knows (\d+) of them/, 'knows 9 of them'));
-  assert.ok(known.some((problem) => problem.startsWith('lib/skill-meta.mjs says 9')), 'the count stamped into every SKILL.md is checked too');
-  assert.equal(missing.length, 4, 'a sentence that lost its number is a problem, not a pass');
+  assert.deepEqual(countProblems(), []);
+  const stale = {
+    'README.md': README
+      .replace(/\d+ user-level install targets/, (total() + 1) + ' user-level install targets')
+      .replace(/\d+ project-only targets/, (projectCount() + 1) + ' project-only targets'),
+    'docs/install.md': files['docs/install.md']
+      .replace(/\d+ apps read that folder/i, (sharedCount() + 1) + ' apps read that folder')
+      .replace(/\d+ need an app-specific link/i, (ownCount() + 1) + ' need an app-specific link'),
+    'lib/skill-meta.mjs': files['lib/skill-meta.mjs']
+      .replace(/the installer knows \d+ of them/, 'the installer knows ' + (appIds().length + 1) + ' of them'),
+  };
+  const read = (file) => stale[file];
+  const wrong = countProblems(read);
+  const expected = [
+    'README.md says ' + (total() + 1) + ' user-level install targets',
+    'README.md says ' + (projectCount() + 1) + ' project-only targets',
+    'docs/install.md says ' + (sharedCount() + 1) + ' apps that read ~/.agents/skills',
+    'docs/install.md says ' + (ownCount() + 1) + ' apps that need an app-specific link',
+    'lib/skill-meta.mjs says ' + (appIds().length + 1) + ' apps the installer knows',
+  ];
+  assert.deepEqual(wrong.map((problem) => problem.split(', and lib/apps.mjs')[0]), expected);
+  assert.equal(countProblems(() => 'no number here').length, expected.length);
+  assert.equal(fixCounts(read, (file, contents) => { stale[file] = contents; }).length, expected.length);
+  assert.deepEqual(stale, files);
 });
 
 test('every row on the page is a row in the table, with the folder the table gives', () => {
-  const rows = PAGE.split('\n').filter((line) => /^\| .*\(`/.test(line));
-  assert.equal(rows.length, total(), 'one row per installable app');
-  for (const id of installable()) {
+  const rows = PAGE.split('\n').filter((line) => /^\| [^|]+\(`[^\s`]+`\) \|/.test(line));
+  assert.equal(rows.length, appIds().length, 'one row per registered target');
+  for (const id of appIds()) {
     const row = rows.find((line) => line.includes('(`' + id + '`)'));
     assert.ok(row, id + ' has a row');
-    assert.ok(row.includes(readsAgents(id) ? '`~/.agents/skills`' : '`' + shownDir(id) + '`'), id + ' shows the folder the table gives');
+    const app = APPS[id];
+    const folder = app.project ? app.inRepo.join('/') : readsAgents(id) ? '~/.agents/skills' : shownDir(id);
+    assert.ok(row.includes('| `' + folder + '` |'), id + ' shows the folder the table gives');
     assert.ok(row.includes(callText(id) ?? 'not stated'), id + ' shows the call form the table gives');
   }
+  assert.match(PAGE, /^\| Eve .* \| `100x install --project --project-apps eve` \|$/m);
+  assert.match(PAGE, /^\| PromptScript .* \| `100x install --project` \|$/m);
 });
 
 test('the app reference names the same folders and call forms as the table, so the two pages cannot disagree', () => {
@@ -151,35 +178,35 @@ test('a legacy Rovo Dev home is detected without creating a new Rovo CLI folder'
   fs.mkdirSync(path.join(box.home, '.rovodev'), { recursive: true });
   const plain = cli(['install', '--no-unslop', '--no-bin'], { env: box.env });
   assert.equal(plain.code, 0, plain.err);
-  assert.doesNotMatch(plain.out, /No agent app was found here|--also rovodev/);
-  assert.match(plain.out, /Rovo CLI is on this machine and reads ~\/\.agents\/skills/);
+  assert.doesNotMatch(plain.out, /No known agent app folder was found here|--also rovodev/);
+  assert.match(plain.out, /Found a folder for Rovo CLI\. It reads the shared skills in ~\/\.agents\/skills/);
   const all = cli(['install', '--also', 'all', '--no-unslop', '--no-bin'], { env: box.env });
   assert.equal(all.code, 0, all.err);
   assert.equal(fs.existsSync(path.join(box.home, '.rovo')), false);
   assert.equal(fs.realpathSync(path.join(box.home, '.agents', 'skills', '100x')), fs.realpathSync(path.join(ROOT, 'skills', '100x')));
 });
 
-test('Rovo CLI is found by ~/.rovo, and --also rovodev links ~/.rovo/skills, the folder it reads', () => {
+test('Rovo CLI is found by ~/.rovo, and --also rovodev links ~/.rovo/skills, the folder it reads', (t) => {
   const box = sandbox();
+  t.after(() => box.cleanup());
   fs.mkdirSync(path.join(box.home, '.rovo'), { recursive: true });
   const plain = cli(['install', '--no-unslop', '--no-bin'], { env: box.env });
   assert.equal(plain.code, 0, plain.err);
-  assert.match(plain.out, /Rovo CLI is on this machine[^\n]*`100x install --also rovodev`/, 'the closing line names Rovo CLI and the command that reaches its folder');
+  assert.match(plain.out, /Found a folder for Rovo CLI\. Run `100x install --also rovodev`/);
   const linked = cli(['install', '--also', 'rovodev', '--no-unslop', '--no-bin'], { env: box.env });
   assert.equal(linked.code, 0, linked.err);
   assert.equal(fs.realpathSync(path.join(box.home, '.rovo', 'skills', '100x')), fs.realpathSync(path.join(ROOT, 'skills', '100x')), '--also rovodev links ~/.rovo/skills');
   assert.equal(fs.existsSync(path.join(box.home, '.rovodev')), false, 'and makes no ~/.rovodev, which Rovo CLI does not read');
-  box.cleanup();
 });
 
-test('a machine with only a shared-folder app is not told no app was found', () => {
+test('a shared-folder app is detected from its existing app folder', (t) => {
   const box = sandbox();
+  t.after(() => box.cleanup());
   fs.mkdirSync(path.join(box.home, '.grok'), { recursive: true });
   const done = cli(['install', '--no-unslop', '--no-bin'], { env: box.env });
   assert.equal(done.code, 0, done.err);
-  assert.doesNotMatch(done.out, /No agent app was found/, 'Grok is an agent app, even without a folder of its own');
-  assert.match(done.out, /Grok is on this machine and reads ~\/.agents\/skills/);
-  box.cleanup();
+  assert.doesNotMatch(done.out, /No known agent app folder was found here/);
+  assert.match(done.out, /Found a folder for Grok\. It reads the shared skills in ~\/\.agents\/skills/);
 });
 
 test('an app that reads ~/.agents/skills is refused with --also, and an unknown id lists the ids that work', () => {
@@ -290,7 +317,7 @@ test('a project copy carries the pinned skill too, and does not end by saying no
   assert.equal(done.code, 0, done.err);
   assert.ok(fs.existsSync(path.join(project, '.agents', 'skills', 'unslop-text', 'SKILL.md')), 'the pinned skill is copied, because a cloud checkout has no home folder to link it from');
   assert.match(done.out, /Commit the folder with the work it supports/, 'the reader is told what to do with files in their checkout');
-  assert.doesNotMatch(done.out, /No agent app was found here/, 'a copy into a checkout is not the same as finding no app');
+  assert.doesNotMatch(done.out, /No known agent app folder was found here/);
   box.cleanup();
 });
 test('a file where a skills folder should be is named and left alone, and the run still ends', () => {
@@ -337,7 +364,11 @@ test('a file where a project skills folder belongs is reported, not thrown, and 
   const result = install(options(box, { project, projectApps: ['claude'] }));
   assert.equal(result.ok, false, 'the run says it did not finish');
   assert.ok(result.events.some((e) => e.kind === 'dir' && e.status === 'blocked' && e.path === path.join(project, '.claude', 'skills')), 'the blocked folder is named');
-  assert.ok(fs.existsSync(path.join(projectSkillsDir(project), '100x', 'SKILL.md')), 'the shared folder is still filled');
+  assert.equal(fs.existsSync(projectSkillsDir(project)), false, 'a blocked named target also stops the shared copies');
+  assert.equal(fs.existsSync(options(box).home), false);
+  assert.equal(fs.readFileSync(path.join(project, '.claude'), 'utf8'), 'a file');
+  assert.equal(install(options(box, { project })).ok, true, 'the shared folder can still be filled separately');
+  assert.ok(fs.existsSync(path.join(projectSkillsDir(project), '100x', 'SKILL.md')));
   const copy = path.join(projectSkillsDir(project), '100x-adhd');
   fs.rmSync(copy, { recursive: true });
   fs.writeFileSync(copy, 'now a file');
@@ -380,4 +411,40 @@ test('a pipe inside a recorded copy is counted, not read, so uninstall cannot ha
   const removed = uninstall(options(box, { project }));
   assert.ok(removed.events.some((e) => e.kind === 'copy' && e.status === 'kept' && e.path === dir), 'the changed copy is kept');
   box.cleanup();
+});
+
+test('an explicit project target with a stale skill blocks every write and keeps the existing installation', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const { env, project } = box;
+  const { home } = options(box);
+  const args = ['install', '--project', project, '--project-apps', 'claude', '--project-apps', 'devin'];
+  assert.equal(cli(['install', '--no-unslop'], { env, cwd: project }).code, 0);
+  const before = fs.readFileSync(path.join(home, 'install.json'));
+  const dir = path.join(project, '.claude', 'skills', '100x-cook');
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'SKILL.md'), 'personal');
+  for (const flags of [['--dry-run'], [], ['--force']]) {
+    const result = cli([...args, ...flags], { env, cwd: project });
+    assert.equal(result.code, 1, result.out + result.err);
+    assert.ok(result.out.includes(dir));
+    assert.match(result.out, /Nothing changed[\s\S]*--dry-run/);
+    assert.deepEqual(fs.readFileSync(path.join(home, 'install.json')), before);
+    assert.equal(fs.readFileSync(path.join(dir, 'SKILL.md'), 'utf8'), 'personal');
+    assert.deepEqual(fs.readdirSync(project), ['.claude']);
+  }
+});
+
+test('each named install target is required, including repeated flags, with no silent empty targets', (t) => {
+  const box = sandbox();
+  t.after(box.cleanup);
+  const { home, project, env } = box;
+  const dir = path.join(home, '.claude', 'skills', '100x-setup');
+  fs.mkdirSync(dir, { recursive: true });
+  for (const flags of [['--also', 'claude', '--also', 'grok'], ['--also', 'grok,,claude'], ['--also='], ['--also-dir='], ['--project-apps=']]) {
+    const result = cli(['install', ...flags], { env, cwd: project });
+    assert.equal(result.code, 1, result.out + result.err);
+    assert.match(result.out + result.err, /--dry-run/);
+    for (const name of ['.100x', '.agents', '.grok']) assert.equal(fs.existsSync(path.join(home, name)), false);
+  }
 });

@@ -5,7 +5,7 @@
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/ar/100x.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/ar/100x.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/ar/100x.lg.svg">
-    <img src="../img/readme/ar/100x.sm.svg" width="100%" alt="100x Engineer Skill · جملة واحدة تدخل، فيخرج منتج مكتمل · 18 شهرًا من البحث والتطوير في Cursor/SpaceXSI · قناع Guy Fawkes فوق مدينة زرقاء في الليل">
+    <img src="../img/readme/ar/100x.sm.svg" width="840" alt="100x Engineer Skill · أكمل ما بدأته · 18 شهرًا من البحث والتطوير في Cursor/SpaceXSI · محل حلاقة مضاء وقناع Guy Fawkes في شارع بالمدينة ليلًا">
   </picture>
 </p>
 
@@ -13,158 +13,128 @@
 
 # 100x ENGINEER SKILL
 
+**منتج مكتمل واحد أفضل من 100 عرض تجريبي**
+
+عرضك التجريبي يتيح لي حجز آخر موعد حلاقة يوم الجمعة. ويتيح لك حجزه أيضًا.
+
+Claude Code · Codex · 70+ أخرى<br>100x مهارة وأداة سطر أوامر تساعد وكيلك على إكمال التطبيق الذي بدأته.
+
+**يقول وكيلك إن الإصلاح نجح. يشغّل 100x الفحص ويُريك ما تغيّر** · [إيصال إصلاح القسيمة](../examples/fix-receipt.md#historical-receipt)
+
+**Node 22+ · Git** · [التحقق من SHA-256 والتثبيت](../install.md#install-a-pinned-release)<br>CLI · `100x install --also claude`<br>Claude · `/100x-setup`<br>Codex · `$100x-setup`
+
+**[أكمل تطبيقي](#دعه-يطبخ)** · [جرّب إصلاحًا](#البدء-السريع) · [التثبيت](#التثبيت) · [الأوضاع](#الأوضاع) · [التوثيق](#التوثيق)
+
+**ننشر نتائج الاختبار الأول هذا الأسبوع**
+
+<p align="center">
+  <a href="#نبحث-عن-رعاة"><picture><source media="(min-width: 760px)" srcset="../img/readme/ar/sponsor.lg.svg"><img src="../img/readme/ar/sponsor.sm.svg" width="840" alt="الرعاة · [مكان إعلانك]"></picture></a>
+</p>
+
 <p align="center">
 <a href="https://trendshift.io/repositories/378317?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-378317" target="_blank" rel="noopener noreferrer"><img src="../img/badges/trendshift.webp" alt="DeadInternetStudios/100x-engineer-skill | Trendshift" width="250" height="55"/></a>
 <br>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="حالة بناء الفرع main"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="حالة بناء الفرع main"></picture></a>
-<a href="https://github.com/sponsors/DeadInternetStudios" title="ادعم 100x على GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="ادعم 100x على GitHub"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/actions/workflows/ci.yml?query=branch%3Amain" title="حالة بناء الفرع main"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=lg&v=2" width="284"><img src="https://deadinternet.com/badges/100x-engineer-skill/build.svg?row=sm" alt="حالة بناء الفرع main"></picture></a>
+<a href="https://github.com/sponsors/DeadInternetStudios" title="ادعم 100x على GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=lg&v=2" width="284"><img src="https://deadinternet.com/badges/100x-engineer-skill/sponsor.svg?row=sm" alt="ادعم 100x على GitHub"></picture></a>
 <br>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="الإصدار: 0.2.0 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../img/badges/release.svg" alt="الإصدار: 0.2.0 · beta"></picture></a>
-<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../img/badges/node.svg" alt="node: ≥ 22"></picture></a>
-<a href="../../LICENSE" title="الترخيص: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../img/badges/license.svg" alt="الترخيص: MIT"></picture></a>
-<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="النجوم على GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="النجوم على GitHub"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill/releases" title="الإصدار: 0.2.1 · beta"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=lg&v=2" width="140"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/release.svg?row=sm"><img src="../img/badges/release.svg" alt="الإصدار: 0.2.1 · beta"></picture></a>
+<a href="https://nodejs.org/" title="node: ≥ 22"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=lg&v=2" width="140"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/node.svg?row=sm"><img src="../img/badges/node.svg" alt="node: ≥ 22"></picture></a>
+<a href="../../LICENSE" title="الترخيص: MIT"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=lg&v=2" width="140"><source media="(min-width: 0px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/license.svg?row=sm"><img src="../img/badges/license.svg" alt="الترخيص: MIT"></picture></a>
+<a href="https://github.com/DeadInternetStudios/100x-engineer-skill" title="النجوم على GitHub"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/stars.svg?row=sm" alt="النجوم على GitHub"></picture></a>
 <br>
-<a href="https://coderabbit.ai" title="مراجعات CodeRabbit"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="مراجعات CodeRabbit"></picture></a>
-<a href="../readme/checks.md" title="عمليات التدقيق الأمني بواسطة Trust Hub وSocket"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="عمليات التدقيق الأمني بواسطة Trust Hub وSocket"></picture></a>
-<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
+<a href="https://coderabbit.ai" title="مراجعات CodeRabbit"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/reviews.svg?row=sm" alt="مراجعات CodeRabbit"></picture></a>
+<a href="../readme/checks.md" title="عمليات التدقيق الأمني بواسطة Trust Hub وSocket"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/security.svg?row=sm" alt="عمليات التدقيق الأمني بواسطة Trust Hub وSocket"></picture></a>
+<a href="https://scorecard.dev/viewer/?uri=github.com/DeadInternetStudios/100x-engineer-skill" title="OpenSSF Scorecard"><picture><source media="(min-width: 1100px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2"><source media="(max-width: 540px)" srcset="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=lg&v=2" width="140"><img src="https://deadinternet.com/badges/100x-engineer-skill/scorecard.svg?row=sm" alt="OpenSSF Scorecard"></picture></a>
 </p>
-
-*100x يجعل وكيل البرمجة لديك يُنهي المهمة*
 
 </div>
 
-يقول وكيلك إنه انتهى. تضغط على الزر الجديد. لا يحدث شيء.
+## البدء السريع
 
-**100x يجعل الوكيل يُثبت ذلك.** إنها مهارة لوكيل البرمجة الذي تستخدمه بالفعل. تبني ما طلبته، وتستخدمه كما كنت ستستخدمه أنت، ولا تقول «تم» حتى تتمكن من أن تُريك.
+اتبع [دليل تثبيت الإصدار المحدد](../install.md#install-a-pinned-release). لا تنتقل إلى الأمر التالي إلا بعد نجاح السابق. افتح جلسة جديدة وأرسل `/100x-setup` في Claude Code أو `$100x-setup` في Codex. أرسل الأمر وحده، ثم تأكد من حفظ اختياراتك.
 
-*100x تطوّر من [pstack](https://github.com/cursor/plugins/tree/main/pstack) من Lauren Tan*
+**[نزّل عربة التسوق المعطّلة](../examples/100x-coupon.zip?raw=1)** · [مجموع ZIP للتحقق](../examples/100x-coupon.zip.sha256)
 
-**[دعه يُطبخ](#دعه-يطبخ)** · [البدء السريع](#البدء-السريع) · [التثبيت](#التثبيت) · [الأوضاع](#الأوضاع) · [التوثيق](#التوثيق)
+فك ضغط ZIP في مجلد مؤقت جديد. [اتبع التمرين](../examples/coupon/README.md) لتشغيل `git init -q` و`node --test checks/cart.mjs` فيه. من المفترض أن يفشل الاختبار الأول. افتح تلك النسخة في وكيلك وأرسل سطرًا واحدًا.
+
+```text
+/100x القسيمة في صفحة سلة التسوق تزيد المبلغ بدل أن تخصم منه
+```
+
+ترفع قسيمة `SAVE10` إجمالي السلة من $49.00 إلى $53.90. بعد الإصلاح، يُفترض أن يصبح الإجمالي $44.10. شغّل `100x proof show` في النسخة لتجد الإيصال وتعرف ما لم يُفحص.
 
 ## دعه يطبخ
+
+أعطِ Cook تطبيقًا غير مكتمل أو فكرة جديدة. يبحث عما سيحتاجه العميل، ويبني الأجزاء الناقصة ويجرّب README على نسخة جديدة.
+
+قد يستغرق Cook ساعات ويستهلك جزءًا كبيرًا من رصيد خطتك. افتراضيًا، يطلب ثلاث جولات لصقل الشكل وتجربة الاستخدام تخضع كل منها لتقييم، وما يصل إلى خمس جولات مراجعة عادية. يمكنك تغيير هذه الأعداد في الإعدادات.
+
+قد يصل إجمالي المراجعات إلى 15 جولة. تتوقف المراجعة عندما يصبح العمل جاهزًا، أو تمر ثلاثة اختبارات متتالية للجاهزية للإطلاق دون تحسّن، أو يضيق الوقت. لا يبدأ Cook عدًّا تنازليًا ما لم تحدد له مهلة.
+
+مع المهارات المستقلة، قد تنشر خدمة الاستضافة معاينة تلقائيًا إذا كنت مسجّل الدخول. تحافظ إضافة Claude على العمل محليًا. لتعطيل المعاينات افتراضيًا، شغّل `100x config set deploy.preview off --global`. ثم شغّل `100x config get deploy.preview` داخل المشروع للتحقق من الإعداد المطبّق. يتطلب النشر في بيئة الإنتاج إذنًا صريحًا منك.
+
+**بدأت بالفعل؟** [افتح نسخة نظيفة من مشروعك](../finish-an-app.md). في Claude Code أرسل الأمر وحده. في Codex استخدم `$100x-cook`.
+
+```text
+/100x-cook
+```
+
+**تبدأ من الصفر؟** افتح مشروعًا جديدًا وفارغًا. استخدم `/100x-mockup` لمعاينة أولية خلال نحو 15 دقيقة من دون مراجعة مستقلة، أو أرسل السطر التالي لتنفيذ المشروع كاملًا.
 
 ```text
 /100x-cook a booking app for my barbershop
 ```
 
-**جملة واحدة، ثم اذهب وافعل شيئًا آخر**
-
-معظم الوكلاء يتوقفون عند العرض التوضيحي. يبدو صحيحًا، ثم ينهار أول مرة يلمسه فيها شخص غريب. `/100x-cook` يستنتج ما يحتاجه تطبيق حجز مكتمل، بما في ذلك الأجزاء التي لم تفكر في طلبها، ويبني كل ذلك.
+بالنسبة للحلاق، هناك اختبار مهم قبل يوم الجمعة: إذا حاول شخصان حجز آخر موعد في الوقت نفسه، يجب أن يحصل عليه أحدهما فقط. [ما يفحصه](../../skills/100x/references/product.md) · [التكلفة](#كم-يكلّف) · [الأذونات](#ما-يلمسه)
 
 <p align="center">
   <img src="../img/readme/ar/asked.svg" width="400" align="top" alt="ما كتبته · تطبيق حجز · لمحل الحلاقة الخاص بي">
   <img src="../img/readme/ar/needed.svg" width="400" align="top" alt="ما يجب أن يتعامل معه أيضًا · شخصان، موعد واحد — واحد فقط يحصل عليه · إشارة انقطعت — لا شيء مما كتبوه يضيع · حجوزات شخص آخر — لا يستطيع أحد قراءتها أو تغييرها · كلمة مرور منسية — هناك طريق للعودة · عميل جديد على الهاتف — يتضح ما يجب فعله أولًا · نسخة جديدة من الشيفرة — ملف README يشغّلها">
 </p>
 
-ثم يحاول حَكَم مستقل أن يكسرها. يصلح 100x ما يجده الحَكَم ويستعين بحَكَم جديد، جولة بعد جولة، حتى يقول أحد الحكّام إنها جاهزة للإطلاق.
-
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce) and (min-width: 760px)" srcset="../img/readme/ar/cook.lg.still.svg">
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/ar/cook.sm.still.svg">
     <source media="(min-width: 760px)" srcset="../img/readme/ar/cook.lg.svg">
-    <img src="../img/readme/ar/cook.sm.svg" alt="احصر — ما يحتاجه تطبيق مكتمل · ابنِ — كل شيء، لا عرضًا توضيحيًا · اكسر — حَكَم جديد يهاجمه · كرّر — حتى يقول حَكَم: أطلق">
+    <img src="../img/readme/ar/cook.sm.svg" alt="احصر — ما يحتاجه تطبيق مكتمل · ابنِ — نفّذ بنود القائمة · تحقّق — اطلب رأي مقيّم جديد · كرّر — ضمن حدّ المراجعات">
   </picture>
 </p>
 
-**تخرج عندما تكون جاهزة.** إن علِقت، تتوقف وتخبرك بما ينقصها بدلًا من أن تقول إنها انتهت. لا شيء يُنشر إلا إذا سمحت أنت. [ما معنى «مكتمل»](../../skills/100x/references/product.md)
+اطّلع على نتيجة المراجعة وأسبابها في `.100x/REPORT.html`. إذا لم تكتمل المراجعة الأخيرة، يظهر في التقرير `UNREVIEWED`. وربما اطّلع مراجع على نسخة سابقة.
 
-<!-- benchmark: your three apps go here, same prompt with and without 100x. The section to paste is in docs/readme/benchmark.md -->
+## تطبيقات نموذجية
 
-## أو أعطه مهمة واحدة
+<p align="center">
+  <img src="../img/readme/ar/arcade.svg" width="400" align="top" alt="01 · [قريبًا]">
+  <img src="../img/readme/ar/desk.svg" width="400" align="top" alt="02 · [قريبًا]">
+</p>
+
+## مهمة واحدة في كل مرة
 
 `/100x` يستنتج حجم المهمة ولا يفعل أكثر مما يلزم.
 
 | تكتب | ما تحصل عليه |
 |---|---|
-| `/100x the coupon on the cart page adds money instead of taking it off` | **إصلاح.** يُريك العلّة، ويُصلح السبب، ثم يعيد تنفيذ الخطوات نفسها |
-| `/100x show a message when the coupon code doesn’t exist` | **ميزة.** يبنيها بالطريقة التي يعمل بها مشروعك أصلًا، ويستخدمها، ثم يحصل على نظرة ثانية |
-| `/100x an invoice app for freelancers` | **تطبيق.** التشغيل الكامل، مع مراجعة وتقرير يمكنك فتحه |
+| `/100x the coupon on the cart page adds money instead of taking it off` | **إصلاح** · يُريك الخطأ ويُصلح سببه، ثم يعيد الخطوات نفسها |
+| `/100x show a message when the coupon code doesn’t exist` | **ميزة** · يبنيها وفق الأسلوب المتبع في مشروعك ويجرّبها، ثم يعرضها على مراجع |
+| `/100x an invoice app for freelancers` | **تطبيق** · تطبيق كامل وتقرير يبيّن الفحوص والمراجعات التي أُجريت |
 
-### إيصال، لا وعد
+### ما يُظهره الإيصال
 
-هذا واحد حقيقي. زرعنا خطأً في متجر اختبار صغير وأعطينا وكيلًا جديدًا ذلك السطر الأول.
+استُخدم خطأ زُرع عمدًا في متجر صغير في [هذا التشغيل السابق](../examples/fix-receipt.md). يفحص التمرين الجديد سلة التسوق عبر HTTP. ولا يشمل الفحص عرض الصفحة في المتصفح أو النموذج نفسه.
 
 <p align="center">
   <picture>
     <source media="(prefers-reduced-motion: reduce)" srcset="../img/readme/ar/receipt.still.svg">
-    <img src="../img/readme/ar/receipt.svg" width="400" align="top" alt="كوبون معكوس · حوّل SAVE10 سلة بقيمة $49.00 إلى $53.90 · the output lacks &quot;$44.10&quot; · أصلح · src/cart.mjs · يحوّل SAVE10 السلة نفسها إلى $44.10">
+    <img src="../img/readme/ar/receipt.svg" width="400" align="top" alt="كوبون معكوس · حوّل SAVE10 سلة بقيمة $49.00 إلى $53.90 · النتيجة لا تتضمن ‎$44.10 · أصلح · src/cart.mjs · يحوّل SAVE10 السلة نفسها إلى $44.10">
   </picture>
   <img src="../img/readme/ar/norules.svg" width="400" align="top" alt="لا تحصل على إيصال إذا · لم يُظهر الخطأ أبدًا — إصلاح لخطأ لم يره أحد لا يثبت شيئًا · شيء ما لا يزال يفشل — فحص واحد فاشل يكفي · تغيّرت الشيفرة منذ ذلك الحين — يجب أن يُجرّب من جديد">
 </p>
 
-يشغّل 100x الأوامر بنفسه ويكتب ما حدث. ويخبرك أيضًا بما لم يتحقق منه أحد. [اقرأ الإيصال كاملًا](../examples/fix-receipt.md)
-
-## وكيلك، لكنه يُنهي المهمة
-
-| وكيلك وحده | مع 100x |
-|---|---|
-| يبني ما كتبته | يستنتج ما نسيت كتابته |
-| يقول إنه يعمل | يُريك أنه يعمل، قبل وبعد |
-| يراجع عمله بنفسه | حَكَم مستقل يحاول أن يكسر عمله |
-| يتوقف عندما يظن أنه انتهى | يتوقف `/100x-cook` عندما يقول الحَكَم إنه جاهز |
-
-تحتفظ بوكيلك ونموذجك وخطتك. يعمل 100x داخل Claude Code وCursor وCodex وOpenCode وPi و[كثير غيرها](../harnesses.md).
-
-### بُني باستخدام 100x
-
-استخدمت 100x للمساعدة في بناء [**dollarflow.com**](https://dollarflow.com/)، حيث يمكنك مقارنة سعر السهم بقيمته العادلة المقدّرة.
-
-<p align="center">
-  <img src="../readme/pictures/dollarflow-home.webp" width="398" alt="الصفحة الرئيسية لـ DollarFlow تعرض تقييم Apple مقابل تاريخه والشركات الأقرب إليه والسوق بأكمله">
-  <img src="../readme/pictures/dollarflow-valuation.webp" width="398" alt="مخطط DollarFlow يقارن سعر سهم Apple بقيمته العادلة المقدّرة على مرّ الزمن">
-</p>
-
-<details>
-<summary>المزيد من المشاريع المبنية باستخدام 100x<br>&nbsp;</summary>
-
-| المنتج | بُني باستخدام 100x |
-|---|---|
-| [Gold Trader Desk](https://goldtraderdesk.com/)<br>تطبيق لتداول الذهب | بالكامل<br>[لقطة شاشة](../built-with.md#gold-trader-desk) |
-| Phantom<br>تحليل خط اليد الجنائي | جزئيًا<br>[لقطة شاشة](../built-with.md#phantom) |
-| OptionsFlow<br>سلسلة الخيارات في الوقت الفعلي | جزئيًا<br>[لقطة شاشة](../built-with.md#optionsflow) |
-| Skynet<br>إدارة المشاريع | جزئيًا<br>[لقطة شاشة](../built-with.md#skynet) |
-| Boneworks<br>شخصيات 3D من النص | جزئيًا<br>[لقطة شاشة](../built-with.md#boneworks) |
-
-</details>
-
-## البدء السريع
-
-[ثبّت الإصدار المحدد](../install.md#install-a-pinned-release) لنظام macOS أو Linux أو Windows. تتحقق الأوامر من التنزيل قبل تثبيته. أو الصق هذا في وكيلك ودعه يقوم بالعمل.
-
-```text
-Install 100x and link it for the app you run in. Follow "Install a pinned release" in
-https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md
-Stop if the checksum does not match
-```
-
-ثم افتح مشروعك في وكيلك وشغّل الإعداد مرة واحدة.
-
-```text
-/100x-setup
-```
-
-ثم أعطه مهمة.
-
-```text
-/100x دعني أقارن أي سهم بمؤشر S&P 500 في تطبيق أبحاث سوق الأسهم الخاص بي
-```
-
-أو دعه يطبخ.
-
-```text
-/100x-cook a booking app for my barbershop
-```
-
-يستخدم Codex الأمرين `$100x-setup` و`$100x`. ويستخدم Pi الأمرين `/skill:100x-setup` و`/skill:100x`. ويستخدم OpenCode الأمرين `@100x-setup` و`@100x`. [ابحث عن وكيلك](../harnesses.md).
-
-**التطبيق الكامل يستغرق ساعات.** لنظرة أولى في نحو 15 دقيقة، استخدم `/100x-mockup`. فهو يتجاوز المراجعة المستقلة. [التكلفة](#كم-يكلّف) · [ما يلمسه](#ما-يلمسه)
+<!-- benchmark: keep hidden until the owner approves the records -->
 
 <div align="center">
-
-<p align="center">
-  <a href="#نبحث-عن-رعاة"><img src="../img/banners/ar/sponsors.png" width="760" alt="الرعاة: نبحث عن رعاة. إعلان شركتك على جميع مهاراتي. انقر للتفاصيل."></a>
-</p>
 
 <sub><a href="../../README.md">English</a> · <a href="README.es.md">Español</a> · <a href="README.zh.md">中文</a> · <a href="README.pt.md">Português</a> · <a href="README.ru.md">Русский</a> · <a href="README.ja.md">日本語</a> · <a href="README.fr.md">Français</a> · <a href="README.de.md">Deutsch</a> · <b>العربية</b> · <a href="README.hi.md">हिन्दी</a> · <a href="README.ko.md">한국어</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.vi.md">Tiếng Việt</a> · <a href="README.bn.md">বাংলা</a> · <a href="README.it.md">Italiano</a> · <a href="README.pl.md">Polski</a> · <a href="README.th.md">ไทย</a> · <a href="README.uk.md">Українська</a> · <a href="README.nl.md">Nederlands</a></sub>
 
@@ -172,13 +142,9 @@ Stop if the checksum does not match
 
 ## ما تحصل عليه
 
-تعود إلى صفحة يمكنك النظر إليها، لا جدار من المحادثات. افتح `.100x/REPORT.html`، وجرّب ما بُني، وشاهد لقطات الشاشة، واعرف أي الفحوصات جرى تشغيلها واقرأ ما اعترض عليه المراجع. التقرير أدناه يستخدم مشاريع نموذجية.
+إذا كان الناتج تطبيقًا، فافتح `.100x/REPORT.html` لتجد خطوات التشغيل ولقطات الشاشة والفحوصات والمراجعة. [اطّلع على صفحة تقرير نموذجية](../readme/pictures/morning-gallery.jpg)
 
-<p align="center">
-  <img src="../readme/pictures/morning-gallery.jpg" width="840" alt="معرض تقارير نموذجي يعرض ثلاث معاينات مشاريع وأحكامًا وكيفية تجربة كل منها">
-</p>
-
-أثناء غيابك، [يسجّل الوكيل قراراته](../pipeline.md). ويحفظ الفحوصات في `verify/ledger.tsv`. يجب أن يفشل كل فحص على خطأ مزروع قبل أن يُحتسب. غيّر الشيفرة التي يغطيها وستصبح تلك المدخلة قديمة.
+[يسجّل الوكيل قراراته](../pipeline.md). يضم `verify/ledger.tsv` قائمة بالفحوصات وأدلتها. يجب أن يكشف الفحص خطأً مزروعًا عمدًا. إذا تغيّرت الشيفرة بعد إجراء الفحص، فأعده قبل الاعتماد على نتيجته.
 
 <details>
 <summary>ما يشمله التحقق الصوري<br>&nbsp;</summary>
@@ -191,9 +157,15 @@ Stop if the checksum does not match
 
 </details>
 
+استعنت بـ100x في بناء [DollarFlow](https://dollarflow.com/). [الصفحة الرئيسية](../readme/pictures/dollarflow-home.webp) · [الرسم البياني للتقييم](../readme/pictures/dollarflow-valuation.webp) · [مشاريع أخرى](../built-with.md)
+
 ## لماذا يتوقف الوكلاء عند «تكاد تعمل»
 
-خذ مخطط الأسهم من البدء السريع. هذا مثال مشروح لتطبيق خيالي.
+جرّب هذا الطلب في تطبيق لأبحاث الأسهم. المثال التالي افتراضي.
+
+```text
+/100x دعني أقارن أي سهم بمؤشر S&P 500 في تطبيق أبحاث سوق الأسهم الخاص بي
+```
 
 ### 1. لم يكتب أحد ما يعنيه «يعمل» فعلًا
 
@@ -239,79 +211,56 @@ Next likely asks: Count dividends in the comparison; Show the gap for several st
 
 ## كم يكلّف
 
-`/100x-cook` هو التشغيل الكبير. قد يستغرق ساعات وجزءًا كبيرًا من خطتك، لأنه يصقل على عدة مراحل ويستعين بحَكَم جديد في كل جولة. يتوقف عندما يقول الحَكَم نعم، أو بعد ثلاث مراجعات متتالية لا تجد شيئًا أفضل، أو عند 15 جولة. ويمكنك أيضًا أن تمنحه حدًا زمنيًا، مثل `by 6am`.
+يستهلك العمل جزءًا من رصيد خطة وكيلك. وتستهلك كل مراجعة إضافية جزءًا منه. حدّد لـCook مهلة مثل `by 6am` لضبط الوقت المتاح.
 
-التشغيل العادي للتطبيق أخف: مرحلة صقل واحدة ونظرة أو نظرتان من نموذج ثانٍ. والميزة تحصل على نظرة واحدة. والإصلاح يتخطى المراجعة.
+في الوضع العادي، يحصل التطبيق افتراضيًا على جولة واحدة لصقل الشكل وتجربة الاستخدام، وما يصل إلى جولتي مراجعة. وتخضع الميزة لمراجعة واحدة. أما الإصلاح فيُعاد فيه الفحص نفسه.
 
-على خطة أصغر، يحافظ `100x config preset lite --global` على خفّة التشغيلات الطويلة أيضًا. [الخطط والإعداد](../plans-and-setup.md).
+يُخفّف `100x config preset lite --global` الجولات المعتادة. ويمكن أن يضيف وضع المراجعة المتكرّرة جولات أخرى. [الخطط والإعداد](../plans-and-setup.md)
 
 ## ما يلمسه
 
 يشغّل 100x أوامر مشروعك بأذوناتك. اقرأ `verify/ledger.tsv` قبل تشغيل الفحوصات في مستودع شخص آخر. يسكن العمل في `.100x/` و`verify/`. ويُنشئ المثبّت أيضًا ملفات وروابط ضمن مجلدك الرئيسي.
 
-يرسل وكيلك والمراجع العمل إلى مزوّدي النماذج الخاصين بهما. ليس لدى 100x أي تحليلات أو خادم خاص به. ويمكن لمشروع مُهيّأ أن ينشر معاينات تلقائيًا عندما تكون مسجل الدخول. أما الإنتاج فيتطلب طلبًا صريحًا منك. [الملفات والأذونات والتنزيلات](../../SECURITY.md#what-the-tool-does-on-your-machine).
+مع المهارات المستقلة، يرسل وكيلك والمراجع العمل إلى مزوّدي النماذج الخاصين بهما. ليس لدى 100x أي تحليلات أو خادم خاص به. يمكن للمهارات المستقلة نشر معاينات تلقائيًا عندما تكون مسجل الدخول. تترك إضافة Claude رفع المعاينة والإنتاج لك. أما الإنتاج فيتطلب طلبًا صريحًا منك. [الملفات والأذونات والتنزيلات](../../SECURITY.md#what-the-tool-does-on-your-machine).
 
 ## التثبيت
 
-تحتاج إلى وكيل يحمّل مهارات `SKILL.md`، مثل Claude Code أو Cursor أو Codex أو Pi أو OpenCode أو Grok، وإلى Node.js 22 أو أحدث.
+تحتاج إلى Node 22+ وGit ووكيل يحمّل ملفات `SKILL.md`. [تحقّق من الإصدار المحدّد ومن بصمة SHA-256 الخاصة به](../install.md#install-a-pinned-release). توقّف عند حدوث أي خطأ.
 
-**1. ثبّت الأداة والمهارات**
+استخدم `100x install` للتطبيقات التي تقرأ المجلد المشترك، أو `100x install --also claude` لـClaude Code. يفحص `100x doctor` الملفات. افتح جلسة جديدة وتأكّد من أن وكيلك يجد المهارة.
 
-ابحث عن تطبيقك في [docs/harnesses.md](../harnesses.md). إذا كان يقرأ `~/.agents/skills` فـ`100x install` يكفي. وإذا كان له مجلد خاص به، فإن `100x install --also <id>` يربط ذلك المجلد أيضًا.
+[إضافة Claude](../../plugins/100x/README.md) اسمها `100x-engineer`. استخدم `/100x-engineer:100x-setup`. ثبّت CLI بشكل منفصل. تستخدم الإضافة `100x claude` وتحفظ الإعدادات فقط في `.100x/claude-config.json` في هذا المشروع. لا تنشئ روابط مهارات مشتركة وتستخدم Claude فقط للمراجعات المطلوبة. تحتاج الإضافة إلى أداة سطر الأوامر، وكذلك [طريقة تثبيت المهارات وحدها](../install.md#with-skillssh).
 
-تأتي الأداة من إصدار مثبّت على نسخة واحدة وبصمة SHA-256 واحدة. الأوامر التي تنزّلها وتتحقق من المجموع الاختباري ثم تثبّتها فقط تجدها في [تثبيت إصدار مثبّت](../install.md#install-a-pinned-release) لأنظمة macOS وLinux وWindows. شغّلها. والأخير منها، `100x install`، يربط المهارات في `~/.agents/skills` التي تقرؤها 23 تطبيقًا. يقرأ OpenCode هذا المجلد أصلًا، لذا فإن `100x install --also opencode` لا يضيف إلا مجلده الخاص أيضًا.
-
-لا تحمل هذه الصفحة أوامر تثبيت خاصة بها. فهي جزء من ملف الإصدار، لذا لا يمكنها أن تحمل المجموع الاختباري لذلك الملف، ونسخة من الأوامر هنا ستعمل دون الفحص.
-
-للحصول على المهارات عبر skills.sh، ثبّت الأداة بالأوامر تلك أولًا، ثم شغّل:
-
-```bash
-npx skills add DeadInternetStudios/100x-engineer-skill --skill '*' -g
-100x install
-```
-
-أداة `skills` تنسخ المهارات فقط، لذا تأتي أداة `100x` من الإصدار. ثم يجد `100x install` النسخ ويتركها كما هي. حدّثها بـ `npx skills update -g`.
-
-**2. أعدّ، داخل وكيلك**
-
-```text
-/100x-setup
-```
-
-يسألك عن خطتك (Claude Pro أو Max أو Ultra، أو OpenAI Go أو Plus أو Pro) ويختار أي نموذج يبني وأي نموذج يحكم. على خطة صغيرة، قل ذلك وسيفعّل الإعداد المسبق lite. المزيد: [docs/plans-and-setup.md](../plans-and-setup.md).
-
-**3. أعطه مهمة**
-
-```text
-/100x دعني أقارن أي سهم بمؤشر S&P 500 في تطبيق أبحاث سوق الأسهم الخاص بي
-```
+أرسل أمر الإعداد وحده. اختر من ينفّذ العمل ومن يراجعه. تأكّد من أن الخيارات الخمسة ونطاق الإعداد يطابقان ما طلبته. [الإعداد والخطط](../plans-and-setup.md)
 
 Claude Code وCursor وGrok وGemini CLI وGitHub Copilot يبدؤون المهارة بـ `/`. ويستخدم Codex الرمز `$`، كما في `$100x-setup` و`$100x`، ويستخدم Pi السلسلة `/skill:`، كما في `/skill:100x-setup` و`/skill:100x`، ويذكرها OpenCode بالرمز `@`، كما في `@100x`. صيغة الاستدعاء لكل تطبيق، والصفحة التي تنص عليها، في [docs/harnesses.md](../harnesses.md). استخدم `/100x-cook` لمنتج كامل، أو `/100x-overnight` عندما تغادر ليلًا، أو `/100x-mockup` لنظرة أولى. وعلى Pi، `/skill:100x-overnight` و`/skill:100x-mockup`.
 
 <details>
-<summary>التثبيت من مستنسخ والتحقق من النتيجة<br>&nbsp;</summary>
+<summary>التثبيت من نسخة محلية موثوقة من المستودع<br>&nbsp;</summary>
 
 ```bash
-./scripts/install.sh --dry-run   # preview
-./scripts/install.sh
+./scripts/install.sh --also claude --dry-run
+./scripts/install.sh --also claude
 ```
 
-يتكوّن 100x من جزأين: مهارات يقرؤها وكيلك، وأداة سطر الأوامر `100x`. تفعل الأداة ما لا يستطيع النموذج فعله بموثوقية بنفسه. تدير الوقت، وتلتقط لقطات الشاشة، وتشغّل الحَكَم، وتتحقق من الإثبات، وتكتب التقرير. تستخدم لقطات الشاشة Playwright. وإن كان مفقودًا، فإن `100x browsers` يثبّته.
+راجع المسارات ولا تشغّل الأمر الثاني إلا إذا نجحت المعاينة. للحصول على لقطات الشاشة، يثبّت الأمر `100x browsers` أداة Playwright.
 
-لا يُنشئ المثبّت إلا اختصارات (روابط رمزية)، وبضعة ملفات صغيرة ومجلداتها. ولا يستبدل أبدًا ملفًا حقيقيًا. يتحقق `100x doctor` من النتيجة، ويزيلها `./scripts/install.sh --uninstall`. كل ملف يلمسه: [docs/cli.md](../cli.md).
+يحذف `100x install --uninstall` الروابط المسجّلة. راجع [ما يبقى بعد الإزالة](../install.md#resolve-an-install-conflict).
 
 </details>
 
 <!-- harnesses:start -->
 ## يعمل مع وكيلك
 
-إن 100x مهارة عادية بصيغة `SKILL.md`، لذا يعمل حيثما تعمل المهارات. يعرف المثبّت 72 تطبيقًا، من Claude Code وCursor وCodex وGrok إلى Devin Desktop وGemini CLI وGitHub Copilot وQwen Code. جدول واحد في `lib/apps.mjs` يحمل مجلد كل تطبيق وصيغة استدعائه.
+يدعم 100x التثبيت لـ72 وجهة على مستوى المستخدم، و2 على مستوى المشروع فقط.
 
-- **23 تطبيقًا يقرأ `~/.agents/skills`**، المجلد المشترك: Codex وCursor وGrok وOpenCode وPi وGemini CLI والبقية. يكتبه `100x install` مرة واحدة فيجدونه كلهم.
-- **للبقية مجلد خاص بها.** يربط `100x install --also <id>` واحدًا، ويربط `100x install --also all` كل تطبيق مجلده موجود على هذا الجهاز.
-- **الوكيل السحابي أو المعزول** يحصل على نسخة داخل المستودع عبر `100x install --project`، في `<dir>/.agents/skills`. والتطبيق المفتوح على مستنسخ يقرأ مجلده الخاص هناك يأخذ `--project --project-apps <id>`.
+- **23 وجهة تستخدم المجلد المشترك** · ينشئ `100x install` روابط في `~/.agents/skills` لتطبيقات منها Codex وCursor وGrok وOpenCode وPi وGemini CLI
+- **49 وجهة تحتاج إلى رابط خاص بالتطبيق** · استخدم `100x install --also claude` لـClaude Code، أو `100x install --also <id>` لوجهة أخرى. يستخدم `100x install --also all` مجلدات التطبيقات الموجودة وقد يربط عدة تطبيقات
+- **مجلدات ومشاريع مخصّصة** · استخدم `100x install --also-dir <folder>` لمسار مخصّص، أو `100x install --project` لنسخة داخل المستودع. أضف `--project-apps <id>` لاستخدام مجلد خاص بالتطبيق في النسخة المحلية
+- **OpenCode** · يتيح `100x install --also opencode` ربط مجلد المهارات الخاص به. استدعِ المهارة باستخدام `@100x`
+- **DeepSeek Harness** · ثبّت [حزمة DSH](../dsh.md)
 
-كل صف ومجلده وصيغة استدعائه ومصدر ذلك: [docs/harnesses.md](../harnesses.md). يقارن اختبار تلك الصفحة بالجدول، فلا يمكن إضافة تطبيق إلى الكود دون تحديث الصفحة.
+[اعثر على مجلد مهارات وكيلك وطريقة استدعائها](../harnesses.md)
 <!-- harnesses:end -->
 
 ## الأوضاع
@@ -320,20 +269,28 @@ Claude Code وCursor وGrok وGemini CLI وGitHub Copilot يبدؤون المه�
 
 | اكتب هذا | الغرض | ما يفعله |
 |---|---|---|
-| `/100x` | بناء | إصلاح أو ميزة أو تطبيق. يستنتج حجم المهمة ويُظهر الإثبات في النهاية. |
-| `/100x-cook` | بناء | جملة واحدة تدخل، فيخرج منتج مكتمل. يبني ما يحتاجه المنتج ويواصل الإصلاح حتى يقول حَكَم جديد إنه جاهز للإطلاق. |
-| `/100x-mockup` | بناء | نظرة أولى سريعة في نحو 15 دقيقة. تعمل اللحظة المفتاحية فقط. بلا مراجعة، ويقول ذلك (UNREVIEWED). |
-| `/100x-overnight` | بناء | لحين مغادرتك. يشغّل فكرة واحدة أو عدة أفكار، لمدة محددة، وينبّه الوكيل إذا توقف. |
-| `/100x-wrapup` | بناء | للمواعيد النهائية. يجعل المسار الرئيسي يعمل ويخفي الباقي. |
-| `/100x-solo` | بناء | التشغيل كله في محادثة واحدة، بلا وكلاء فرعيين ولا مساعدين ولا نموذج ثانٍ. يحكم على عمله بنفسه كتابةً، من مقعد آخر، ويقول التقرير إنه لم ينظر إليه أحد سواه. |
-| `/100x-judge` | مراجعة | يراجع شيئًا بُني بالفعل. لا يبني شيئًا جديدًا. |
-| `/100x-grind` | مراجعة | مراجعة، فإصلاح، فمراجعة أخرى حتى يقول حَكَم إنه جاهز للإطلاق. يتوقف إذا لم تجد ثلاث مراجعات متتالية شيئًا أفضل، أو عند 15 جولة، أو عند نفاد الوقت. |
-| `/100x-status` | تشغيل | أين وصل التشغيل، في ستة أسطر أو أقل. |
-| `/100x-continue` | تشغيل | يستأنف تشغيلًا توقف، مثلًا عند بلوغ حد الاستخدام. |
-| `/100x-report` | تشغيل | يعرض كل ما انتهى، الأفضل أولًا. لا يبني شيئًا. |
-| `/100x-adhd` | تخطيط | حوار قصير، سؤال واحد في كل مرة، يحوّل فكرة أولية إلى خطة. لا شيء يُبنى حتى تقول انطلق. |
-| `/100x-setup` | إعداد | يسأل سؤالًا واحدًا عن خطتك، ثم يحدد أي نموذج يتولى أي مهمة. |
-| `/100x-bakeoff` | اختبار 100x | يختبر 100x نفسه: الوكيل نفسه يبني الأفكار نفسها معه وبدونه، وحَكَم أعمى يقارن بينها. لا يبني شيئًا. |
+| `/100x` | بناء | إصلاح أو ميزة أو تطبيق. يحدّد حجم المهمة ويعرض دليل التنفيذ في النهاية |
+| `/100x-cook` | بناء | يخطّط للمنتج ويبنيه ويختبر نسخة جديدة منه ويعالج ما تكشفه المراجعة ضمن الحدود المحدّدة |
+| `/100x-mockup` | بناء | يهدف إلى تقديم معاينة أولية خلال 15 دقيقة. يكفي أن يعمل الجزء الأساسي من التجربة. لا يتضمن هذا الوضع مراجعة |
+
+<details>
+<summary>عرض الأوضاع الـ11 الأخرى<br>&nbsp;</summary>
+
+| اكتب هذا | الغرض | ما يفعله |
+|---|---|---|
+| `/100x-overnight` | بناء | استخدمه حين تترك العمل. يعالج فكرة أو عدة أفكار خلال مدة محدّدة وينبّه الوكيل إذا تعثّر |
+| `/100x-wrapup` | بناء | للمواعيد النهائية. يشغّل المسار الرئيسي ويخفي الباقي |
+| `/100x-solo` | بناء | ينفّذ العمل كاملًا في محادثة واحدة بلا وكلاء فرعيين أو مساعدين أو نموذج ثانٍ. يراجع عمله كتابةً من منظور مختلف، ويوضح التقرير أن أحدًا غيره لم يراجعه |
+| `/100x-judge` | مراجعة | يراجع ما بُني بالفعل من دون بناء شيء جديد |
+| `/100x-grind` | مراجعة | يكرّر المراجعة والإصلاح حتى يقرّ المقيّم بأن العمل جاهز للإطلاق. يتوقف إذا لم تكشف ثلاثة اختبارات متتالية للجاهزية عن تحسّن، أو عند بلوغ 15 جولة، أو عند نفاد الوقت |
+| `/100x-status` | تشغيل | يعرض ما وصل إليه التشغيل في ستة أسطر أو أقل |
+| `/100x-continue` | تشغيل | يستأنف تشغيلًا توقّف، مثلًا عند بلوغ حد الاستخدام |
+| `/100x-report` | تشغيل | يعرض كل ما اكتمل، بالأفضل أولًا، من دون بناء جديد |
+| `/100x-adhd` | تخطيط | حوار قصير يحوّل فكرة أولية إلى خطة عبر سؤال واحد في كل مرة. يبدأ البناء حين تطلب البدء |
+| `/100x-setup` | إعداد | يسألك سؤالًا عن خطتك، ثم يحدّد النموذج المناسب لكل مهمة |
+| `/100x-bakeoff` | اختبار 100x | يختبر 100x نفسه: ينفّذ الوكيل ذاته الأفكار نفسها مع 100x وبدونه، ثم يقارن مقيّم النتائج دون معرفة مصدر كل منها. يقتصر دور هذا الوضع على الاختبار |
+
+</details>
 
 ### عبارات الأرقام
 
@@ -341,10 +298,10 @@ Claude Code وCursor وGrok وGemini CLI وGitHub Copilot يبدؤون المه�
 
 | تكتب | ما يحدث |
 |---|---|
-| `3 versions` | يبني 3 نسخ من الفكرة ويُكمل أفضلها. أي رقم يصلح. |
-| `for 10 hours`، `for 2 days`، `until 6am` | يستغل الوقت كله. لن ينتهي التشغيل مبكرًا. |
-| `5 rounds of judging` | يشغّل هذا العدد من جولات المراجعة. |
-| `max 5 subagents` | 5 وكلاء فرعيين كحد أقصى في وقت واحد. الافتراضي 1. |
+| `3 versions` | ينشئ 3 نسخ من الفكرة ويتمّ أفضلها. يمكنك اختيار عدد من 1 إلى 12 |
+| `for 10 hours`, `for 2 days`, `until 6am` | يستمر طوال المدة المحدّدة |
+| `5 rounds of judging` | يجري عدد جولات المراجعة الذي تحدّده |
+| `max 5 subagents` | يشغّل حتى 5 وكلاء فرعيين في الوقت نفسه. العدد الافتراضي للمساعدين هو 1 |
 
 ```text
 /100x-overnight 3 versions of a farming game, for 8 hours, max 3 subagents
@@ -352,7 +309,7 @@ Claude Code وCursor وGrok وGemini CLI وGitHub Copilot يبدؤون المه�
 
 يبدأ كل تشغيل بسرد العبارات التي فهمها، حتى تكتشف أي قراءة خاطئة.
 
-أعطه ساعة وسيواصل العمل في جولات حتى ينقضي الوقت. تنظر كل جولة إلى المشروع بطريقة جديدة، وتُبقي التغيير إن أفاد وتتراجع عنه إن لم يفد. ويتحقق نموذج ثانٍ جديد من كل جولة.
+أعطه ساعة وسيواصل العمل في جولات حتى ينقضي الوقت. تنظر كل جولة إلى المشروع بطريقة جديدة، وتُبقي التغيير إن أفاد وتتراجع عنه إن لم يفد.
 
 ## ما فاتته الاختبارات
 
@@ -377,7 +334,9 @@ node skills/100x/assets/property-checker.mjs
 
 ## الأسئلة الشائعة
 
-**يمكن لوكيلي أن يعمل لساعات بالفعل. فلماذا هذا؟** أن يعمل وقتًا أطول يُبقي النموذج مشغولًا. لكنه لا يخبره ما معنى «مكتمل»، ولا يزال النموذج يقيّم عمله بنفسه. يضيف `/100x-cook` كليهما: قائمة بما يحتاجه المنتج، وحَكَمًا مستقلًا يجب أن يقول نعم.
+**هل يمكنني استخدام 100x مع تطبيق بدأته بالبرمجة بالـ vibe coding؟** نعم. [حدد مقدار ما تريد تفويضه](../finish-an-app.md). استخدم `/100x` لخطأ واحد أو ميزة واحدة. ويمكن لـ Cook أيضًا تحديد ما يحتاجه المنتج غير ذلك.
+
+**وكيلي يعمل بالفعل لساعات. فما الفائدة؟** يدوّن `/100x-cook` ما ينبغي بناؤه وكيفية فحصه. قد تكشف المراجعة المستقلة أعطالًا فاتت الوكيل الذي نفّذ العمل.
 
 **ماذا لو توقف التشغيل؟** استخدم `/100x-continue` في المجلد نفسه بعد أن يُعاد تعيين حد الاستخدام. تقدمك موجود في `.100x/STATE.md`.
 
@@ -394,7 +353,7 @@ node skills/100x/assets/property-checker.mjs
 | [التثبيت كاملًا](../install.md) | كل خيار تثبيت، وكل ملف يلمسه المثبّت |
 | [التطبيقات المتوافقة](../harnesses.md) | كل تطبيق يحمّل `SKILL.md`، ومجلد مهاراته، وكيفية استدعائه لمهارة |
 | [استخدام 100x](../using.md) | ليلة غياب، وصفحة التقرير، والمهارة المساعدة |
-| [التحقق الصوري](../verification.md) | الخصائص الست، والسجل، وما معنى «مُتحقَّق منه»، وكيف تتجمع الكتل لتكوّن نظامًا |
+| [التحقّق الصوري](../verification.md) | الخصائص الست، وقائمة الفحوصات والأدلة، ومعنى التحقّق، وكيف تتكامل الأجزاء لتكوّن نظامًا |
 | [خط العمل والرسالة الأخيرة](../pipeline.md) | كل خطوة كاملةً، وما يتحقق منه `100x finish` |
 | [الإعداد والخطط](../plans-and-setup.md) | إعداد Claude Code الموصى به، وإعداد lite المسبق، وإعدادات كل خطة |
 | [الإعدادات](../settings.md) | كل مفتاح إعداد |
@@ -412,12 +371,12 @@ node skills/100x/assets/property-checker.mjs
 
 100x مجاني ومفتوح المصدر وبُني على يد شخص واحد. ليس مجانيًا في تشغيله، وأبحث عن رعاة يساعدون في دفع تكاليفه.
 
-تأتي التكاليف من الحفاظ على صدق المهارات:
+أوجه الإنفاق
 
-- **الاستدلال.** كل جولة حكم تستدعي نموذجًا رائدًا ثانيًا، وكذلك كل اختبار مُعمّى، أي الاختبار الأعمى للمهارة مقابل الوكيل نفسه دونها.
-- **الاختبار.** كل طلب دمج يعمل على macOS وLinux وWindows وعلى إصدارين من Node، وتُختبر المحللات بمدخلات عشوائية كل أسبوع.
-- **CI/CD.** خطوط أنابيب الفحص والبناء والإصدار، حتى يمكن تتبّع الإصدار عائدًا إلى الالتزام الذي جاء منه.
-- **الباقي.** كل ما يلزم لتلحق بكل نموذج جديد وكل تطبيق وكيل جديد.
+- **الاستدلال** · استدعاءات النماذج أثناء المراجعات والاختبارات المضبوطة
+- **الاختبارات** · خمس مهام بناء على إصدارين من Node وفحوصات دورية للمحلّلات
+- **CI/CD** · فحوصات الأمان وبناء الإصدارات وفحوصات تربط كل أرشيف بمصدره
+- **الصيانة** · تحديث المهارات مع تغيّر النماذج وتطبيقات الوكلاء
 
 ### ما يحصل عليه الرعاة
 
@@ -430,6 +389,8 @@ node skills/100x/assets/property-checker.mjs
 إذا وفّر عليك 100x وقتًا، فهذه طريقة مباشرة لمواصلة تطويره. شكرًا لك.
 
 ## الاعتمادات
+
+*100x تطوّر من [pstack](https://github.com/cursor/plugins/tree/main/pstack) من Lauren Tan*
 
 كنت مهندسًا في Cursor. [ما تغيّر عن pstack](../../NOTICE.md) · [المشروع الأصلي](../upstream.md) · [ترخيص MIT](../../LICENSE)
 

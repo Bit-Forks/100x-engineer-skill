@@ -4,52 +4,108 @@ import path from 'node:path';
 import test from 'node:test';
 import { listFiles, PLUGIN_DIR } from '../lib/claude-plugin.mjs';
 import { PINS } from '../lib/pins.mjs';
+import { pinOnPage } from '../scripts/release-pin.mjs';
 import { ROOT } from './helpers.mjs';
+import { assertInstallPin, assertReadmeInstallPolicy, PUBLISHED_PIN } from './readme-install-policy.mjs';
 
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
 const { version } = JSON.parse(read('package.json'));
-const FILE = `100x-engineer-skill-${version}.tgz`;
-const URL = `https://github.com/DeadInternetStudios/100x-engineer-skill/releases/download/v${version}/${FILE}`;
 const PLUGIN_README = `${PLUGIN_DIR}/README.md`;
 const INSTALL_PAGE = 'docs/install.md';
-const SHA256 = /\b[0-9a-f]{64}\b/g;
-const checksums = (rel) => [...new Set(read(rel).match(SHA256) ?? [])];
+const SHA256 = /\b[0-9a-f]{64}\b/gi;
+const TRANSLATIONS = fs.readdirSync(path.join(ROOT, 'docs', 'i18n'))
+  .filter((name) => /^README\.[a-z-]+\.md$/.test(name))
+  .sort()
+  .map((name) => `docs/i18n/${name}`);
+const READMES = ['README.md', ...TRANSLATIONS];
 
 // The plugin README is inside the plugin folder the directory scans, so it holds no download command, no npm install and no checksum of its own.
 // It points to the install page, which carries the pinned release and the check.
 test('the install step in the plugin README points to the install page and carries no download or checksum of its own', () => {
   const readme = read(PLUGIN_README);
   assert.ok(readme.includes('docs/install.md#install-a-pinned-release'), 'the README links to the page with the pinned release');
+  const links = [...readme.matchAll(/\]\(([^)]+\/docs\/install\.md#[^)]+)\)/g)].map(([, url]) => url);
+  assert.equal(links[0], 'https://github.com/DeadInternetStudios/100x-engineer-skill/blob/main/docs/install.md#cli-only-for-the-claude-marketplace',
+    'the first installation link goes straight to the recipe that creates no skill links');
+  assert.match(read(INSTALL_PAGE), /^### CLI only for the Claude marketplace$/m);
+  assert.match(readme, /CLI-only/);
+  assert.match(readme, /100x claude version/);
+  assert.doesNotMatch(readme, /\b100x install\b|--also\b|omit .?--also/);
   assert.deepEqual(readme.match(SHA256) ?? [], [], 'the plugin README holds no 64-hex string');
-  assert.ok(!readme.includes(URL), 'the plugin README names no release download');
-  assert.doesNotMatch(readme, /\bcurl\b|\bnpm (install|i|add) -g|releases\/download/, 'no download or global install in the plugin README');
+  assert.doesNotMatch(readme, /\b(?:curl|wget|npx|bunx)\b|\bnpm\s+(?:install|i|add|exec)\b|releases\/(?:latest\/)?download/i,
+    'the plugin README gives no download, npm install or package launcher command');
   assert.match(read(INSTALL_PAGE), /^### Install a pinned release$/m, 'and that link lands on a heading');
 });
 
-test('the install page carries one checksum, in the shape of SHA-256', () => {
-  const page = checksums(INSTALL_PAGE);
-  assert.equal(page.length, 1, 'the install page holds one checksum');
-  assert.equal(read(INSTALL_PAGE).split(page[0]).length - 1, 3, 'the page lists it once, then uses it in the shell command and in the PowerShell command');
+test('the pinned install page checks the release and links Claude only after a successful install', () => {
+  assertInstallPin(read(INSTALL_PAGE), version, { releaseCandidate: process.env.X100_RELEASE_CANDIDATE === '1' });
 });
 
-// The root README is inside the release file, so it cannot carry that file's checksum. A copy of the commands without it would run without the check, which a reader
-// who pastes the whole block cannot tell apart from the real thing. So the README holds no command that fetches or installs the tool, and links to the one that does.
-test('the root README holds no command that downloads or installs the tool, and links to the install page that does the check', () => {
-  const readme = read('README.md');
-  assert.deepEqual(readme.match(SHA256) ?? [], [], 'no 64-hex string in the packed README');
-  assert.doesNotMatch(readme, /\bcurl\b|npm (install|i|add) -g|releases\/download/, 'no download or global install in the README');
-  assert.ok(readme.includes('docs/install.md#install-a-pinned-release'), 'it links to the page that has the checksum');
-  assert.match(read(INSTALL_PAGE), /^### Install a pinned release$/m, 'and that link lands on a heading');
+test('the English and translated READMEs use the same pinned release policy', () => {
+  assert.equal(READMES.length, 20, 'the English README and all 19 translations');
+  for (const file of READMES) assertReadmeInstallPolicy(read(file), file);
 });
 
-test('no translated README installs the tool from the main branch, and each links to the install page that checks the release', () => {
-  const dir = path.join(ROOT, 'docs', 'i18n');
-  const names = fs.readdirSync(dir).filter((name) => /^README\.[a-z-]+\.md$/.test(name));
-  assert.ok(names.length >= 19, 'the translations are there');
-  for (const name of names) {
-    const text = read(`docs/i18n/${name}`);
-    assert.doesNotMatch(text, /npm (install|i|add) [^\n]*github:/, `docs/i18n/${name} installs from a branch`);
-    assert.ok(text.includes('../install.md#install-a-pinned-release'), `docs/i18n/${name} links to the page that has the checksum`);
+const bash = (...lines) => ['```bash', ...lines, '```'].join('\n');
+
+test('every README route admits just the exact two-command recipe for an explicitly verified npm version', () => {
+  const verified = '1.2.3';
+  const install = `npm install -g --ignore-scripts 100x-engineer-skill@${verified}`;
+  const linkClaude = '100x install --also claude';
+  const permitted = bash(install, linkClaude);
+  const rejected = [
+    '[Get it](https://github.com/owner/project/releases/download/v1.2.3/package.tgz)',
+    '[Get it](https://example.test/100x-engineer-skill-1.2.3.tgz)',
+    '[Get it](https://www.npmjs.com/package/100x-engineer-skill)',
+    'curl https://example.test/package.tgz',
+    'wget https://example.test/package.tgz',
+    'gh release download v1.2.3',
+    '`npx --yes 100x-engineer-skill@1.2.3 install`',
+    '`npx skills add DeadInternetStudios/100x-engineer-skill`',
+    '`pnpm add --global 100x-engineer-skill@1.2.3`',
+    '`yarn global add 100x-engineer-skill@1.2.3`',
+    '`bunx 100x-engineer-skill@1.2.3 install`',
+    `\`${install}\` then \`${linkClaude}\``,
+    bash(install, '100x install'),
+    bash(install, '100x install --also cursor'),
+    bash(install),
+    bash(install.replace('--ignore-scripts ', ''), linkClaude),
+    bash(install.replace('install -g', 'i -g'), linkClaude),
+    bash(install.replace('install -g', '--global install'), linkClaude),
+    bash(install.replace('npm install', 'sudo npm install'), linkClaude),
+    bash(install.replace('-g ', ''), linkClaude),
+    bash(install.replace('install -g ', 'install  -g '), linkClaude),
+    bash(install.replace(verified, '9.9.9'), linkClaude),
+    bash(install.replace(verified, '<version>'), linkClaude),
+    bash(install.replace(verified, '^1.2.3'), linkClaude),
+    bash(install.replace(verified, 'latest'), linkClaude),
+    bash(install.replace(verified, 'next'), linkClaude),
+    bash(install.replace(`@${verified}`, ''), linkClaude),
+    bash(install.replace(`100x-engineer-skill@${verified}`, 'another-package@1.2.3'), linkClaude),
+    bash(install.replace(`100x-engineer-skill@${verified}`, 'https://example.test/package.tgz'), linkClaude),
+    bash(`${install} another-package@1.2.3`, linkClaude),
+    bash(`${install} && echo extra`, linkClaude),
+    bash(install, `${linkClaude}; echo extra`),
+    bash(install, linkClaude, 'echo extra'),
+    ['````bash', permitted, 'echo extra', '````'].join('\n'),
+    `${permitted}\n\n${permitted}`,
+  ];
+  for (const file of READMES) {
+    const target = file === 'README.md' ? 'docs/install.md' : '../install.md';
+    const pinned = `[Install](${target}#install-a-pinned-release)\n\n`;
+    assertReadmeInstallPolicy(pinned, file);
+    assertReadmeInstallPolicy(pinned, file, verified);
+    assertReadmeInstallPolicy(pinned + permitted, file, verified);
+    assertReadmeInstallPolicy(pinned + permitted.replace(verified, '1.2.3-rc.1'), file, '1.2.3-rc.1');
+    assert.throws(() => assertReadmeInstallPolicy(pinned + permitted, file), /registry or launcher command/);
+    assert.throws(() => assertReadmeInstallPolicy(`<!-- ${pinned} -->`, file), /links to the pinned release/);
+    assert.throws(() => assertReadmeInstallPolicy(bash(pinned), file), /links to the pinned release/);
+    assert.throws(() => assertReadmeInstallPolicy(pinned + permitted, file, 'latest'), /exact release version/);
+    assert.throws(() => assertReadmeInstallPolicy(pinned + permitted, file, '1.2.3-rc.01'), /exact release version/);
+    for (const attempt of rejected) {
+      assert.throws(() => assertReadmeInstallPolicy(pinned + attempt, file, verified),
+        /download commands|registry or launcher command|at most once/, `${file} accepted ${attempt}`);
+    }
   }
 });
 
@@ -57,25 +113,56 @@ test('no translated README installs the tool from the main branch, and each link
 // step that was missing there for three releases was the `--also opencode` line, so both are pinned here rather than left to review.
 test('every translated README names the same apps as the English one and carries the OpenCode step', () => {
   const APPS = ['Claude', 'Cursor', 'Codex', 'Pi', 'OpenCode', 'Grok'];
-  const dir = path.join(ROOT, 'docs', 'i18n');
   const english = read('README.md');
   for (const app of APPS) assert.ok(english.includes(app), `the English README names ${app}`);
   assert.ok(english.includes('`100x install --also opencode`'), 'the English README carries the OpenCode step');
-  for (const name of fs.readdirSync(dir).filter((entry) => /^README\.[a-z-]+\.md$/.test(entry))) {
-    const text = read(`docs/i18n/${name}`);
-    for (const app of APPS) assert.ok(text.includes(app), `docs/i18n/${name} names ${app}, as the English README does`);
-    assert.ok(text.includes('`100x install --also opencode`'), `docs/i18n/${name} carries the OpenCode step`);
+  for (const file of TRANSLATIONS) {
+    const text = read(file);
+    for (const app of APPS) assert.ok(text.includes(app), `${file} names ${app}, as the English README does`);
+    assert.ok(text.includes('`100x install --also opencode`'), `${file} carries the OpenCode step`);
   }
 });
 
-test('the install page does not go on to install when the checksum or npm fails', () => {
+function repin(page, replacement) {
+  const original = pinOnPage(page);
+  return page.replaceAll(original.version, replacement.version).replaceAll(original.sha256, replacement.sha256);
+}
+
+test('the development pin stays verified and a release candidate matches the package version', () => {
+  const published = repin(read(INSTALL_PAGE), PUBLISHED_PIN);
+  const changedDigest = { ...PUBLISHED_PIN, sha256: 'a'.repeat(64) };
+  const candidatePin = { version: '0.2.1', sha256: 'b'.repeat(64) };
+  const candidate = repin(published, candidatePin);
+
+  assert.deepEqual(assertInstallPin(published, '0.2.1'), PUBLISHED_PIN);
+  assert.deepEqual(assertInstallPin(candidate, '0.2.1', { releaseCandidate: true }), candidatePin);
+  assert.throws(() => assertInstallPin(repin(published, changedDigest), '0.2.1'), /last verified published pin/);
+  assert.throws(() => assertInstallPin(published, '0.2.2'), /must match package.json/);
+  assert.throws(() => assertInstallPin(published, '0.2.1', { releaseCandidate: true }), /must match package.json/);
+  assert.throws(() => assertInstallPin(repin(published, { ...candidatePin, version: '0.1.9' }), '0.2.1'), /must match package.json/);
+});
+
+test('the pinned recipe policy rejects planted checksum, npm status and link command changes', () => {
   const page = read(INSTALL_PAGE);
-  const bash = page.split('\n').filter((line) => line.includes(FILE) || line.startsWith('100x install'));
-  const chain = bash.slice(0, 4);
-  assert.deepEqual(chain.map((line) => line.trimEnd().endsWith('&&') || line === '100x install'), [true, true, true, true], 'every shell line stops the chain when it fails');
-  const powershell = page.split('\n').find((line) => line.startsWith('if ((Get-FileHash'));
-  assert.ok(powershell?.includes('if ($LASTEXITCODE -eq 0) { 100x install }'), 'PowerShell runs 100x install only after npm exits 0');
-  assert.ok(page.includes('`--ignore-scripts`'), 'the page says the pinned installs run no package script');
+  const { version: pinVersion } = pinOnPage(page);
+  for (const [before, after, detected] of [
+    ['shasum -a 256 -c - &&', 'shasum -a 256 -c -\ntrue &&', /Bash checks/],
+    ['.tgz &&\nx100_npm_root', '.tgz\nx100_npm_root', /Bash checks/],
+    ['--ignore-scripts ./', './', /Bash checks/],
+    ['install --also claude\n```', 'install\n```', /Bash checks/],
+    ['.Hash -ne ', '.Hash -eq ', /PowerShell checks/],
+    ['npm install -g --ignore-scripts $x100Archive', 'npm install -g $x100Archive', /PowerShell checks/],
+    ["if ($LASTEXITCODE -ne 0) { throw 'npm install failed.", "if ($LASTEXITCODE -eq 0) { throw 'npm install failed.", /PowerShell checks/],
+    ['install --also claude\n  if', 'install\n  if', /PowerShell checks/],
+    ["if ($LASTEXITCODE -ne 0) { throw '100x could not finish", "if ($LASTEXITCODE -eq 0) { throw '100x could not finish", /PowerShell checks/],
+    ['claude version\n```', 'install\n```', /CLI-only Bash/],
+    ['claude version\n  if', 'install\n  if', /CLI-only PowerShell/],
+    ["if ($LASTEXITCODE -ne 0) { throw 'This version does not", "if ($LASTEXITCODE -eq 0) { throw 'This version does not", /CLI-only PowerShell/],
+  ]) {
+    const planted = page.replace(before, after);
+    assert.notEqual(planted, page, `the guide has the recipe text ${before}`);
+    assert.throws(() => assertInstallPin(planted, pinVersion, { releaseCandidate: true }), detected);
+  }
 });
 
 test('no step in the plugin folder or the install docs installs code from a branch, a bare name or a latest tag', () => {
@@ -90,10 +177,11 @@ test('no step in the plugin folder or the install docs installs code from a bran
   }
 });
 
-test('the docs name the same versions of Playwright and the Cursor SDK that the tool pins', () => {
+test('the docs name the versions of Playwright and the Cursor SDK where each is installed', () => {
   for (const rel of [PLUGIN_README, INSTALL_PAGE]) {
     const text = read(rel);
     assert.ok(text.includes(`Playwright ${PINS.playwright.version}`), `${rel} names Playwright ${PINS.playwright.version}`);
-    assert.ok(text.includes(`@cursor/sdk\` ${PINS['@cursor/sdk'].version}`), `${rel} names @cursor/sdk ${PINS['@cursor/sdk'].version}`);
   }
+  assert.ok(read(INSTALL_PAGE).includes(`@cursor/sdk\` ${PINS['@cursor/sdk'].version}`), `${INSTALL_PAGE} names @cursor/sdk ${PINS['@cursor/sdk'].version}`);
+  assert.doesNotMatch(read(PLUGIN_README), /@cursor\/sdk/, 'the plugin ships without the Cursor SDK');
 });

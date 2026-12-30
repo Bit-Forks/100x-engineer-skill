@@ -1,7 +1,7 @@
 {
   "corpus": {
     "path": "../..",
-    "include": ["docs/readme/author.md", "docs/readme/checks.md", "docs", "package.json", "SECURITY.md", "NOTICE.md", "docs/upstream.md", "CONTRIBUTING.md", "skills", "lib/apps.mjs", "docs/i18n/README.es.md", "scripts/trust-badges.mjs", "scripts/readme-sample.mjs", "scripts/readme-banners.mjs", "test/sponsors.test.mjs", "test/property-checker-strength.test.mjs", "skills/100x/assets/property-checker.mjs"]
+    "include": ["docs/readme/author.md", "docs/readme/checks.md", "docs/built-with.md", "docs/cli.md", "docs/contributing.md", "docs/design.md", "docs/dsh.md", "docs/finish-an-app.md", "docs/harnesses.md", "docs/install.md", "docs/pipeline.md", "docs/plans-and-setup.md", "docs/settings.md", "docs/using.md", "docs/verification.md", "docs/examples/coupon", "docs/examples/fix-receipt.md", "docs/examples/stock-comparison-prompt.md", "docs/examples/budget-app-prompt.md", "docs/examples/readme-review.md", "package.json", "SECURITY.md", "NOTICE.md", "docs/upstream.md", "CONTRIBUTING.md", "skills", "lib/apps.mjs", "scripts/trust-badges.mjs", "scripts/readme-sample.mjs", "scripts/readme-banners.mjs", "test/sponsors.test.mjs", "test/property-checker-strength.test.mjs", "skills/100x/assets/property-checker.mjs"]
   },
   "release": { "file": "package.json", "key": "version" },
   "commands": ["(?<![a-zA-Z])/(?:skill:)?100x(?:-[a-z]+)?\\b", "node skills/100x/assets/property-checker.mjs", "100x (?:install|config preset lite --global|finish|browsers|doctor)\\b"],
